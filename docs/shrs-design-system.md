@@ -1,3 +1,5 @@
+> **Superseded for the public website** by `docs/editorial-bible.md` v2.0 (December 2026). Kept for history.
+
 # SHRS Design System v1.0
 
 **Phase 0 of the SHRS Imperial Digital Campus Transformation Directive.**
