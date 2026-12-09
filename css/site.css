@@ -6,8 +6,6 @@
   --sx-white:#FFFFFF; --sx-ink:#141414; --sx-ink-2:#55514B; --sx-ink-3:#76716A; --sx-hair:#E7E3DD;
   --sx-crimson:#9B1B2E; --sx-crimson-deep:#7E1120;
   --sx-gold:#B8923A; --sx-gold-text:#8C6B22; --sx-gold-on-crimson:#D9B95C;
-  /* School jewels: small identifying marks only (bible §5) */
-  --sx-jewel-np:#8C6B22; --sx-jewel-rc:#1E3A8A; --sx-jewel-ais:#0F5C46; --sx-jewel-qc:#9B1B2E; --sx-jewel-odl:#5B2C83;
   --sx-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --sx-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --sx-arabic:'Amiri','Traditional Arabic',serif;
@@ -76,25 +74,20 @@
 .sx .sx-sign-title{margin-top:4px;font:500 13px/1.6 var(--sx-sans);color:var(--sx-ink-3);}
 .sx .sx-letter .sx-link{margin-top:26px;}
 
-/* ---- 3 Schools (editorial list with jewels) --------------------------- */
+/* ---- 3 Schools (editorial list) ------------------------------------  */
 .sx .sx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:56px 0 28px;}
 .sx .sx-rows{border-top:1px solid var(--sx-ink);}
-.sx .sx-row{--jewel:var(--sx-crimson);position:relative;display:grid;grid-template-columns:5fr 6fr 1fr;gap:40px;align-items:center;padding:30px 0 30px 22px;border-bottom:1px solid var(--sx-hair);}
-.sx .sx-row::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:3px;background:var(--jewel);transform:scaleY(.45);transform-origin:top;transition:transform .4s var(--sx-ease);}
-.sx .sx-row[data-school="np"]{--jewel:var(--sx-jewel-np);}
-.sx .sx-row[data-school="rc"]{--jewel:var(--sx-jewel-rc);}
-.sx .sx-row[data-school="ais"]{--jewel:var(--sx-jewel-ais);}
-.sx .sx-row[data-school="qc"]{--jewel:var(--sx-jewel-qc);}
-.sx .sx-row[data-school="odl"]{--jewel:var(--sx-jewel-odl);}
+.sx .sx-row{--accent:var(--sx-crimson);position:relative;display:grid;grid-template-columns:5fr 6fr 1fr;gap:40px;align-items:center;padding:30px 0 30px 22px;border-bottom:1px solid var(--sx-hair);}
+.sx .sx-row::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:3px;background:var(--sx-gold);transform:scaleY(.45);transform-origin:top;transition:transform .4s var(--sx-ease);}
 .sx .sx-row-name{display:block;font:500 32px/1.1 var(--sx-serif);color:var(--sx-ink);transition:color .3s var(--sx-ease);}
-.sx .sx-row-meta{display:block;margin-top:8px;font:600 12px/1.4 var(--sx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--jewel);}
+.sx .sx-row-meta{display:block;margin-top:8px;font:600 12px/1.4 var(--sx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sx-gold-text);}
 .sx .sx-row p{font-size:16.5px;max-width:46ch;}
-.sx .sx-row-arrow{justify-self:end;width:44px;height:44px;border:1px solid var(--sx-hair);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--jewel);transition:all .3s var(--sx-ease);}
+.sx .sx-row-arrow{justify-self:end;width:44px;height:44px;border:1px solid var(--sx-hair);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);transition:all .3s var(--sx-ease);}
 .sx .sx-row-peek{position:absolute;right:76px;top:50%;width:200px;aspect-ratio:4/3;transform:translate(24px,-50%);opacity:0;pointer-events:none;overflow:hidden;transition:opacity .45s var(--sx-ease),transform .45s var(--sx-ease);box-shadow:0 30px 50px -30px rgba(20,20,20,.5);}
 .sx .sx-row-peek img{width:100%;height:100%;object-fit:cover;}
 .sx .sx-row:hover::before,.sx .sx-row:focus-visible::before{transform:scaleY(1);}
-.sx .sx-row:hover .sx-row-name,.sx .sx-row:focus-visible .sx-row-name{color:var(--jewel);}
-.sx .sx-row:hover .sx-row-arrow,.sx .sx-row:focus-visible .sx-row-arrow{background:var(--jewel);border-color:var(--jewel);color:#fff;}
+.sx .sx-row:hover .sx-row-name,.sx .sx-row:focus-visible .sx-row-name{color:var(--accent);}
+.sx .sx-row:hover .sx-row-arrow,.sx .sx-row:focus-visible .sx-row-arrow{background:var(--accent);border-color:var(--accent);color:#fff;}
 .sx .sx-row:hover .sx-row-peek,.sx .sx-row:focus-visible .sx-row-peek{opacity:1;transform:translate(0,-50%);}
 
 /* ---- 4 The school day ------------------------------------------------ */

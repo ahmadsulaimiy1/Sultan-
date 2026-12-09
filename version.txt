@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      045761f32782ace4633290dd36988fef7b875348
-short       045761f
+commit      ea93d6cb9952d4240d445f3f299bcd3ed0ff11e3
+short       ea93d6c
 branch      ccr-1f67b7a5-n4ggdy
-subject     Editorial bible 3.0 ("Quiet Authority") and its homepage specimen
-built (UTC) 2026-12-09T21:19:08Z
-assets      shrs-pwa-ee7debd6f1
+subject     Homepage rebuilt to editorial bible v3 (Quiet Authority)
+built (UTC) 2026-12-09T21:21:09Z
+assets      shrs-pwa-4ad816269d
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

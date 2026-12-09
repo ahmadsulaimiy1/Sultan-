@@ -257,15 +257,12 @@ stay off the site until the owner confirms them.
 - it appears where a seal would be: the button, the first letter, the rule
   that opens the page
 
-**The school colours.** Each of the five schools has a deep colour of its
-own, the way colleges keep their own colours inside a university. A school
-colour may appear only as a small mark that identifies the school: the bar
-beside its name, its age line, the arrow on hover, a tab on its own page. It
-is never used as a background or a large area, and never on a page that
-belongs to no school.
+**One palette for all five schools.** The schools are not given colours of
+their own. Blue, green or purple beside crimson and gold reads as a mixture,
+not as prestige. Every school is marked the same way: a gold bar, a gold age
+line, crimson on hover.
 
-| School | Colour | Hex |
-|---|---|---|
+---|---|---|
 | Nursery & Primary School | Amber gold | `#8C6B22` |
 | Royal College | Royal blue | `#1E3A8A` |
 | School of Islamic & Arabic Studies | Emerald | `#0F5C46` |
