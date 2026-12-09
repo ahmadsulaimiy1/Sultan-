@@ -86,7 +86,9 @@ function hsl2rgb(h, s, l) {
 const [ANCHOR_H] = rgb2hsl(0x7C, 0x1F, 0x2E);
 
 const PAPER_NAMES = new Set(['p1','p2','p3','p4','p5','p6','mk','w00','w02','w03','w05','w06','w15','w17','w19','w25','w26','w36','w38','w40','w41','w43','w46','w50','w51']);
-const GOLD_NAMES = new Set(['g','gb','gd','gl','gl2','gl3','gl4','gp','gt','gt2','gt3','gt4','gt5','bz','bzb','em','w116','w220','w221']);
+const GOLD_NAMES = new Set(['g','gb','gd','gl','gl2','gl3','gl4','gp','gt','gt2','gt3','gt4','gt5','w116','w220','w221']);
+const OXBLOOD_H = 3;
+const RED_NAMES = new Set(['bz','bzb','em']);
 const COFFEE_NAMES = new Set(['cf','cf2','cfd','cfd2','cfd3','cfd4','cfd5','ch','chd']);
 
 function transformToken(name, r, g, b) {
@@ -95,16 +97,23 @@ function transformToken(name, r, g, b) {
   if (PAPER_NAMES.has(name)) {
     nh = ANCHOR_H; ns = Math.min(s * 0.08, 0.035); nl = Math.min(0.99, l + (1 - l) * 0.85);
   } else if (COFFEE_NAMES.has(name)) {
-    // The dark band identity colour — richer and a controlled amount
-    // brighter, still its own coffee-brown hue, still dark enough to
-    // carry white/gold text.
-    nh = h; ns = Math.min(1, s * 1.12 + 0.05); nl = Math.min(0.34, l * 1.5 + 0.04);
+    // Dark band colour: oxblood rather than coffee brown (2026-12 brief:
+    // "much more elegant red rather than coffee brown, except a little").
+    nh = OXBLOOD_H; ns = 0.52; nl = Math.min(0.27, l * 1.15 + 0.03);
+  } else if (RED_NAMES.has(name)) {
+    // The old brown accent family (bronze, and the misleadingly-named
+    // "em") carried headings, links and borders in brown. Now red.
+    nh = OXBLOOD_H; ns = 0.5; nl = Math.min(0.42, l * 0.9 + 0.04);
   } else if (GOLD_NAMES.has(name)) {
     nh = h; ns = Math.min(1, s * 1.18 + 0.06); nl = Math.min(0.78, l * 1.12 + 0.04);
   } else if (l >= 0.80) {
     nh = ANCHOR_H; ns = Math.min(s * 0.12, 0.05); nl = Math.min(0.99, l + (1 - l) * 0.7);
   } else if (l <= 0.28) {
-    nh = h; ns = Math.min(1, s * 1.1); nl = l;
+    // Text / shadow darks: near-neutral instead of brown-black.
+    nh = h; ns = Math.min(1, s * 0.22); nl = l;
+  } else if (h <= 36 && l < 0.5 && s >= 0.2) {
+    // Unnamed brown mid-tones (text, borders): shift to oxblood.
+    nh = OXBLOOD_H; ns = Math.min(0.55, s * 0.9); nl = l * 0.9;
   } else if (s < 0.12) {
     nh = h; ns = Math.min(s, 0.1); nl = l;
   } else {

@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      50eb1f5abaceea241ec8ac2a4c659dd9f7d21889
-short       50eb1f5a
-branch      claude/elegant-red-not-crimson
-subject     Deepen the red accent toward oxblood, revert gold-to-red on the six-doors cards
-built (UTC) 2026-09-06T07:38:59Z
-assets      shrs-pwa-526a3e6fa1
+commit      e331aee989886eb7b98e5580484bbaef57c36ecb
+short       e331aee
+branch      ccr-1f67b7a5-n4ggdy
+subject     Merge pull request #38 from ahmadsulaimiy1/claude/premium-cards-armorial
+built (UTC) 2026-12-09T18:39:17Z
+assets      shrs-pwa-1dfac593fe
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
