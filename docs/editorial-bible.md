@@ -1,629 +1,457 @@
 # Sultan Hanafi Royal Schools: Editorial & Design Bible
 
-**Version 2.1 · December 2026 · Status: governing document for the public website rebuild**
+**Version 3.0 · December 2026 · Governs the public website between the header and the footer**
 
-> **The brief in one line:** keep the luxury, cut the noise. The site's
-> sophistication (crest, gold, ceremonial capitals, seals, formal register)
-> stays and is raised. What goes is template wording, AI embellishment,
-> repetition and length.
->
-> Version 2.0 (earlier the same week) overcorrected toward plain
-> minimalism and retired the ceremonial devices. 2.1 restores them, with
-> rules for using them sparingly.
+Supersedes versions 1.0 to 2.1 (in git history). Where another document in
+`docs/` disagrees with this one about the public website's words, colour or
+layout, this one wins. It does not govern the certificates, letterhead,
+prospectus or portals.
 
-This replaces version 1.0 (still in git history at commit `e331aee`). Where any
-other document in `docs/` disagrees with this one about the public website's
-copy, colour, layout or page structure, this one wins. That includes
-`full-menu-editorial-bible.md`, `shrs-design-system.md` and
-`site-architecture.md`. It does not govern the
-certificate, letterhead, prospectus or portal documents. They keep their own
-bibles.
-
-The header and footer are out of scope for the rebuild. They keep their
-structure and links and are only recoloured to the new palette (§5.1).
-Everything between them is rebuilt.
+The visual specimen of this bible is `docs/specimen/homepage-v3.html`.
+Read the two together.
 
 ---
 
-## 1. The verdict
+## 1. The review
 
-The site is not short of content or effort. It is short of editing. Every
-problem below comes from the same habit: adding a layer instead of choosing.
+Before writing this version, the live site and our own December rebuild
+were put in front of six reviewers. Each was asked to be hostile.
 
-**It is too long.**
-- 36 English pages carry about 33,000 visible words. The policies page alone
-  has 8,158, the About page 4,116, Academics 2,713 and Admission 2,161.
-- Before the December trim, the homepage had 21 sections and was
-  21,500 px tall (24 screens). After the trim it is still 12,000 px. The
-  header and notice bars take the first 1,100 px before any content appears.
-- The same facts are repeated many times. The five-stage admission process
-  appeared three times on the old homepage and again on `/admission/`. "Five
-  institutions, one board, one standard" appeared in at least six places.
-  "Muslims and non-Muslims, sons and daughters, alike" appeared in four.
+**The brand director** (has run identities for old universities):
+> "The live site looks like a luxury template that was bought, then
+> decorated. The December rebuild swapped the template for a red one. The
+> red band with four gold numbers is a bank advert. Big red buttons with
+> drop shadows are a software startup. Neither says 'old, serious, royal'.
+> Prestige institutions use their colour like sealing wax: small, deep and
+> exactly placed. They are rich because of restraint, typography and
+> photographs, not because of paint."
 
-**It sounds written by a machine.** The copy reaches for weight it hasn't
-earned. Real lines from the site:
+**The editor** (has edited for a national newspaper and a university press):
+> "Every section is a numbered list: Five Schools, Six Marks, Five Stages,
+> Six Values, Four Figures, Roman numerals on every heading. Counting things
+> is what a machine does when it has nothing to say. A head teacher would
+> write a paragraph. 'Two Curricula, One Staff', 'Nursery to Secondary',
+> 'Credentials You Can Verify': these are slide titles, not writing."
 
-| Line on the site | What a parent hears |
+**The parent** (Lagos, two children, visited six schools):
+> "I want to know: is it good, is it safe, what does a day look like, what
+> does it cost, how do I visit. The site tells me how many things it has. It
+> doesn't tell me what my daughter's Tuesday is like."
+
+**The Islamic scholar** (taught in Madinah and Ilorin):
+> "The Islamic character of the school barely shows in the design: one
+> crescent in a crest. Saudi and Gulf institutions carry their identity in
+> Arabic calligraphy and geometric ornament, beautifully and with dignity.
+> The school's Arabic name should stand beside the English one, not be
+> hidden in a translation file."
+
+**The photographer:**
+> "The design cannot be richer than the photographs. Many are phone shots
+> with balloons, mixed light and painted phone numbers. Framing them in gold
+> brackets makes it worse: it draws attention to them. Use fewer, larger and
+> better ones, crop them hard, and commission a proper shoot."
+
+**The hostile critic** (asked to find the worst thing):
+> "It is still a website about a website. Sections exist because a template
+> had a slot for them. Remove the slot, and ask whether anyone would miss
+> the section. Most would not be missed."
+
+**What we accept:**
+1. **Red as paint is cheap. Red as a jewel is rich.** The December build
+   used too much of the wrong red in the wrong places.
+2. **Counting is the clearest AI tell on the site.** Numbered headings,
+   "Six X of Y", roman-numeral eyebrows, stat strips and "pillars" all go.
+3. **Writing must sound like a person** of standing: the Head of Schools,
+   the Registrar, a senior teacher. It must not sound like a brochure
+   generator.
+4. **Richness comes from craft:**
+   - typography
+   - the crest and Islamic geometry, engraved fine
+   - the Arabic name
+   - real signatures
+   - excellent photography
+   - space
+5. **The school's Islamic identity is a source of prestige,** and it is
+   currently wasted.
+
+---
+
+## 2. The idea: Quiet Authority
+
+The register of an old royal foundation or a great university. It is
+confident enough to be quiet.
+
+- **White page, black type.** Most of every page is white space and
+  near-black serif type.
+- **Crimson is the seal.** It appears where wax would be pressed onto a
+  document: the crest, a rule, a link, a button, an initial letter. It is
+  never a wall of colour.
+- **Gold is the engraving.** It appears as fine lines, the eight-point star
+  (khatam) and the crest, like gilding on a bound book. It never appears as
+  a yellow fill.
+- **Two scripts.** English and Arabic stand together in the opening of the
+  homepage. They are equals, not a translation.
+- **Prose, not lists.** Paragraphs written by people, signed where possible.
+- **Photographs as evidence.** A few large images, cropped well, captioned
+  plainly.
+- **Slow motion.** Things arrive the way a curtain opens, not the way an app
+  notification pops.
+
+**Benchmarks, for principles only.** We never copy any institution's
+colours, crest, words or layout.
+
+| Benchmark | The principle we take |
 |---|---|
-| "A conglomerate of nursery, primary, secondary… delivering the best hybrid education in Lagos, in a secure, serene, and dignified environment." | An advertisement |
-| "CLEVER is not a slogan on a wall." | A slogan on a wall |
-| "A school should be judged on what it can show, not on what it can say." | A speech |
-| "This is a large institution with a great deal published about it. Rather than ask you to find your way through all of it…" | The site admitting it is hard to use |
-| "Founded in July 2016 and inspected against itself ever since." | Nothing |
-| "What a school looks like on an ordinary day is the truest thing it can publish about itself." | An essay |
-| "Handed over in front of everybody, as it should be." | A caption trying to be literature |
-| "Visit the Governance Headquarters" | A government office |
-
-The habits behind them are easy to name: "not X but Y" sentences, three-part
-slogans ("one board, one standard, one record"), headings in "The Noun,
-Adjectived" form ("The Institution, Measured"), em-dash asides, and sentences
-that explain why the page is designed as it is. The HTML source carries the
-same voice in long essay comments. The homepage had about 40 lines of them in
-the hero alone.
-
-**It looks crowded, not luxurious.** The ceremonial vocabulary of version 1.0
-is right for this school: the crest, seals, gilt hairlines, Cinzel capitals,
-the CLEVER monogram, ledger-style directories. The problem is quantity and
-company. The same devices are stacked in every section, beside explanatory
-paragraphs, tinted panels and widgets, so none of them gets room to look
-expensive. Luxury needs space. A gilt frame around one great photograph
-reads as prestige. Gilt frames around twenty cards read as a template. On
-top of that sit seven
-colour liveries and a Personalisation Centre with options for grain, cursor
-light, motes, parallax, letterpress, ornament, corners and depth.
-
-**The colour story never settled.** Coffee brown and cream (v1.0), then
-"platinum white", then oxblood, then "elegant red": four palette passes in
-2026. Each was layered on top of the last with overrides, not replaced. The
-default livery is generated from about 330 RGB tokens. The homepage loads
-22 stylesheets (1.09 MB of CSS) and about 36 scripts (500 KB of JS). Of that
-CSS, 234 KB is `brand.css`, which has 38 `!important` rules. That is why every
-colour change has been slow and partial.
-
-**The documentation has the same problem.** `docs/` holds over 140 files and
-at least seven separate "bibles". Nobody can follow all of them, so nobody
-follows any.
-
-**The December homepage trim was a trim, not a redesign.** It cut the copy
-and fixed the worst colours, but it kept every old component and every old
-stylesheet. It was a stop-gap, and this bible replaces it.
+| Ancient English universities and colleges | Restraint, white space and serif type. The crest used small and precisely. |
+| Harvard and the American Ivy League | One institutional colour used sparingly. Editorial photography with captions. News-style headlines. |
+| King Saud University, KAUST, Umm al-Qura | Arabic and English as equals. Geometric ornament as identity. Formal, ceremonial dignity. |
+| Eton and Harrow | Pupil life shown, not claimed. Few words, great photographs, history treated quietly. |
 
 ---
 
-## 2. What we are building
+## 3. Writing
 
-A school website that a parent in Ikorodu, a diaspora parent in London and an
-inspector can each use in under a minute, and that looks like the most serious
-school in Lagos.
+### 3.1 The voice
 
-Seven rules sit above everything else in this document.
+Write as the Head of Schools would write a letter to a family considering
+the school: courteous, precise, warm and unhurried. An expert does not
+oversell. They describe.
 
-1. **White is the page.** Pure `#FFFFFF`. No ivory, cream, parchment, milk,
-   pearl or "warm white". No tinted section backgrounds.
-2. **Red is the brand.** One true, bright, confident red, used with intent.
-   No coffee brown. No burgundy. No oxblood. No bronze.
-3. **Gold is real or absent.** One metallic gold, used for the crest, fine
-   rules and large numerals. Never pale yellow, never a blurred gradient,
-   never body text.
-4. **Say it once.** Every fact lives on one page. Other pages link to it.
-5. **Show, don't claim.** A photograph, a number or a name instead of an
-   adjective. "Prestigious", "world-class" and "excellence" never appear in
-   our copy. The site should look prestigious instead.
-6. **Keep the luxury, give it room.** The crest, seals, gilt rules,
-   ceremonial capitals and monogram stay. Each section gets one of them, in
-   generous white space, not all of them at once.
-7. **Fewer sections, each richer.** A page loses repetition and filler, not
-   finish. Every section that survives is built to a higher standard than
-   today.
-8. **One way to do each thing.** One button style, one card style, one
-   heading style. Richness comes from craft (photography, gold, type,
-   ornament), not from many competing components.
+- **Describe, don't claim.** "Pupils sit the WAEC practical papers in our
+  own laboratories" is better than "state-of-the-art laboratories".
+- **Paragraphs over lists.** A list is allowed only when the reader needs to
+  scan or tick items off: documents to bring, office hours, phone numbers,
+  admission steps.
+- **Vary the sentence length.** Mostly short, sometimes long. Never all the
+  same rhythm.
+- **Name people and places.** Write "Imam Ahmad Sulaimiy leads the Qur'an
+  College", not "led by experienced scholars".
+- **Sign it.** Letters and messages carry a real name and, when we have it,
+  a real handwritten signature.
+- **Headings are plain and short,** like chapter titles in a good book:
+  "The schools", "Admission", "Visiting us".
 
-"Flashy" in this bible means striking and expensive, not busy:
-- full-bleed photography framed with a gilt hairline
-- display type at 64–96 px with Cinzel capitals above it
-- one full-width red band per page, with the crest watermarked in gold
-- metallic gold numerals and seals on red
-- slow, ceremonial motion: a gilt rule drawing in, the crest settling into
-  place, photographs easing in
+### 3.2 The counting rule
 
-It does not come from glows, grain, motes, cursor lights, pale-gold washes,
-counters, or explanation.
+No heading, label or section may be built on a number unless the number is
+the information the reader came for.
 
----
+- **Not allowed:**
+  - "Six Marks of…", "Five Pillars", "Three Commitments", "Four Reasons"
+  - stat strips (5 / 2 / 24–36)
+  - roman numerals on section eyebrows
+  - numbered cards that aren't a sequence
+- **Allowed:**
+  - admission steps (a real sequence), numbered simply
+  - office hours
+  - "24 to 36 months", written inside a sentence where it answers "how long?"
+- **Never grouped into a slogan:** "Five schools" can be said once, in a
+  sentence. It is never a heading.
 
-## 3. Voice
+### 3.3 Words and patterns that are banned
 
-### 3.1 How we write
-
-- **Write to one parent.** Use "you" and "your child". Use "we" for the school.
-- **Short sentences.** Average under 16 words. No sentence over 25.
-- **Formal, not ornate.** The register is that of a distinguished school
-  writing to a family: courteous, precise and calm. It is never chatty, and
-  never inflated. Write "start", not "commence".
-- **Specific beats impressive.** "Ijazah in 24 to 36 months" beats "a
-  transformative Qur'anic journey".
-- **No explaining the website.** Never write "on this page", "below you will
-  find", "rather than ask you to…".
-- **Headings say what is there,** with dignity. Use "Admission", not
-  "Ready to Start Your Journey". Keep them short: two to five words.
-- **One idea per paragraph,** and at most three sentences.
-- **Links name their destination.** "Admission requirements →", never
-  "Read more" or "Learn more" alone.
-- **Arabic, Yorùbá and French are written, not translated word for word.**
-  See §8.
-
-### 3.2 Banned
-
-These words and patterns do not appear in public copy:
-
-- **Words:** world-class, excellence (except in the school motto if it is the
-  real motto), prestigious, premier, flagship, holistic, journey, ecosystem,
-  headquarters, conglomerate, transformative, unparalleled, state-of-the-art,
-  nurturing environment, serene, dignified, truly, genuinely, simply,
-  seamlessly, at the heart of, more than just, rich heritage, living
-  institution, cutting-edge.
+- **Words:** world-class, excellence, prestigious, premier, flagship,
+  holistic, journey, ecosystem, headquarters, conglomerate, transformative,
+  unparalleled, state-of-the-art, cutting-edge, serene, dignified,
+  nurturing environment, rich heritage, living institution, at the heart of,
+  more than just, truly, seamlessly, pillars, commitments, marks.
 - **Patterns:**
-  - "not X, but Y" and "not merely X"
-  - triplets: "one board, one standard, one record"
-  - "The Noun, Adjectived" headings
-  - rhetorical questions in headings
-  - em-dash asides (use a full stop)
-  - sentences that start with "Because" to justify a design
-  - "as it should be"
-- **In the HTML:** comments longer than two lines. The reasons for a decision
-  belong in a commit message, not in the page.
+  - "not X, but Y" and "not merely"
+  - triplets of the form "one A, one B, one C"
+  - headings in title-case slogan form ("Two Curricula, One Staff")
+  - "The Noun, Adjectived"
+  - rhetorical questions
+  - sentences that explain the website ("Below you will find…")
+  - em-dash asides
+- **The motto** "We Nurture Tomorrow's Leaders" may appear once, in the
+  header or footer, as the school's motto. It is not used as copy.
 
-### 3.3 Before and after
+### 3.4 Rewritten
 
-| Before | After |
+| Was (live or December build) | Now |
 |---|---|
-| A conglomerate of nursery, primary, secondary, Islamic & Arabic, and Qur'anic institutions, delivering the best hybrid — Islamic and secular — education in Lagos, in a secure, serene, and dignified environment. | Five schools in Ikorodu, Lagos. The Nigerian curriculum and Islamic education, taught together from age two. |
-| Mission, Vision & the CLEVER Standard / CLEVER is not a slogan on a wall… | Our values: Creativity, Leadership, Engagement, Versatility, Ethics, Reliability. |
-| Where Your Child Enters, And How Far It Runs | Which school is right for your child |
-| The Questions Families Put To Us Most | Questions |
-| Join Our Family | Visit us |
-| Visit the Governance Headquarters → | Governance → |
+| Six Marks of a Sultan Hanafi Education (six titled cards) | One paragraph under "The school day" (see §8). |
+| In our day schools, every pupil studies the Nigerian curriculum and the Islamic sciences, side by side. · 5 Schools · 2 Curricula · 24–36 Months · WAEC & NECO | A pupil at the Royal College may begin the morning in the chemistry laboratory and end it in a lesson on Hadith. |
+| Five Schools, From Age Two | The schools |
+| How to Apply (five gold-ringed numerals) | Admission (a short paragraph, then a plain numbered list) |
+| The CLEVER Standard (six giant letters) | One sentence naming the six values, with the acronym in small capitals beneath it |
+| A conglomerate of… delivering the best hybrid… | Faith and scholarship, taught together. |
 
-### 3.4 Length budgets
+### 3.5 Length
 
-Visible words, excluding header and footer. A page over budget does not ship.
-
-| Page type | Budget |
+| Page | Visible words |
 |---|---|
-| Homepage | 550 |
-| Section landing (Schools, About, Student life) | 600 |
-| One school | 700 |
-| Admission | 900 including FAQ |
-| Contact | 250 |
-| News item | 400 |
-| One policy | as long as the policy needs, on its own URL |
+| Homepage | 350–450 |
+| Section landing | 500–600 |
+| A school | 600–700 |
+| Admission | up to 900 |
+| A policy | as long as it needs, on its own page |
 
 ---
 
-## 4. Facts register
+## 4. Facts
 
-Nothing goes on the site that is not in this register. Anything marked
-**confirm** stays off the site until the owner confirms it.
+Nothing is published that is not on this list. Items marked **confirm**
+stay off the site until the owner confirms them.
 
-**Confirmed (from the school's own published records)**
-- Five schools under one Board of Governors:
-  - Nursery & Primary (Basic) School, ages 2–10, day. Head Teacher Mrs. Mariam
+- **Five schools under one Board of Governors:**
+  - **Nursery & Primary School:** ages 2–10, day. Head Teacher Mrs. Mariam
     Tope Anofi-AbdulKareem.
-  - Royal College, ages 10+, day, established 2021. Nigerian National
-    Curriculum to WAEC and NECO.
-  - School of Islamic and Arabic Studies, all ages. Saudi curriculum.
-    Weekday Mon–Wed 2–6 pm and weekend Sat–Sun 9 am–3 pm. Principal Shaykh
-    Abubakr Solah.
-  - Qur'an College, day or boarding. Full memorisation to Ijazah, usually
-    24–36 months. Led by Imam Ahmad Sulaimiy.
-  - Online & Distance Learning School. Recognised 4 August 2026, not yet
-    running a programme.
-- Founder, Chairman of the Board of Governors and Head of Schools:
-  Dr. Zakariya Olanrewaju Anofi, with credentials as listed on the site.
-- Address: 15, Imowonla Road, AP Bus Stop, off Gberigbe Agura Road, Ikorodu,
-  Lagos State.
-- Phones +234 807 374 7650 and +234 807 058 6860. Email info@shroyalschools.com.
-- Office hours: Mon–Wed 7:30 am–6 pm, Thu–Fri 7:30 am–4 pm, weekends
-  9 am–3 pm.
-- Values: CLEVER (Creativity, Leadership, Engagement, Versatility, Ethics,
-  Reliability).
-- Motto: "We Nurture Tomorrow's Leaders".
-
-**Conflicting on the current site (confirm before use)**
-
-| Fact | What the site says | Where |
-|---|---|---|
-| Founding year | "July 2016" on the homepage and header. "Registered December 2017" in bible v1.0. | Confirm both dates and say which is which. |
-| Royal College departments | "Seven" on the homepage cards and the pathway. "Six" in the figures strip and the card meta. | Confirm the number. |
-| Enrolment | "150+ students" | Confirm, and give the date of the count. |
-| Principal's email | principal@shrschools.ng, a different domain from the rest | Confirm the domain is live. |
-
-**Not published (do not invent)**
-- fee schedule
-- term dates
-- scholarship criteria
-- accreditation beyond the Nigerian and Saudi curricula
-- exam results or pass rates
-- staff numbers
-
-Where a parent needs one of these, the page says "Ask admissions" and links
-to WhatsApp. It does not use a placeholder block.
+  - **Royal College:** ages 10+, day, established 2021. Nigerian National
+    Curriculum to WAEC and NECO. Biology and chemistry laboratories.
+    Islamic and Arabic Sciences taught as a department.
+  - **School of Islamic and Arabic Studies:** all ages, adults included.
+    Saudi curriculum. Mon–Wed 2–6 pm and Sat–Sun 9 am–3 pm. Principal
+    Shaykh Abubakr Solah.
+  - **Qur'an College:** day or boarding. Memorisation with Tajwīd to Ijazah,
+    usually 24–36 months. Led by Imam Ahmad Sulaimiy.
+  - **Online & Distance Learning School:** recognised 4 August 2026, with no
+    programme yet.
+- **Founder, Chairman of the Board and Head of Schools:** Dr. Zakariya
+  Olanrewaju Anofi. Founded in memory of his father, Anofi Aliu Akano, whose
+  schooling was cut short (Punch, August 2023).
+- **Address, phones, email and office hours** as on the current contact page.
+- **Values:** Creativity, Leadership, Engagement, Versatility, Ethics,
+  Reliability (CLEVER).
+- **Confirm:**
+  - founding year (2016 or 2017)
+  - number of Royal College departments (six or seven)
+  - enrolment
+  - the principal@shrschools.ng domain
+  - the founder's approval of any words written in his name
 
 ---
 
-## 5. Visual system
+## 5. Colour
 
-### 5.1 Colour
+| Name | Value | Where it may appear |
+|---|---|---|
+| White | `#FFFFFF` | Every background. |
+| Ink | `#141414` | Headings and body text (18.4 : 1). |
+| Ink soft | `#55514B` | Secondary text, captions (7.9 : 1). |
+| Ink faint | `#76716A` | Small labels only (4.8 : 1). |
+| Hairline | `#E7E3DD` | Rules between rows. |
+| **Sultan Crimson** | `#9B1B2E` | Links, the primary button, the drop cap, small-capital labels, the 2 px rule above the main content, active states. White on it is 8.1 : 1. |
+| Crimson deep | `#7E1120` | Button hover. The one contained admission panel per page. |
+| **Engraved Gold** | `#B8923A` | Hairlines, the khatam star and ornament only. Never text on white (2.9 : 1). |
+| Gold text | `#8C6B22` | The rare gold word on white, such as the Arabic name (4.95 : 1). |
+| Gold on crimson | `#D9B95C` | Rules and lettering on the crimson panel (5.6 : 1). |
 
-| Token | Hex | Use | Contrast |
+**Surface budget for any page:**
+- white at least 90%
+- photography as needed
+- crimson no more than 3% of the area
+- gold no more than 1%
+
+**Never:**
+- crimson as a full-width section background
+- red drop shadows
+- gold gradients except inside the crest artwork
+- pale yellow
+- coffee, cream, ivory or burgundy
+
+**How crimson becomes elegant:**
+- it is deep, not bright
+- it is small, not large
+- it sits beside black type and gold hairlines, never beside other colours
+- it appears where a seal would be: the button, the first letter, the rule
+  that opens the page
+
+---
+
+## 6. Type
+
+| Role | Face | Size (desktop / mobile) | Notes |
 |---|---|---|---|
-| `--white` | `#FFFFFF` | Every page and section background | — |
-| `--ink` | `#111111` | Headings and body text | 18.9 : 1 on white |
-| `--ink-2` | `#4A4A4A` | Secondary text | 8.9 : 1 |
-| `--ink-3` | `#6B6B6B` | Captions and meta (small text only above 14 px) | 5.3 : 1 |
-| `--rule` | `#E6E6E6` | Hairlines, card borders, field borders | — |
-| `--red` | `#B0101F` | **Royal Red.** Buttons, links, active states, key words | White on it 7.1 : 1 |
-| `--red-deep` | `#7A0A16` | Full-bleed red bands, button hover and pressed | White on it 11.2 : 1 |
-| `--red-bright` | `#C8102E` | Small highlights only: badges, focus ring, the live dot | 5.9 : 1 on white |
-| `--gold` | `#D4AF37` | **Metallic Gold.** Rules, numerals and icons on red or black | 5.3 : 1 on `--red-deep` |
-| `--gold-line` | `#B8912F` | Gold on white: hairlines and the crest only, never text | 2.95 : 1 (ornament only) |
-| `--black` | `#0E0E0E` | Footer only, and photo captions on dark | — |
+| Display | Cormorant Garamond 500 | 76 / 42 px | Line-height 1.04, tracking −0.01em. One per page. |
+| Heading | Cormorant Garamond 500 | 44 / 32 px | Sentence case. |
+| Lead | Cormorant Garamond 400 | 25 / 21 px | Opening paragraphs and letters. |
+| Body | Inter 400 | 17 / 16 px | Line-height 1.7, at most 66 characters per line. |
+| Label | Inter 600 small capitals | 12 px | Tracking 0.14em, in crimson or ink faint. |
+| Caption | Cormorant Garamond italic | 16 px | Under photographs. |
+| Arabic | Amiri 400/700 | Matches the English display | Always paired with English, never decorative filler. |
 
-**Proportions on any page:**
-- about 85% white
-- about 8% red, mostly as one band plus buttons and links
-- under 2% gold
-- black only in the footer
-
-**Removed for good:**
-- every coffee, espresso, bronze, burgundy, oxblood, cream, ivory, parchment,
-  milk and pearl value
-- the pale "champagne" gold `#E9CE8A`
-- all gold gradients
-
-The crest image keeps its own colours.
-
-**Header and footer:** their structure and links do not change. They keep their crest, Cinzel wordmark and ornament. Their
-colours move to these tokens: white header, red utility strip, black footer
-with gold rules. This is a CSS change only.
-
-### 5.2 Type
-
-| Role | Face | Size (desktop / mobile) |
-|---|---|---|
-| Display (hero, red band) | Cormorant Garamond 600 | 88 / 44 px, line-height 1.02 |
-| H2 | Cormorant Garamond 600 | 52 / 34 px |
-| H3 | Inter 600 | 20 / 18 px |
-| Body | Inter 400 | 18 / 17 px, line-height 1.6, max 64 characters per line |
-| Label / eyebrow | Cinzel 600, uppercase, tracking 0.18em | 12–13 px |
-| Arabic display / body | Amiri / Cairo | Same scale |
-
-- **Cinzel is the ceremonial voice:** the eyebrow label above every section
-  heading, folio numerals (I, II, III), the CLEVER monogram, seal text and
-  the red band's caption. It is always uppercase, tracked at 0.18em, in
-  `--red` on white or `--gold` on red. Never for sentences.
-- Cormorant Garamond italic is allowed for one pull quote per page.
-- Headings use title case. Labels use Cinzel capitals.
-
-### 5.3 Layout
-
-- 12-column grid, max width 1240 px, 24 px gutters. Full-bleed is allowed
-  only for the hero photo, the red band and gallery photos.
-- Section spacing: 120 px desktop, 72 px mobile.
-- **At most seven sections on the homepage and six on any other page,**
-  including the hero.
-- **One call to action per section.** Two on the hero at most.
-- No boxes inside boxes. A card is a photo plus text on white, edged with
-  a 1 px gilt hairline (`--gold-line`) that brightens on hover. It has
-  square corners (2 px radius) and a soft shadow only on hover.
-
-### 5.4 Components (the only ones allowed)
-
-| Block | What it is |
-|---|---|
-| **Hero** | Split: left, display heading, one line of text and two buttons; right, full-height photograph. On mobile the photo goes on top. No text on the photo. |
-| **Statement band** | Full-bleed `--red-deep`. One sentence in display type, white. Optional three gold numerals with white labels. Once per page. |
-| **Index** | A row or grid of photo cards (photo, name, one line, link). Used for schools, news and facilities. |
-| **Split** | Photo on one side, heading plus up to 120 words on the other. Sides alternate. |
-| **Steps** | A numbered horizontal sequence, up to five steps, one line each, with one button. |
-| **Gallery** | One large photo plus two or four smaller ones, square-cropped, no captions over the image. |
-| **People** | Portrait, name, role. One line of credentials at most. |
-| **Questions** | Accordion with no more than eight questions per page. |
-| **Contact strip** | Address, phone, WhatsApp, map link and a "Book a visit" button. |
-
-**The prestige vocabulary (kept, refined, used sparingly):**
-
-| Device | Where | Rule |
-|---|---|---|
-| Crest | Hero, red band (as a gold watermark at 6% opacity), footer | One full crest per page. |
-| Gilt hairline | Under section headings, around the hero photo, card edges | 1 px `--gold-line`, never thicker. |
-| Corner brackets | The hero photo and one feature photo per page | Gold, 28 px arms. |
-| Folio numerals | Steps and section eyebrows (I, II, III) | Cinzel, red. |
-| CLEVER monogram rail | About page and the homepage values block | Six Cinzel capitals with one-word meanings, gold rules between. |
-| Ledger | Governance, faculty, policy index | Name · role · credential, gilt rule below each row. No avatar grids. |
-| Seal medallion | Verification, admission offer, red band numerals | Gold ring, Cinzel text. |
-| Drop cap | The first paragraph of the About story only | Cormorant, red. |
-
-**Retired (they make the site look like a template or a toy):**
-- the counter animation
-- the testimonial carousel with one slide
-- "Six ways in" cards
-- the age-pathway bar chart and the admission-timing chart
-- the floating mobile rail
-- tinted cream panels and pale-gold washes
-- grain, motes, cursor light and magnetic buttons
-- dot-leader indexes (replaced by the ledger)
-
-### 5.5 Photography
-
-- **Photography carries the prestige.** Use real campus photographs, large
-  and sharp.
-- **No overlays.** No dark scrim, no red tint and no text on the image.
-  Photographs are framed instead, with a gilt hairline and corner brackets on
-  the hero.
-- **Cropping:**
-  - Hero: 4:5 portrait, or 16:9 on mobile.
-  - Index cards: 4:3.
-  - Gallery: 1:1.
-- **Delivery:** AVIF or WebP, with the hero under 200 KB and cards under
-  80 KB. Every image has width, height and real alt text.
-- **Sources:** the 56 images in `assets/images/campus` and
-  `assets/images/gallery` are the starting library. The 2026-04 to 2026-07
-  WhatsApp images in the `shroyalschools` repository are reviewed for use.
-  Choose sharp, well-lit images over recent ones.
-- **The signage problem:** the building photo with painted signage is not
-  used as a hero, because its lettering fights the heading. Use the
-  classroom, the graduation or the laboratory.
-
-### 5.6 Motion
-
-- **Ceremonial entrance:** sections fade in and rise 12 px over 500 ms,
-  once. Under each heading, the gilt hairline draws in from the centre over
-  600 ms. The crest settles in from 96% to 100% scale over 900 ms on the
-  hero only.
-- **Hover:**
-  - links get a red underline that draws left to right in 200 ms
-  - photo cards scale the image to 1.03
-  - buttons darken to `--red-deep`
-- **Nothing else:** no parallax, cursor light, grain, motes, magnetic
-  buttons, word-by-word reveals, counters or auto-advancing carousels. A
-  single slow gold sheen across the crest on load is allowed. No other
-  shimmer.
-- **Reduced motion:** everything respects `prefers-reduced-motion`.
+- **Cinzel stays only in the header and footer wordmark.** Wide-tracked
+  Cinzel capitals on every heading are the "luxury template" look we are
+  leaving.
+- **Drop cap:** one per page, on the first paragraph of a letter or story.
+  Cormorant, crimson, three lines tall.
 
 ---
 
-## 6. Architecture
+## 7. Ornament and detail
 
-### 6.1 Site map
+Ornament is engraved, small and rare. Each item below may appear at most
+once per screen.
 
-Narrative pages drop from 36 to 14. Tools such as the portals, verification
-and the adhkār and Qur'an apps are applications, not pages, and are kept
-separately.
+- **The engraved rule:** a 1 px gold hairline with a small eight-point star
+  (khatam) at its centre. It separates major parts of a page. This replaces
+  every gilt frame and corner bracket.
+- **The double rule:** a 2 px line over a 1 px line, 3 px apart, in gold. It
+  opens the admission panel and the footer of a letter, as on a certificate.
+- **The crest:** full colour, at most 88 px, once on the homepage opening.
+  It sits beside the Arabic and English names.
+- **The crest emblems** (crescent and star, open book, three stars, tree):
+  monochrome gold, 28 px, used only on the About page to mark the story of
+  the crest.
+- **Signatures:** a real signature image under a signed letter. Ask the
+  founder for one. Imam Ahmad Sulaimiy's exists.
+- **The geometric field:** the khatam pattern at 4% opacity, only behind
+  the crimson admission panel and the footer.
+- **Photographs:** no frames, brackets, overlays or rounded corners. Square
+  edges, full container width or bleed, with a caption beneath in italic.
 
-| New page | URL (unchanged where possible) | Absorbs | Budget |
-|---|---|---|---|
-| Home | `/` | — | 450 |
-| Schools | `/academics/` | `/curriculum/`, `/faculty/` | 600 |
-| Nursery & Primary | `/academics/nursery-primary/` | — | 700 |
-| Royal College | `/academics/royal-college/` | Department list from `/curriculum/` | 700 |
-| Islamic & Arabic Studies | `/academics/arabic-islamic-studies/` | — | 700 |
-| Qur'an College | `/academics/quran-college/` | `/boarding/` | 700 |
-| Online & Distance Learning | `/academics/online-distance-learning/` | `/online-courses/` | 300 |
-| Admission | `/admission/` | `/academic-calendar/`, homepage FAQ | 900 |
-| About | `/about/` | Mission, values, story, crest | 600 |
-| Governance | `/about/governance/` | `/strategic-plan/` | 600 |
-| Student life | `/student-life/` | `/facilities/`, `/gallery/` | 600 + gallery |
-| News | `/announcements/` | `/press/` | list |
-| Foundation | `/foundation/` | — | 400 |
-| Contact | `/contact/` | — | 250 |
-| Policies | `/policies/` plus one URL per policy | — | index 150 |
-
-**Applications (outside the narrative rebuild; palette only):**
-- `/portal/*`
-- `/verify/` and the four `/verify-*` pages
-- `/v/*`
-- `/graduate-profile/`
-- `/alumni-portal/`
-- `/adhkar/`
-- `/quran-centre/`
-- `/marketplace/`
-- `/digital-campus/`
-
-`/digital-campus/` is cut to a launcher: one heading and a grid of portal
-links, about 150 words.
-
-**URLs that must never change:** `/v/*`, `/verify-certificate/` and every
-other verify path. They are printed on certificates as QR codes.
-
-### 6.2 Redirects
-
-The header and footer stay, so every link in them must keep working. Absorbed
-pages get permanent 301 redirects to the section that replaces them. Each
-redirect goes in both `_redirects` (Cloudflare Pages) and `vercel.json`.
-
-```
-/curriculum/          /academics/#curriculum                 301
-/faculty/             /academics/#teachers                   301
-/boarding/            /academics/quran-college/#boarding     301
-/online-courses/      /academics/online-distance-learning/   301
-/academic-calendar/   /admission/#dates                      301
-/strategic-plan/      /about/governance/#direction           301
-/facilities/          /student-life/#facilities              301
-/gallery/             /student-life/#gallery                 301
-/press/               /announcements/#press                  301
-```
-
-The same redirects apply under `/ar/`, `/fr/` and `/yo/`. Each target anchor
-must exist before its redirect ships.
-
-### 6.3 The homepage
-
-Eight blocks, about 520 words, about 10 screens at 1280 × 900 below the
-header. Built in December 2026 (`pages/home.html`, `css/site.css`,
-`js/sx.js`). Every block carries one piece of the prestige vocabulary
-(§5.4). The plan below was extended with a block of six distinctions
-("Six Marks"), restored after review because it carries real substance:
-curriculum, examinations, Ijazah, community study and verification.
-
-```
-┌───────────────────────────────── header (unchanged) ─────────────────────┐
-│ 1 HERO (split)                                                           │
-│   Faith and scholarship,          │                                      │
-│   taught together.                │      [ full-height photograph:       │
-│   Five schools in Ikorodu, Lagos, │        classroom or graduation ]     │
-│   from age two to Ijazah.         │                                      │
-│   [ Apply now ]  [ Book a visit ] │   (gilt hairline + gold corners)     │
-├──────────────────────────────────────────────────────────────────────────┤
-│ 2 INDEX: Our schools  (five photo cards in one row; two rows on mobile)  │
-│   Nursery & Primary · Royal College · Islamic & Arabic · Qur'an · Online │
-│   each: photo, name, ages, one line, link                                │
-├────────────────────────── full-bleed RED band ───────────────────────────┤
-│ 3 STATEMENT  gold crest watermark; Cinzel caption; display line:         │
-│   "Every pupil learns the Nigerian curriculum and the                    │
-│   Qur'an, in one school day."                                            │
-│     2016 founded (confirm)   5 schools   24–36 months to Ijazah   (gold) │
-├──────────────────────────────────────────────────────────────────────────┤
-│ 4 STEPS: How to apply   Enquire → Apply → Assess → Offer → Enrol         │
-│   [ Start an application ]                                               │
-├──────────────────────────────────────────────────────────────────────────┤
-│ 5 SPLIT: Founder   portrait in gilt frame | two sentences, signature     │
-│   | Our story →                                                          │
-├──────────────────────────────────────────────────────────────────────────┤
-│ 6 VALUES: CLEVER monogram rail (six Cinzel capitals, gold rules)          │
-├──────────────────────────────────────────────────────────────────────────┤
-│ 7 GALLERY + CONTACT STRIP  one large and four small photos;              │
-│   address · phone · WhatsApp · [ Book a visit ]                          │
-└───────────────────────────────── footer (unchanged) ─────────────────────┘
-```
-
-**Leaves the homepage:**
-- the FAQ, to Admission
-- daily reminders, to `/adhkar/`, which the header already links
-- the numbers strip, folded into the red band as gold seal numerals
-- the founder's credentials, to About
-- the announcements panel; the header notice bar already covers it
-
-### 6.4 Other page shapes
-
-Every narrative page uses the same skeleton: Hero, up to four content
-blocks, then the Contact strip. Only one of those blocks may be a Statement
-band.
-
-- **A school page:**
-  - Hero with that school's best photo
-  - Split: what a day looks like
-  - Index of subjects or departments, as a compact list rather than cards
-  - Statement band: the one number that matters (WAEC and NECO; 24–36 months)
-  - People: the head of school
-  - Contact strip
-- **Admission:**
-  - Hero
-  - Steps
-  - Documents (a checklist)
-  - Dates ("Ask admissions" until published)
-  - Questions
-  - Contact strip
-- **Policies:**
-  - A searchable index on `/policies/`, with name, category and last review
-    date.
-  - Each policy on its own URL (`/policies/safeguarding/`, and so on), in
-    plain HTML with a print button.
-  - The 8,158-word accordion page goes.
+**Retired:**
+- gilt frames and corner brackets
+- stat strips and counters
+- numbered cards and roman-numeral eyebrows
+- the full-width red band
+- giant monogram letters
+- card grids for the schools
+- button shadows
+- grain, motes, cursor light and the page-edge rail
 
 ---
 
-## 7. Engineering
+## 8. The homepage template
 
-- **One stylesheet for narrative pages:** `css/site.css`, built on the §5
-  tokens. Budget: 60 KB unminified. It replaces `brand.css`, `liveries.css`,
-  `atelier.css`, `regalia.css`, `prestige.css`, `elevate.css`,
-  `homefx.css` and the rest on those pages.
-- **Header and footer:** their CSS is extracted into
-  `css/chrome.css` so they keep working unchanged when the old files are
-  dropped from narrative pages.
-- **One script for narrative pages:** `js/site.js` handles the menu,
-  accordion, reveal and language switch. Budget: 40 KB. Feature scripts
-  (prayer times, adhkār, assistant) load only on the pages that use them.
-- **Performance budget for every narrative page on a mid-range phone over
-  4G:**
-  - LCP under 2.5 s
-  - CLS under 0.05
-  - total CSS under 80 KB and JS under 80 KB, before images
-- **Liveries and personalisation:**
-  - The seven liveries are retired from narrative pages.
-  - Personalisation keeps three settings: language, light or dark, and text
-    size.
-  - Dark mode uses `--black` grounds, white text, red and gold accents, and
-    the same layout.
-- **Build:** keep `scripts/build.js`, the page manifest and the partials.
-  New pages are plain content files that use the §5.4 blocks as HTML
-  patterns. No framework.
-- **Applications** (portals, verification, certificates) keep their current
-  code. They pick up the new tokens through `chrome.css` only.
-- **Delete, don't override.** When a page moves to `site.css`, delete the
-  old rules it no longer needs. Do not add `!important`. The rebuild is
-  done when the old stylesheets are no longer loaded by any narrative page.
+The structure below, with the draft copy. About 420 words. The header and
+footer are unchanged.
+
+**1. Opening.** White. Centred crest, 72 px. Beneath it, on one line: the
+English name in small capitals and the Arabic name in Amiri, gold-text
+colour, separated by a hairline.
+
+- **Display:** "Faith and scholarship, taught together."
+- **Lead:** "Sultan Hanafi Royal Schools brings a nursery and primary school,
+  a secondary college, a school of Islamic and Arabic studies and a Qur'an
+  college together on one campus in Ikorodu, under one board of governors."
+- **Links:** "Apply for admission" (crimson button) and "Arrange a visit"
+  (text link).
+- **Photograph:** full container width at 21:9, revealed by a slow wipe,
+  then a caption: *A lesson in progress.*
+- **Behind the opening:** the Arabic name in Amiri calligraphy, very large,
+  in gold at 6% opacity. It is the only watermark on the site.
+
+**2. Letter.** A two-column grid. The left column carries a small-capital
+label, "From the Head of Schools". The right column carries a Cormorant lead
+paragraph with a crimson drop cap, then a signature and the name and title.
+
+> *Draft for the founder's approval:* "I founded this school in memory of my
+> father, whose own schooling ended too soon. I wanted his grandchildren's
+> generation to have what he did not: a sound education in the sciences and
+> the humanities, and a sound grounding in their faith, in the same place
+> and from the same teachers."
+
+**3. The schools.** An engraved rule, then the heading "The schools". Then
+an editorial list: five rows separated by hairlines. Each row has the
+school's name (Cormorant, 32 px), a small-capital line for ages and
+attendance, one sentence, and an arrow link. On hover, the row's photograph
+slides in at the right and the name turns crimson.
+
+- **Nursery & Primary School:** "Reading, number and the first lessons of
+  the faith, taught side by side."
+- **Royal College:** "Secondary education to WAEC and NECO, with its own
+  science laboratories and a department of Islamic and Arabic sciences."
+- **School of Islamic & Arabic Studies:** "Arabic and the Islamic sciences on
+  the Saudi curriculum, open to adults on weekdays and at weekends."
+- **Qur'an College:** "Memorisation of the Qur'an with Tajwīd, usually
+  completed in two to three years and certified with an Ijazah. Day or
+  boarding."
+- **Online & Distance Learning School:** "Recently established. Its
+  programme will be published here."
+
+**4. The school day.** Photograph on the left (the chemistry laboratory or
+the prayer hall). On the right, the heading "The school day" and this text:
+
+> "A pupil at the Royal College may begin the morning in the chemistry
+> laboratory and end it in a lesson on Hadith. The national curriculum and
+> the Islamic sciences are taught by the same staff, held to the same
+> standard and examined with the same care. Families who are not Muslim are
+> welcome; no one is asked to profess a faith to be admitted."
+
+Link: "About the curriculum".
+
+**5. Admission.** The page's one crimson moment. A contained panel (not
+full-width) in crimson deep, opened with a gold double rule. The khatam
+field sits faintly behind it.
+
+- **Label:** "Admission" in gold small capitals.
+- **Heading** (white Cormorant): "Joining the school".
+- **Text:** "Most families begin with a visit. Applications are made through
+  the parent portal, followed by an entrance assessment and a short interview
+  suited to the child's age. We write with our decision within two weeks."
+- **Button:** a white button with crimson text, "Begin an application".
+- **Link:** a gold text link, "Requirements and documents".
+
+**6. Values.** A centred engraved rule, then one sentence in Cormorant lead
+size:
+
+> "We ask our pupils to be creative, to lead, to take part, to be
+> versatile, to act ethically and to be people others can rely on."
+
+Beneath it, in small crimson capitals: "Creativity · Leadership ·
+Engagement · Versatility · Ethics · Reliability".
+
+**7. Visiting us.** The campus photograph at full width, with the caption
+*The campus on Imowonla Road, Ikorodu.* Below it, two columns:
+
+- **Address and office hours:** written out in full.
+- **Telephone, email and WhatsApp:** with the text link "Arrange a visit".
 
 ---
 
-## 8. Languages
+## 9. Motion
 
-- **English is written first.** Arabic, French and Yorùbá follow the same
-  structure and budgets, and are written by a fluent writer from the
-  English meaning, not word for word.
-- **Arabic** is RTL with Amiri and Cairo. Names and Islamic terms are checked
-  by a native reviewer before publishing.
-- **Parity:** a page does not ship in a language until all of its blocks are
-  translated. Until then, that language falls back to English with a notice.
-  No half-translated pages.
-
----
-
-## 9. Delivery plan
-
-Each phase ships on its own branch and must pass the checks below before
-merging.
-
-| Phase | Scope | Done when |
-|---|---|---|
-| 0 | This bible. The owner confirms the §4 facts and the §10 decisions. | The facts register has no **confirm** items blocking the homepage. |
-| 1 | `site.css` tokens and blocks, `chrome.css`, then the homepage | The homepage meets the §6.3 spec and budgets and has no console errors. |
-| 2 | Schools: `/academics/` and the five school pages, with their redirects | All five are under budget and the redirects resolve. |
-| 3 | Admission, absorbing calendar and FAQ | Under budget, with the application link working. |
-| 4 | About, Governance, Student life, News, Foundation, Contact | Under budget, with the redirects resolving. |
-| 5 | Policies split into one URL each | Every policy is reachable, printable and searchable. |
-| 6 | Arabic, then French and Yorùbá | The parity check passes and the native review is signed off. |
-| 7 | Remove dead CSS and JS, and retire liveries | No narrative page loads a retired file. |
-
-**Checks for every page:**
-- Within its word budget
-- At most six sections
-- Uses no banned word or pattern
-- Every fact appears in §4
-- Contrast at least 4.5 : 1 for text
-- Passes the performance budget
-- No console errors
-- Screenshot reviewed at 390 px and 1280 px
-- No coffee, cream, burgundy or pale-gold value anywhere in its computed
-  styles
+- **Opening:** the photograph is revealed by a slow vertical wipe (900 ms).
+  The text fades in 200 ms ahead of it.
+- **Sections:** fade and rise 10 px over 600 ms, once.
+- **Engraved rules:** draw outward from the star over 800 ms.
+- **School rows:** the photograph slides 24 px and fades in on hover, and the
+  name turns crimson over 300 ms.
+- **Links:** the underline draws in 250 ms.
+- **Nothing bounces, pulses, counts or loops.** Everything respects
+  reduced-motion settings.
 
 ---
 
-## 10. Decisions for the owner
+## 10. Architecture and engineering
 
-1. **The facts in §4 marked confirm:** founding year, number of
-   departments, enrolment and the principal's email domain.
-2. **The header.** You asked to keep it, and this plan does. For the record:
-   it takes 1,100 px (more than a full screen) before any content. Slimming it
-   to one 72 px bar, with the icon grid moved into the menu, would do more for
-   "flashy and elegant" than any other single change. Your call.
-3. **The hero photograph.** The classroom, the Hifz graduation or the
-   chemistry lab. A new professional shoot of the campus would lift the
-   whole site more than any design change.
-4. **Liveries.** Retire the six alternative colour themes, keeping light and
-   dark only? Recommended.
-5. **The motto.** Is "We Nurture Tomorrow's Leaders" the official motto? If
-   so it stays, as the only exception to the "nurture" ban.
+These are unchanged from v2.1. Narrative pages go from 36 to 14, with
+permanent redirects, so every header and footer link still works. The
+certificate and verification URLs never change. One stylesheet
+(`css/site.css`) and one small script serve narrative pages. Portals keep
+their code.
+
+---
+
+## 11. The critics' gate
+
+No page ships until each reviewer in §1 would sign it off. The questions:
+
+1. **Brand director:** Is crimson under 3% of the page, and does it sit
+   only where a seal would? Would this page look at home beside an old
+   university's?
+2. **Editor:** Is there a counted heading, a slogan, a banned word or a
+   list that should be a paragraph? Read it aloud. Does it sound like a
+   person?
+3. **Parent:** Can I tell what my child's day looks like and how to visit,
+   within a minute?
+4. **Islamic scholar:** Is the Arabic correct, dignified and equal in
+   weight?
+5. **Photographer:** Is every photograph sharp, well cropped and worth its
+   size? If not, is it removed?
+6. **Hostile critic:** Which section would nobody miss? Remove it.
+
+---
+
+## 12. What the school needs to provide
+
+1. **A professional photo shoot.** It is the single largest improvement
+   available: about 25 images covering lessons, laboratories, the prayer
+   hall, the Qur'an College, boarding, sport and a formal portrait of the
+   founder.
+2. **The founder's signature** (scanned in black ink on white paper) and
+   approval of the letter text in §8.
+3. **The facts marked confirm in §4.**
+4. **A review of the Arabic name and copy** by a fluent reader.
