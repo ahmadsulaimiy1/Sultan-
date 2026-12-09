@@ -56,7 +56,7 @@
         '<stop offset="1" stop-color="#B8923A"/>' + drift +
       '</linearGradient>' +
       /* emboss: the foil is raised, catches light on its crown and casts a hairline shadow */
-      '<filter id="ch-foil-fx" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">' +
+      '<filter id="ch-foil-fx" filterUnits="userSpaceOnUse" x="-6" y="-6" width="44" height="44" color-interpolation-filters="sRGB">' +
         '<feGaussianBlur in="SourceAlpha" stdDeviation=".3" result="b"/>' +
         '<feSpecularLighting in="b" surfaceScale="2.4" specularConstant="1.15" specularExponent="24" lighting-color="#FFF7DC" result="s">' +
           '<feDistantLight azimuth="235" elevation="48"/>' +

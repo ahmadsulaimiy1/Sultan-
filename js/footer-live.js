@@ -68,6 +68,54 @@
   var elStateText = panel.querySelector('[data-now-state-text]');
   var elNext = panel.querySelector('[data-now-next]');
   var elHours = panel.querySelector('[data-now-hours]');
+  var elTrack = panel.querySelector('[data-now-track]');
+  var elWeek = panel.querySelector('[data-now-week]');
+
+  // The clock is drawn as hours and minutes with the seconds set smaller
+  // beside them, so the second hand does not shout. Two text nodes,
+  // written in place each tick, rather than markup rebuilt every second.
+  var tHM = document.createTextNode(''), tS = document.createTextNode('');
+  if (elClock) {
+    var sec = document.createElement('span');
+    sec.className = 'now-sec';
+    sec.appendChild(tS);
+    elClock.textContent = '';
+    elClock.appendChild(tHM);
+    elClock.appendChild(sec);
+  }
+
+  // The week, Monday first, as seven columns: each shows that day's
+  // opening window on a common scale from 06:00 to 19:00. Built once;
+  // the tick only moves the marker of the present moment.
+  var W0 = 360, W1 = 1140, weekMarks = [];
+  function pct(v, a, b) { return Math.max(0, Math.min(100, (v - a) / (b - a) * 100)); }
+  if (elWeek) {
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+      var li = document.createElement('li');
+      li.setAttribute('data-day', String(d));
+      var full = dayName(d) + ' ' + hhmm(HOURS[d][0]) + ' – ' + hhmm(HOURS[d][1]);
+      li.title = full;
+      var bar = document.createElement('span');
+      bar.className = 'nw-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      var fill = document.createElement('i');
+      fill.style.top = pct(HOURS[d][0], W0, W1) + '%';
+      fill.style.height = (pct(HOURS[d][1], W0, W1) - pct(HOURS[d][0], W0, W1)) + '%';
+      bar.appendChild(fill);
+      var mark = document.createElement('b');
+      bar.appendChild(mark);
+      weekMarks[d] = mark;
+      var lab = document.createElement('span');
+      lab.className = 'nw-day';
+      lab.setAttribute('aria-hidden', 'true');
+      lab.textContent = shortDay(d);
+      var sr = document.createElement('span');
+      sr.className = 'now-sr';
+      sr.textContent = full;
+      li.appendChild(bar); li.appendChild(lab); li.appendChild(sr);
+      elWeek.appendChild(li);
+    });
+  }
 
   function parts(now) {
     var f = new Intl.DateTimeFormat('en-GB', {
@@ -106,13 +154,19 @@
     catch (e) { return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d]; }
   }
 
+  function shortDay(d) {
+    var ref = new Date(Date.UTC(2024, 0, 7 + d));
+    try { return new Intl.DateTimeFormat(LANG, { weekday: 'short', timeZone: 'UTC' }).format(ref); }
+    catch (e) { return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]; }
+  }
+
   function tick() {
     var now = new Date();
     var p = parts(now);
     var mins = p.h * 60 + p.m;
 
-    elClock.textContent = (p.h < 10 ? '0' : '') + p.h + ':' + (p.m < 10 ? '0' : '') + p.m
-      + ':' + (p.s < 10 ? '0' : '') + p.s;
+    tHM.nodeValue = (p.h < 10 ? '0' : '') + p.h + ':' + (p.m < 10 ? '0' : '') + p.m;
+    tS.nodeValue = ':' + (p.s < 10 ? '0' : '') + p.s;
     try {
       elDate.textContent = new Intl.DateTimeFormat(LANG, {
         timeZone: ZONE, weekday: 'long', day: 'numeric', month: 'long'
@@ -123,6 +177,24 @@
     elHours.textContent = hhmm(today[0]) + ' – ' + hhmm(today[1]);
 
     var isOpen = mins >= today[0] && mins < today[1];
+
+    // Today's track: the opening window on a 24-hour rule, and a needle
+    // at the present minute.
+    if (elTrack) {
+      elTrack.style.setProperty('--open', (today[0] / 14.4) + '%');
+      elTrack.style.setProperty('--close', (today[1] / 14.4) + '%');
+      elTrack.style.setProperty('--now', ((mins + p.s / 60) / 14.4) + '%');
+    }
+    if (elWeek) {
+      [].forEach.call(elWeek.children, function (li) {
+        li.classList.toggle('is-today', li.getAttribute('data-day') === String(p.day));
+      });
+      weekMarks.forEach(function (m, d) {
+        if (!m) return;
+        if (d === p.day && mins >= W0 && mins <= W1) { m.style.top = pct(mins, W0, W1) + '%'; m.hidden = false; }
+        else m.hidden = true;
+      });
+    }
     panel.classList.toggle('is-open-now', isOpen);
     panel.classList.toggle('is-closed-now', !isOpen);
     elState.setAttribute('data-state', isOpen ? 'open' : 'closed');
