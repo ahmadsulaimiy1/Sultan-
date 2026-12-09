@@ -91,13 +91,13 @@
 <link rel="stylesheet" href="/css/masthead.css?v=e9980d8d4a">
 <link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
 <link rel="stylesheet" href="/css/kinetic.css?v=52e4ccffc3">
-<link rel="stylesheet" href="/css/listen.css?v=bd3da8cf87">
+<link rel="stylesheet" href="/css/listen.css?v=7c4555c372">
 <link rel="stylesheet" href="/css/clock.css?v=46b07f8c17">
-<link rel="stylesheet" href="/css/chrome.css?v=5a8cf26e3b">
+<link rel="stylesheet" href="/css/chrome.css?v=d3ea6d29d4">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/faculty/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/faculty/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/faculty/" />
-<meta name="shrs-build" content="shrs-pwa-f4a3089826">
+<meta name="shrs-build" content="shrs-pwa-e909a2f1b4">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -745,27 +745,36 @@
       <div class="now-aurora" aria-hidden="true"></div>
       <div class="now-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="now-head">
-        <p class="now-eyebrow" id="now-h">المدرسة الآن</p>
-        <p class="now-place">إيكورودو، ولاية لاغوس · توقيت غرب أفريقيا</p>
+        <span class="now-medal now-medal-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 8v4l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="now-title">
+          <p class="now-eyebrow" id="now-h">المدرسة الآن</p>
+          <p class="now-place">إيكورودو، ولاية لاغوس · توقيت غرب أفريقيا</p>
+        </div>
+        <span class="now-live" aria-hidden="true"><i></i></span>
       </div>
       <div class="now-grid">
         <div class="now-cell now-clock-cell">
-          <span class="now-k">التوقيت المحلي</span>
+          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>التوقيت المحلي</span>
           <span class="now-clock" data-now-clock role="timer" aria-live="off">&mdash;&mdash;:&mdash;&mdash;</span>
           <span class="now-sub" data-now-date>&nbsp;</span>
         </div>
         <div class="now-cell now-status-cell" data-now-status>
-          <span class="now-k">المكاتب</span>
+          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12M4 21h16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 21v-6.5a2.5 2.5 0 015 0V21" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>المكاتب</span>
           <span class="now-state" data-now-state><span class="now-dot" aria-hidden="true"></span><span data-now-state-text>&nbsp;</span></span>
           <span class="now-sub" data-now-next>&nbsp;</span>
         </div>
-        <div class="now-cell">
-          <span class="now-k">دوام اليوم</span>
+        <div class="now-cell now-hours-cell">
+          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>دوام اليوم</span>
           <span class="now-hours" data-now-hours>&nbsp;</span>
-          <span class="now-sub"><a class="now-link" href="/contact/">جميع أوقات الدوام ←</a></span>
+          <span class="now-track" data-now-track aria-hidden="true"><span class="now-band"></span><span class="now-needle"></span></span>
+          <span class="now-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span>
         </div>
       </div>
-      <p class="now-foot">تُعرض الأوقات حسب ساعة جهازك.</p>
+      <ul class="now-week" data-now-week></ul>
+      <div class="now-foot">
+        <p class="now-note">تُعرض الأوقات حسب ساعة جهازك.</p>
+        <a class="now-link" href="/contact/">جميع أوقات الدوام ←</a>
+      </div>
     </section>
   </div>
 
@@ -1631,13 +1640,13 @@
 <script src="/js/pwa-install.js?v=1ef157657c" defer></script>
 <script src="/js/intro.js?v=d736fc8544" defer></script>
 <script src="/js/listen.js?v=bab52c6276" defer></script>
-<script src="/js/footer-live.js?v=9b675c12c3" defer></script>
+<script src="/js/footer-live.js?v=8f7aec7c11" defer></script>
 <script src="/js/mega.js?v=23b6a172e2" defer></script>
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/clock.js?v=c31a88dfc3" defer></script>
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
-<script src="/js/chrome.js?v=37583adc30" defer></script>
+<script src="/js/chrome.js?v=c3bfe2e02f" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 
