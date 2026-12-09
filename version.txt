@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      a8ce55b628c4f7fdf5157776bed704785d07ad7c
-short       a8ce55b
+commit      87d05d43b59a1e645b9938e4b602fe135d2c958e
+short       87d05d4
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge pull request #53 from ahmadsulaimiy1/ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-09T23:33:29Z
-assets      shrs-pwa-28a871c6f6
+subject     Arabic: the name is always السلطان حنفي
+built (UTC) 2026-12-09T23:41:11Z
+assets      shrs-pwa-7e1d4578b2
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
