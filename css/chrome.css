@@ -499,3 +499,100 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   background:radial-gradient(circle at 50% 30%, #FFFFFF 0%, #FFFFFF 55%, #F1F1F3 100%) padding-box, var(--ch-metal-ring) border-box !important;
   box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(156,122,42,.55), inset 0 2px 4px rgba(20,20,20,.08), 0 2px 4px -1px rgba(20,20,20,.12) !important;
 }
+
+/* ================================================================ DEEP GLASS */
+/* Real depth: an extruded glass slab with visible thickness at its lower
+   edge, a split gloss whose reflection ends in a crisp curved line, a
+   bevel of light around the rim, and domed medallions that carry a glint.
+   Cool neutral whites and greys only. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item.mnr-more, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item{
+  background:
+    linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 47%, #EEF0F3 53%, #F6F7F9 100%) !important;
+  border:1px solid rgba(20,24,32,.13) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.95),          /* bevel of light round the rim */
+    inset 0 -10px 18px -12px rgba(30,40,60,.16),     /* depth in the lower glass */
+    0 1px 0 #E4E6EA, 0 2px 0 #DCDFE4, 0 3px 0 #D3D6DC, /* the slab's thickness */
+    0 4px 1px -1px rgba(20,24,32,.10),
+    0 12px 20px -10px rgba(20,24,32,.24),
+    0 24px 36px -24px rgba(20,24,32,.34) !important;
+  overflow:hidden;
+}
+/* the gloss cap: bright, with a sharp curved reflection edge */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{
+  content:"" !important; display:block !important;
+  position:absolute; left:2px; right:2px; top:2px; height:50%;
+  border-radius:12px 12px 60% 60% / 12px 12px 14px 14px;
+  background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.92) 40%, rgba(255,255,255,.55) 100%) !important;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.9) !important;
+  opacity:1 !important; transform:none !important; pointer-events:none; z-index:0;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item{position:relative; isolation:isolate;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item span{position:relative; z-index:1;}
+/* the light that crosses the glass on hover, for footer tiles too */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{
+  content:"" !important; position:absolute !important;
+  top:-20% !important; bottom:-20% !important; left:-60% !important; right:auto !important;
+  width:40% !important; height:auto !important;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,0)) !important;
+  transform:skewX(-18deg) translateX(0) !important;
+  transition:transform .9s var(--ch-ease) !important;
+  pointer-events:none; z-index:2; opacity:1 !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover::after, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible::after{transform:skewX(-18deg) translateX(520%) !important;}
+
+/* hover: the slab lifts; press: it sinks onto its own thickness */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover,  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 47%, #EEF0F3 53%, #F6F7F9 100%) !important;
+  border-color:rgba(184,146,58,.85) !important;
+  transform:translateY(-4px) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.95),
+    inset 0 -10px 18px -12px rgba(30,40,60,.16),
+    0 1px 0 #E4E6EA, 0 2px 0 #DCDFE4, 0 3px 0 #D3D6DC, 0 4px 0 #CBCED5,
+    0 6px 2px -2px rgba(20,24,32,.10),
+    0 18px 26px -12px rgba(20,24,32,.30),
+    0 34px 46px -28px rgba(20,24,32,.40) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:active, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:active{
+  transform:translateY(2px) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.95),
+    inset 0 2px 6px rgba(30,40,60,.12),
+    0 1px 0 #DCDFE4,
+    0 4px 8px -4px rgba(20,24,32,.22) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  background:var(--ch-metal) 0 0/100% 2px no-repeat,
+    linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 47%, #EEF0F3 53%, #F6F7F9 100%) !important;
+  border-color:rgba(184,146,58,.85) !important;
+}
+
+/* domed medallions: a glint of reflected light on the enamel */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg{
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255,255,255,1) 0%, rgba(255,255,255,.9) 14%, rgba(255,255,255,0) 38%) padding-box,
+    radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F7F8FA 55%, #E6E8EC 100%) padding-box,
+    var(--ch-metal-ring) border-box !important;
+  box-shadow:
+    inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(156,122,42,.6),
+    inset 0 -3px 5px rgba(20,24,32,.10),
+    0 3px 6px -2px rgba(20,24,32,.22), 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible svg{
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.18) 16%, rgba(255,255,255,0) 40%) padding-box,
+    radial-gradient(circle at 50% 30%, #B8263E 0%, #9B1B2E 55%, #6E0E1B 100%) padding-box,
+    var(--ch-metal-ring) border-box !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(0,0,0,0), inset 0 0 0 3px #8E1828, inset 0 0 0 4px rgba(235,211,138,.9),
+    inset 0 -3px 6px rgba(0,0,0,.30),
+    0 0 0 1px #C9A24A, 0 4px 8px -2px rgba(126,17,32,.5) !important;
+}
+@media (prefers-reduced-motion: reduce){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{display:none !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover{transform:none !important;}
+}
