@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      e331aee989886eb7b98e5580484bbaef57c36ecb
-short       e331aee
+commit      7b30a3887bafad84eae4298181735254c77c4b34
+short       7b30a38
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge pull request #38 from ahmadsulaimiy1/claude/premium-cards-armorial
-built (UTC) 2026-12-09T18:39:17Z
-assets      shrs-pwa-1dfac593fe
+subject     Editorial bible 2.1: keep the luxury, cut only wording and repetition
+built (UTC) 2026-12-09T21:00:18Z
+assets      shrs-pwa-073298da0e
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

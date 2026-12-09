@@ -192,7 +192,7 @@ Visible words, excluding header and footer. A page over budget does not ship.
 
 | Page type | Budget |
 |---|---|
-| Homepage | 450 |
+| Homepage | 550 |
 | Section landing (Schools, About, Student life) | 600 |
 | One school | 700 |
 | Admission | 900 including FAQ |
@@ -461,8 +461,12 @@ must exist before its redirect ships.
 
 ### 6.3 The homepage
 
-Seven blocks. About 450 words. About six screens at 1280 × 900 below the
-header. Every block carries one piece of the prestige vocabulary (§5.4).
+Eight blocks, about 520 words, about 10 screens at 1280 × 900 below the
+header. Built in December 2026 (`pages/home.html`, `css/site.css`,
+`js/sx.js`). Every block carries one piece of the prestige vocabulary
+(§5.4). The plan below was extended with a block of six distinctions
+("Six Marks"), restored after review because it carries real substance:
+curriculum, examinations, Ijazah, community study and verification.
 
 ```
 ┌───────────────────────────────── header (unchanged) ─────────────────────┐
