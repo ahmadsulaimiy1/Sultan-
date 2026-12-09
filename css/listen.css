@@ -227,38 +227,10 @@ html[data-pc-theme="light"] .now-link:hover{border-bottom-color:rgb(var(--lv-gt3
   padding-top:14px;border-top:1px solid rgba(var(--lv-g,198,161,91),.2);}
 html[data-pc-theme="light"] .now-foot{color:rgb(var(--lv-ink2,87,71,47));}
 
-/* The panel's instruments: medallions, today's track, the week. Layout
-   here serves every theme; the white chrome dresses them in chrome.css. */
-.now-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-.now-head{align-items:center;justify-content:flex-start;flex-wrap:nowrap;}
-.now-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
-.now-medal{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  width:26px;height:26px;border-radius:50%;border:1px solid rgba(var(--lv-g,198,161,91),.5);color:rgb(var(--lv-gb,233,206,138));}
-.now-medal svg{width:15px;height:15px;}
-.now-medal-lg{width:46px;height:46px;}
-.now-medal-lg svg{width:24px;height:24px;}
-.now-k{display:inline-flex;align-items:center;gap:9px;margin-bottom:4px;}
-.now-live{width:10px;height:10px;flex-shrink:0;position:relative;}
-.now-live i{position:absolute;inset:0;border-radius:50%;background:rgb(var(--lv-gb,233,206,138));}
+/* Parts of the plaque that only the white chrome shows (chrome.css);
+   elsewhere the motto keeps its own band above the panel. */
+.np-gloss,.np-corner,.np-crown,.np-motto,.np-rule{display:none;}
 .now-sec{font-size:.5em;letter-spacing:.04em;margin-left:2px;vertical-align:.62em;opacity:.8;}
-.now-track{position:relative;display:block;height:8px;margin-top:10px;border-radius:8px;
-  background:rgba(var(--lv-g,198,161,91),.16);}
-.now-band{position:absolute;top:0;bottom:0;left:var(--open,30%);right:calc(100% - var(--close,75%));border-radius:8px;
-  background:rgb(var(--lv-g,198,161,91));}
-.now-needle{position:absolute;top:-5px;bottom:-5px;left:var(--now,50%);width:2px;margin-left:-1px;border-radius:2px;background:currentColor;}
-.now-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:.6rem;letter-spacing:.08em;
-  font-variant-numeric:tabular-nums;opacity:.6;}
-.now-week{list-style:none;margin:22px 0 0;padding:18px 0 0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;
-  border-top:1px solid rgba(var(--lv-g,198,161,91),.2);}
-.now-week li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;}
-.nw-bar{position:relative;display:block;width:12px;height:64px;border-radius:12px;background:rgba(var(--lv-g,198,161,91),.14);}
-.nw-bar i{position:absolute;left:0;right:0;border-radius:12px;background:rgba(var(--lv-g,198,161,91),.7);}
-.nw-bar b{position:absolute;left:-5px;right:-5px;height:2px;margin-top:-1px;border-radius:2px;background:currentColor;}
-.nw-bar b[hidden]{display:none;}
-.nw-day{font-family:var(--font-label,'Cinzel',serif);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75;white-space:nowrap;}
-.now-week li.is-today .nw-day{opacity:1;font-weight:700;}
-.now-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-.now-note{margin:0;}
 
 html[data-pc-ornament="none"] .now-aurora,
 html[data-pc-ornament="none"] .now-orbit{display:none;}

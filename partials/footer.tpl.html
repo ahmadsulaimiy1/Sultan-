@@ -17,37 +17,34 @@
       data-s-openson="{{t:now.opensOn}}">
       <div class="now-aurora" aria-hidden="true"></div>
       <div class="now-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="np-gloss" aria-hidden="true"></span>
+      <span class="np-corner np-tl" aria-hidden="true"></span><span class="np-corner np-tr" aria-hidden="true"></span>
+      <span class="np-corner np-bl" aria-hidden="true"></span><span class="np-corner np-br" aria-hidden="true"></span>
+      <div class="np-crown" aria-hidden="true"><img src="/assets/images/brand-mark-foil.webp" width="420" height="297" alt="" loading="lazy" decoding="async"></div>
+      <p class="np-motto">{{t:footer.tagline}}</p>
+      <div class="np-rule" aria-hidden="true"><i></i><b></b><i></i></div>
       <div class="now-head">
-        <span class="now-medal now-medal-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12 8v4l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div class="now-title">
-          <p class="now-eyebrow" id="now-h">{{t:now.eyebrow}}</p>
-          <p class="now-place">{{t:now.place}}</p>
-        </div>
-        <span class="now-live" aria-hidden="true"><i></i></span>
+        <p class="now-eyebrow" id="now-h">{{t:now.eyebrow}}</p>
+        <p class="now-place">{{t:now.place}}</p>
       </div>
       <div class="now-grid">
         <div class="now-cell now-clock-cell">
-          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 7.2V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{t:now.time}}</span>
+          <span class="now-k">{{t:now.time}}</span>
           <span class="now-clock" data-now-clock role="timer" aria-live="off">&mdash;&mdash;:&mdash;&mdash;</span>
           <span class="now-sub" data-now-date>&nbsp;</span>
         </div>
         <div class="now-cell now-status-cell" data-now-status>
-          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12M4 21h16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9.5 21v-6.5a2.5 2.5 0 015 0V21" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>{{t:now.offices}}</span>
+          <span class="now-k">{{t:now.offices}}</span>
           <span class="now-state" data-now-state><span class="now-dot" aria-hidden="true"></span><span data-now-state-text>&nbsp;</span></span>
           <span class="now-sub" data-now-next>&nbsp;</span>
         </div>
         <div class="now-cell now-hours-cell">
-          <span class="now-k"><span class="now-medal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>{{t:now.today}}</span>
+          <span class="now-k">{{t:now.today}}</span>
           <span class="now-hours" data-now-hours>&nbsp;</span>
-          <span class="now-track" data-now-track aria-hidden="true"><span class="now-band"></span><span class="now-needle"></span></span>
-          <span class="now-scale" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></span>
+          <span class="now-sub"><a class="now-link" href="/contact/">{{t:now.allHours}}</a></span>
         </div>
       </div>
-      <ul class="now-week" data-now-week></ul>
-      <div class="now-foot">
-        <p class="now-note">{{t:now.note}}</p>
-        <a class="now-link" href="/contact/">{{t:now.allHours}}</a>
-      </div>
+      <p class="now-foot">{{t:now.note}}</p>
     </section>
   </div>
 
