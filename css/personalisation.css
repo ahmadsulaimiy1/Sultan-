@@ -31,6 +31,8 @@
 }
 [dir="rtl"] .pc-drawer{right:auto;left:0;transform:translateX(-100%);box-shadow:24px 0 60px -20px rgba(var(--lv-w55,20,14,8),0.5);}
 .pc-drawer.is-open{transform:translateX(0);}
+/* Closed, it sits just past the screen edge: no shadow, or it bleeds into view. */
+.pc-drawer:not(.is-open){box-shadow:none;}
 html[data-pc-motion="reduced"] .pc-drawer{transition:none;}
 
 /* --- Head --- */

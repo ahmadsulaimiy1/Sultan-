@@ -21,25 +21,26 @@
 <meta name="twitter:description" content="Third Term 2025/2026 key dates: First Continuous Assessment, examinations, rehearsal, and Graduation & End-of-Year Programme.">
 <meta name="twitter:image" content="https://shroyalschools.com/assets/images/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/fonts.css?v=9c04a7b6b7">
-<link rel="stylesheet" href="/css/liveries.css?v=8f782b94b4">
+<link rel="stylesheet" href="/css/liveries.css?v=95eb76ccb2">
 <link rel="stylesheet" href="/css/brand.css?v=b8d4aae285">
 <link rel="stylesheet" href="/css/islamic-pattern.css?v=1">
 <link rel="stylesheet" href="/css/running-light.css?v=1">
 <link rel="stylesheet" href="/css/lively-icons.css?v=1">
 <link rel="stylesheet" href="/css/lively-photos.css?v=1">
-<link rel="stylesheet" href="/css/personalisation.css?v=f1fd208db9">
+<link rel="stylesheet" href="/css/personalisation.css?v=abe30da7fe">
 <link rel="stylesheet" href="/css/announcements.css?v=07ea4832c9">
 <link rel="stylesheet" href="/css/atelier.css?v=451f947dee">
 <link rel="stylesheet" href="/css/menu.css?v=f80466ec6c">
-<link rel="stylesheet" href="/css/regalia.css?v=af55f443de">
+<link rel="stylesheet" href="/css/regalia.css?v=948aadbe21">
 <script>
 (function(){
   try{
     var raw = localStorage.getItem('shrsPersonalisation_v2');
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
-    html.setAttribute('data-pc-theme', p.theme || 'light');
-    html.setAttribute('data-pc-livery', p.livery || 'royal');
+    html.setAttribute('data-pc-theme', (!p.theme || p.theme === 'royal') ? 'light' : p.theme);
+    var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
+    html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
     html.setAttribute('data-pc-corners', p.corners || 'soft');
     html.setAttribute('data-pc-depth', p.depth || 'standard');
@@ -93,10 +94,11 @@
 <link rel="stylesheet" href="/css/kinetic.css?v=52e4ccffc3">
 <link rel="stylesheet" href="/css/listen.css?v=bd3da8cf87">
 <link rel="stylesheet" href="/css/clock.css?v=46b07f8c17">
+<link rel="stylesheet" href="/css/chrome.css?v=556a7e49a1">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/academic-calendar/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/academic-calendar/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/academic-calendar/" />
-<meta name="shrs-build" content="shrs-pwa-526a3e6fa1">
+<meta name="shrs-build" content="shrs-pwa-e447a6b52a">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1566,7 +1568,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=4bb28b7c28" defer></script>
-<script src="/js/personalisation.js?v=30c1a17b64" defer></script>
+<script src="/js/personalisation.js?v=92cc13557c" defer></script>
 <script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=e191b0dd6c" defer></script>
@@ -1597,6 +1599,7 @@
 <script src="/js/clock.js?v=c31a88dfc3" defer></script>
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
+<script src="/js/chrome.js?v=d22d33b89b" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 

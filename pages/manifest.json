@@ -6,7 +6,9 @@
     "description": "Sultan Hanafi Royal Schools — a hybrid Islamic and secular institution in Ikorodu, Lagos, comprising the Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur'an College, and the Online & Distance Learning School.",
     "contentFile": "pages/home.html",
     "altHref": "/ar/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": ["/css/site.css"],
+    "extraScripts": ["/js/sx.js"]
   },
   {
     "slug": "about",

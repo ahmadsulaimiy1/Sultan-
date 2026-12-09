@@ -960,7 +960,8 @@ footer:not(.ap-foot)::after{
   from{ transform:scale(1); opacity:.7; }
   to  { transform:scale(1.12); opacity:1; }
 }
-.foot-arrival .foot-statement, .foot-arrival .corner{ position:relative; z-index:1; }
+.foot-arrival .foot-statement{ position:relative; z-index:1; }
+.foot-arrival .corner{ z-index:1; }
 .foot-arrival .corner{ transition:opacity 1.4s var(--el-ease-out); }
 footer.el-in .foot-arrival .corner{ opacity:.72; }
 .foot-statement p{ text-wrap:balance; }

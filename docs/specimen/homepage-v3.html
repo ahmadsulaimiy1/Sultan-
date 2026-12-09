@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Specimen: homepage v3 (Quiet Authority)</title>
+<link rel="stylesheet" href="/css/fonts.css?v=9c04a7b6b7">
+<style>
+:root{
+  --white:#FFFFFF; --ink:#141414; --ink-2:#55514B; --ink-3:#76716A; --hair:#E7E3DD;
+  --crimson:#9B1B2E; --crimson-deep:#7E1120;
+  --gold:#B8923A; --gold-text:#8C6B22; --gold-on-crimson:#D9B95C;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --arabic:'Amiri',serif;
+  --max:1192px; --ease:cubic-bezier(.22,.7,.18,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+img{display:block;max-width:100%;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+.note-bar{background:#F4F2EF;color:#76716A;font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:22px 0;border-bottom:1px solid var(--hair);}
+.seal-rule{height:2px;background:var(--crimson);}
+
+/* labels, links, buttons */
+.label{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);}
+.label.faint{color:var(--ink-3);}
+.link{display:inline-flex;align-items:center;gap:10px;color:var(--crimson);font:500 16px/1.4 var(--sans);background:linear-gradient(currentColor,currentColor) 0 100%/28% 1px no-repeat;padding-bottom:4px;transition:background-size .3s var(--ease);}
+.link:hover{background-size:100% 1px;}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--crimson);color:#fff;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--crimson);transition:background .3s var(--ease);}
+.btn:hover{background:var(--crimson-deep);}
+.btn.on-crimson{background:#fff;color:var(--crimson-deep);border-color:#fff;}
+
+/* engraved rule with khatam */
+.engraved{display:flex;align-items:center;gap:18px;color:var(--gold);}
+.engraved::before,.engraved::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.85;}
+.engraved svg{width:30px;height:30px;flex:none;}
+.engraved svg .inner{opacity:.9;}
+.engraved.short{max-width:220px;margin:0 auto;}
+
+/* 1 opening */
+.opening{position:relative;padding:96px 0 0;text-align:center;overflow:hidden;}
+.opening .callig{position:absolute;left:50%;top:150px;transform:translateX(-50%);white-space:nowrap;font:700 230px/1 var(--arabic);color:var(--gold);opacity:.06;pointer-events:none;user-select:none;}
+.opening .wrap{position:relative;}
+.opening .crest{width:72px;margin:0 auto 22px;}
+.names{display:flex;justify-content:center;align-items:center;gap:20px;}
+.names .en{font:600 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);}
+.names .sep{width:1px;height:22px;background:var(--gold);}
+.names .ar{font:400 22px/1 var(--arabic);color:var(--gold-text);}
+.display{margin:40px auto 0;max-width:14ch;font:500 clamp(44px,6.4vw,80px)/1.03 var(--serif);letter-spacing:-.01em;color:var(--ink);}
+.lead{text-wrap:pretty;font:400 clamp(20px,2vw,25px)/1.5 var(--serif);color:var(--ink-2);}
+.opening .lead{max-width:40ch;margin:26px auto 0;}
+.actions{display:flex;justify-content:center;align-items:center;gap:34px;margin-top:40px;}
+.hero-photo{margin-top:72px;}
+.hero-photo .img{aspect-ratio:21/9;overflow:hidden;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
+figcaption{margin-top:14px;font:italic 400 16px/1.5 var(--serif);color:var(--ink-2);text-align:left;}
+
+section{padding:120px 0 0;}
+
+/* 2 letter */
+.letter{display:grid;grid-template-columns:3fr 9fr;gap:64px;}
+.letter .lead{color:var(--ink);font-size:clamp(22px,2.2vw,28px);line-height:1.5;}
+.letter .lead::first-letter{float:left;font:500 4.1em/.82 var(--serif);color:var(--crimson);padding:8px 12px 0 0;}
+.sign{margin-top:36px;padding-top:26px;max-width:520px;border-top:1px solid var(--hair);}
+.sign .sig{height:46px;font:italic 400 30px/46px var(--serif);color:var(--ink-3);opacity:.55;}
+.sign .who{margin-top:10px;font:500 22px/1.3 var(--serif);}
+.sign .title{margin-top:4px;font:500 13px/1.6 var(--sans);color:var(--ink-3);}
+
+/* 3 schools */
+.head{display:flex;justify-content:space-between;align-items:end;margin:56px 0 28px;}
+h2{text-wrap:balance;font:500 clamp(32px,3.6vw,46px)/1.08 var(--serif);color:var(--ink);}
+.rows{border-top:1px solid var(--ink);}
+.row{position:relative;display:grid;grid-template-columns:5fr 6fr 1fr;gap:40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--hair);transition:padding .35s var(--ease);}
+.row .name{font:500 32px/1.1 var(--serif);color:var(--ink);transition:color .3s var(--ease);}
+.row .meta{display:block;margin-top:8px;}
+.row p{color:var(--ink-2);font-size:16.5px;max-width:46ch;}
+.row .arrow{justify-self:end;width:44px;height:44px;border:1px solid var(--hair);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--crimson);transition:all .3s var(--ease);}
+.row .peek{position:absolute;right:76px;top:50%;width:200px;aspect-ratio:4/3;transform:translate(24px,-50%);opacity:0;pointer-events:none;transition:all .45s var(--ease);box-shadow:0 30px 50px -30px rgba(20,20,20,.5);}
+.row .peek img{width:100%;height:100%;object-fit:cover;}
+.row:hover .name,.row.is-hover .name{color:var(--crimson);}
+.row:hover .arrow,.row.is-hover .arrow{background:var(--crimson);border-color:var(--crimson);color:#fff;}
+.row:hover .peek,.row.is-hover .peek{opacity:1;transform:translate(0,-50%);}
+
+/* 4 school day */
+.day{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center;}
+.day .img{aspect-ratio:4/5;overflow:hidden;}
+.day .img img{width:100%;height:100%;object-fit:cover;}
+.day h2{margin:14px 0 24px;}
+.day p{color:var(--ink-2);max-width:44ch;}
+.day p + p{margin-top:16px;}
+.day .link{margin-top:30px;}
+
+/* 5 admission panel */
+.panel{position:relative;overflow:hidden;background:var(--crimson-deep);color:#fff;padding:84px 88px;display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;}
+.panel::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NS4wMDAiIGhlaWdodD0iNzUuMDAwIiB2aWV3Qm94PSIwIDAgNzUuMDAwIDc1LjAwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDlCOTVDIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0gNjcuNTAwIDM3LjUwMCBMIDU4LjcxMyA0Ni4yODcgTCA1OC43MTMgNTguNzEzIEwgNDYuMjg3IDU4LjcxMyBMIDM3LjUwMCA2Ny41MDAgTCAyOC43MTMgNTguNzEzIEwgMTYuMjg3IDU4LjcxMyBMIDE2LjI4NyA0Ni4yODcgTCA3LjUwMCAzNy41MDAgTCAxNi4yODcgMjguNzEzIEwgMTYuMjg3IDE2LjI4NyBMIDI4LjcxMyAxNi4yODcgTCAzNy41MDAgNy41MDAgTCA0Ni4yODcgMTYuMjg3IEwgNTguNzEzIDE2LjI4NyBMIDU4LjcxMyAyOC43MTMgWiIvPjx1c2UgaHJlZj0iI2MiIHg9IjAiIHk9IjAiLz48dXNlIGhyZWY9IiNjIiB4PSI3NS4wMDAiIHk9IjAiLz48dXNlIGhyZWY9IiNjIiB4PSIwIiB5PSI3NS4wMDAiLz48dXNlIGhyZWY9IiNjIiB4PSI3NS4wMDAiIHk9Ijc1LjAwMCIvPjwvZz48ZGVmcz48cGF0aCBpZD0iYyIgZD0iTSAxMi42MDAgLTAuMDAwIEwgOC45MTAgMy42OTAgTCA4LjkxMCA4LjkxMCBMIDMuNjkwIDguOTEwIEwgMC4wMDAgMTIuNjAwIEwgLTMuNjkwIDguOTEwIEwgLTguOTEwIDguOTEwIEwgLTguOTEwIDMuNjkwIEwgLTEyLjYwMCAwLjAwMCBMIC04LjkxMCAtMy42OTAgTCAtOC45MTAgLTguOTEwIEwgLTMuNjkwIC04LjkxMCBMIC0wLjAwMCAtMTIuNjAwIEwgMy42OTAgLTguOTEwIEwgOC45MTAgLTguOTEwIEwgOC45MTAgLTMuNjkwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q5Qjk1QyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9kZWZzPjwvc3ZnPg==") 0 0/120px 120px;opacity:.07;pointer-events:none;}
+.panel::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-top:2px solid var(--gold-on-crimson);border-bottom:1px solid var(--gold-on-crimson);}
+.panel > *{position:relative;}
+.panel .label{color:var(--gold-on-crimson);}
+.panel h2{color:#fff;margin:16px 0 22px;}
+.panel p{color:rgba(255,255,255,.86);max-width:48ch;}
+.panel .side{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+.panel .link{color:var(--gold-on-crimson);}
+.panel ol{list-style:none;counter-reset:s;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;}
+.panel ol li{counter-increment:s;font:500 14px/1.5 var(--sans);color:rgba(255,255,255,.9);}
+.panel ol li::before{content:counter(s) ".";color:var(--gold-on-crimson);margin-right:6px;}
+
+/* 6 values */
+.values{text-align:center;}
+.values .lead{text-wrap:balance;max-width:36ch;margin:40px auto 0;color:var(--ink);font-size:clamp(24px,2.6vw,32px);line-height:1.4;}
+.values .label{margin-top:26px;display:block;}
+
+/* 7 visit */
+.visit-photo .img{aspect-ratio:21/8;overflow:hidden;}
+.visit-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;}
+.visit{display:grid;grid-template-columns:3fr 4fr 4fr;gap:48px;margin-top:56px;padding-bottom:120px;}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:15.5px;color:var(--ink-2);}
+.visit dt{color:var(--ink);font-weight:500;}
+.visit p{color:var(--ink-2);font-size:15.5px;}
+.visit p a{color:var(--ink);}
+.visit .link{margin-top:18px;}
+
+/* system sheet */
+.sheet{background:#fff;border-top:1px solid var(--hair);padding:96px 0 120px;}
+.sheet h2{margin:14px 0 40px;}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+.sw div{border:1px solid var(--hair);}
+.sw i{display:block;height:96px;}
+.sw b{display:block;padding:12px 14px 2px;font:600 13px/1.4 var(--sans);}
+.sw span{display:block;padding:0 14px 14px;font:400 12.5px/1.5 var(--sans);color:var(--ink-3);}
+.typerow{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--hair);}
+.typerow:first-of-type{border-top:1px solid var(--ink);}
+.orn{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px;}
+.orn .box{padding:36px 28px;border:1px solid var(--hair);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;}
+.dbl{height:6px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold);}
+.budget{display:flex;height:22px;margin-top:10px;border:1px solid var(--hair);}
+.budget i:nth-child(1){flex:90;background:#fff;}
+.budget i:nth-child(2){flex:3;background:var(--crimson);}
+.budget i:nth-child(3){flex:1;background:var(--gold);}
+
+/* motion */
+.rv{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.rv.in{opacity:1;transform:none;}
+.wipe img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease) .2s;}
+.wipe.in img{clip-path:inset(0 0 0 0);}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none;}.wipe img{clip-path:none;transition:none;}}
+
+@media (max-width:860px){
+  .opening{padding-top:56px;}
+  .opening .callig{font-size:120px;top:120px;}
+  .names{flex-direction:column;gap:10px;} .names .sep{width:22px;height:1px;}
+  .actions{flex-direction:column;gap:22px;}
+  .hero-photo .img{aspect-ratio:4/3;}
+  section{padding-top:80px;}
+  .letter,.day,.panel,.visit{grid-template-columns:1fr;gap:32px;}
+  .row{grid-template-columns:1fr auto;gap:12px 20px;padding:24px 0;}
+  .row p{grid-column:1;grid-row:2;}
+  .row .arrow{grid-column:2;grid-row:1 / span 2;}
+  .row .peek{display:none;}
+  .row .name{font-size:27px;}
+  .panel{padding:56px 28px;}
+  .visit-photo .img{aspect-ratio:4/3;}
+  .visit{padding-bottom:80px;}
+  .sw{grid-template-columns:repeat(2,1fr);}
+  .typerow{grid-template-columns:1fr;gap:6px;}
+  .orn{grid-template-columns:1fr;}
+}
+</style>
+<meta name="shrs-build" content="shrs-pwa-e447a6b52a">
+</head>
+<body>
+
+<div class="note-bar">Header: unchanged</div>
+<div class="seal-rule" aria-hidden="true"></div>
+
+<main>
+<!-- 1 Opening -->
+<header class="opening">
+  <span class="callig" aria-hidden="true" lang="ar" dir="rtl">السلطان حنفي</span>
+  <div class="wrap">
+    <img class="crest rv" src="/assets/images/crest-full.png" alt="Crest of Sultan Hanafi Royal Schools" width="72">
+    <div class="names rv"><span class="en">Sultan Hanafi Royal Schools</span><span class="sep" aria-hidden="true"></span><span class="ar" lang="ar" dir="rtl">مدارس السلطان حنفي الملكية</span></div>
+    <h1 class="display rv">Faith and scholarship, taught together.</h1>
+    <p class="lead rv">Sultan Hanafi Royal Schools brings a nursery and primary school, a secondary college, a school of Islamic and Arabic studies and a Qur'an college together on one campus in Ikorodu, under one board of governors.</p>
+    <div class="actions rv"><a class="btn" href="/admission/apply/">Apply for admission</a><a class="link" href="/contact/">Arrange a visit <span aria-hidden="true">&rarr;</span></a></div>
+    <figure class="hero-photo">
+      <div class="img wipe"><img src="/assets/images/campus/classroom-in-session.jpg" alt="Pupils at their desks during a lesson"></div>
+      <figcaption>A lesson in progress.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- 2 Letter -->
+<section>
+  <div class="wrap letter rv">
+    <p class="label faint">From the Head of Schools</p>
+    <div>
+      <p class="lead">I founded this school in memory of my father, whose own schooling ended too soon. I wanted his grandchildren's generation to have what he did not: a sound education in the sciences and the humanities, and a sound grounding in their faith, in the same place and from the same teachers.</p>
+      <div class="sign">
+        <div class="sig" aria-hidden="true">[signature to be supplied]</div>
+        <div class="who">Dr. Zakariya Olanrewaju Anofi</div>
+        <div class="title">Founder, Chairman of the Board of Governors and Head of Schools</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Schools -->
+<section>
+  <div class="wrap">
+    <div class="engraved rv" aria-hidden="true"><svg viewBox="-11 -11 22 22"><polygon class="outer" points="0.00,-10.00 -2.93,-7.07 -7.07,-7.07 -7.07,-2.93 -10.00,-0.00 -7.07,2.93 -7.07,7.07 -2.93,7.07 -0.00,10.00 2.93,7.07 7.07,7.07 7.07,2.93 10.00,0.00 7.07,-2.93 7.07,-7.07 2.93,-7.07" fill="none" stroke="currentColor" stroke-width="0.9"/><circle class="inner" r="3.1" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div>
+    <div class="head rv"><h2>The schools</h2><a class="link" href="/academics/">Compare the schools <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="rows rv">
+      <a class="row" href="/academics/nursery-primary/">
+        <div><span class="name">Nursery &amp; Primary School</span><span class="label faint meta">Ages 2 to 10 · Day</span></div>
+        <p>Reading, number and the first lessons of the faith, taught side by side.</p>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="peek"><img src="/assets/images/gallery/basic-school-classroom.jpg" alt=""></span>
+      </a>
+      <a class="row is-hover" href="/academics/royal-college/">
+        <div><span class="name">Royal College</span><span class="label faint meta">Ages 10 and above · Day</span></div>
+        <p>Secondary education to WAEC and NECO, with its own science laboratories and a department of Islamic and Arabic sciences.</p>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="peek"><img src="/assets/images/campus/lab-chemistry.jpg" alt=""></span>
+      </a>
+      <a class="row" href="/academics/arabic-islamic-studies/">
+        <div><span class="name">School of Islamic &amp; Arabic Studies</span><span class="label faint meta">All ages · Weekdays and weekends</span></div>
+        <p>Arabic and the Islamic sciences on the Saudi curriculum, open to adults on weekdays and at weekends.</p>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="peek"><img src="/assets/images/campus/islamiyyah-pupils.jpg" alt=""></span>
+      </a>
+      <a class="row" href="/academics/quran-college/">
+        <div><span class="name">Qur'an College</span><span class="label faint meta">Day and boarding</span></div>
+        <p>Memorisation of the Qur'an with Tajwīd, usually completed in two to three years and certified with an Ijazah.</p>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="peek"><img src="/assets/images/campus/hifz-prize-presentation.jpg" alt=""></span>
+      </a>
+      <a class="row" href="/academics/online-distance-learning/">
+        <div><span class="name">Online &amp; Distance Learning School</span><span class="label faint meta">Recently established</span></div>
+        <p>Its programme will be published here.</p>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+        <span class="peek"><img src="/assets/images/gallery/ict-computer-laboratory.jpg" alt=""></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 School day -->
+<section>
+  <div class="wrap day">
+    <figure class="rv"><div class="img"><img src="/assets/images/campus/lab-chemistry.jpg" alt="The chemistry laboratory, benches laid out for a practical"></div><figcaption>The chemistry laboratory, set for a practical.</figcaption></figure>
+    <div class="rv">
+      <p class="label">The school day</p>
+      <h2>A day at the Royal College</h2>
+      <p>A pupil at the Royal College may begin the morning in the chemistry laboratory and end it in a lesson on Hadith. The national curriculum and the Islamic sciences are taught by the same staff, held to the same standard and examined with the same care.</p>
+      <p>Families who are not Muslim are welcome. No one is asked to profess a faith to be admitted.</p>
+      <a class="link" href="/curriculum/">About the curriculum <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Admission -->
+<section>
+  <div class="wrap">
+    <div class="panel rv">
+      <div>
+        <p class="label">Admission</p>
+        <h2>Joining the school</h2>
+        <p>Most families begin with a visit. Applications are made through the parent portal, followed by an entrance assessment and a short interview suited to the child's age. We write with our decision within two weeks.</p>
+        <ol><li>Enquiry</li><li>Application</li><li>Assessment</li><li>Offer</li><li>Enrolment</li></ol>
+      </div>
+      <div class="side">
+        <a class="btn on-crimson" href="/admission/apply/">Begin an application</a>
+        <a class="link" href="/admission/">Requirements and documents <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Values -->
+<section class="values">
+  <div class="wrap rv">
+    <div class="engraved short" aria-hidden="true"><svg viewBox="-11 -11 22 22"><polygon class="outer" points="0.00,-10.00 -2.93,-7.07 -7.07,-7.07 -7.07,-2.93 -10.00,-0.00 -7.07,2.93 -7.07,7.07 -2.93,7.07 -0.00,10.00 2.93,7.07 7.07,7.07 7.07,2.93 10.00,0.00 7.07,-2.93 7.07,-7.07 2.93,-7.07" fill="none" stroke="currentColor" stroke-width="0.9"/><circle class="inner" r="3.1" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div>
+    <p class="lead">We ask our pupils to be creative, to lead, to take part, to be versatile, to act ethically and to be people others can rely on.</p>
+    <span class="label">Creativity · Leadership · Engagement · Versatility · Ethics · Reliability</span>
+  </div>
+</section>
+
+<!-- 7 Visit -->
+<section>
+  <div class="wrap">
+    <figure class="visit-photo rv"><div class="img"><img src="/assets/images/campus/campus-aerial.jpg" alt="The campus seen from above"></div><figcaption>The campus on Imowonla Road, Ikorodu.</figcaption></figure>
+    <div class="visit rv">
+      <div><p class="label">Visiting us</p><h2 style="margin-top:14px;">Come and see a lesson</h2></div>
+      <div>
+        <p>15, Imowonla Road, AP Bus Stop,<br>off Gberigbe Agura Road, Ikorodu, Lagos State</p>
+        <dl style="margin-top:20px;"><dt>Mon–Wed</dt><dd>7:30 am – 6:00 pm</dd><dt>Thu–Fri</dt><dd>7:30 am – 4:00 pm</dd><dt>Weekends</dt><dd>9:00 am – 3:00 pm</dd></dl>
+      </div>
+      <div>
+        <p><a href="tel:+2348073747650">+234 807 374 7650</a><br><a href="tel:+2348070586860">+234 807 058 6860</a><br><a href="mailto:info@shroyalschools.com">info@shroyalschools.com</a></p>
+        <a class="link" href="https://wa.me/2348073747650">Arrange a visit on WhatsApp <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="note-bar">Footer: unchanged</div>
+
+<!-- System sheet -->
+<div class="sheet">
+  <div class="wrap">
+    <p class="label">The system</p>
+    <h2>Colour, type and ornament</h2>
+    <div class="sw">
+      <div><i style="background:#FFFFFF"></i><b>White</b><span>#FFFFFF · every ground · 90%+</span></div>
+      <div><i style="background:#141414"></i><b>Ink</b><span>#141414 · type</span></div>
+      <div><i style="background:#9B1B2E"></i><b>Sultan Crimson</b><span>#9B1B2E · the seal · ≤3%</span></div>
+      <div><i style="background:#7E1120"></i><b>Crimson deep</b><span>#7E1120 · one panel, hover</span></div>
+      <div><i style="background:#B8923A"></i><b>Engraved Gold</b><span>#B8923A · lines, star · ≤1%</span></div>
+    </div>
+    <p class="label faint" style="margin-top:34px;">Surface budget of a page: white, crimson, gold</p>
+    <div class="budget" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div style="margin-top:72px;">
+      <div class="typerow"><span class="label faint">Display · Cormorant 500</span><span style="font:500 56px/1.05 var(--serif);">Faith and scholarship</span></div>
+      <div class="typerow"><span class="label faint">Heading · Cormorant 500</span><span style="font:500 40px/1.1 var(--serif);">The schools</span></div>
+      <div class="typerow"><span class="label faint">Lead · Cormorant 400</span><span class="lead" style="color:var(--ink);">Most families begin with a visit.</span></div>
+      <div class="typerow"><span class="label faint">Body · Inter 400</span><span>Applications are made through the parent portal, followed by an entrance assessment.</span></div>
+      <div class="typerow"><span class="label faint">Label · Inter 600</span><span class="label">Admission</span></div>
+      <div class="typerow"><span class="label faint">Arabic · Amiri</span><span lang="ar" dir="rtl" style="font:400 40px/1.3 var(--arabic);color:var(--gold-text);text-align:left;">مدارس السلطان حنفي الملكية</span></div>
+    </div>
+
+    <div class="orn">
+      <div class="box"><div class="engraved" aria-hidden="true"><svg viewBox="-11 -11 22 22"><polygon class="outer" points="0.00,-10.00 -2.93,-7.07 -7.07,-7.07 -7.07,-2.93 -10.00,-0.00 -7.07,2.93 -7.07,7.07 -2.93,7.07 -0.00,10.00 2.93,7.07 7.07,7.07 7.07,2.93 10.00,0.00 7.07,-2.93 7.07,-7.07 2.93,-7.07" fill="none" stroke="currentColor" stroke-width="0.9"/><circle class="inner" r="3.1" fill="none" stroke="currentColor" stroke-width="0.8"/></svg></div><span class="label faint">Engraved rule with the khatam star · separates parts of a page</span></div>
+      <div class="box"><div class="dbl" aria-hidden="true"></div><span class="label faint">Double rule · opens the admission panel and a signed letter</span></div>
+      <div class="box" style="position:relative;overflow:hidden;background:var(--crimson-deep);"><div style="position:absolute;inset:0;background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NS4wMDAiIGhlaWdodD0iNzUuMDAwIiB2aWV3Qm94PSIwIDAgNzUuMDAwIDc1LjAwMCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDlCOTVDIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0gNjcuNTAwIDM3LjUwMCBMIDU4LjcxMyA0Ni4yODcgTCA1OC43MTMgNTguNzEzIEwgNDYuMjg3IDU4LjcxMyBMIDM3LjUwMCA2Ny41MDAgTCAyOC43MTMgNTguNzEzIEwgMTYuMjg3IDU4LjcxMyBMIDE2LjI4NyA0Ni4yODcgTCA3LjUwMCAzNy41MDAgTCAxNi4yODcgMjguNzEzIEwgMTYuMjg3IDE2LjI4NyBMIDI4LjcxMyAxNi4yODcgTCAzNy41MDAgNy41MDAgTCA0Ni4yODcgMTYuMjg3IEwgNTguNzEzIDE2LjI4NyBMIDU4LjcxMyAyOC43MTMgWiIvPjx1c2UgaHJlZj0iI2MiIHg9IjAiIHk9IjAiLz48dXNlIGhyZWY9IiNjIiB4PSI3NS4wMDAiIHk9IjAiLz48dXNlIGhyZWY9IiNjIiB4PSIwIiB5PSI3NS4wMDAiLz48dXNlIGhyZWY9IiNjIiB4PSI3NS4wMDAiIHk9Ijc1LjAwMCIvPjwvZz48ZGVmcz48cGF0aCBpZD0iYyIgZD0iTSAxMi42MDAgLTAuMDAwIEwgOC45MTAgMy42OTAgTCA4LjkxMCA4LjkxMCBMIDMuNjkwIDguOTEwIEwgMC4wMDAgMTIuNjAwIEwgLTMuNjkwIDguOTEwIEwgLTguOTEwIDguOTEwIEwgLTguOTEwIDMuNjkwIEwgLTEyLjYwMCAwLjAwMCBMIC04LjkxMCAtMy42OTAgTCAtOC45MTAgLTguOTEwIEwgLTMuNjkwIC04LjkxMCBMIC0wLjAwMCAtMTIuNjAwIEwgMy42OTAgLTguOTEwIEwgOC45MTAgLTguOTEwIEwgOC45MTAgLTMuNjkwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q5Qjk1QyIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1vcGFjaXR5PSIxIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9kZWZzPjwvc3ZnPg==') 0 0/120px 120px;opacity:.09;"></div><span class="label" style="position:relative;color:var(--gold-on-crimson);margin-top:auto;">Khatam field · behind the one crimson panel</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){var els=document.querySelectorAll('.rv,.wipe');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});})();
+</script>
+</body>
+</html>

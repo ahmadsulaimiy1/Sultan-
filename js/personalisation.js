@@ -62,6 +62,9 @@
     try{
       var raw = window.localStorage.getItem(PREFS_KEY);
       var stored = raw ? JSON.parse(raw) : {};
+      // The old ivory and coffee liveries are retired: the house is white.
+      if(stored.livery === 'royal' || stored.livery === 'coffee') stored.livery = 'pearl';
+      if(stored.theme === 'royal') stored.theme = 'light';
       return Object.assign({}, DEFAULTS, stored);
     }catch(err){ return Object.assign({}, DEFAULTS); }
   }

@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      50eb1f5abaceea241ec8ac2a4c659dd9f7d21889
-short       50eb1f5a
-branch      claude/elegant-red-not-crimson
-subject     Deepen the red accent toward oxblood, revert gold-to-red on the six-doors cards
-built (UTC) 2026-09-06T07:38:59Z
-assets      shrs-pwa-526a3e6fa1
+commit      ae92f38c2ef42dfc50e77c0152a419702194eefd
+short       ae92f38
+branch      ccr-1f67b7a5-n4ggdy
+subject     Chrome: retire the old Royal edition default, switch off the last two glows
+built (UTC) 2026-12-09T21:48:11Z
+assets      shrs-pwa-e447a6b52a
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

@@ -1,3 +1,5 @@
+> **Superseded for the public website** by `docs/editorial-bible.md` v2.0 (December 2026). Kept for history.
+
 # The Full Menu — Editorial Bible
 
 **Status: draft for the school's approval. Nothing in it has been built.**

@@ -1,3 +1,5 @@
+> **Superseded for the public website** by `docs/editorial-bible.md` v2.0 (December 2026). Kept for history.
+
 # Sultan Hanafi Royal Schools — Multi-Page Site Architecture
 
 *Planning document. No pages are split yet — `index.html` remains the

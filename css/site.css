@@ -1,0 +1,178 @@
+/* Sultan Hanafi Royal Schools: narrative pages ("Quiet Authority",
+   editorial bible v3.0). Everything is scoped under .sx and prefixed sx-
+   so the header, footer and legacy stylesheets are untouched. */
+
+:root{
+  --sx-white:#FFFFFF; --sx-ink:#141414; --sx-ink-2:#55514B; --sx-ink-3:#76716A; --sx-hair:#E7E3DD;
+  --sx-crimson:#9B1B2E; --sx-crimson-deep:#7E1120;
+  --sx-gold:#B8923A; --sx-gold-text:#8C6B22; --sx-gold-on-crimson:#D9B95C;
+  --sx-serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sx-sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sx-arabic:'Amiri','Traditional Arabic',serif;
+  --sx-max:1192px; --sx-ease:cubic-bezier(.22,.7,.18,1);
+}
+
+/* ---- Base and reset against legacy styles ---------------------------- */
+.sx{background:#fff;color:var(--sx-ink);font-family:var(--sx-sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+.sx *,.sx *::before,.sx *::after{box-sizing:border-box;}
+.sx section,.sx figure,.sx p,.sx h1,.sx h2,.sx dl,.sx dd,.sx dt,.sx ol{margin:0;padding:0;border:0;background:none;box-shadow:none;text-shadow:none;}
+.sx h1::before,.sx h1::after,.sx h2::before,.sx h2::after{content:none;display:none;}
+.sx h1,.sx h2{letter-spacing:0;text-transform:none;-webkit-text-fill-color:currentColor;}
+.sx a{color:inherit;text-decoration:none;}
+.sx img{display:block;max-width:100%;height:auto;border:0;border-radius:0;box-shadow:none;}
+.sx .sx-wrap{position:relative;max-width:var(--sx-max);margin:0 auto;padding:0 28px;}
+.sx .sx-sec{position:relative;padding:120px 0 0;overflow:visible;}
+.sx .sx-sec::before,.sx .sx-sec::after{content:none;}
+
+/* ---- Type ------------------------------------------------------------ */
+.sx .sx-label{display:block;font:600 12px/1.4 var(--sx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sx-crimson);}
+.sx .sx-label.is-faint{color:var(--sx-ink-3);}
+.sx .sx-display{font:500 clamp(44px,6.4vw,80px)/1.03 var(--sx-serif);letter-spacing:-.01em;color:var(--sx-ink);text-wrap:balance;}
+.sx .sx-h2{font:500 clamp(32px,3.6vw,46px)/1.08 var(--sx-serif);color:var(--sx-ink);text-wrap:balance;}
+.sx .sx-lead{font:400 clamp(20px,2vw,25px)/1.5 var(--sx-serif);color:var(--sx-ink-2);text-wrap:pretty;}
+.sx p{color:var(--sx-ink-2);}
+.sx figcaption{margin-top:14px;font:italic 400 16px/1.5 var(--sx-serif);color:var(--sx-ink-2);text-align:left;}
+
+/* ---- Links and buttons ----------------------------------------------- */
+.sx .sx-link{display:inline-flex;align-items:center;gap:10px;color:var(--sx-crimson);font:500 16px/1.4 var(--sx-sans);background:linear-gradient(currentColor,currentColor) 0 100%/28% 1px no-repeat;padding-bottom:4px;transition:background-size .3s var(--sx-ease);}
+.sx .sx-link:hover{background-size:100% 1px;color:var(--sx-crimson);}
+.sx .sx-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;background:var(--sx-crimson);color:#fff;font:600 13px/1 var(--sx-sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--sx-crimson);border-radius:0;box-shadow:none;transition:background .3s var(--sx-ease),border-color .3s var(--sx-ease);}
+.sx .sx-btn:hover{background:var(--sx-crimson-deep);border-color:var(--sx-crimson-deep);color:#fff;}
+.sx .sx-btn.is-on-crimson{background:#fff;color:var(--sx-crimson-deep);border-color:#fff;}
+.sx .sx-btn.is-on-crimson:hover{background:#F6EEE6;color:var(--sx-crimson-deep);}
+
+/* ---- Engraved rule with the khatam star ------------------------------ */
+.sx .sx-engraved{display:flex;align-items:center;gap:18px;color:var(--sx-gold);}
+.sx .sx-engraved::before,.sx .sx-engraved::after{content:"";flex:1;height:1px;background:var(--sx-gold);opacity:.85;transition:transform .8s var(--sx-ease);}
+.sx .sx-engraved::before{transform-origin:right center;}
+.sx .sx-engraved::after{transform-origin:left center;}
+.sx .sx-engraved svg{width:30px;height:30px;flex:none;}
+.sx .sx-engraved.is-short{max-width:220px;margin:0 auto;}
+
+/* ---- 1 Opening ------------------------------------------------------- */
+.sx .sx-opening{position:relative;padding:96px 0 0;text-align:center;overflow:hidden;}
+.sx .sx-callig{position:absolute;left:50%;top:150px;transform:translateX(-50%);white-space:nowrap;font:700 230px/1 var(--sx-arabic);color:var(--sx-gold);opacity:.06;pointer-events:none;user-select:none;}
+.sx .sx-crest{width:72px;margin:0 auto 22px;}
+.sx .sx-names{display:flex;justify-content:center;align-items:center;gap:20px;}
+.sx .sx-names .sx-en{font:600 12.5px/1 var(--sx-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--sx-ink);}
+.sx .sx-names .sx-sep{width:1px;height:22px;background:var(--sx-gold);}
+.sx .sx-names .sx-ar{font:400 22px/1 var(--sx-arabic);color:var(--sx-gold-text);}
+.sx .sx-opening .sx-display{margin:40px auto 0;max-width:14ch;}
+.sx .sx-opening .sx-lead{max-width:40ch;margin:26px auto 0;}
+.sx .sx-actions{display:flex;justify-content:center;align-items:center;gap:34px;margin-top:40px;}
+.sx .sx-hero-photo{margin-top:72px;}
+.sx .sx-hero-photo .sx-img{aspect-ratio:21/9;overflow:hidden;}
+.sx .sx-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;}
+
+/* ---- 2 Letter -------------------------------------------------------- */
+.sx .sx-letter{display:grid;grid-template-columns:3fr 9fr;gap:64px;}
+.sx .sx-letter .sx-lead{color:var(--sx-ink);font-size:clamp(22px,2.2vw,28px);}
+.sx .sx-letter .sx-lead::first-letter{float:left;font:500 4.1em/.82 var(--sx-serif);color:var(--sx-crimson);padding:8px 12px 0 0;}
+.sx .sx-sign{margin-top:36px;padding-top:24px;max-width:520px;border-top:1px solid var(--sx-hair);}
+.sx .sx-sign-who{font:500 22px/1.3 var(--sx-serif);color:var(--sx-ink);}
+.sx .sx-sign-title{margin-top:4px;font:500 13px/1.6 var(--sx-sans);color:var(--sx-ink-3);}
+.sx .sx-letter .sx-link{margin-top:26px;}
+
+/* ---- 3 Schools (editorial list) ------------------------------------  */
+.sx .sx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:56px 0 28px;}
+.sx .sx-rows{border-top:1px solid var(--sx-ink);}
+.sx .sx-row{--accent:var(--sx-crimson);position:relative;display:grid;grid-template-columns:5fr 6fr 1fr;gap:40px;align-items:center;padding:30px 0 30px 22px;border-bottom:1px solid var(--sx-hair);}
+.sx .sx-row::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:3px;background:var(--sx-gold);transform:scaleY(.45);transform-origin:top;transition:transform .4s var(--sx-ease);}
+.sx .sx-row-name{display:block;font:500 32px/1.1 var(--sx-serif);color:var(--sx-ink);transition:color .3s var(--sx-ease);}
+.sx .sx-row-meta{display:block;margin-top:8px;font:600 12px/1.4 var(--sx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sx-gold-text);}
+.sx .sx-row p{font-size:16.5px;max-width:46ch;}
+.sx .sx-row-arrow{justify-self:end;width:44px;height:44px;border:1px solid var(--sx-hair);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent);transition:all .3s var(--sx-ease);}
+.sx .sx-row-peek{position:absolute;right:76px;top:50%;width:200px;aspect-ratio:4/3;transform:translate(24px,-50%);opacity:0;pointer-events:none;overflow:hidden;transition:opacity .45s var(--sx-ease),transform .45s var(--sx-ease);box-shadow:0 30px 50px -30px rgba(20,20,20,.5);}
+.sx .sx-row-peek img{width:100%;height:100%;object-fit:cover;}
+.sx .sx-row:hover::before,.sx .sx-row:focus-visible::before{transform:scaleY(1);}
+.sx .sx-row:hover .sx-row-name,.sx .sx-row:focus-visible .sx-row-name{color:var(--accent);}
+.sx .sx-row:hover .sx-row-arrow,.sx .sx-row:focus-visible .sx-row-arrow{background:var(--accent);border-color:var(--accent);color:#fff;}
+.sx .sx-row:hover .sx-row-peek,.sx .sx-row:focus-visible .sx-row-peek{opacity:1;transform:translate(0,-50%);}
+
+/* ---- 4 The school day ------------------------------------------------ */
+.sx .sx-day{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center;}
+.sx .sx-day .sx-img{aspect-ratio:4/5;overflow:hidden;}
+.sx .sx-day .sx-img img{width:100%;height:100%;object-fit:cover;}
+.sx .sx-day .sx-h2{margin:14px 0 24px;}
+.sx .sx-day p{max-width:44ch;}
+.sx .sx-day p + p{margin-top:16px;}
+.sx .sx-day .sx-link{margin-top:30px;}
+
+/* ---- 5 Admission panel (the one crimson moment) ---------------------- */
+.sx .sx-panel{position:relative;overflow:hidden;background:var(--sx-crimson-deep);color:#fff;padding:84px 88px;display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end;}
+.sx .sx-panel::before{content:"";position:absolute;inset:0;background:url("/assets/images/khatam-tile-gold.svg") 0 0/120px 120px;opacity:.07;pointer-events:none;}
+.sx .sx-panel::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-top:2px solid var(--sx-gold-on-crimson);border-bottom:1px solid var(--sx-gold-on-crimson);}
+.sx .sx-panel > *{position:relative;}
+.sx .sx-panel .sx-label{color:var(--sx-gold-on-crimson);}
+.sx .sx-panel .sx-h2{color:#fff;margin:16px 0 22px;}
+.sx .sx-panel p{color:rgba(255,255,255,.86);max-width:48ch;}
+.sx .sx-panel-side{display:flex;flex-direction:column;align-items:flex-start;gap:22px;}
+.sx .sx-panel .sx-link{color:var(--sx-gold-on-crimson);}
+.sx .sx-steps{list-style:none;counter-reset:sx-s;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;}
+.sx .sx-steps li{counter-increment:sx-s;font:500 14px/1.5 var(--sx-sans);color:rgba(255,255,255,.9);}
+.sx .sx-steps li::before{content:counter(sx-s) ".";color:var(--sx-gold-on-crimson);margin-right:6px;}
+
+/* ---- 6 Values -------------------------------------------------------- */
+.sx .sx-values{text-align:center;}
+.sx .sx-values .sx-lead{max-width:36ch;margin:40px auto 0;color:var(--sx-ink);font-size:clamp(24px,2.6vw,32px);line-height:1.4;text-wrap:balance;}
+.sx .sx-values .sx-label{margin-top:26px;}
+
+/* ---- 7 Visiting us --------------------------------------------------- */
+.sx .sx-visit-photo .sx-img{aspect-ratio:21/8;overflow:hidden;}
+.sx .sx-visit-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;}
+.sx .sx-visit{display:grid;grid-template-columns:3fr 4fr 4fr;gap:48px;margin-top:56px;padding-bottom:120px;}
+.sx .sx-visit .sx-h2{margin-top:14px;}
+.sx .sx-visit p,.sx .sx-visit dl{font-size:15.5px;color:var(--sx-ink-2);}
+.sx .sx-visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin-top:20px;}
+.sx .sx-visit dt{color:var(--sx-ink);font-weight:500;}
+.sx .sx-visit p a{color:var(--sx-ink);}
+.sx .sx-visit p a:hover{color:var(--sx-crimson);}
+.sx .sx-visit .sx-link{margin-top:18px;}
+
+/* ---- Motion ---------------------------------------------------------- */
+.sx.is-ready .sx-rv{opacity:0;transform:translateY(10px);transition:opacity .6s var(--sx-ease),transform .6s var(--sx-ease);}
+.sx.is-ready .sx-rv.is-in{opacity:1;transform:none;}
+.sx.is-ready .sx-wipe img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--sx-ease) .2s;}
+.sx.is-ready .sx-wipe.is-in img{clip-path:inset(0 0 0 0);}
+.sx.is-ready .sx-engraved.sx-rv::before,.sx.is-ready .sx-engraved.sx-rv::after{transform:scaleX(0);}
+.sx.is-ready .sx-engraved.sx-rv.is-in::before,.sx.is-ready .sx-engraved.sx-rv.is-in::after{transform:scaleX(1);}
+@media (prefers-reduced-motion:reduce){
+  .sx *,.sx *::before,.sx *::after{transition:none!important;animation:none!important;}
+  .sx.is-ready .sx-rv{opacity:1;transform:none;}
+  .sx.is-ready .sx-wipe img{clip-path:none;}
+  .sx.is-ready .sx-engraved.sx-rv::before,.sx.is-ready .sx-engraved.sx-rv::after{transform:none;}
+}
+
+/* ---- Legacy homepage add-ons not used by these pages ------------------ */
+body:has(.sx) .gt-rail,.sx .hfx-mark,.sx .rg-edge{display:none;}
+
+/* ---- Small screens --------------------------------------------------- */
+@media (max-width:860px){
+  .sx{font-size:16px;}
+  .sx .sx-opening{padding-top:56px;}
+  .sx .sx-callig{font-size:120px;top:120px;}
+  .sx .sx-names{flex-direction:column;gap:10px;}
+  .sx .sx-names .sx-sep{width:22px;height:1px;}
+  .sx .sx-actions{flex-direction:column;gap:22px;}
+  .sx .sx-hero-photo{margin-top:48px;}
+  .sx .sx-hero-photo .sx-img{aspect-ratio:4/3;}
+  .sx .sx-sec{padding-top:80px;}
+  .sx .sx-letter,.sx .sx-day,.sx .sx-panel,.sx .sx-visit{grid-template-columns:1fr;gap:32px;}
+  .sx .sx-head{flex-direction:column;align-items:flex-start;}
+  .sx .sx-row{grid-template-columns:1fr auto;gap:12px 20px;padding:24px 0 24px 18px;}
+  .sx .sx-row::before{top:24px;bottom:24px;}
+  .sx .sx-row p{grid-column:1;grid-row:2;}
+  .sx .sx-row-arrow{grid-column:2;grid-row:1 / span 2;}
+  .sx .sx-row-peek{display:none;}
+  .sx .sx-row-name{font-size:27px;}
+  .sx .sx-panel{padding:56px 28px;}
+  .sx .sx-visit-photo .sx-img{aspect-ratio:4/3;}
+  .sx .sx-visit{padding-bottom:80px;}
+}
+
+/* ---- Right-to-left --------------------------------------------------- */
+[dir="rtl"] .sx .sx-row{padding:30px 22px 30px 0;}
+[dir="rtl"] .sx .sx-row::before{left:auto;right:0;}
+[dir="rtl"] .sx .sx-row-peek{right:auto;left:76px;}
+[dir="rtl"] .sx .sx-letter .sx-lead::first-letter{float:right;padding:8px 0 0 12px;}
+[dir="rtl"] .sx figcaption{text-align:right;}
