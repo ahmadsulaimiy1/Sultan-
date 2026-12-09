@@ -326,6 +326,21 @@ once per screen.
 - button shadows
 - grain, motes, cursor light and the page-edge rail
 
+### 7.1 Header and footer
+
+Pure white throughout, no ivory bands. Richness comes from engraving, not
+tint:
+- a double gold rule closes the masthead and opens the closing seal line;
+- every menu box is white with a hairline edge and a gold icon ring;
+- on hover a gold light crosses the box once, the ring fills crimson and the
+  label turns crimson;
+- the box for the section the visitor is in carries a crimson line on top;
+- the crimson band is flat deep crimson between gold hairlines, with one
+  slow point of gold light travelling along it (none for reduced motion);
+- one crimson button per group; every other button is white.
+
+All of this lives in `css/chrome.css`, loaded last on every page.
+
 ---
 
 ## 8. The homepage template

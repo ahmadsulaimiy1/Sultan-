@@ -1,173 +1,208 @@
 /* ==========================================================================
    Header and footer: white chrome (editorial bible v3, §5)
    --------------------------------------------------------------------------
-   The last stylesheet on every page. It changes colour only, never layout.
-   One warm place is kept in each:
-     header: the masthead band (crest and name)
-     footer: the "school, right now" panel
-   Everything else is pure white with hairlines, black type, crimson as the
-   seal and real gold as engraving. No coffee, no burgundy, no pale-yellow
-   gold. Scoped to the default light pearl livery so the visitor's own
-   theme choices still work.
+   The last stylesheet on every page. Colour, line and motion only; it never
+   changes layout. Header and footer are pure white throughout. Richness
+   comes from engraving rather than tint: gold hairlines and double rules,
+   gold icon rings, crimson as the seal, and one light sweep on hover.
+   No ivory, coffee, burgundy or pale-yellow gold.
+   Scoped to the default light pearl livery so the visitor's own theme
+   choices still work.
    ========================================================================== */
 html[data-pc-livery="pearl"][data-pc-theme="light"]{
   --ch-white:#FFFFFF; --ch-ink:#141414; --ch-ink-soft:#55514B; --ch-hair:#E7E3DD;
   --ch-crimson:#9B1B2E; --ch-crimson-deep:#7E1120;
   --ch-gold:#B8923A; --ch-gold-text:#8C6B22; --ch-gold-on-crimson:#D9B95C;
-  --ch-ivory:#FBF8F1;
+  --ch-gold-rule:rgba(184,146,58,.55); --ch-gold-rule-soft:rgba(184,146,58,.28);
+  --ch-ease:cubic-bezier(.2,.7,.2,1);
+  /* the double engraved rule, drawn as two 1px lines */
+  --ch-double-rule:
+    linear-gradient(var(--ch-gold-rule),var(--ch-gold-rule)) left bottom/100% 1px no-repeat,
+    linear-gradient(var(--ch-gold-rule-soft),var(--ch-gold-rule-soft)) left calc(100% - 4px)/100% 1px no-repeat;
 }
 
-/* ---------------------------------------------------------------- HEADER */
+/* ================================================================ HEADER */
 
-/* Utility bar and prayer strip: white */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .topbar,
 html[data-pc-livery="pearl"][data-pc-theme="light"] .pc-islamic-strip{
   background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important; box-shadow:none !important;
 }
 
-/* The masthead keeps the one warm tone of the header */
+/* Masthead: white, closed by a double engraved gold rule */
 html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav{
-  background:
-    radial-gradient(640px 150px at 50% 0%, rgba(184,146,58,.07), rgba(184,146,58,0) 70%),
-    var(--ch-ivory) !important;
-  border-bottom:1px solid var(--ch-hair) !important;
+  background:var(--ch-double-rule), var(--ch-white) !important;
+  border-bottom:0 !important; box-shadow:none !important;
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav .imperial-motion{opacity:.5;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav .imperial-motion{display:none !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav .menu-toggle{
+  background:var(--ch-white) !important; border:1px solid var(--ch-gold-rule) !important; box-shadow:none !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav .menu-toggle:hover{border-color:var(--ch-crimson) !important; color:var(--ch-crimson) !important;}
 
-/* The menu grid: white boxes, hairline edges, gold engraved icon rings */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-nav-ribbon{
-  background:var(--ch-white) !important; box-shadow:none !important;
-}
+/* ---- The box grids (header menu and footer "at a glance") ------------- */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-nav-ribbon{background:var(--ch-white) !important; box-shadow:none !important;}
+
 html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item,
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item.mnr-more{
-  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
-  box-shadow:0 1px 2px rgba(20,20,20,.04) !important; color:var(--ch-ink) !important;
-  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item.mnr-more,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item{
+  /* a gold light waits off to the right and crosses the box on hover */
+  background:
+    linear-gradient(115deg, rgba(217,185,92,0) 38%, rgba(217,185,92,.20) 50%, rgba(217,185,92,0) 62%) 130% 0/260% 100% no-repeat,
+    var(--ch-white) !important;
+  border:1px solid var(--ch-hair) !important;
+  box-shadow:0 1px 2px rgba(20,20,20,.04) !important;
+  color:var(--ch-ink) !important;
+  transition:background-position .9s var(--ch-ease), border-color .35s ease, box-shadow .35s ease, transform .35s var(--ch-ease) !important;
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item span{color:var(--ch-ink) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item svg{
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item span,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item span{color:var(--ch-ink) !important; transition:color .3s ease;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item svg,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item svg{
   background:var(--ch-white) !important; border-color:var(--ch-gold) !important; color:var(--ch-gold-text) !important;
+  box-shadow:inset 0 0 0 3px var(--ch-white), inset 0 0 0 4px var(--ch-gold-rule-soft) !important;
+  transition:background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important;
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover,
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:focus-visible{
-  border-color:var(--ch-gold) !important; box-shadow:0 10px 24px -14px rgba(20,20,20,.28) !important; transform:translateY(-2px);
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover, html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:focus-visible,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover,  html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:focus-visible{
+  background-position:-30% 0, 0 0 !important;
+  border-color:var(--ch-gold) !important;
+  box-shadow:0 14px 30px -18px rgba(20,20,20,.35) !important;
+  transform:translateY(-3px);
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover svg{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover span, html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:focus-visible span,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover span,  html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:focus-visible span{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover svg, html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:focus-visible svg,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover svg,  html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:focus-visible svg{
+  background:var(--ch-crimson) !important; border-color:var(--ch-crimson) !important; color:#fff !important;
+  box-shadow:inset 0 0 0 3px var(--ch-crimson), inset 0 0 0 4px rgba(217,185,92,.7) !important;
+}
+/* The section you are in: a crimson seal on top, the ring struck in crimson */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item[aria-current="page"]{
+  border-color:var(--ch-gold) !important;
+  box-shadow:inset 0 2px 0 var(--ch-crimson), 0 1px 2px rgba(20,20,20,.04) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item[aria-current="page"] span{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item[aria-current="page"] svg{
+  background:var(--ch-crimson) !important; border-color:var(--ch-crimson) !important; color:#fff !important;
+  box-shadow:inset 0 0 0 3px var(--ch-crimson), inset 0 0 0 4px rgba(217,185,92,.7) !important;
+}
 
-/* The quick-action band stays crimson: the header's seal. Flat, deep, with
-   a gold hairline, instead of the brownish gradient. */
+/* ---- The crimson band: the header's seal ----------------------------- */
+/* Flat deep crimson between gold hairlines; a point of gold light travels
+   slowly along the lower hairline. */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row{
-  background:var(--ch-crimson-deep) !important;
+  background:
+    linear-gradient(90deg, rgba(244,220,150,0), rgba(244,220,150,.95), rgba(244,220,150,0)) -40% 100%/24% 1px no-repeat,
+    var(--ch-crimson-deep) !important;
   border-top:1px solid var(--ch-gold) !important; border-bottom:1px solid var(--ch-gold) !important;
+  animation:ch-glint 11s ease-in-out infinite;
 }
+@keyframes ch-glint{ 0%,18%{background-position:-40% 100%,0 0;} 60%,100%{background-position:140% 100%,0 0;} }
 html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a{color:#fff !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a.mqr-cta{
-  background:var(--ch-white) !important; color:var(--ch-crimson-deep) !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a:hover{color:var(--ch-gold-on-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a.mqr-cta{background:var(--ch-white) !important; color:var(--ch-crimson-deep) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a.mqr-cta:hover{color:var(--ch-crimson) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row .mqr-sheen{display:none !important;}
 
-/* Menu drawer and mega panels: white, with a crimson head instead of brown */
+/* Notices */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .ann-ribbon{background:var(--ch-white) !important; border-bottom:1px solid var(--ch-crimson) !important;}
+
+/* Menu drawer and mega panels: white, with a crimson head */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .navlinks{background:var(--ch-white) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-drawer-head{background:var(--ch-crimson-deep) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-mega{background:var(--ch-white) !important; color:var(--ch-ink) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-drop-trigger.nav-cta{background:var(--ch-crimson) !important; color:#fff !important;}
 
-/* ---------------------------------------------------------------- FOOTER */
+/* ================================================================ FOOTER */
 
-html[data-pc-livery="pearl"][data-pc-theme="light"] footer{
-  background:var(--ch-white) !important; color:var(--ch-ink-soft) !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] footer{background:var(--ch-white) !important; color:var(--ch-ink-soft) !important;}
 
-/* The arrival band: white, the statement in engraved gold between hairlines */
+/* Arrival band: white, gold statement, gold corners */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival{
-  background:var(--ch-white) !important; border-top:1px solid var(--ch-hair) !important; border-bottom:1px solid var(--ch-hair) !important;
+  background:var(--ch-white) !important; border-top:0 !important; border-bottom:1px solid var(--ch-hair) !important;
 }
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival::after,
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .foot-motion{display:none !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .foot-statement p{color:var(--ch-gold-text) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .corner{color:var(--ch-gold) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .corner{color:var(--ch-gold) !important; opacity:.8 !important;}
 
-/* The "school, right now" panel keeps the one warm tone of the footer */
+/* "The school, right now": white, framed by a double gold rule */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .now-panel{
-  background:var(--ch-ivory) !important; border:1px solid rgba(184,146,58,.35) !important; box-shadow:none !important;
+  background:var(--ch-white) !important;
+  border:1px solid var(--ch-gold-rule) !important;
+  box-shadow:inset 0 0 0 5px var(--ch-white), inset 0 0 0 6px var(--ch-gold-rule-soft), 0 24px 48px -40px rgba(20,20,20,.4) !important;
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .now-aurora{opacity:.45;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-aurora,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-panel .rg-edge{display:none !important;}
 
-/* "At a glance" grid: white boxes like the header's */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item{
-  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
-  box-shadow:0 1px 2px rgba(20,20,20,.04) !important; color:var(--ch-ink) !important;
-  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item svg{
-  background:var(--ch-white) !important; border-color:var(--ch-gold) !important; color:var(--ch-gold-text) !important;
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover,
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:focus-visible{
-  border-color:var(--ch-gold) !important; box-shadow:0 10px 24px -14px rgba(20,20,20,.28) !important; transform:translateY(-2px);
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover svg{color:var(--ch-crimson) !important;}
-
-/* Link columns: black type, crimson on hover, gold headings */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a{color:var(--ch-ink) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:hover,
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:focus-visible{color:var(--ch-crimson) !important;}
+/* Link columns */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid > div{background:var(--ch-white) !important; border-color:var(--ch-hair) !important; box-shadow:none !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a{color:var(--ch-ink) !important; transition:color .25s ease;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:hover, html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:focus-visible{color:var(--ch-crimson) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid h2{color:var(--ch-gold-text) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid p{color:var(--ch-ink-soft) !important;}
 
 /* Button row: one crimson button, the rest white */
 html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a{
-  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
-  color:var(--ch-ink) !important; box-shadow:none !important;
+  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important; color:var(--ch-ink) !important; box-shadow:none !important;
+  transition:border-color .3s ease, color .3s ease, background-color .3s ease !important;
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a:hover{border-color:var(--ch-gold) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary{
-  background:var(--ch-crimson) !important; border-color:var(--ch-crimson) !important; color:#fff !important;
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary:hover{background:var(--ch-crimson-deep) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a:hover{border-color:var(--ch-gold) !important; color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary{background:var(--ch-crimson) !important; border-color:var(--ch-crimson) !important; color:#fff !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary:hover{background:var(--ch-crimson-deep) !important; color:#fff !important;}
 
-/* The campus map: white instead of the dark brown block */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section{
-  background:var(--ch-white) !important; border-top:1px solid var(--ch-hair) !important; border-bottom:1px solid var(--ch-hair) !important;
-}
+/* Campus map: white */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section{background:var(--ch-white) !important; border-top:1px solid var(--ch-hair) !important; border-bottom:0 !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section .rg-edge{display:none !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-eyebrow{color:var(--ch-gold-text) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-lede{color:var(--ch-ink-soft) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-panel{
-  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important; box-shadow:0 24px 48px -36px rgba(20,20,20,.35) !important;
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-label{
-  background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-panel{background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important; box-shadow:0 24px 48px -36px rgba(20,20,20,.35) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-label{background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-campus-name{color:var(--ch-gold-text) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-campus-tag{color:var(--ch-ink-soft) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-frame{background:#F4F2EE !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay{
-  background:var(--ch-crimson-deep) !important; border-color:var(--ch-gold-on-crimson) !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay{background:var(--ch-crimson-deep) !important; border-color:var(--ch-gold-on-crimson) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay-title{color:var(--ch-gold-on-crimson) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay-sub{color:#fff !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-actions{
-  background:var(--ch-hair) !important; border-top:1px solid var(--ch-hair) !important;
-}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn{
-  background:var(--ch-white) !important; color:var(--ch-ink) !important; border-color:var(--ch-hair) !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-actions{background:var(--ch-hair) !important; border-top:1px solid var(--ch-hair) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn{background:var(--ch-white) !important; color:var(--ch-ink) !important; border-color:var(--ch-hair) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn:hover{color:var(--ch-crimson) !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn.is-primary{
-  background:var(--ch-crimson) !important; color:#fff !important;
-}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn.is-primary{background:var(--ch-crimson) !important; color:#fff !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn.is-primary:hover{background:var(--ch-crimson-deep) !important; color:#fff !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section .rg-edge{display:none !important;}
 
-/* The seal line at the very bottom */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-seal{background:var(--ch-white) !important;}
+/* The seal line: opened by the double engraved rule */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-seal{
+  background:var(--ch-white) !important;
+  border-top:0 !important;
+  box-shadow:inset 0 1px 0 var(--ch-gold-rule), inset 0 5px 0 var(--ch-white), inset 0 6px 0 var(--ch-gold-rule-soft) !important;
+}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fs-copy{color:var(--ch-ink) !important;}
 html[data-pc-livery="pearl"][data-pc-theme="light"] .fs-sig{color:var(--ch-gold-text) !important;}
 
-/* Leftover warm glows and greys */
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival::after{display:none !important;}
-html[data-pc-livery="pearl"][data-pc-theme="light"] .ann-ribbon{
-  background:var(--ch-white) !important; border-bottom:1px solid var(--ch-crimson) !important;
+/* ================================================================ MOTION */
+@media (prefers-reduced-motion: reduce){
+  html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row{animation:none !important;}
+  html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item, html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item{transition:none !important;}
+  html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover, html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover{transform:none;}
 }
-html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid > div{
-  background:var(--ch-white) !important; border-color:var(--ch-hair) !important; box-shadow:none !important;
-}
+
+/* ================================================================ LATE FIXES */
+/* The older layers paint a warm radial glow inside the hovered box; the
+   light sweep replaces it. Their underline stays, struck in crimson. */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item::before,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item::before{display:none !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item::after,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item::after{background:linear-gradient(90deg, rgba(155,27,46,0), var(--ch-crimson), rgba(155,27,46,0)) !important;}
+
+/* The drop-down panels under the header menu: white, gold hairline top */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mh-mega,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mh-mega-inner,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mh-mega-body{background:var(--ch-white) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mh-mega-inner{border-top:1px solid var(--ch-gold-rule) !important; box-shadow:0 30px 60px -40px rgba(20,20,20,.35) !important;}
+
+/* The live panel's type: black clock, crimson link; the status dot is
+   crimson while the offices are closed and gold while they are open */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-clock, html[data-pc-livery="pearl"][data-pc-theme="light"] .now-hours, html[data-pc-livery="pearl"][data-pc-theme="light"] .now-state, html[data-pc-livery="pearl"][data-pc-theme="light"] .now-state-text{color:var(--ch-ink) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-link{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-panel .now-dot{background:var(--ch-gold) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-panel.is-closed-now .now-dot{background:var(--ch-crimson) !important;}
