@@ -68,3 +68,35 @@
     '</defs>';
   document.body.insertBefore(svg, document.body.firstChild);
 })();
+
+/* Full Menu: on wider screens the division cards are packed into balanced
+   columns (a masonry grid), so the sheet scrolls down rather than spilling
+   sideways. Phones keep the single stacked column. */
+(function(){
+  var nl = document.querySelector('.navlinks');
+  if (!nl) return;
+  var mq = window.matchMedia('(min-width:720px) and (max-width:2000px)');
+  function lay(){
+    var cards = nl.querySelectorAll(':scope > .nav-drop, :scope > .nav-drawer-actions');
+    if (!nl.classList.contains('open') || !mq.matches){
+      if (nl.classList.contains('ch-masonry')){
+        nl.classList.remove('ch-masonry');
+        cards.forEach(function(c){ c.style.gridRowEnd = ''; });
+      }
+      return;
+    }
+    if (!nl.classList.contains('ch-masonry')) nl.classList.add('ch-masonry');
+    var gap = parseFloat(getComputedStyle(nl).getPropertyValue('--ch-mgap')) || 24;
+    cards.forEach(function(c){
+      var m = parseFloat(getComputedStyle(c).marginTop) || 0;
+      c.style.gridRowEnd = 'span ' + Math.ceil((c.getBoundingClientRect().height + m + gap) / 2);
+    });
+  }
+  var was = null;
+  new MutationObserver(function(){
+    var now = nl.classList.contains('open');
+    if (now !== was){ was = now; lay(); }
+  }).observe(nl, { attributes:true, attributeFilter:['class'] });
+  window.addEventListener('resize', lay);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+})();
