@@ -24,24 +24,47 @@
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('focusable', 'false');
   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the light that runs across the foil: a slow drift of the gradient */
+  var drift = still ? '' :
+    '<animateTransform attributeName="gradientTransform" type="translate" values="-12 -12;12 12;-12 -12" dur="9s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>';
   svg.innerHTML =
     '<defs>' +
-      '<linearGradient id="ch-foil" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22">' +
-        '<stop offset="0" stop-color="#7A5A18"/>' +
-        '<stop offset=".22" stop-color="#B8923A"/>' +
-        '<stop offset=".38" stop-color="#F3DE9A"/>' +
-        '<stop offset=".5" stop-color="#C9A24A"/>' +
-        '<stop offset=".68" stop-color="#8C6B22"/>' +
-        '<stop offset=".84" stop-color="#E2C46F"/>' +
-        '<stop offset="1" stop-color="#8A6A1F"/>' +
+      /* struck gold foil: deep shadow, several bright bands, near-white glints */
+      '<linearGradient id="ch-foil" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22" spreadMethod="reflect">' +
+        '<stop offset="0" stop-color="#5E4210"/>' +
+        '<stop offset=".12" stop-color="#A57C25"/>' +
+        '<stop offset=".2" stop-color="#F8E7A8"/>' +
+        '<stop offset=".26" stop-color="#D4AF4F"/>' +
+        '<stop offset=".38" stop-color="#8A6417"/>' +
+        '<stop offset=".5" stop-color="#E9CC7A"/>' +
+        '<stop offset=".56" stop-color="#FFF4CC"/>' +
+        '<stop offset=".62" stop-color="#C79B3B"/>' +
+        '<stop offset=".76" stop-color="#7A5512"/>' +
+        '<stop offset=".88" stop-color="#D9B65E"/>' +
+        '<stop offset="1" stop-color="#9C7A2A"/>' + drift +
       '</linearGradient>' +
-      '<linearGradient id="ch-foil-hi" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="21" y2="22">' +
-        '<stop offset="0" stop-color="#C9A24A"/>' +
-        '<stop offset=".3" stop-color="#F6E3A4"/>' +
-        '<stop offset=".5" stop-color="#E2C46F"/>' +
-        '<stop offset=".72" stop-color="#C9A24A"/>' +
-        '<stop offset="1" stop-color="#F3DE9A"/>' +
+      /* brighter foil for the crimson seal */
+      '<linearGradient id="ch-foil-hi" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22" spreadMethod="reflect">' +
+        '<stop offset="0" stop-color="#A57C25"/>' +
+        '<stop offset=".18" stop-color="#FFF4CC"/>' +
+        '<stop offset=".3" stop-color="#E2C46F"/>' +
+        '<stop offset=".44" stop-color="#B8923A"/>' +
+        '<stop offset=".56" stop-color="#FBE9B0"/>' +
+        '<stop offset=".7" stop-color="#C9A24A"/>' +
+        '<stop offset=".86" stop-color="#F3DE9A"/>' +
+        '<stop offset="1" stop-color="#B8923A"/>' + drift +
       '</linearGradient>' +
+      /* emboss: the foil is raised, catches light on its crown and casts a hairline shadow */
+      '<filter id="ch-foil-fx" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">' +
+        '<feGaussianBlur in="SourceAlpha" stdDeviation=".3" result="b"/>' +
+        '<feSpecularLighting in="b" surfaceScale="2.4" specularConstant="1.15" specularExponent="24" lighting-color="#FFF7DC" result="s">' +
+          '<feDistantLight azimuth="235" elevation="48"/>' +
+        '</feSpecularLighting>' +
+        '<feComposite in="s" in2="SourceAlpha" operator="in" result="si"/>' +
+        '<feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="lit"/>' +
+        '<feDropShadow in="lit" dx="0" dy=".55" stdDeviation=".3" flood-color="#3A2A08" flood-opacity=".5"/>' +
+      '</filter>' +
     '</defs>';
   document.body.insertBefore(svg, document.body.firstChild);
 })();
