@@ -39,7 +39,8 @@
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
     html.setAttribute('data-pc-theme', p.theme || 'light');
-    html.setAttribute('data-pc-livery', p.livery || 'royal');
+    var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
+    html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
     html.setAttribute('data-pc-corners', p.corners || 'soft');
     html.setAttribute('data-pc-depth', p.depth || 'standard');
@@ -92,11 +93,11 @@
 <link rel="stylesheet" href="/css/kinetic.css?v=52e4ccffc3">
 <link rel="stylesheet" href="/css/listen.css?v=bd3da8cf87">
 <link rel="stylesheet" href="/css/clock.css?v=46b07f8c17">
-<link rel="stylesheet" href="/css/chrome.css?v=6caf457119">
+<link rel="stylesheet" href="/css/chrome.css?v=8a40fac187">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/marketplace/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/marketplace/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/marketplace/" />
-<meta name="shrs-build" content="shrs-pwa-00a9a33679">
+<meta name="shrs-build" content="shrs-pwa-fc909a2085">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1523,7 +1524,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=4bb28b7c28" defer></script>
-<script src="/js/personalisation.js?v=30c1a17b64" defer></script>
+<script src="/js/personalisation.js?v=56c8d76a8c" defer></script>
 <script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=e191b0dd6c" defer></script>

@@ -32,7 +32,8 @@
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
     html.setAttribute('data-pc-theme', p.theme || 'light');
-    html.setAttribute('data-pc-livery', p.livery || 'royal');
+    var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
+    html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
     html.setAttribute('data-pc-corners', p.corners || 'soft');
     html.setAttribute('data-pc-depth', p.depth || 'standard');

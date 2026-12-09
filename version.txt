@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8b86b80f8647ee0f67ac87ce1bb52d30a94b76c8
-short       8b86b80
+commit      8c9fbd1c86aa2368799040406e07ccecbd79de9c
+short       8c9fbd1
 branch      ccr-1f67b7a5-n4ggdy
-subject     Header and footer: pure white, one warm band each
-built (UTC) 2026-12-09T21:31:39Z
-assets      shrs-pwa-00a9a33679
+subject     Header and footer: fully white, engraved gold, richer boxes, plain wording
+built (UTC) 2026-12-09T21:39:35Z
+assets      shrs-pwa-fc909a2085
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
