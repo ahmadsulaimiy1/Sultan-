@@ -675,3 +675,10 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   border-radius:13px 13px 0 0 !important;
 }
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{border-radius:11px 11px 0 0 !important;}
+
+/* ================================================================ REAL FOIL */
+/* Heavier strokes so the foil has room to show its bands, and the emboss
+   filter so it sits raised on the enamel. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg [stroke]:not([stroke="none"]),
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg [stroke]:not([stroke="none"]){stroke-width:1.75 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg > *, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg > *{filter:url(#ch-foil-fx);}

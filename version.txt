@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      e22957b6016ccddbc017c2e713e32980b7faf229
-short       e22957b
+commit      5b32ed62ed83abda8f9e118554ab2720da607173
+short       5b32ed6
 branch      ccr-1f67b7a5-n4ggdy
-subject     Menu tiles: deep glass
-built (UTC) 2026-12-09T22:18:26Z
-assets      shrs-pwa-a3401cfd18
+subject     Merge pull request #43 from ahmadsulaimiy1/ccr-1f67b7a5-n4ggdy
+built (UTC) 2026-12-09T22:23:05Z
+assets      shrs-pwa-ec405c48fc
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
