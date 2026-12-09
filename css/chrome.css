@@ -1427,3 +1427,9 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .navlinks.ch-masonry{grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off])[dir="rtl"] .navlinks .nav-drop--portal .nav-drop-trigger .arrow{display:inline-block; transform:scaleX(-1);}
+
+/* Light only: stop Android/Samsung "auto dark" from greying the white page */
+:root{color-scheme:only light;}
+html[data-pc-theme="dark"]{color-scheme:dark;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){--pr-ground:#FFFFFF;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pr-hero::before{background:linear-gradient(180deg,transparent 74%, rgba(255,255,255,.12) 94%, #FFFFFF 100%) !important;}

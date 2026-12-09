@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      87d05d43b59a1e645b9938e4b602fe135d2c958e
-short       87d05d4
+commit      e391c281baf61fdbd8a3fa7f4127dc09328f0c4d
+short       e391c28
 branch      ccr-1f67b7a5-n4ggdy
-subject     Arabic: the name is always السلطان حنفي
-built (UTC) 2026-12-09T23:41:11Z
-assets      shrs-pwa-7e1d4578b2
+subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
+built (UTC) 2026-12-09T23:49:01Z
+assets      shrs-pwa-9ca64e81d4
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
