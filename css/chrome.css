@@ -596,3 +596,82 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{display:none !important;}
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover{transform:none !important;}
 }
+
+/* ================================================================ CRYSTAL */
+/* Stronger glass cues: a diagonal reflection streak across the pane, a
+   glow of light caught in the bottom of the glass, a brighter gloss cap,
+   a thicker stepped edge and a brighter rim. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){
+  --ch-glass:
+    linear-gradient(115deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.75) 60%, rgba(255,255,255,0) 67%),
+    linear-gradient(115deg, rgba(255,255,255,0) 69%, rgba(255,255,255,.45) 72%, rgba(255,255,255,0) 76%),
+    radial-gradient(120% 70% at 50% 120%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, #FFFFFF 0%, #F6F8FA 48%, #DFE4EB 52%, #E9EDF2 100%);
+  --ch-glass-edge:
+    0 1px 0 #E2E5EA, 0 2px 0 #DADEE4, 0 3px 0 #D2D7DE, 0 4px 0 #CBD0D8, 0 5px 0 #C3C9D2;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item.mnr-more, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item{
+  background:var(--ch-glass) !important;
+  border:1px solid rgba(20,24,32,.17) !important;
+  box-shadow:
+    inset 0 0 0 1px #FFFFFF,
+    inset 0 2px 1px #FFFFFF,
+    inset 0 -3px 4px rgba(30,40,60,.10),
+    var(--ch-glass-edge),
+    0 7px 4px -3px rgba(20,24,32,.16),
+    0 18px 28px -12px rgba(20,24,32,.30),
+    0 32px 44px -28px rgba(20,24,32,.38) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{
+  height:47%;
+  background:linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,.97) 45%, rgba(255,255,255,.7) 100%) !important;
+  box-shadow:inset 0 -1px 0 #FFFFFF, 0 1px 0 rgba(30,40,60,.05) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover,  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible{
+  background:var(--ch-glass) !important;
+  border-color:rgba(184,146,58,.9) !important;
+  transform:translateY(-5px) !important;
+  box-shadow:
+    inset 0 0 0 1px #FFFFFF,
+    inset 0 2px 1px #FFFFFF,
+    inset 0 -3px 4px rgba(30,40,60,.10),
+    var(--ch-glass-edge), 0 6px 0 #BCC2CC,
+    0 10px 6px -4px rgba(20,24,32,.16),
+    0 26px 34px -14px rgba(20,24,32,.36),
+    0 44px 56px -32px rgba(20,24,32,.42) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:active, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:active{
+  transform:translateY(3px) !important;
+  box-shadow:inset 0 0 0 1px #fff, inset 0 3px 8px rgba(30,40,60,.14), 0 1px 0 #D2D7DE, 0 4px 8px -4px rgba(20,24,32,.22) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  background:var(--ch-metal) 0 0/100% 2px no-repeat, var(--ch-glass) !important;
+  border-color:rgba(184,146,58,.9) !important;
+}
+
+/* deeper domes */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg{
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 22%, rgba(255,255,255,1) 0%, rgba(255,255,255,.85) 40%, rgba(255,255,255,0) 100%) padding-box,
+    radial-gradient(circle at 50% 70%, #FFFFFF 0%, #F2F4F7 45%, #D9DDE3 100%) padding-box,
+    var(--ch-metal-ring) border-box !important;
+  box-shadow:
+    inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px rgba(156,122,42,.6),
+    inset 0 -4px 6px rgba(20,24,32,.14),
+    0 4px 8px -2px rgba(20,24,32,.28), 0 1px 0 #FFFFFF !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible svg{
+  background:
+    radial-gradient(ellipse 46% 28% at 50% 20%, rgba(255,255,255,.65) 0%, rgba(255,255,255,.2) 55%, rgba(255,255,255,0) 100%) padding-box,
+    radial-gradient(circle at 50% 70%, #C42A44 0%, #9B1B2E 50%, #640C18 100%) padding-box,
+    var(--ch-metal-ring) border-box !important;
+}
+/* the gloss line runs straight and clean across the pane */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{
+  left:1px; right:1px; top:1px;
+  border-radius:13px 13px 0 0 !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{border-radius:11px 11px 0 0 !important;}
