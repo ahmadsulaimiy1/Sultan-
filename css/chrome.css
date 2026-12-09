@@ -394,3 +394,161 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{background:var(--ch-metal) !important; height:1px !important;}
 /* Inner dividers of the live panel: neutral, crisp */
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel *{border-color:var(--ch-hair) !important;}
+
+/* ================================================================ GLASS AND FOIL */
+/* The menu boxes become glossy white tiles: a cool white body, a glass
+   highlight across the upper half, a bright top edge and a layered shadow
+   that lifts them off the page. Neutral greys only, never ivory. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item.mnr-more{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #F3F4F6 100%) !important;
+  border:1px solid rgba(20,20,20,.09) !important;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -2px 0 rgba(20,20,20,.035),
+    0 1px 1px rgba(20,20,20,.06),
+    0 6px 14px -6px rgba(20,20,20,.16),
+    0 16px 30px -20px rgba(20,20,20,.28) !important;
+  overflow:hidden;
+}
+/* the glass: a curved highlight over the top half */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before{
+  content:"" !important; display:block !important;
+  position:absolute; left:1px; right:1px; top:1px; height:52%;
+  border-radius:13px 13px 50% 50% / 13px 13px 18px 18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.55) 55%, rgba(255,255,255,0) 100%) !important;
+  box-shadow:none !important; opacity:1 !important; transform:none !important;
+  pointer-events:none; z-index:0;
+}
+/* a light that crosses the glass on hover */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::after{
+  content:"" !important; position:absolute !important;
+  top:-20% !important; bottom:-20% !important; left:-60% !important; right:auto !important;
+  width:40% !important; height:auto !important;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)) !important;
+  transform:skewX(-18deg) translateX(0) !important;
+  transition:transform .9s var(--ch-ease) !important;
+  pointer-events:none; z-index:2; opacity:1 !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover::after,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible::after{transform:skewX(-18deg) translateX(520%) !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item span{position:relative; z-index:1;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #F3F4F6 100%) !important;
+  border-color:rgba(184,146,58,.7) !important;
+  transform:translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -2px 0 rgba(20,20,20,.035),
+    0 2px 2px rgba(20,20,20,.06),
+    0 12px 22px -10px rgba(20,20,20,.22),
+    0 26px 40px -24px rgba(20,20,20,.32) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:active{transform:translateY(-1px);}
+/* The section you are in: the same tile, a gilt fillet on top */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  background:var(--ch-metal) 0 0/100% 2px no-repeat, linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #F3F4F6 100%) !important;
+}
+
+/* The medallion: a white enamel disc in a struck gold rim, with a soft
+   inner shadow so it sits slightly recessed in the glass */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg{
+  background:radial-gradient(circle at 50% 30%, #FFFFFF 0%, #FFFFFF 55%, #F1F1F3 100%) padding-box, var(--ch-metal-ring) border-box !important;
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(156,122,42,.55), inset 0 2px 4px rgba(20,20,20,.08), 0 2px 4px -1px rgba(20,20,20,.12) !important;
+}
+/* The glyph: gold foil (fallback solid gold), a touch heavier so the foil reads */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg [stroke]:not([stroke="none"]),
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg [stroke]:not([stroke="none"]){
+  stroke:url(#ch-foil) #9C7A2A !important; stroke-width:1.55 !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg [fill="currentColor"],
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg [fill="currentColor"]{fill:url(#ch-foil) #9C7A2A !important;}
+
+/* Hover and current: crimson enamel, the foil glyph stays gold */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible svg{
+  background:radial-gradient(circle at 50% 28%, #B3233A 0%, #9B1B2E 55%, #7E1120 100%) padding-box, var(--ch-metal-ring) border-box !important;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,0), inset 0 0 0 3px #8E1828, inset 0 0 0 4px rgba(235,211,138,.9), inset 0 3px 5px rgba(0,0,0,.28), 0 0 0 1px #C9A24A, 0 3px 6px -2px rgba(126,17,32,.45) !important;
+}
+/* on crimson enamel the foil is struck brighter so it keeps its contrast */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg [stroke]:not([stroke="none"]), html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible svg [stroke]:not([stroke="none"]),
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg [stroke]:not([stroke="none"]),
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg [stroke]:not([stroke="none"]), html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible svg [stroke]:not([stroke="none"]){stroke:url(#ch-foil-hi) #E2C46F !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg [fill="currentColor"], html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg [fill="currentColor"],
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg [fill="currentColor"]{fill:url(#ch-foil-hi) #E2C46F !important;}
+
+@media (prefers-reduced-motion: reduce){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::after{transition:none !important; display:none !important;}
+}
+
+/* ================================================================ CHAMPAGNE TILES */
+/* The header's menu tiles are champagne satin on a pure white header:
+   jewels set on white. Low saturation, so it reads as brushed champagne
+   metal, never as cream or pale yellow. A gilt hairline edge, the glass
+   highlight above, and the white enamel medallion for contrast.
+   The footer's tiles stay white glass: the champagne row is the primary
+   navigation, and 21 coloured tiles would make the footer heavy. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){
+  --ch-champ-hi:#FBF7EF;   /* highlight */
+  --ch-champ:#F2E8D5;      /* body */
+  --ch-champ-lo:#E5D6B8;   /* shaded base */
+  --ch-champ-edge:#CDB27A; /* gilt hairline */
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item.mnr-more{
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.38) 46%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, var(--ch-champ-hi) 0%, var(--ch-champ) 52%, var(--ch-champ-lo) 100%) !important;
+  border:1px solid var(--ch-champ-edge) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 0 rgba(140,107,34,.12),
+    0 1px 1px rgba(60,45,15,.08),
+    0 6px 14px -6px rgba(60,45,15,.20),
+    0 16px 30px -20px rgba(60,45,15,.32) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before{
+  background:linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.35) 60%, rgba(255,255,255,0) 100%) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item span{color:#2A2218 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible{
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.45) 46%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg, #FCF8F0 0%, #F0E3C9 52%, #DFCBA3 100%) !important;
+  border-color:#B8923A !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -2px 0 rgba(140,107,34,.16),
+    0 2px 2px rgba(60,45,15,.08),
+    0 12px 22px -10px rgba(60,45,15,.26),
+    0 26px 40px -24px rgba(60,45,15,.36) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover span, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible span,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] span{color:var(--ch-crimson-deep) !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  background:
+    var(--ch-metal) 0 0/100% 2px no-repeat,
+    linear-gradient(180deg, #FCF8F0 0%, #F0E3C9 52%, #DFCBA3 100%) !important;
+  border-color:#B8923A !important;
+}
+/* the medallion keeps a pure white enamel face against the champagne */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg{
+  background:radial-gradient(circle at 50% 30%, #FFFFFF 0%, #FFFFFF 60%, #F4F1EA 100%) padding-box, var(--ch-metal-ring) border-box !important;
+}
+
+/* Footer tiles: the same glass, in white */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #F3F4F6 100%) !important;
+  border:1px solid rgba(20,20,20,.09) !important;
+  box-shadow:inset 0 1px 0 #fff, inset 0 -2px 0 rgba(20,20,20,.035), 0 1px 1px rgba(20,20,20,.06), 0 6px 14px -6px rgba(20,20,20,.14) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible{
+  background:linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 46%, #F3F4F6 100%) !important;
+  border-color:rgba(184,146,58,.75) !important;
+  box-shadow:inset 0 1px 0 #fff, 0 12px 22px -10px rgba(20,20,20,.22), 0 26px 40px -24px rgba(20,20,20,.3) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg{
+  background:radial-gradient(circle at 50% 30%, #FFFFFF 0%, #FFFFFF 55%, #F1F1F3 100%) padding-box, var(--ch-metal-ring) border-box !important;
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(156,122,42,.55), inset 0 2px 4px rgba(20,20,20,.08), 0 2px 4px -1px rgba(20,20,20,.12) !important;
+}
