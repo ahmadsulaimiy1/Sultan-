@@ -221,7 +221,7 @@ function detectLang(text) {
 
 function greeting(lang) {
   return lang === 'ar'
-    ? 'أهلًا بك في مدارس سلطان حنفي الملكية. أنا مساعد رقمي يعمل بالذكاء الاصطناعي — لست موظفًا. كيف يمكنني مساعدتك؟'
+    ? 'أهلًا بك في مدارس السلطان حنفي الملكية. أنا مساعد رقمي يعمل بالذكاء الاصطناعي — لست موظفًا. كيف يمكنني مساعدتك؟'
     : 'Welcome to Sultan Hanafi Royal Schools. I am an AI assistant, not a member of staff — I can answer questions about the schools, admissions and boarding, or help with schoolwork. How can I help?';
 }
 
