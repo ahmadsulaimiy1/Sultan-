@@ -257,6 +257,24 @@ stay off the site until the owner confirms them.
 - it appears where a seal would be: the button, the first letter, the rule
   that opens the page
 
+**The school colours.** Each of the five schools has a deep colour of its
+own, the way colleges keep their own colours inside a university. A school
+colour may appear only as a small mark that identifies the school: the bar
+beside its name, its age line, the arrow on hover, a tab on its own page. It
+is never used as a background or a large area, and never on a page that
+belongs to no school.
+
+| School | Colour | Hex |
+|---|---|---|
+| Nursery & Primary School | Amber gold | `#8C6B22` |
+| Royal College | Royal blue | `#1E3A8A` |
+| School of Islamic & Arabic Studies | Emerald | `#0F5C46` |
+| Qur'an College | Sultan crimson | `#9B1B2E` |
+| Online & Distance Learning School | Amethyst | `#5B2C83` |
+
+All five pass the 4.5 : 1 contrast needed for small text on white (amber gold
+4.9, the others 7.9 to 10.4).
+
 ---
 
 ## 6. Type
