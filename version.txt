@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ea93d6cb9952d4240d445f3f299bcd3ed0ff11e3
-short       ea93d6c
+commit      68896bd5447de4218b40ea3bc5e69df73ed29416
+short       68896bd
 branch      ccr-1f67b7a5-n4ggdy
-subject     Homepage rebuilt to editorial bible v3 (Quiet Authority)
-built (UTC) 2026-12-09T21:21:09Z
-assets      shrs-pwa-4ad816269d
+subject     Remove the per-school colours; one gold and crimson palette for all schools
+built (UTC) 2026-12-09T21:26:04Z
+assets      shrs-pwa-7a05391448
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

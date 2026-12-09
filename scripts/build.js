@@ -614,6 +614,7 @@ function buildPage(page, manifest) {
   // see the rules at the head of css/armorial.css.
   const armorialHead = '<link rel="stylesheet" href="/css/armorial.css">\n'
     + '<link rel="stylesheet" href="/css/kinetic.css">\n';
+  const chromeHead = '<link rel="stylesheet" href="/css/chrome.css">\n';
   const listenHead = '<link rel="stylesheet" href="/css/listen.css">\n'
     + '<link rel="stylesheet" href="/css/clock.css">\n';
 
@@ -706,7 +707,7 @@ function buildPage(page, manifest) {
 <html lang="${lang}" dir="${dir}" data-locale="${lang}">
 <head>
 ${head}${robotsTag}<link rel="stylesheet" href="/css/i18n.css">
-${extraCss}${elevateHead}${prestigeHead}${idcardHead}${mastheadHead}${armorialHead}${homefxHead}${storyHead}${listenHead}${altTag}${headScripts}</head>
+${extraCss}${elevateHead}${prestigeHead}${idcardHead}${mastheadHead}${armorialHead}${homefxHead}${storyHead}${listenHead}${chromeHead}${altTag}${headScripts}</head>
 <body${bodyAttr}>
 
 ${topbar}

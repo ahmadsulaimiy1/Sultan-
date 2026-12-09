@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Header and footer: white chrome (editorial bible v3, §5)
+   --------------------------------------------------------------------------
+   The last stylesheet on every page. It changes colour only, never layout.
+   One warm place is kept in each:
+     header: the masthead band (crest and name)
+     footer: the "school, right now" panel
+   Everything else is pure white with hairlines, black type, crimson as the
+   seal and real gold as engraving. No coffee, no burgundy, no pale-yellow
+   gold. Scoped to the default light pearl livery so the visitor's own
+   theme choices still work.
+   ========================================================================== */
+html[data-pc-livery="pearl"][data-pc-theme="light"]{
+  --ch-white:#FFFFFF; --ch-ink:#141414; --ch-ink-soft:#55514B; --ch-hair:#E7E3DD;
+  --ch-crimson:#9B1B2E; --ch-crimson-deep:#7E1120;
+  --ch-gold:#B8923A; --ch-gold-text:#8C6B22; --ch-gold-on-crimson:#D9B95C;
+  --ch-ivory:#FBF8F1;
+}
+
+/* ---------------------------------------------------------------- HEADER */
+
+/* Utility bar and prayer strip: white */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .topbar,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .pc-islamic-strip{
+  background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important; box-shadow:none !important;
+}
+
+/* The masthead keeps the one warm tone of the header */
+html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav{
+  background:
+    radial-gradient(640px 150px at 50% 0%, rgba(184,146,58,.07), rgba(184,146,58,0) 70%),
+    var(--ch-ivory) !important;
+  border-bottom:1px solid var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] header.nav .imperial-motion{opacity:.5;}
+
+/* The menu grid: white boxes, hairline edges, gold engraved icon rings */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-nav-ribbon{
+  background:var(--ch-white) !important; box-shadow:none !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item.mnr-more{
+  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
+  box-shadow:0 1px 2px rgba(20,20,20,.04) !important; color:var(--ch-ink) !important;
+  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item span{color:var(--ch-ink) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item svg{
+  background:var(--ch-white) !important; border-color:var(--ch-gold) !important; color:var(--ch-gold-text) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:focus-visible{
+  border-color:var(--ch-gold) !important; box-shadow:0 10px 24px -14px rgba(20,20,20,.28) !important; transform:translateY(-2px);
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mnr-item:hover svg{color:var(--ch-crimson) !important;}
+
+/* The quick-action band stays crimson: the header's seal. Flat, deep, with
+   a gold hairline, instead of the brownish gradient. */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row{
+  background:var(--ch-crimson-deep) !important;
+  border-top:1px solid var(--ch-gold) !important; border-bottom:1px solid var(--ch-gold) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a{color:#fff !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row a.mqr-cta{
+  background:var(--ch-white) !important; color:var(--ch-crimson-deep) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .mobile-quick-row .mqr-sheen{display:none !important;}
+
+/* Menu drawer and mega panels: white, with a crimson head instead of brown */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .navlinks{background:var(--ch-white) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-drawer-head{background:var(--ch-crimson-deep) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-mega{background:var(--ch-white) !important; color:var(--ch-ink) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .nav-drop-trigger.nav-cta{background:var(--ch-crimson) !important; color:#fff !important;}
+
+/* ---------------------------------------------------------------- FOOTER */
+
+html[data-pc-livery="pearl"][data-pc-theme="light"] footer{
+  background:var(--ch-white) !important; color:var(--ch-ink-soft) !important;
+}
+
+/* The arrival band: white, the statement in engraved gold between hairlines */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival{
+  background:var(--ch-white) !important; border-top:1px solid var(--ch-hair) !important; border-bottom:1px solid var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .foot-motion{display:none !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .foot-statement p{color:var(--ch-gold-text) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival .corner{color:var(--ch-gold) !important;}
+
+/* The "school, right now" panel keeps the one warm tone of the footer */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-panel{
+  background:var(--ch-ivory) !important; border:1px solid rgba(184,146,58,.35) !important; box-shadow:none !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .now-aurora{opacity:.45;}
+
+/* "At a glance" grid: white boxes like the header's */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item{
+  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
+  box-shadow:0 1px 2px rgba(20,20,20,.04) !important; color:var(--ch-ink) !important;
+  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item svg{
+  background:var(--ch-white) !important; border-color:var(--ch-gold) !important; color:var(--ch-gold-text) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:focus-visible{
+  border-color:var(--ch-gold) !important; box-shadow:0 10px 24px -14px rgba(20,20,20,.28) !important; transform:translateY(-2px);
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fd-item:hover svg{color:var(--ch-crimson) !important;}
+
+/* Link columns: black type, crimson on hover, gold headings */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a{color:var(--ch-ink) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:hover,
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid a:focus-visible{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid h2{color:var(--ch-gold-text) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid p{color:var(--ch-ink-soft) !important;}
+
+/* Button row: one crimson button, the rest white */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a{
+  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important;
+  color:var(--ch-ink) !important; box-shadow:none !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a:hover{border-color:var(--ch-gold) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary{
+  background:var(--ch-crimson) !important; border-color:var(--ch-crimson) !important; color:#fff !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-quick-actions a.is-primary:hover{background:var(--ch-crimson-deep) !important;}
+
+/* The campus map: white instead of the dark brown block */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section{
+  background:var(--ch-white) !important; border-top:1px solid var(--ch-hair) !important; border-bottom:1px solid var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-eyebrow{color:var(--ch-gold-text) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-lede{color:var(--ch-ink-soft) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-panel{
+  background:var(--ch-white) !important; border:1px solid var(--ch-hair) !important; box-shadow:0 24px 48px -36px rgba(20,20,20,.35) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-label{
+  background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-campus-name{color:var(--ch-gold-text) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-campus-tag{color:var(--ch-ink-soft) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-frame{background:#F4F2EE !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay{
+  background:var(--ch-crimson-deep) !important; border-color:var(--ch-gold-on-crimson) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay-title{color:var(--ch-gold-on-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-overlay-sub{color:#fff !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-actions{
+  background:var(--ch-hair) !important; border-top:1px solid var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn{
+  background:var(--ch-white) !important; color:var(--ch-ink) !important; border-color:var(--ch-hair) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn:hover{color:var(--ch-crimson) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn.is-primary{
+  background:var(--ch-crimson) !important; color:#fff !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fm-btn.is-primary:hover{background:var(--ch-crimson-deep) !important; color:#fff !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-map-section .rg-edge{display:none !important;}
+
+/* The seal line at the very bottom */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-seal{background:var(--ch-white) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fs-copy{color:var(--ch-ink) !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .fs-sig{color:var(--ch-gold-text) !important;}
+
+/* Leftover warm glows and greys */
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-arrival::after{display:none !important;}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .ann-ribbon{
+  background:var(--ch-white) !important; border-bottom:1px solid var(--ch-crimson) !important;
+}
+html[data-pc-livery="pearl"][data-pc-theme="light"] .foot-grid > div{
+  background:var(--ch-white) !important; border-color:var(--ch-hair) !important; box-shadow:none !important;
+}
