@@ -65,7 +65,7 @@
   // "27 Safar 1448H" — the form the masthead band has always printed.
   function label(lang, h) {
     var d = h || jdToHijri(todayJD());
-    return d.day + ' ' + (monthNames(lang)[d.month - 1] || '') + ' ' + d.year + 'H';
+    return d.day + ' ' + (monthNames(lang)[d.month - 1] || '') + ' ' + d.year + (lang === 'ar' ? ' هـ' : 'H');
   }
 
   window.SHRSHijri = {

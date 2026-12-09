@@ -366,7 +366,7 @@
     if(!el && !stripEl.length) return;
     var h = jdToHijri(todayJD());
     var names = STRIP_LANG === 'ar' ? HIJRI_MONTHS_AR : HIJRI_MONTHS_EN;
-    var hijriText = h.day + ' ' + (names[h.month - 1] || '') + ' ' + h.year + 'H';
+    var hijriText = h.day + ' ' + (names[h.month - 1] || '') + ' ' + h.year + (STRIP_LANG === 'ar' ? ' هـ' : 'H');
     /* THE HEADER ALWAYS CARRIES BOTH CALENDARS. The school runs on two
        of them at once — the Hijri date governs the prayer times, the
        fasts and the Islamic calendar down the page, and the Gregorian
@@ -607,7 +607,7 @@
     }
     html += '</div>';
     var names = STRIP_LANG === 'ar' ? HIJRI_MONTHS_AR : HIJRI_MONTHS_EN;
-    var monthLabel = (names[todayH.month - 1] || '') + ' ' + todayH.year + 'H';
+    var monthLabel = (names[todayH.month - 1] || '') + ' ' + todayH.year + (STRIP_LANG === 'ar' ? ' هـ' : 'H');
     container.innerHTML = '<div class="pc-hcal-month">' + monthLabel + '</div>' + html;
   }
 
