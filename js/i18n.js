@@ -287,8 +287,10 @@
     var left = rtl ? r.left : r.right - w;
     var margin = 8;
     left = Math.max(margin, Math.min(left, window.innerWidth - w - margin));
+    // Physical left/right only: inset-inline-start IS `left` in LTR, so
+    // setting it after `left` would cancel the clamped position.
+    menu.style.right = 'auto';
     menu.style.left = Math.round(left) + 'px';
-    menu.style.insetInlineStart = 'auto';
   }
 
   function openMenus() {
