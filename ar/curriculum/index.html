@@ -38,7 +38,7 @@
     var raw = localStorage.getItem('shrsPersonalisation_v2');
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
-    html.setAttribute('data-pc-theme', p.theme || 'light');
+    html.setAttribute('data-pc-theme', (!p.theme || p.theme === 'royal') ? 'light' : p.theme);
     var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
     html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
@@ -93,11 +93,11 @@
 <link rel="stylesheet" href="/css/kinetic.css?v=52e4ccffc3">
 <link rel="stylesheet" href="/css/listen.css?v=bd3da8cf87">
 <link rel="stylesheet" href="/css/clock.css?v=46b07f8c17">
-<link rel="stylesheet" href="/css/chrome.css?v=8a40fac187">
+<link rel="stylesheet" href="/css/chrome.css?v=2140ecd533">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/curriculum/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/curriculum/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/curriculum/" />
-<meta name="shrs-build" content="shrs-pwa-fc909a2085">
+<meta name="shrs-build" content="shrs-pwa-3f68d88da4">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1593,7 +1593,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=4bb28b7c28" defer></script>
-<script src="/js/personalisation.js?v=56c8d76a8c" defer></script>
+<script src="/js/personalisation.js?v=92cc13557c" defer></script>
 <script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=e191b0dd6c" defer></script>
