@@ -598,15 +598,11 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 }
 
 /* ================================================================ CRYSTAL */
-/* Stronger glass cues: a diagonal reflection streak across the pane, a
-   glow of light caught in the bottom of the glass, a brighter gloss cap,
-   a thicker stepped edge and a brighter rim. */
+/* Clear glass, no haze: the deep-glass pane on a thicker stepped edge
+   with a brighter rim. */
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){
   --ch-glass:
-    linear-gradient(115deg, rgba(255,255,255,0) 54%, rgba(255,255,255,.75) 60%, rgba(255,255,255,0) 67%),
-    linear-gradient(115deg, rgba(255,255,255,0) 69%, rgba(255,255,255,.45) 72%, rgba(255,255,255,0) 76%),
-    radial-gradient(120% 70% at 50% 120%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 62%),
-    linear-gradient(180deg, #FFFFFF 0%, #F6F8FA 48%, #DFE4EB 52%, #E9EDF2 100%);
+    linear-gradient(180deg, #FFFFFF 0%, #FCFCFD 47%, #EEF0F3 53%, #F6F7F9 100%);
   --ch-glass-edge:
     0 1px 0 #E2E5EA, 0 2px 0 #DADEE4, 0 3px 0 #D2D7DE, 0 4px 0 #CBD0D8, 0 5px 0 #C3C9D2;
 }
@@ -623,8 +619,8 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
     0 32px 44px -28px rgba(20,24,32,.38) !important;
 }
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::before, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::before{
-  height:47%;
-  background:linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,.97) 45%, rgba(255,255,255,.7) 100%) !important;
+  height:50%;
+  background:linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.92) 40%, rgba(255,255,255,.55) 100%) !important;
   box-shadow:inset 0 -1px 0 #FFFFFF, 0 1px 0 rgba(30,40,60,.05) !important;
 }
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible,
