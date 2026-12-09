@@ -1,6 +1,15 @@
 # Sultan Hanafi Royal Schools: Editorial & Design Bible
 
-**Version 2.0 · December 2026 · Status: governing document for the public website rebuild**
+**Version 2.1 · December 2026 · Status: governing document for the public website rebuild**
+
+> **The brief in one line:** keep the luxury, cut the noise. The site's
+> sophistication (crest, gold, ceremonial capitals, seals, formal register)
+> stays and is raised. What goes is template wording, AI embellishment,
+> repetition and length.
+>
+> Version 2.0 (earlier the same week) overcorrected toward plain
+> minimalism and retired the ceremonial devices. 2.1 restores them, with
+> rules for using them sparingly.
 
 This replaces version 1.0 (still in git history at commit `e331aee`). Where any
 other document in `docs/` disagrees with this one about the public website's
@@ -53,11 +62,14 @@ that explain why the page is designed as it is. The HTML source carries the
 same voice in long essay comments. The homepage had about 40 lines of them in
 the hero alone.
 
-**It looks cluttered.** Version 1.0 of this bible asked for an "anti-cheap
-toolkit": folio markers, ledger rows, monogram rails, dot-leader indexes,
-crest watermarks, corner-bracket frames, a breathing crest, word-by-word
-reveals. Each was reasonable alone. Together, on every page, they read as
-decoration, and decoration is what cheap sites do. On top of that sit seven
+**It looks crowded, not luxurious.** The ceremonial vocabulary of version 1.0
+is right for this school: the crest, seals, gilt hairlines, Cinzel capitals,
+the CLEVER monogram, ledger-style directories. The problem is quantity and
+company. The same devices are stacked in every section, beside explanatory
+paragraphs, tinted panels and widgets, so none of them gets room to look
+expensive. Luxury needs space. A gilt frame around one great photograph
+reads as prestige. Gilt frames around twenty cards read as a template. On
+top of that sit seven
 colour liveries and a Personalisation Centre with options for grain, cursor
 light, motes, parallax, letterpress, ornament, corners and depth.
 
@@ -98,21 +110,26 @@ Seven rules sit above everything else in this document.
 5. **Show, don't claim.** A photograph, a number or a name instead of an
    adjective. "Prestigious", "world-class" and "excellence" never appear in
    our copy. The site should look prestigious instead.
-6. **Short pages, big type.** Fewer sections, each bigger and bolder.
-7. **One way to do each thing.** One button style, one card style, one
-   heading style, one motion. Variety comes from photography and the red
-   band, not from components.
+6. **Keep the luxury, give it room.** The crest, seals, gilt rules,
+   ceremonial capitals and monogram stay. Each section gets one of them, in
+   generous white space, not all of them at once.
+7. **Fewer sections, each richer.** A page loses repetition and filler, not
+   finish. Every section that survives is built to a higher standard than
+   today.
+8. **One way to do each thing.** One button style, one card style, one
+   heading style. Richness comes from craft (photography, gold, type,
+   ornament), not from many competing components.
 
-"Flashy" in this bible means confident, not busy. It comes from a few strong
-moves done well:
-- full-bleed photography
-- display type at 64–96 px
-- one full-width red band per page
-- gold numerals on red
-- crisp hover states
+"Flashy" in this bible means striking and expensive, not busy:
+- full-bleed photography framed with a gilt hairline
+- display type at 64–96 px with Cinzel capitals above it
+- one full-width red band per page, with the crest watermarked in gold
+- metallic gold numerals and seals on red
+- slow, ceremonial motion: a gilt rule drawing in, the crest settling into
+  place, photographs easing in
 
-It does not come from glows, shimmer, grain, gradients, counters or
-animation.
+It does not come from glows, grain, motes, cursor lights, pale-gold washes,
+counters, or explanation.
 
 ---
 
@@ -122,14 +139,15 @@ animation.
 
 - **Write to one parent.** Use "you" and "your child". Use "we" for the school.
 - **Short sentences.** Average under 16 words. No sentence over 25.
-- **Plain words.** Write "start", not "commence". Write "school", not
-  "institution", unless the legal entity is meant.
+- **Formal, not ornate.** The register is that of a distinguished school
+  writing to a family: courteous, precise and calm. It is never chatty, and
+  never inflated. Write "start", not "commence".
 - **Specific beats impressive.** "Ijazah in 24 to 36 months" beats "a
   transformative Qur'anic journey".
 - **No explaining the website.** Never write "on this page", "below you will
   find", "rather than ask you to…".
-- **Headings say what is there.** Use "How to apply", not "Ready to Start
-  Your Journey". Use sentence case in English.
+- **Headings say what is there,** with dignity. Use "Admission", not
+  "Ready to Start Your Journey". Keep them short: two to five words.
 - **One idea per paragraph,** and at most three sentences.
 - **Links name their destination.** "Admission requirements →", never
   "Read more" or "Learn more" alone.
@@ -267,7 +285,7 @@ to WhatsApp. It does not use a placeholder block.
 
 The crest image keeps its own colours.
 
-**Header and footer:** their structure and links do not change. Their
+**Header and footer:** their structure and links do not change. They keep their crest, Cinzel wordmark and ornament. Their
 colours move to these tokens: white header, red utility strip, black footer
 with gold rules. This is a CSS change only.
 
@@ -279,22 +297,27 @@ with gold rules. This is a CSS change only.
 | H2 | Cormorant Garamond 600 | 52 / 34 px |
 | H3 | Inter 600 | 20 / 18 px |
 | Body | Inter 400 | 18 / 17 px, line-height 1.6, max 64 characters per line |
-| Label | Inter 600, uppercase, tracking 0.12em | 12 px |
+| Label / eyebrow | Cinzel 600, uppercase, tracking 0.18em | 12–13 px |
 | Arabic display / body | Amiri / Cairo | Same scale |
 
-- Cinzel stays only inside the header and footer wordmark.
-- No italics for emphasis. Use red instead.
-- Headings are sentence case. Labels are the only uppercase text.
+- **Cinzel is the ceremonial voice:** the eyebrow label above every section
+  heading, folio numerals (I, II, III), the CLEVER monogram, seal text and
+  the red band's caption. It is always uppercase, tracked at 0.18em, in
+  `--red` on white or `--gold` on red. Never for sentences.
+- Cormorant Garamond italic is allowed for one pull quote per page.
+- Headings use title case. Labels use Cinzel capitals.
 
 ### 5.3 Layout
 
 - 12-column grid, max width 1240 px, 24 px gutters. Full-bleed is allowed
   only for the hero photo, the red band and gallery photos.
 - Section spacing: 120 px desktop, 72 px mobile.
-- **At most six sections per page,** including the hero.
+- **At most seven sections on the homepage and six on any other page,**
+  including the hero.
 - **One call to action per section.** Two on the hero at most.
-- No boxes inside boxes. A card is a photo plus text on white with a 1 px
-  `--rule` border, square corners (2 px radius) and no shadow at rest.
+- No boxes inside boxes. A card is a photo plus text on white, edged with
+  a 1 px gilt hairline (`--gold-line`) that brightens on hover. It has
+  square corners (2 px radius) and a soft shadow only on hover.
 
 ### 5.4 Components (the only ones allowed)
 
@@ -310,26 +333,36 @@ with gold rules. This is a CSS change only.
 | **Questions** | Accordion with no more than eight questions per page. |
 | **Contact strip** | Address, phone, WhatsApp, map link and a "Book a visit" button. |
 
-**Retired from public pages:**
-- folio markers ("Chapter II —")
-- monogram rail
-- ledger rows
-- dot-leader index
-- crest watermark
-- corner brackets and institutional frames
-- drop caps
+**The prestige vocabulary (kept, refined, used sparingly):**
+
+| Device | Where | Rule |
+|---|---|---|
+| Crest | Hero, red band (as a gold watermark at 6% opacity), footer | One full crest per page. |
+| Gilt hairline | Under section headings, around the hero photo, card edges | 1 px `--gold-line`, never thicker. |
+| Corner brackets | The hero photo and one feature photo per page | Gold, 28 px arms. |
+| Folio numerals | Steps and section eyebrows (I, II, III) | Cinzel, red. |
+| CLEVER monogram rail | About page and the homepage values block | Six Cinzel capitals with one-word meanings, gold rules between. |
+| Ledger | Governance, faculty, policy index | Name · role · credential, gilt rule below each row. No avatar grids. |
+| Seal medallion | Verification, admission offer, red band numerals | Gold ring, Cinzel text. |
+| Drop cap | The first paragraph of the About story only | Cormorant, red. |
+
+**Retired (they make the site look like a template or a toy):**
 - the counter animation
-- testimonial carousel
+- the testimonial carousel with one slide
 - "Six ways in" cards
-- the age-pathway bar chart
-- the admission-timing chart
+- the age-pathway bar chart and the admission-timing chart
 - the floating mobile rail
+- tinted cream panels and pale-gold washes
+- grain, motes, cursor light and magnetic buttons
+- dot-leader indexes (replaced by the ledger)
 
 ### 5.5 Photography
 
 - **Photography carries the prestige.** Use real campus photographs, large
   and sharp.
 - **No overlays.** No dark scrim, no red tint and no text on the image.
+  Photographs are framed instead, with a gilt hairline and corner brackets on
+  the hero.
 - **Cropping:**
   - Hero: 4:5 portrait, or 16:9 on mobile.
   - Index cards: 4:3.
@@ -346,15 +379,18 @@ with gold rules. This is a CSS change only.
 
 ### 5.6 Motion
 
-- **One entrance:** fade in and rise 12 px over 400 ms, once, when the
-  section first enters view.
+- **Ceremonial entrance:** sections fade in and rise 12 px over 500 ms,
+  once. Under each heading, the gilt hairline draws in from the centre over
+  600 ms. The crest settles in from 96% to 100% scale over 900 ms on the
+  hero only.
 - **Hover:**
   - links get a red underline that draws left to right in 200 ms
   - photo cards scale the image to 1.03
   - buttons darken to `--red-deep`
-- **Nothing else:** no parallax, cursor light, grain, motes, shimmer,
-  magnetic buttons, word-by-word reveals, counters or auto-advancing
-  carousels.
+- **Nothing else:** no parallax, cursor light, grain, motes, magnetic
+  buttons, word-by-word reveals, counters or auto-advancing carousels. A
+  single slow gold sheen across the crest on load is allowed. No other
+  shimmer.
 - **Reduced motion:** everything respects `prefers-reduced-motion`.
 
 ---
@@ -425,8 +461,8 @@ must exist before its redirect ships.
 
 ### 6.3 The homepage
 
-Six blocks. About 450 words. About five screens at 1280 × 900 below the
-header.
+Seven blocks. About 450 words. About six screens at 1280 × 900 below the
+header. Every block carries one piece of the prestige vocabulary (§5.4).
 
 ```
 ┌───────────────────────────────── header (unchanged) ─────────────────────┐
@@ -435,22 +471,26 @@ header.
 │   taught together.                │      [ full-height photograph:       │
 │   Five schools in Ikorodu, Lagos, │        classroom or graduation ]     │
 │   from age two to Ijazah.         │                                      │
-│   [ Apply now ]  [ Book a visit ] │                                      │
+│   [ Apply now ]  [ Book a visit ] │   (gilt hairline + gold corners)     │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 2 INDEX: Our schools  (five photo cards in one row; two rows on mobile)  │
 │   Nursery & Primary · Royal College · Islamic & Arabic · Qur'an · Online │
 │   each: photo, name, ages, one line, link                                │
 ├────────────────────────── full-bleed RED band ───────────────────────────┤
-│ 3 STATEMENT  "Every pupil learns the Nigerian curriculum and the         │
+│ 3 STATEMENT  gold crest watermark; Cinzel caption; display line:         │
+│   "Every pupil learns the Nigerian curriculum and the                    │
 │   Qur'an, in one school day."                                            │
 │     2016 founded (confirm)   5 schools   24–36 months to Ijazah   (gold) │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 4 STEPS: How to apply   Enquire → Apply → Assess → Offer → Enrol         │
 │   [ Start an application ]                                               │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ 5 SPLIT: Founder   portrait | two sentences, signature | Our story →     │
+│ 5 SPLIT: Founder   portrait in gilt frame | two sentences, signature     │
+│   | Our story →                                                          │
 ├──────────────────────────────────────────────────────────────────────────┤
-│ 6 GALLERY + CONTACT STRIP  one large and four small photos;              │
+│ 6 VALUES: CLEVER monogram rail (six Cinzel capitals, gold rules)          │
+├──────────────────────────────────────────────────────────────────────────┤
+│ 7 GALLERY + CONTACT STRIP  one large and four small photos;              │
 │   address · phone · WhatsApp · [ Book a visit ]                          │
 └───────────────────────────────── footer (unchanged) ─────────────────────┘
 ```
@@ -458,7 +498,7 @@ header.
 **Leaves the homepage:**
 - the FAQ, to Admission
 - daily reminders, to `/adhkar/`, which the header already links
-- the numbers strip, folded into the red band
+- the numbers strip, folded into the red band as gold seal numerals
 - the founder's credentials, to About
 - the announcements panel; the header notice bar already covers it
 
