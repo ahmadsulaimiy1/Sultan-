@@ -156,7 +156,7 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-label{background:var(--ch-white) !important; border-bottom:1px solid var(--ch-hair) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-campus-name{color:var(--ch-gold-text) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-campus-tag{color:var(--ch-ink-soft) !important;}
-html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-frame{background:#F4F2EE !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-frame{background:#F5F5F5 !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-overlay{background:var(--ch-crimson-deep) !important; border-color:var(--ch-gold-on-crimson) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-overlay-title{color:var(--ch-gold-on-crimson) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-overlay-sub{color:#fff !important;}
@@ -242,7 +242,7 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 /* Crisp replacements for the lines those layers drew */
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer{border-top:1px solid var(--ch-gold) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2::after{background:var(--ch-gold) !important; box-shadow:none !important;}
-html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a::after{background:var(--ch-crimson) !important; box-shadow:none !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a::after{background:var(--ch-metal) !important; box-shadow:none !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::after,
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{box-shadow:none !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) header.nav nav.wrap::after{display:none !important;}
@@ -274,3 +274,123 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
    the menu icons. Off; the rings stay crisp. */
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mh-glint{display:none !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg{animation:none !important; filter:none !important;}
+
+/* ================================================================ METALLIC GOLD */
+/* Gold is metal, not paint. Every gold line is a polished strip: deep
+   bronze shadow, struck gold body and one narrow bright highlight, the way
+   light lies on a gilt fillet. The ground around it is pure #FFFFFF.
+   Restraint: gold lines appear only where a fine binding would, i.e. the
+   masthead's close, the edges of the crimson band, the notices rule, the
+   footer's opening and its seal line, the icon rings and the live panel's
+   frame. Box edges stay neutral grey so the gold is never wallpaper. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){
+  --ch-metal:linear-gradient(90deg,
+    #82631D 0%, #9C7A2A 10%, #C9A24A 22%, #EBD38A 30%, #C9A24A 38%,
+    #9C7A2A 52%, #B8923A 64%, #E2C46F 74%, #B8923A 82%, #86671F 100%);
+  --ch-metal-ring:conic-gradient(from 200deg,
+    #86671F, #B8923A 14%, #EBD38A 24%, #B8923A 34%, #8C6B22 50%,
+    #C9A24A 66%, #E2C46F 74%, #9C7A2A 86%, #86671F);
+  --ch-metal-text:linear-gradient(100deg,
+    #6E5015 0%, #8C6B22 28%, #B08A33 46%, #8C6B22 62%, #6E5015 100%);
+}
+
+/* Masthead close: a 2px gilt fillet with a 1px line above, and a slow
+   travelling highlight so the metal catches the light */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) header.nav nav.wrap{
+  background:
+    var(--ch-metal) 0 100%/200% 2px repeat-x,
+    var(--ch-metal) 0 calc(100% - 5px)/200% 1px repeat-x !important;
+  animation:ch-metal-run 14s linear infinite;
+}
+@keyframes ch-metal-run{
+  from{background-position:0 100%, 0 calc(100% - 5px);}
+  to  {background-position:-200% 100%, 200% calc(100% - 5px);}
+}
+
+/* Crimson band: gilt edges */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mobile-quick-row{
+  border-top:2px solid transparent !important; border-bottom:2px solid transparent !important;
+  border-image:var(--ch-metal) 1 !important;
+}
+/* Notices: one fine gilt rule closes the header */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .ann-ribbon{border-bottom:1px solid transparent !important; border-image:var(--ch-metal) 1 !important;}
+/* Reading progress: a gilt line */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mh-progress-fill{background:var(--ch-metal) !important; background-size:100% 100% !important;}
+
+/* Icon rings: struck metal, white inside, a fine inner gold line */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item svg{
+  border:1.5px solid transparent !important;
+  background:linear-gradient(#fff,#fff) padding-box, var(--ch-metal-ring) border-box !important;
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px rgba(156,122,42,.6) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover svg, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover svg,  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible svg,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"] svg{
+  background:linear-gradient(var(--ch-crimson),var(--ch-crimson)) padding-box, var(--ch-metal-ring) border-box !important;
+  box-shadow:inset 0 0 0 3px var(--ch-crimson), inset 0 0 0 4px rgba(235,211,138,.75) !important;
+  color:#fff !important;
+}
+/* The section you are in: a gilt fillet on top instead of a red one */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  box-shadow:0 1px 2px rgba(20,20,20,.04) !important;
+  background:var(--ch-metal) 0 0/100% 2px no-repeat, #fff !important;
+}
+/* Box hover: the edge turns to gilt (drawn as a 1px metal frame) */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover, html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:hover,  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item:focus-visible{
+  border-color:transparent !important;
+  background:linear-gradient(#fff,#fff) padding-box, var(--ch-metal) border-box !important;
+}
+
+/* Footer: opens with the double gilt fillet */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer{
+  border-top:0 !important;
+  background:
+    var(--ch-metal) 0 0/100% 2px no-repeat,
+    var(--ch-metal) 0 5px/100% 1px no-repeat,
+    #fff !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-arrival{background:transparent !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-arrival .corner{color:#B8923A !important; opacity:1 !important;}
+
+/* Live panel: a gilt frame with a fine inner line */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel{
+  border:1.5px solid transparent !important;
+  background:linear-gradient(#fff,#fff) padding-box, var(--ch-metal) border-box !important;
+  box-shadow:inset 0 0 0 5px #fff, inset 0 0 0 6px rgba(184,146,58,.45), 0 24px 48px -40px rgba(20,20,20,.4) !important;
+}
+
+/* Column heading rules and the seal line */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2::after{background:var(--ch-metal) !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-seal{
+  box-shadow:none !important;
+  background:
+    var(--ch-metal) 0 0/100% 2px no-repeat,
+    var(--ch-metal) 0 5px/100% 1px no-repeat,
+    #fff !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-seal-badge{border:1px solid transparent !important; border-image:var(--ch-metal) 1 !important;}
+
+/* Gold lettering: engraved metal, dark enough to read (≥4.5:1 on white) */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fm-eyebrow,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-dash-eyebrow,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-eyebrow,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-arrival .foot-statement p,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) header.nav .line2,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mh-standing-t{
+  background:var(--ch-metal-text) !important;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) header.nav nav.wrap{animation:none !important;}
+}
+
+/* Hover underline: a gilt line, not a red smear */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item::after,
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .fd-item::after{background:var(--ch-metal) !important; height:1px !important;}
+/* Inner dividers of the live panel: neutral, crisp */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel *{border-color:var(--ch-hair) !important;}

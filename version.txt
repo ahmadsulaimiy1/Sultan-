@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      a5b22aa323b9cad273ec0f6ce88c422b8a8611c3
-short       a5b22aa
+commit      ae92f38c2ef42dfc50e77c0152a419702194eefd
+short       ae92f38
 branch      ccr-1f67b7a5-n4ggdy
-subject     Header and footer: white for every theme, all pale-gold glow removed
-built (UTC) 2026-12-09T21:43:25Z
-assets      shrs-pwa-3f68d88da4
+subject     Chrome: retire the old Royal edition default, switch off the last two glows
+built (UTC) 2026-12-09T21:48:11Z
+assets      shrs-pwa-e447a6b52a
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

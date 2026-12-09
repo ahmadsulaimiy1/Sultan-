@@ -339,6 +339,15 @@ tint:
   slow point of gold light travelling along it (none for reduced motion);
 - one crimson button per group; every other button is white.
 
+**Gold is metal, not paint.** Every gold line is drawn as polished gilt: a
+deep gold shadow, a struck gold body and one narrow bright highlight, on
+pure #FFFFFF. Never flat pale yellow, never a glow, never replaced by red.
+Gold lines appear only where a fine binding would: the masthead's close
+(double fillet, with a slow travelling highlight), the edges of the crimson
+band, the notices rule, the footer's opening and seal line, icon rings,
+the live panel's frame. Box edges stay neutral grey. Gold lettering uses a
+darker engraved gradient so it still reads at 4.5 : 1.
+
 All of this lives in `css/chrome.css`, loaded last on every page.
 
 ---

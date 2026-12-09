@@ -23,7 +23,6 @@
 .sx .sx-wrap{position:relative;max-width:var(--sx-max);margin:0 auto;padding:0 28px;}
 .sx .sx-sec{position:relative;padding:120px 0 0;overflow:visible;}
 .sx .sx-sec::before,.sx .sx-sec::after{content:none;}
-.sx .sx-seal-rule{height:2px;background:var(--sx-crimson);}
 
 /* ---- Type ------------------------------------------------------------ */
 .sx .sx-label{display:block;font:600 12px/1.4 var(--sx-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sx-crimson);}
