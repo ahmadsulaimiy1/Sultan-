@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      234f1eaaf2d69ee5327d5c3d40ae3ac732bffa40
-short       234f1ea
+commit      6f41dd53e7f83fb1e465dd723c4399dc5c7a084b
+short       6f41dd5
 branch      ccr-1f67b7a5-n4ggdy
-subject     Chrome: metallic gold on pure white
-built (UTC) 2026-12-09T22:06:15Z
-assets      shrs-pwa-cfeeae68b2
+subject     Header menu: glossy 3D glass tiles with gold-foil icons
+built (UTC) 2026-12-09T22:07:32Z
+assets      shrs-pwa-cd7fa9fb24
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
