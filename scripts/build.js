@@ -836,9 +836,24 @@ function computeMissingPages(manifest) {
     byLocale.get(lang).add(neutral);
   });
   const missing = {};
+  // Hand-authored pages outside the manifest (the portal, the application
+  // form) exist in the default language only. Without saying so, the
+  // switcher on them offered /ar/portal/... and /ar/admission/apply/, which
+  // 404. A subtree is marked with "*", and any manifest page a locale does
+  // have inside it is excepted with "!".
+  const HAND_ONLY = ['/portal/*', '/admission/apply/'];
   I18N.codes().forEach((code) => {
     const have = byLocale.get(code) || new Set();
     const absent = Array.from(union).filter((p) => !have.has(p)).sort();
+    if (code !== I18N.defaultCode()) {
+      HAND_ONLY.forEach((h) => {
+        absent.push(h);
+        if (h.endsWith('*')) {
+          const pre = h.slice(0, -1);
+          have.forEach((p) => { if (p.startsWith(pre)) absent.push('!' + p); });
+        }
+      });
+    }
     if (absent.length) {
       missing[code] = absent;
       console.log(`locale "${code}" has no edition of: ${absent.join(', ')}`);
