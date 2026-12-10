@@ -53,35 +53,60 @@
     })();
   }
 
-  var h1 = root.querySelector('.sx-display');
-  var typer = root.querySelector('.sx-typer-w');
-  if (h1 && !reduced) {
-    /* every character stays in place from the start, hidden until typed,
-       so the lines break exactly as they will at the end */
-    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  /* type an element's text in place: every character holds its position
+     from the start, hidden until typed, so lines break exactly as they
+     will at the end */
+  function typeIn(el, o, done) {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
     var segs = [];
-    Array.prototype.slice.call(h1.childNodes).forEach(function (node) {
+    Array.prototype.slice.call(el.childNodes).forEach(function (node) {
       var host = node;
-      if (node.nodeType === 3) { if (!node.textContent.length) return; host = document.createElement('span'); h1.replaceChild(host, node); host.textContent = node.textContent; }
+      if (node.nodeType === 3) { if (!node.textContent.trim().length) return; host = document.createElement('span'); el.replaceChild(host, node); host.textContent = node.textContent; }
       var text = host.textContent; host.textContent = '';
       var t = document.createElement('span'), r = document.createElement('span');
       r.className = 'sx-tw-rest'; r.textContent = text; host.appendChild(t); host.appendChild(r);
       segs.push({ t: t, r: r, cs: chars(text) });
     });
-    var caret = document.createElement('span'); caret.className = 'sx-caret is-big';
-    h1.classList.add('is-typing');
+    var caret = document.createElement('span'); caret.className = 'sx-caret' + (o.big ? ' is-big' : '');
+    el.classList.add('is-typing');
     var si = 0, ci = 0;
-    var step = function () {
+    function step() {
       var s = segs[si];
-      if (!s) { h1.classList.remove('is-typing'); h1.classList.add('is-typed'); setTimeout(function () { caret.classList.add('is-gone'); }, 2600); if (typer) setTimeout(function () { fillTyper(typer); }, 400); return; }
+      if (!s) { el.classList.remove('is-typing'); el.classList.add('is-typed'); setTimeout(function () { caret.classList.add('is-gone'); }, 2400); if (done) done(); return; }
       if (ci === 0) s.r.parentNode.insertBefore(caret, s.r);
       ci++; s.t.textContent = s.cs.slice(0, ci).join(''); s.r.textContent = s.cs.slice(ci).join('');
       var ch = s.cs[ci - 1];
       if (ci >= s.cs.length) { si++; ci = 0; }
-      setTimeout(step, /[,،.]/.test(ch) ? 380 : 48 + Math.random() * 52);
-    };
-    setTimeout(step, 650);
+      setTimeout(step, /[.:؛]/.test(ch) ? o.stop : /[,،]/.test(ch) ? o.comma : o.min + Math.random() * o.spread);
+    }
+    setTimeout(step, o.delay || 0);
+  }
+
+  var h1 = root.querySelector('.sx-display');
+  var typer = root.querySelector('.sx-typer-w');
+  if (h1 && !reduced) {
+    typeIn(h1, { big: true, delay: 650, min: 48, spread: 52, comma: 380, stop: 380 }, function () { if (typer) setTimeout(function () { fillTyper(typer); }, 400); });
   } else if (typer) fillTyper(typer);
+
+  /* the Chairman's letter is typed out in full once it is in view, and
+     his name is drawn beneath it when the last word is down */
+  var letter = root.querySelector('.sx-letter .sx-lead');
+  var sign = root.querySelector('.sx-sign');
+  if (letter && !reduced && 'IntersectionObserver' in window) {
+    letter.classList.add('sx-tw-wait');
+    var lio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; lio.disconnect();
+      letter.classList.remove('sx-tw-wait');
+      typeIn(letter, { delay: 300, min: 16, spread: 26, comma: 220, stop: 480 }, function () {
+        if (!sign) return; sign.classList.add('is-on');
+        var who = sign.querySelector('.sx-sign-who'), role = sign.querySelector('.sx-sign-title');
+        var typeRole = function () { if (role) { role.classList.remove('sx-tw-wait'); typeIn(role, { delay: 250, min: 28, spread: 30, comma: 260, stop: 260 }); } };
+        if (who) { who.classList.remove('sx-tw-wait'); typeIn(who, { delay: 500, min: 55, spread: 45, comma: 300, stop: 160 }, typeRole); } else typeRole();
+      });
+    }, { threshold: 0.4 });
+    lio.observe(letter);
+    if (sign) { sign.classList.add('sx-sign-wait'); sign.querySelectorAll('.sx-sign-who, .sx-sign-title').forEach(function (e) { e.classList.add('sx-tw-wait'); }); }
+  }
 
   if (reduced) return;
   root.classList.add('is-motion');
@@ -115,7 +140,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
-    root.querySelectorAll('.sx-words, .sx-stagger, .sx-sign').forEach(function (el) { io.observe(el); });
+    root.querySelectorAll('.sx-words, .sx-stagger, .sx-sign:not(.sx-sign-wait)').forEach(function (el) { io.observe(el); });
   }
 
   /* cards tilt toward the pointer, with a glare that follows it */

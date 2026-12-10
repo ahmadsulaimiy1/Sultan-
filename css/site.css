@@ -546,7 +546,9 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 
 /* ---- Motion, second layer --------------------------------------------- */
 /* typed headline: untyped characters hold their place, unseen */
-.sx .sx-display .sx-tw-rest{visibility:hidden;}
+.sx .sx-tw-rest{visibility:hidden;}
+.sx .sx-tw-wait{visibility:hidden;}
+.sx .sx-sign-wait .sx-sign-who{clip-path:none !important;transition:none;}
 .sx .sx-caret{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline;}
 .sx .sx-caret::after{content:"";position:absolute;left:2px;bottom:-.12em;width:2.5px;height:1.05em;border-radius:2px;
   background:linear-gradient(180deg,#F6E3A6,#C9A24A 50%,#86671F);box-shadow:0 0 10px rgba(201,162,74,.8);animation:sx-blink 1s steps(1) infinite;}
