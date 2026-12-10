@@ -724,9 +724,9 @@ html[data-pc-theme="light"] .portal-shell-footer-links a{ color:rgba(59,42,29,.8
    footer, built here in this school's own materials rather than
    copied in theirs.
    ------------------------------------------------------------------- */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]){
-  --rgo-cream-1:rgb(251,246,234); --rgo-cream-2:rgb(247,238,223);
-  --rgo-parchment:rgb(241,228,200);
+html:not([data-pc-theme="dark"]) body.portal-body{
+  --rgo-cream-1:rgb(253,251,246); --rgo-cream-2:rgb(250,246,237);
+  --rgo-parchment:rgb(245,237,220);
   --rgo-ink:#2A1C10; --rgo-ink-soft:rgba(59,42,29,.74);
   --rgo-gold-deep:#8C6834; --rgo-gold-mid:#6B4E22;
   --rgo-line:rgba(140,104,52,.32);
@@ -756,7 +756,7 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]){
    two names — the travelling card frame, the child-head accent bar —
    repaints itself in the Certificate Centre's own colour without a
    second copy of any of them. */
-body[data-office-page="certificate-centre"]{
+html:not([data-pc-theme="dark"]) body.portal-body[data-office-page="certificate-centre"]{
   --rgo-navy-deep:#4A0E14; --rgo-navy:#7A2530;
   --rgo-sapphire:#A02638; --rgo-sapphire-bright:#E5A8AF;
 }
@@ -782,42 +782,42 @@ body[data-office-page="certificate-centre"]{
    out-specifies this rule's one compound selector even with the
    attribute qualifier added. Measured, not assumed: the pale ink was
    still showing on .cc-greeting and .portal-hello-sub without this. */
-body.portal-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]){
+html:not([data-pc-theme="dark"]) body.portal-body{
   --ink:var(--rgo-ink) !important; --ink-soft:var(--rgo-ink-soft) !important;
   --portal-heading:var(--rgo-gold-deep) !important;
   --ivory:var(--rgo-cream-1) !important; --milk:var(--rgo-cream-2) !important;
   --line:var(--rgo-line) !important;
   background:
-    radial-gradient(1200px 620px at 78% -12%,rgba(198,161,91,.16),transparent 62%),
-    radial-gradient(900px 500px at 8% 108%,rgba(198,161,91,.10),transparent 60%),
-    linear-gradient(180deg,var(--rgo-cream-1) 0%,var(--rgo-parchment) 100%);
+    radial-gradient(1200px 620px at 78% -12%,rgba(198,161,91,.09),transparent 62%),
+    radial-gradient(900px 500px at 8% 108%,rgba(198,161,91,.07),transparent 60%),
+    #FFFFFF;
   color:var(--rgo-ink);}
 
 /* ---- The surfaces, repainted ---------------------------------------- */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip{
   background:linear-gradient(180deg,var(--rgo-cream-2) 0%,var(--rgo-parchment) 100%);
   border-bottom:1px solid var(--rgo-line);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip::after{
   background:linear-gradient(90deg,transparent,rgba(140,104,52,.4) 30%,rgba(140,104,52,.4) 70%,transparent);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar.pch-mast{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar.pch-mast{
   background:
     radial-gradient(700px 160px at 50% -60%,rgba(198,161,91,.16),transparent 74%),
     linear-gradient(180deg,var(--rgo-cream-1) 0%,var(--rgo-cream-2) 100%)!important;
   border-bottom:1px solid var(--rgo-line)!important;
   box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),0 14px 30px -26px rgba(60,40,20,.22)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast > .pch-utility{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast > .pch-utility{
   background:linear-gradient(180deg,rgba(140,104,52,.06),rgba(140,104,52,0));
   border-top:1px solid var(--rgo-line);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar::after{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar::after{
   background:linear-gradient(90deg,transparent,rgba(140,104,52,.55) 16%,
     rgba(140,104,52,.95) 50%,rgba(140,104,52,.55) 84%,transparent);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot{
   background:
     radial-gradient(1000px 280px at 50% -8%,rgba(198,161,91,.16),transparent 68%),
     linear-gradient(180deg,var(--rgo-cream-2) 0%,var(--rgo-parchment) 100%);
   border-top:1px solid var(--rgo-line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival{
   background:
     radial-gradient(560px 180px at 50% 0%,rgba(198,161,91,.14),transparent 72%),
     linear-gradient(168deg,rgba(255,255,255,.68),rgba(233,206,138,.12));
@@ -826,118 +826,118 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
     inset 0 0 0 1px var(--rgo-line),
     0 30px 60px -32px rgba(60,40,20,.4);
   border-color:var(--rgo-line);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::before{
   content:"";position:absolute;inset:5px;z-index:-1;pointer-events:none;
   border:1px solid rgba(140,104,52,.16);border-radius:2px;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now{
   background:linear-gradient(168deg,rgba(255,255,255,.72),rgba(233,206,138,.14));
   border-color:var(--rgo-line);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.8),
     0 26px 52px -30px rgba(60,40,20,.35);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-head{border-bottom-color:var(--rgo-line);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-head{border-bottom-color:var(--rgo-line);}
 @media (min-width:821px){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-cell:not(:first-child){
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-now-cell:not(:first-child){
     border-inline-start:1px solid var(--rgo-line);padding-inline-start:20px;}
 }
 
 /* ---- The ink -------------------------------------------------------- */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip-item{color:var(--rgo-ink-soft);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip-icon{opacity:.62;color:var(--rgo-gold-deep);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip-sep{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-item{color:var(--rgo-ink-soft);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-icon{opacity:.62;color:var(--rgo-gold-deep);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-sep{
   background:linear-gradient(180deg,transparent,rgba(140,104,52,.4),transparent);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip-link:hover,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip-link:focus-visible{color:var(--rgo-ink);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-link:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-link:focus-visible{color:var(--rgo-ink);}
 
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-brand .line1{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-brand .line1{
   background-image:linear-gradient(100deg,var(--rgo-ink) 30%,var(--rgo-gold-deep) 45%,var(--rgo-ink) 60%)!important;}
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-brand .line1{
+  html:not([data-pc-theme="dark"]) body.portal-body .portal-brand .line1{
     background:none!important;-webkit-text-fill-color:var(--rgo-ink)!important;color:var(--rgo-ink)!important;}
 }
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-brand .line2{color:var(--rgo-gold-mid)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-brand > span:not(.brand-text):not(.crest-shimmer-wrap){
+html:not([data-pc-theme="dark"]) body.portal-body .portal-brand .line2{color:var(--rgo-gold-mid)!important;}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-brand > span:not(.brand-text):not(.crest-shimmer-wrap){
   color:var(--rgo-ink)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar-link{color:var(--rgo-ink-soft)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar-link:hover{color:var(--rgo-ink)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast .portal-topbar-link{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar-link{color:var(--rgo-ink-soft)!important;}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar-link:hover{color:var(--rgo-ink)!important;}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast .portal-topbar-link{
   color:var(--rgo-gold-mid);border-color:var(--rgo-line);
   background:linear-gradient(168deg,rgba(255,255,255,.7),rgba(233,206,138,.08));
   box-shadow:0 3px 9px -6px rgba(107,78,34,.4),inset 0 1px 0 rgba(255,255,255,.75);
   transition:border-color .3s ease,background .3s ease,color .3s ease,
     transform .3s ease,box-shadow .3s ease;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast .portal-topbar-link:hover,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast .portal-topbar-link:focus-visible{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast .portal-topbar-link:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast .portal-topbar-link:focus-visible{
   border-color:rgba(140,104,52,.6);background:rgba(233,206,138,.2);
   color:var(--rgo-ink)!important;
   box-shadow:0 8px 16px -8px rgba(107,78,34,.5),inset 0 1px 0 rgba(255,255,255,.75);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast > .portal-topbar-calendar{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast > .portal-topbar-calendar{
   color:var(--rgo-gold-mid)!important;border-color:var(--rgo-line)!important;
   background:linear-gradient(168deg,rgba(255,255,255,.6),rgba(233,206,138,.08));}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar-calendar:hover{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar-calendar:hover{
   color:var(--rgo-ink)!important;border-color:rgba(140,104,52,.7)!important;
   background:rgba(233,206,138,.16);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar .portal-theme-toggle{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar .portal-theme-toggle{
   background:linear-gradient(168deg,rgba(255,255,255,.6),rgba(233,206,138,.08))!important;
   border-color:var(--rgo-line)!important;color:var(--rgo-gold-mid)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar .portal-theme-toggle:hover,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar .portal-theme-toggle:focus-visible{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar .portal-theme-toggle:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar .portal-theme-toggle:focus-visible{
   background:rgba(233,206,138,.2)!important;border-color:rgba(140,104,52,.7)!important;
   color:var(--rgo-ink)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar .lang-switch > summary{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar .lang-switch > summary{
   color:var(--rgo-gold-mid)!important;border-color:var(--rgo-line)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-topbar .lang-switch > summary:hover{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-topbar .lang-switch > summary:hover{
   color:var(--rgo-ink)!important;border-color:rgba(140,104,52,.7)!important;
   background:rgba(233,206,138,.16);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-logout{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-logout{
   border-color:var(--rgo-line)!important;
   background:linear-gradient(168deg,rgba(255,255,255,.6),rgba(233,206,138,.08))!important;
   color:var(--rgo-gold-mid)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-logout:hover{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-logout:hover{
   border-color:#C6A15B!important;color:#1A1006!important;
   background:linear-gradient(135deg,#C6A15B,#E9CE8A)!important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-standing{color:var(--rgo-gold-mid);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-standing::before,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-standing::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-standing{color:var(--rgo-gold-mid);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-standing::before,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-standing::after{
   background:linear-gradient(90deg,transparent,rgba(140,104,52,.55));}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-standing::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-standing::after{
   background:linear-gradient(270deg,transparent,rgba(140,104,52,.55));}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-standing-d{color:rgba(140,104,52,.7);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-standing-d{color:rgba(140,104,52,.7);}
 
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-statement{color:var(--rgo-ink);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mark,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-corner{color:rgba(140,104,52,.6);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-eyebrow{color:var(--rgo-gold-deep);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-place,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-sub{color:var(--rgo-ink-soft);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-clock,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-hours,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-state{color:var(--rgo-ink);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-dot{background:rgba(59,42,29,.3);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-link{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-statement{color:var(--rgo-ink);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mark,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-corner{color:rgba(140,104,52,.6);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-eyebrow{color:var(--rgo-gold-deep);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-place,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-sub{color:var(--rgo-ink-soft);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-clock,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-hours,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-state{color:var(--rgo-ink);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-dot{background:rgba(59,42,29,.3);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-link{
   color:var(--rgo-gold-deep);border-color:rgba(140,104,52,.4);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-link:hover,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now-link:focus-visible{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-link:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-link:focus-visible{
   color:var(--rgo-ink);border-color:var(--rgo-gold-deep);}
 
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-h{color:var(--rgo-gold-deep);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-h::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-h{color:var(--rgo-gold-deep);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-h::after{
   background:linear-gradient(90deg,rgba(140,104,52,.5),rgba(140,104,52,.05));}
-[dir="rtl"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-h::after{
+[dir="rtl"] html:not([data-pc-theme="dark"]) body.portal-body .pch-h::after{
   background:linear-gradient(270deg,rgba(140,104,52,.5),rgba(140,104,52,.05));}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot-name{color:var(--rgo-ink);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot-sig,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-meta,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-note{color:var(--rgo-ink-soft);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-rule{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot-name{color:var(--rgo-ink);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot-sig,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-meta,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-note{color:var(--rgo-ink-soft);}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-rule{
   background:linear-gradient(90deg,transparent,rgba(140,104,52,.4) 20%,
     rgba(140,104,52,.7) 50%,rgba(140,104,52,.4) 80%,transparent);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-badge{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-badge{
   color:var(--rgo-gold-mid);border-color:rgba(140,104,52,.4);
   background:linear-gradient(168deg,rgba(255,255,255,.6),rgba(233,206,138,.1));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-crest{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-crest{
   filter:drop-shadow(0 0 12px rgba(198,161,91,.4));}
 
 /* ---- The colophon, as floating cards with a glossy grid of tiles ----
@@ -968,23 +968,23 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    Three columns cannot carry that — a column a third of 1180px has no
    room for a six-wide grid — so the brand plate, Verification and
    Campus now stack, each the full width of the footer. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot-inner{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot-inner{
   grid-template-columns:minmax(0,1fr);gap:20px;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-col{
   padding:24px 26px 28px;border-radius:16px;
   background:linear-gradient(168deg,rgba(255,255,255,.85),rgba(255,255,255,.5));
   box-shadow:
     0 26px 50px -32px rgba(60,40,20,.4),
     0 0 0 1px var(--rgo-line),
     inset 0 1px 0 rgba(255,255,255,.85);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col-brand{grid-column:auto;}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-col-brand{grid-column:auto;}
 /* A glass sheen crossing each card, on top of the content rather than
    behind it — the way a highlight crosses a photograph under real
    glass, not a texture painted onto the card's surface. Kept faint
    (peak alpha .5, overlay-blended) so it reads as glazing rather than
    as fog sitting over the tiles. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col{position:relative;isolation:isolate;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-col{position:relative;isolation:isolate;}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   border-radius:inherit;mix-blend-mode:overlay;
   background:linear-gradient(120deg,transparent 32%,rgba(255,255,255,.28) 46%,
@@ -996,18 +996,18 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   62%,100%{background-position:-35% 65%;}
 }
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col::before{animation:none;opacity:.5;}
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{animation:none;opacity:.5;}
 }
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-col::before{
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{
   animation:none;opacity:.5;}
 
 /* A small mark beside each section heading — the file's own diamond
    (see .pch-mark) rather than WEC's icon-in-a-circle, so the heading
    stays in this file's language while still announcing the section
    the way theirs does. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-h{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-h{
   display:flex;align-items:center;gap:9px;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-h::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-h::before{
   content:"";flex:0 0 auto;width:9px;height:9px;transform:rotate(45deg);
   background:
     linear-gradient(135deg,rgba(255,255,255,.9) 0%,transparent 38%),
@@ -1020,9 +1020,9 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    auto-fill so four tiles (Verification, Campus) stretch to fill the
    row exactly as WEC's own four-tile GET IN TOUCH section does, instead
    of leaving empty track width unclaimed at the row's end. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-list{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-list{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:18px 12px;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link{
   position:relative;display:flex;flex-direction:column;align-items:center;
   justify-content:flex-start;gap:12px;width:auto;text-align:center;
   padding:22px 10px 15px;border-radius:14px;border:1px solid var(--rgo-line);
@@ -1050,10 +1050,10 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    and ::after between them and ::after already carries the arc, so
    this is the one arc rather than two — the same idea at one remove,
    not a shortcut taken silently. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link{
   --pch-dome-hi:#EAD09A; --pch-dome-mid:#C6A15B; --pch-dome-lo:#7A5A28;
   --pch-ring-soft:rgba(212,175,55,.5); --pch-ring-mid:#D4AF37; --pch-ring-peak:#FFF6DA;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link::before{
   content:"";flex:0 0 auto;width:54px;height:54px;border-radius:50%;
   background-image:
     var(--pch-icon,url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E")),
@@ -1075,7 +1075,7 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
 /* The bezel above reads as a medal's edge; the ring below is the light
    that moves round it — sized and centred to that 54px badge plus its
    6px bezel (66px), not to the tile. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{
   content:"";position:absolute;top:15px;left:50%;margin-left:-36px;
   width:72px;height:72px;border-radius:50%;padding:2.5px;pointer-events:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -1088,9 +1088,9 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   animation:pchVesselSpin 4.5s linear infinite;}
 @keyframes pchVesselSpin{to{transform:rotate(360deg);}}
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link::after{animation:none;opacity:.75;}
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{animation:none;opacity:.75;}
 }
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link::after{
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{
   animation:none;opacity:.75;}
 
 /* A royal treasury does not set every stone in the same metal: three of
@@ -1101,13 +1101,13 @@ html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-offi
    but still jewelled ruby, the receipt (a paid, settled record) in
    emerald, identity verification in sapphire, the trust colour for an
    ID document. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(2){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(2){
   --pch-dome-hi:#B7D3F5; --pch-dome-mid:#3E6FB8; --pch-dome-lo:#16305A;
   --pch-ring-soft:rgba(111,168,232,.5); --pch-ring-mid:#6FA8E8; --pch-ring-peak:#EAF3FF;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(3){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(3){
   --pch-dome-hi:#B9E7CB; --pch-dome-mid:#3F9564; --pch-dome-lo:#173D28;
   --pch-ring-soft:rgba(89,194,137,.5); --pch-ring-mid:#59C289; --pch-ring-peak:#EAFBF1;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(4){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(4){
   --pch-dome-hi:#F3B9BE; --pch-dome-mid:#B23A46; --pch-dome-lo:#4E1319;
   --pch-ring-soft:rgba(216,93,104,.5); --pch-ring-mid:#D85D68; --pch-ring-peak:#FFE9EB;}
 
@@ -1115,30 +1115,30 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    js/portal-shell.js always writes Certificate / Identity / Receipt /
    Data Protection Notice in that sequence before portal-chrome.js
    moves them into [data-pch-verify]. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(1){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(1){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9.5' r='6.2'/%3E%3Ccircle cx='12' cy='9.5' r='3.1'/%3E%3Cpath d='M8.3 15 7 21.5l5-2.4 5 2.4L15.7 15'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(2){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(2){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='3' width='14' height='18' rx='1.2'/%3E%3Ccircle cx='12' cy='9.5' r='3'/%3E%3Cpath d='M8.3 16h7.4'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(3){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(3){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v16l-1.5-1.2L15 19l-1.5-1.2L12 19l-1.5-1.2L9 19l-1.5-1.2L6 19Z'/%3E%3Cpath d='M9 8h6M9 11.5h6'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) [data-pch-verify] .pch-link:nth-child(4){
+html:not([data-pc-theme="dark"]) body.portal-body [data-pch-verify] .pch-link:nth-child(4){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='11' width='13' height='9.5' rx='1.4'/%3E%3Cpath d='M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3'/%3E%3Ccircle cx='12' cy='15.3' r='1.4'/%3E%3Cpath d='M12 16.7v2'/%3E%3C/svg%3E");}
 
 /* Campus: portico, globe, envelope, columns — fixed order, written
    directly in the markup above (Gateway, Main site, Contact, Policies).
    Targeted by :not([data-pch-verify]) since it is the one .pch-list
    that never carries that attribute. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-list:not([data-pch-verify]) .pch-link:nth-child(1){
+html:not([data-pc-theme="dark"]) body.portal-body .pch-list:not([data-pch-verify]) .pch-link:nth-child(1){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5 12 3l9 5.5'/%3E%3Cpath d='M5 8.5V20M9.3 8.5V20M14.7 8.5V20M19 8.5V20'/%3E%3Cpath d='M3 21.5h18M4 20h16'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-list:not([data-pch-verify]) .pch-link:nth-child(2){
+html:not([data-pc-theme="dark"]) body.portal-body .pch-list:not([data-pch-verify]) .pch-link:nth-child(2){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-list:not([data-pch-verify]) .pch-link:nth-child(3){
+html:not([data-pc-theme="dark"]) body.portal-body .pch-list:not([data-pch-verify]) .pch-link:nth-child(3){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='1'/%3E%3Cpath d='m3.4 6 8.6 6.8L20.6 6'/%3E%3C/svg%3E");}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-list:not([data-pch-verify]) .pch-link:nth-child(4){
+html:not([data-pc-theme="dark"]) body.portal-body .pch-list:not([data-pch-verify]) .pch-link:nth-child(4){
   --pch-icon:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFBEF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.6h18M4.5 21h15'/%3E%3Cpath d='M6.5 6.6V19M12 6.6V19M17.5 6.6V19'/%3E%3Cpath d='M3 6.6 12 2.6l9 4'/%3E%3C/svg%3E");}
 
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link:hover,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-link:focus-visible{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-link:focus-visible{
   color:var(--rgo-ink);border-color:rgba(140,104,52,.6);
   background:rgba(233,206,138,.22);transform:translateY(-3px);
   box-shadow:0 16px 26px -14px rgba(107,78,34,.5),inset 0 1px 0 rgba(255,255,255,.78);}
@@ -1152,13 +1152,13 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    ivory it would all but disappear), and slightly higher-opacity grid
    hairlines, since gold-on-cream carries less contrast than gold-on-
    espresso did. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now{isolation:isolate;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip::before,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast::before,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot::after,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::after,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::after{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now{isolation:isolate;}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-strip::before,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-mast::before,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot::after,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::after,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
   background-image:
     linear-gradient(115deg,transparent 40%,rgba(140,104,52,.07) 48%,
@@ -1169,30 +1169,30 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   background-position:140% -40%,0 0,0 0;
   animation:pchRegistrarGloss 10s ease-in-out infinite;
 }
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot::after,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::after,
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::after{animation-duration:13s;animation-delay:.6s;}
+html:not([data-pc-theme="dark"]) body.portal-body .pch-foot::after,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::after,
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now::after{animation-duration:13s;animation-delay:.6s;}
 @keyframes pchRegistrarGloss{
   0%,18%{background-position:140% -40%,0 0,0 0;}
   62%,100%{background-position:-40% 70%,0 0,0 0;}
 }
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip::before,
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast::before,
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot::after,
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::after,
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::after{
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-strip::before,
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-mast::before,
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-foot::after,
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::after,
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-now::after{
     animation:none;
     background-image:
       linear-gradient(rgba(140,104,52,.065) 1px,transparent 1px),
       linear-gradient(90deg,rgba(140,104,52,.06) 1px,transparent 1px);
     background-size:34px 34px,34px 34px;background-position:0 0,0 0;}
 }
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-strip::before,
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-mast::before,
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-foot::after,
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::after,
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::after{
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-strip::before,
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-mast::before,
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-foot::after,
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::after,
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-now::after{
   animation:none;
   background-image:
     linear-gradient(rgba(140,104,52,.065) 1px,transparent 1px),
@@ -1203,7 +1203,7 @@ html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-offi
    Already an opaque gold pill, so it stands on ivory exactly as it
    stood on espresso — only the outer ring is deepened slightly, since
    a pale cream ring on pale cream ground read as almost no ring here. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-pilot-badge{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-pilot-badge{
   position:relative;padding-inline-start:26px;
   background:linear-gradient(135deg,#F3DFA0,#C6A15B,#9C7A3C)!important;
   border-color:rgba(107,78,34,.5)!important;
@@ -1211,14 +1211,14 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
     0 6px 16px -8px rgba(140,100,40,.75),
     inset 0 1px 0 rgba(255,255,255,.55),
     inset 0 0 0 1px rgba(255,246,223,.4);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-pilot-badge::before{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-pilot-badge::before{
   content:"";position:absolute;inset-inline-start:11px;top:50%;
   width:6px;height:6px;border-radius:50%;transform:translateY(-50%);
   background:radial-gradient(circle at 35% 30%,#FFF6DF,#8C6834 78%);
   box-shadow:0 0 6px 1px rgba(233,206,138,.7);}
-[dir="rtl"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-pilot-badge{
+[dir="rtl"] html:not([data-pc-theme="dark"]) body.portal-body .portal-pilot-badge{
   padding-inline-start:14px;padding-inline-end:26px;}
-[dir="rtl"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-pilot-badge::before{
+[dir="rtl"] html:not([data-pc-theme="dark"]) body.portal-body .portal-pilot-badge::before{
   inset-inline-start:auto;inset-inline-end:11px;}
 
 /* ===================================================================
@@ -1254,9 +1254,9 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
    card edge") — this uses ::before instead, unclaimed until now. Every
    card also gets a small cast-gold diamond on its own head, echoing the
    colophon's section-heading mark at working scale. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-card{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card{
   isolation:isolate;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-card::before{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card::before{
   content:"";position:absolute;inset:-3px;z-index:2;border-radius:inherit;
   padding:2.5px;pointer-events:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -1272,10 +1272,10 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   animation:pchFrameTravel 9s linear infinite;}
 @keyframes pchFrameTravel{to{background-position:-280% 0;}}
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-card::before{
+  html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card::before{
     animation:none;opacity:.7;background-position:0 0;}
 }
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-card::before{
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card::before{
   animation:none;opacity:.7;background-position:0 0;}
 
 /* The head's own accent bar, restated in real navy rather than the
@@ -1284,25 +1284,25 @@ html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-offi
    carries the travelling version of it — and a small gold diamond at
    the head's trailing edge, .portal-child-head's own ::after being
    free (only ::before, the accent bar itself, was claimed). */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head{
   position:relative;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head::before{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head::before{
   background:linear-gradient(180deg,#E9CE8A 0%,var(--rgo-navy) 100%);}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head::after{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head::after{
   content:"";position:absolute;inset-inline-end:26px;top:50%;
   width:10px;height:10px;transform:translateY(-50%) rotate(45deg);
   background:
     linear-gradient(135deg,rgba(255,255,255,.9) 0%,transparent 38%),
     linear-gradient(155deg,#F3DFA0,#C6A15B 55%,#8C6834 100%);
   box-shadow:0 0 7px 0 rgba(140,104,52,.55),inset 0 0 0 1px rgba(255,255,255,.4);}
-[dir="rtl"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head::after{
+[dir="rtl"] html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head::after{
   inset-inline-end:auto;inset-inline-start:26px;}
 
 /* The arrival plate's inner frame, and the live-hours panel's own
    previously-unclaimed ::before, take the same travelling linear frame
    as the cards above rather than the conic ring — both are wide,
    short panels, exactly the aspect ratio the conic version broke on. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::before{
   inset:5px;padding:2px;border:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
@@ -1315,7 +1315,7 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   background-size:280% 100%;background-position:280% 0;
   filter:drop-shadow(0 0 3px rgba(44,93,168,.22));
   animation:pchFrameTravel 9s linear infinite;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::before{
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now::before{
   content:"";position:absolute;inset:4px;border-radius:inherit;padding:2px;
   pointer-events:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
@@ -1331,12 +1331,12 @@ body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) 
   animation:pchFrameTravelRev 11s linear infinite;}
 @keyframes pchFrameTravelRev{to{background-position:280% 0;}}
 @media (prefers-reduced-motion:reduce){
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::before,
-  body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::before{
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::before,
+  html:not([data-pc-theme="dark"]) body.portal-body .pch-now::before{
     animation:none;opacity:.7;background-position:0 0;}
 }
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-arrival::before,
-html[data-pc-motion="reduced"] body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .pch-now::before{
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::before,
+html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-now::before{
   animation:none;opacity:.7;background-position:0 0;}
 
 /* ===================================================================
@@ -1456,11 +1456,57 @@ html[data-pc-motion="reduced"] body[data-office-page="certificate-centre"] .port
    worked-metal band; everything beneath it now sits on solid parchment
    with full-ink text. !important matches the re-inking layer above,
    which this must override at equal specificity. */
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-card{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card{
   background:linear-gradient(180deg,var(--rgo-cream-2) 0%,var(--rgo-cream-1) 100%) !important;
   color:var(--rgo-ink) !important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head{
   background:linear-gradient(172deg,#241606 0%,#191006 70%,#20130A 100%) !important;
   border-bottom:1px solid rgba(198,161,91,.5) !important;}
-body:is([data-office-page="registrar"],[data-office-page="certificate-centre"]) .portal-child-head h2{
+html:not([data-pc-theme="dark"]) body.portal-body .portal-child-head h2{
   color:#F3DFAE !important;}
+
+/* ---- One house, every portal page ----------------------------------
+   The ivory chrome above began as the Registrar's and the Certificate
+   Centre's own; it is the portal's now, on every page but the dark
+   theme a reader chooses for themselves. Two things were still in the
+   old espresso: the small cell labels of "The school, right now", and
+   the scrim over the gate photograph on the sign-in screens. The scrim
+   stays dark so the words on it read; it is a neutral ink now, not
+   brown, and the photograph shows through it as a photograph. */
+html:not([data-pc-theme="dark"]) body.portal-body .pch-now-k{color:var(--rgo-gold-deep);}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-aside{background:linear-gradient(160deg,#1A1A20 0%,#121217 62%,#0C0C10 100%);}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-aside::before{
+  background-image:
+    radial-gradient(900px 620px at 12% -8%,rgba(233,206,138,.14),transparent 60%),
+    linear-gradient(97deg,rgba(16,16,22,.9) 0%,rgba(16,16,22,.84) 34%,rgba(16,16,22,.62) 62%,rgba(16,16,22,.38) 100%),
+    linear-gradient(180deg,rgba(10,10,14,.3) 0%,rgba(10,10,14,.05) 40%,rgba(10,10,14,.45) 100%);}
+[dir="rtl"] html:not([data-pc-theme="dark"]) body.portal-body .portal-aside::before{
+  background-image:
+    radial-gradient(900px 620px at 88% -8%,rgba(233,206,138,.14),transparent 60%),
+    linear-gradient(263deg,rgba(16,16,22,.9) 0%,rgba(16,16,22,.84) 34%,rgba(16,16,22,.62) 62%,rgba(16,16,22,.38) 100%),
+    linear-gradient(180deg,rgba(10,10,14,.3) 0%,rgba(10,10,14,.05) 40%,rgba(10,10,14,.45) 100%);}
+/* The language menu, the plain gold action and the admin gate, on the
+   pages that do not load the command-centre sheet. */
+html:not([data-pc-theme="dark"]) body.portal-body .lang-switch[data-lang-switch] .lang-switch-menu{
+  background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,
+    linear-gradient(135deg,#E9CE8A,#B8923A 50%,#E9CE8A) border-box !important;
+  border:1.5px solid transparent !important;border-radius:16px !important;
+  box-shadow:0 2px 4px rgba(20,24,32,.08),0 22px 44px -18px rgba(20,24,32,.45) !important;}
+html:not([data-pc-theme="dark"]) body.portal-body .lang-switch[data-lang-switch] .lang-switch-menu a{color:#141414 !important;}
+html:not([data-pc-theme="dark"]) body.portal-body .lang-switch[data-lang-switch] .lang-switch-menu a:hover,
+html:not([data-pc-theme="dark"]) body.portal-body .lang-switch[data-lang-switch] .lang-switch-menu a[aria-current="true"]{color:#9B1B2E !important;}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-submit{
+  background:linear-gradient(135deg,#C6A15B 0%,#E9CE8A 55%,#D4B26A 100%);
+  color:#241A0E;border:1px solid rgba(247,235,205,.7);
+  box-shadow:0 12px 26px -14px rgba(120,88,28,.55),inset 0 1px 0 rgba(255,255,255,.45);}
+html:not([data-pc-theme="dark"]) body.portal-body .portal-submit:hover{
+  box-shadow:0 18px 32px -14px rgba(120,88,28,.6),inset 0 1px 0 rgba(255,255,255,.45);}
+html:not([data-pc-theme="dark"]) body.portal-body .admin-gate{
+  background:linear-gradient(168deg,#FFFFFF,#FBF7EE);color:var(--rgo-ink);
+  border:1px solid var(--rgo-line);border-radius:18px;
+  box-shadow:inset 0 1px 0 #fff,0 30px 60px -32px rgba(60,40,20,.35);}
+body.portal-body .founder-signin{display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin:18px 0 6px;}
+body.portal-body .founder-or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;
+  font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:#8A6A2E;}
+body.portal-body .founder-or::before,body.portal-body .founder-or::after{
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(184,146,58,.55),transparent);}
