@@ -171,7 +171,13 @@
     "description": "Parent Portal, Student Portal, Staff Identity, Founder Dashboard, and more — one shared set of digital systems serving all five institutions.",
     "contentFile": "pages/digital-campus.html",
     "altHref": "/ar/digital-campus/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "strategic-plan",
@@ -521,7 +527,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/digital-campus/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "strategic-plan-ar",
