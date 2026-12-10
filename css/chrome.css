@@ -1903,3 +1903,6 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1.12fr) minmax(0,1.1fr) !important;}
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div{padding:34px 22px 30px !important;}
 }
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::before{top:16px !important;right:16px !important;bottom:16px !important;left:16px !important;height:auto !important;width:auto !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{padding:38px 44px !important;}
+@media (max-width:640px){html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{padding:40px 26px 34px !important;}}
