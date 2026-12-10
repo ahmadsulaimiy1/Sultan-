@@ -373,3 +373,74 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 /* visit contacts in pairs on wide screens so nothing has to wrap */
 @media (min-width:1081px){.sx .sx-reach{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:760px){.sx .sx-callig{display:none;}}
+
+/* ---- Jewel and stone materials --------------------------------------
+   Each medallion is cut as a gem: a body colour graded from a bright
+   crown to a deep pavilion, eight facets laid over it as alternating
+   light and shade, a glint across the table, and a gilt bezel. */
+.sx{--ruby-a:#E0475F;--ruby-b:#A3192F;--ruby-c:#5E0A17;
+  --sapph-a:#5B8DEB;--sapph-b:#1D4FAE;--sapph-c:#0D2A66;
+  --emer-a:#3FD19A;--emer-b:#0E8A5F;--emer-c:#064A33;
+  --ameth-a:#B07CE8;--ameth-b:#6B34B8;--ameth-c:#391A6E;
+  --topaz-a:#FFE7A3;--topaz-b:#D9A93E;--topaz-c:#8A6416;
+  --aqua-a:#5FE0E6;--aqua-b:#14929F;--aqua-c:#0A4F57;
+  --facets:conic-gradient(from 22.5deg,rgba(255,255,255,.26) 0 12.5%,rgba(0,0,0,.16) 0 25%,rgba(255,255,255,.18) 0 37.5%,rgba(0,0,0,.12) 0 50%,rgba(255,255,255,.22) 0 62.5%,rgba(0,0,0,.16) 0 75%,rgba(255,255,255,.14) 0 87.5%,rgba(0,0,0,.1) 0);}
+.sx .sx-gem{--a:var(--ruby-a);--b:var(--ruby-b);--c:var(--ruby-c);}
+.sx .sx-facts svg,.sx .sx-virtues svg,.sx .sx-medal{color:#fff;
+  background:radial-gradient(ellipse 58% 30% at 50% 17%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%) padding-box,
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 30%,rgba(255,255,255,.08) 31%,rgba(255,255,255,0) 46%) padding-box,
+    var(--facets) padding-box,
+    radial-gradient(circle at 50% 30%,var(--a,#E0475F),var(--b,#A3192F) 55%,var(--c,#5E0A17)) padding-box,
+    var(--sx-metal-v) border-box !important;
+  border:2.5px solid transparent !important;
+  box-shadow:0 0 0 3px #fff,0 0 0 4.5px rgba(184,146,58,.6),inset 0 -6px 10px rgba(0,0,0,.25),0 12px 20px -10px var(--c,#5E0A17) !important;}
+.sx .sx-facts svg *,.sx .sx-virtues svg *,.sx .sx-medal svg *{filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));}
+/* the jewel each tile wears */
+.sx .sx-facts li:nth-child(1) svg,.sx .sx-virtues li:nth-child(2) svg,.sx .sx-act:nth-child(1) .sx-medal,.sx .sx-act:nth-child(2) .sx-medal{--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-facts li:nth-child(2) svg,.sx .sx-virtues li:nth-child(3) svg,.sx .sx-act.is-wa .sx-medal{--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-facts li:nth-child(3) svg,.sx .sx-virtues li:nth-child(1) svg,.sx .sx-place .sx-medal{--a:var(--ruby-a);--b:var(--ruby-b);--c:var(--ruby-c);}
+.sx .sx-facts li:nth-child(4) svg,.sx .sx-virtues li:nth-child(6) svg,.sx .sx-medal.is-gold{--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+.sx .sx-virtues li:nth-child(4) svg,.sx .sx-act:nth-child(3) .sx-medal{--a:var(--ameth-a);--b:var(--ameth-b);--c:var(--ameth-c);}
+.sx .sx-virtues li:nth-child(5) svg{--a:var(--aqua-a);--b:var(--aqua-b);--c:var(--aqua-c);}
+.sx .sx-medal.is-gold,.sx .sx-facts li:nth-child(4) svg,.sx .sx-virtues li:nth-child(6) svg{color:#3A2A08;}
+.sx .sx-medal.is-gold svg *,.sx .sx-facts li:nth-child(4) svg *,.sx .sx-virtues li:nth-child(6) svg *{filter:drop-shadow(0 1px 0 rgba(255,255,255,.6));}
+/* a coloured underline under each tile picks up its jewel */
+.sx .sx-virtues li:nth-child(1){--t:var(--ruby-b)}.sx .sx-virtues li:nth-child(2){--t:var(--sapph-b)}.sx .sx-virtues li:nth-child(3){--t:var(--emer-b)}
+.sx .sx-virtues li:nth-child(4){--t:var(--ameth-b)}.sx .sx-virtues li:nth-child(5){--t:var(--aqua-b)}.sx .sx-virtues li:nth-child(6){--t:var(--topaz-c)}
+.sx .sx-virtues li{color:var(--t,#141414);}
+.sx .sx-act:nth-child(1) b,.sx .sx-act:nth-child(2) b{color:var(--sapph-b);}
+.sx .sx-act:nth-child(3) b{color:var(--ameth-b);}
+.sx .sx-place .sx-place-t b{color:var(--ruby-b);}
+
+/* the facts: four separate glass slabs, each with its own jewel */
+.sx .sx-facts{gap:16px;padding:0;border:0;background:none;box-shadow:none;}
+.sx .sx-facts li{position:relative;overflow:hidden;isolation:isolate;flex-direction:column;align-items:flex-start;gap:14px;padding:22px 20px 20px;border-radius:22px;border:1.5px solid transparent !important;
+  background:linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -14px 18px -16px rgba(110,80,21,.22),
+    0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 1px rgba(110,80,21,.18),0 22px 34px -18px rgba(20,24,32,.38);}
+.sx .sx-facts li::before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:5px;height:42%;border-radius:0 0 50% 50% / 0 0 34% 34%;background:linear-gradient(180deg,#fff,rgba(255,255,255,.6));box-shadow:0 1px 0 #fff,0 2px 2px -1px rgba(110,80,21,.10);}
+.sx .sx-facts li > *{position:relative;z-index:1;}
+.sx .sx-facts svg{width:54px;height:54px;padding:13px;}
+.sx .sx-facts span{font:500 21px/1.25 var(--sx-serif);}
+.sx .sx-facts li:nth-child(1) b{color:var(--sapph-b)}.sx .sx-facts li:nth-child(2) b{color:var(--emer-b)}.sx .sx-facts li:nth-child(3) b{color:var(--ruby-b)}.sx .sx-facts li:nth-child(4) b{color:var(--topaz-c)}
+.sx .sx-facts li + li{border-left:1.5px solid transparent !important;}
+
+/* brilliant-cut diamonds as ornaments */
+.sx .sx-label::before{width:30px;height:2px;}
+.sx .sx-label::after{content:"";order:-1;width:11px;height:11px;transform:rotate(45deg);
+  background:conic-gradient(from 45deg,#FFFFFF 0 12%,#CFE3F5 0 25%,#FFFFFF 0 37%,#A9C4DE 0 50%,#F4FAFF 0 62%,#BCD3EA 0 75%,#FFFFFF 0 87%,#DCE9F6 0);
+  box-shadow:0 0 0 1px rgba(140,170,200,.55),0 0 8px rgba(160,200,240,.7),0 2px 4px rgba(20,40,70,.25);}
+.sx .sx-label{gap:10px;}
+.sx .sx-panel .sx-label::after{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 10px rgba(255,255,255,.8);}
+.sx .sx-names .sx-sep{width:12px;height:12px;background:conic-gradient(from 45deg,#FFFFFF 0 12%,#CFE3F5 0 25%,#FFFFFF 0 37%,#A9C4DE 0 50%,#F4FAFF 0 62%,#BCD3EA 0 75%,#FFFFFF 0 87%,#DCE9F6 0);box-shadow:0 0 0 1px rgba(140,170,200,.55),0 0 10px rgba(160,200,240,.8);}
+
+/* the Head's letter on Calacatta gold marble */
+.sx .sx-letter{background:url("/assets/images/marble-calacatta.webp") center/cover padding-box,linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;}
+.sx .sx-letter-seal{background:radial-gradient(circle at 50% 40%,#fff 60%,#fff) padding-box,var(--sx-metal-v) border-box;}
+/* the hours plaque in marble too */
+.sx .sx-hours{background:url("/assets/images/marble-calacatta.webp") 30% 40%/240% auto padding-box,linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;}
+/* a gold seal: the Established medallion becomes struck gold over crimson enamel */
+.sx .sx-seal{border-width:4px;}
+
+@media (max-width:1080px){.sx .sx-facts li + li,.sx .sx-facts li:nth-child(3),.sx .sx-facts li:nth-child(n+3){border-top:1.5px solid transparent !important;border-left:1.5px solid transparent !important;}}
+@media (max-width:760px){.sx .sx-facts{gap:12px;}.sx .sx-facts li{padding:18px 14px 16px;}.sx .sx-facts span{font-size:18px;}.sx .sx-facts svg{width:48px;height:48px;padding:11px;}}
