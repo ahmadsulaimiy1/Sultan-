@@ -288,10 +288,16 @@
     "slug": "policies",
     "output": "policies/index.html",
     "title": "School Policies — Sultan Hanafi Royal Schools",
-    "description": "Assessment, Anti-Bullying, Career, Dress Code, Equal Opportunity, First Aid, Health & Safety, Visitors, and Complaint policies, each prepared, reviewed, and approved by named office-holders.",
+    "description": "The school's twenty-five policies in full, under five areas, each with its code, owning office, approving authority and review cycle.",
     "contentFile": "pages/policies.html",
     "altHref": "/ar/policies/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "contact",
@@ -682,12 +688,18 @@
     "slug": "policies-ar",
     "output": "ar/policies/index.html",
     "title": "سياسات المدرسة — مدارس السلطان حنفي الملكية",
-    "description": "سياسات التقييم، ومكافحة التنمّر، والتوجيه المهني، والزي، وتكافؤ الفرص، والإسعافات الأولية، والصحة والسلامة، والزوّار، والشكاوى، كل منها مُعَدّة ومراجَعة ومعتمدة من مسؤولين معيّنين بالاسم.",
+    "description": "سياسات مدارس السلطان حنفي الملكية الخمس والعشرون كاملةً، في خمسة مجالات، لكلٍّ منها رمزها والمكتب المسؤول وجهة الاعتماد ودورة المراجعة.",
     "contentFile": "pages/policies.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/policies/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "contact-ar",
