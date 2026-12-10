@@ -1,15 +1,14 @@
 /* ===================================================================
    THE PORTAL CHROME
    -------------------------------------------------------------------
-   Sixty-eight pages of the Digital Campus are hand-authored rather than
-   assembled from the partials, so none of them carried a masthead or a
-   colophon: they opened on a thin white strip and ended on nothing.
+   The signed-in pages of the Digital Campus are hand-authored, so the
+   masthead and the foot are given to them here.
 
-   This gives them chrome of their own. Not the marketing masthead — a
-   portal is a room you are already inside, and eight section plates
-   would be noise there — but the same materials at working weight: the
-   standing line and the chronometer added to the bar they already have,
-   and a ruled colophon at the foot carrying the way back out.
+   The masthead is one row: the crest and the name, the room and today's
+   Hijri and Gregorian dates in the centre, and the account controls on
+   the right. Links into other offices sit in a quiet band under it. The
+   foot is one plate: the school, the offices' hours today, the doors
+   out, and the colophon. Styled in css/portal-sx.css.
 
    It only ever adds. A page that already has a real header or footer is
    left exactly as it is.
@@ -113,110 +112,34 @@
      finish drawing its own header. The countdown stays one click away,
      on the Adhkār link at the end of the band.
      ------------------------------------------------------------------ */
-  function mountStrip(bar) {
-    if (!bar || !bar.parentNode || document.querySelector('.pch-strip')) return;
+  function mountDate(dateEl) {
     var H = window.SHRSHijri;
-    if (!H) return;                            // hijri.js absent — no half-band
-
-    var moon = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"'
-      + ' class="pch-strip-icon"><path d="M12 3c2.5 2.5 4 6 4 9s-1.5 6.5-4 9c-2.5-2.5-4-6-4-9s1.5-6.5 4-9z"'
-      + ' fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
-    var dial = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"'
-      + ' class="pch-strip-icon"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor"'
-      + ' stroke-width="1.4"/><path d="M12 7.6V12l3 1.8" fill="none" stroke="currentColor"'
-      + ' stroke-width="1.4" stroke-linecap="round"/></svg>';
-    var lamp = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"'
-      + ' class="pch-strip-icon"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"'
-      + ' fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-
-    var strip = document.createElement('div');
-    strip.className = 'pch-strip';
-    strip.innerHTML =
-      '<div class="pch-strip-inner">'
-      +   '<span class="pch-strip-item pch-strip-date" data-pch-hijri></span>'
-      +   '<span class="pch-strip-sep" aria-hidden="true"></span>'
-      +   '<span class="pch-strip-item pch-strip-time" data-pch-time aria-live="off">'
-      +     dial + '<span data-pch-time-text>&mdash;&mdash;:&mdash;&mdash;</span></span>'
-      +   '<span class="pch-strip-sep" aria-hidden="true"></span>'
-      +   '<a class="pch-strip-item pch-strip-link" href="/adhkar/">'
-      +     lamp + '<span data-i18n="quick.adhkar">Adhkār Centre</span></a>'
-      + '</div>';
-    bar.parentNode.insertBefore(strip, bar);
-
-    /* Both calendars, in the order the school reads them.
-       The month name and the Gregorian date are the only text on this band
-       written by hand rather than by the dictionary, so they are the only
-       text that would have stayed English when a reader switched to Arabic
-       mid-page. The switch is a language attribute on <html> — watched here
-       rather than hooked to one event, because the locale arrives by three
-       different routes (a stored preference applied at load, the switcher,
-       and a navigation) and only the attribute is common to all three. */
-    var dateEl = strip.querySelector('[data-pch-hijri]');
-    function renderDate() {
-      var lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2) === 'ar' ? 'ar' : 'en';
-      var gregorian = new Date().toLocaleDateString(lang, {
-        day: 'numeric', month: 'short', year: 'numeric'
-      });
-      dateEl.innerHTML = moon + '<span>' + esc(H.label(lang) + ' · ' + gregorian) + '</span>';
-    }
-    renderDate();
-    document.addEventListener('shrs:locale-changed', renderDate);
-    if ('MutationObserver' in window) {
-      new MutationObserver(renderDate).observe(document.documentElement,
-        { attributes: true, attributeFilter: ['lang'] });
-    }
-
-    // The time in Ikorodu, not the time on the reader's wrist — a parent
-    // reading this in London is being told when the office is open.
-    var timeEl = strip.querySelector('[data-pch-time-text]');
-    var fmt;
+    if (!dateEl) return;
+    var fmt = null;
     try {
       fmt = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit',
-        second: '2-digit', hour12: false
+        timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit', hour12: false
       });
-    } catch (e) {
-      // A wrong hour on an institution's own header is worse than none.
-      // The divider that framed it goes with it, or the band ends on a rule.
-      var stale = strip.querySelector('.pch-strip-time');
-      var sep = stale.previousElementSibling;
-      if (sep && sep.className === 'pch-strip-sep') sep.parentNode.removeChild(sep);
-      stale.parentNode.removeChild(stale);
-      return;
+    } catch (e) { fmt = null; }   // no time at all rather than a wrong one
+    function render() {
+      var lang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2) === 'ar' ? 'ar' : 'en';
+      var parts = [];
+      if (H) parts.push(H.label(lang));
+      parts.push(new Date().toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }));
+      if (fmt) parts.push(fmt.format(new Date()) + ' WAT');
+      dateEl.textContent = parts.join('  ·  ');
     }
-    function tick() { timeEl.textContent = fmt.format(new Date()); }
-    tick();
-    var timer = window.setInterval(tick, 1000);
+    render();
+    document.addEventListener('shrs:locale-changed', render);
+    if ('MutationObserver' in window) {
+      new MutationObserver(render).observe(document.documentElement,
+        { attributes: true, attributeFilter: ['lang'] });
+    }
+    var timer = window.setInterval(render, 15000);
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { window.clearInterval(timer); timer = null; }
-      else if (!timer) { tick(); timer = window.setInterval(tick, 1000); }
+      else if (!timer) { render(); timer = window.setInterval(render, 15000); }
     });
-  }
-
-  /* ------------------------------------------------------------------
-     THE ARRIVAL
-     The school's own footer does not begin with columns. It begins with
-     a ruled plate: four corner marks, the school's statement set in the
-     display face, and a lozenge under it. Then the columns. That plate
-     is the reason the public footer reads as the close of a document
-     and the portal's read as the bottom of a screen, and there is
-     nothing about it that a portal cannot wear.
-     ------------------------------------------------------------------ */
-  function arrivalHTML() {
-    var corner = '<svg viewBox="0 0 46 46" aria-hidden="true">'
-      + '<path d="M2 44 L2 2 L44 2" stroke="currentColor" stroke-width="1.2" fill="none"/>'
-      + '<circle cx="2" cy="2" r="2.6" fill="currentColor"/></svg>';
-    return '<div class="pch-arrival">'
-      + '<div class="pch-corner tl">' + corner + '</div>'
-      + '<div class="pch-corner tr">' + corner + '</div>'
-      + '<div class="pch-corner bl">' + corner + '</div>'
-      + '<div class="pch-corner br">' + corner + '</div>'
-      + '<p class="pch-statement" data-i18n="footer.tagline">'
-      + '&ldquo;Forming Scholars, Leaders and Guardians of Excellence.&rdquo;</p>'
-      + '<div class="pch-mark" aria-hidden="true"><svg viewBox="0 0 24 24">'
-      + '<rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)" fill="none"'
-      + ' stroke="currentColor" stroke-width="1.3"/></svg></div>'
-      + '</div>';
   }
 
   /* ------------------------------------------------------------------
@@ -252,41 +175,52 @@
 
   function nowHTML() {
     if (!NOW) return '';
-    return '<section class="pch-now" data-now-panel aria-labelledby="pch-now-h"'
+    return '<div class="px-now" data-now-panel'
       + ' data-s-open="' + esc(NOW.open) + '" data-s-closed="' + esc(NOW.closed) + '"'
       + ' data-s-closes="' + esc(NOW.closes) + '" data-s-opens="' + esc(NOW.opens) + '"'
       + ' data-s-openson="' + esc(NOW.openson) + '">'
-      +   '<div class="pch-now-head">'
-      +     '<p class="pch-now-eyebrow" id="pch-now-h" data-i18n="now.eyebrow">The School, Right Now</p>'
-      +     '<p class="pch-now-place" data-i18n="now.place">Ikorodu, Lagos State &middot; West Africa Time</p>'
-      +   '</div>'
-      +   '<div class="pch-now-grid">'
-      +     '<div class="pch-now-cell">'
-      +       '<span class="pch-now-k" data-i18n="now.time">Local time</span>'
-      +       '<span class="pch-now-clock" data-now-clock role="timer" aria-live="off">&mdash;&mdash;:&mdash;&mdash;</span>'
-      +       '<span class="pch-now-sub" data-now-date>&nbsp;</span>'
-      +     '</div>'
-      +     '<div class="pch-now-cell">'
-      +       '<span class="pch-now-k" data-i18n="now.offices">The offices</span>'
-      +       '<span class="pch-now-state" data-now-state>'
-      +         '<span class="pch-now-dot" aria-hidden="true"></span>'
-      +         '<span data-now-state-text>&nbsp;</span></span>'
-      +       '<span class="pch-now-sub" data-now-next>&nbsp;</span>'
-      +     '</div>'
-      +     '<div class="pch-now-cell">'
-      +       '<span class="pch-now-k" data-i18n="now.today">Today&rsquo;s hours</span>'
-      +       '<span class="pch-now-hours" data-now-hours>&nbsp;</span>'
-      +       '<span class="pch-now-sub"><a class="pch-now-link" href="/contact/"'
-      +         ' data-i18n="now.allHours">All opening hours &rarr;</a></span>'
-      +     '</div>'
-      +   '</div>'
-      + '</section>';
+      +   '<span class="px-now-cell">'
+      +     '<span class="px-now-k" data-i18n="now.offices">The offices</span>'
+      +     '<span class="px-now-state" data-now-state>'
+      +       '<span class="px-now-dot" aria-hidden="true"></span>'
+      +       '<span data-now-state-text>&nbsp;</span></span>'
+      +     '<span class="px-now-sub" data-now-next></span>'
+      +   '</span>'
+      +   '<span class="px-now-cell">'
+      +     '<span class="px-now-k" data-i18n="now.today">Today&rsquo;s hours</span>'
+      +     '<span class="px-now-v" data-now-hours>&nbsp;</span>'
+      +   '</span>'
+      +   '<span class="px-now-cell">'
+      +     '<span class="px-now-k" data-i18n="now.time">Local time</span>'
+      +     '<span class="px-now-v" data-now-clock role="timer" aria-live="off">&mdash;&mdash;:&mdash;&mdash;</span>'
+      +     '<span class="px-now-sub" data-now-date></span>'
+      +   '</span>'
+      + '</div>';
+  }
+
+  function tuck(bar) {
+    if (bar.classList.contains('cmd-header')) return;
+    var u = bar.querySelector(':scope > .pch-utility');
+    var loose = [];
+    Array.prototype.forEach.call(bar.children, function (c) {
+      if (c === u) return;
+      if (c.classList.contains('portal-brand') || c.classList.contains('pch-standing')
+          || c.classList.contains('px-nav')) return;
+      loose.push(c);
+    });
+    if (!loose.length) return;
+    if (!u) {
+      u = document.createElement('div');
+      u.className = 'pch-utility';
+      bar.appendChild(u);
+    }
+    loose.forEach(function (c) { u.insertBefore(c, u.firstChild); });
   }
 
   function mount() {
     var bar = document.querySelector('.portal-topbar');
     var hasHeader = document.querySelector('header.nav');
-    var hasFooter = document.querySelector('footer, .pch-foot');
+    var hasFooter = document.querySelector('footer, .pch-foot, .px-foot');
     if (hasHeader) return;                    // a real masthead already
     document.documentElement.classList.add('has-portal-chrome');
 
@@ -321,42 +255,40 @@
         if (card) card.classList.add('pch-state');
       });
 
-    // --- the head: add to the bar rather than replace it -------------
+    // --- the head ----------------------------------------------------
+    /* One masthead, one row. The calendar band that used to sit above the
+       bar as a second header is folded into the centre of this one, under
+       the name of the room; the chronometer medallion it duplicated is not
+       built. Links into other offices move to a quiet band of their own
+       under the row, so the row itself carries only who, where and the
+       account controls. */
     if (bar && !bar.querySelector('.pch-standing')) {
       var brand = bar.querySelector('.portal-brand');
       dressBrand(brand);
-      mountStrip(bar);
-      /* The standing line, in the marketing masthead's own form: two
-         statements with a raised point between them, between two rules.
-         It said "Digital Campus" alone, which named the room but not the
-         institution — the public bar answers "who is this and where" in
-         the same place and the portal may as well answer it too. */
+      bar.classList.add('px-mast');
       var standing = document.createElement('span');
-      standing.className = 'pch-standing';
+      standing.className = 'pch-standing px-standing';
       standing.innerHTML =
-        '<span class="pch-standing-t">' + esc(T.standing) + '</span>'
-        + '<span class="pch-standing-d" aria-hidden="true">&middot;</span>'
-        + '<span class="pch-standing-t" data-i18n="masthead.place">Ikorodu, Lagos State</span>';
+        '<span class="px-standing-t">' + esc(T.standing) + '</span>'
+        + '<span class="px-standing-d" data-pch-hijri></span>';
       if (brand && brand.nextSibling) bar.insertBefore(standing, brand.nextSibling);
       else bar.appendChild(standing);
+      mountDate(standing.querySelector('[data-pch-hijri]'));
 
-      // The same chronometer the marketing masthead carries. clock.js
-      // finds it by attribute and does not care which page it is on.
-      if (!document.querySelector('[data-clock]')) {
-        var right = bar.lastElementChild;
-        var clock = document.createElement('span');
-        clock.className = 'rlx pch-clock';
-        clock.setAttribute('data-clock', '');
-        clock.hidden = true;
-        clock.innerHTML =
-          '<button type="button" class="rlx-btn" data-clock-btn aria-expanded="false"'
-          + ' data-label-base="' + esc(T.clock) + '" aria-label="' + esc(T.clock) + '"></button>'
-          + '<div class="rlx-pop" data-clock-pop hidden role="dialog" aria-label="' + esc(T.clock) + '">'
-          + '<p class="rlx-digits" data-clock-digits>&mdash;&mdash;:&mdash;&mdash;</p>'
-          + '<p class="rlx-date" data-clock-date>&nbsp;</p>'
-          + '<span class="rlx-zone">' + esc(T.zone) + '</span></div>';
-        if (right && right !== brand) right.insertBefore(clock, right.firstChild);
-        else bar.appendChild(clock);
+      var util = bar.querySelector('.pch-utility');
+      var links = util ? util.querySelectorAll(':scope > a.portal-topbar-link') : [];
+      if (links.length) {
+        var nav = document.createElement('nav');
+        nav.className = 'px-nav';
+        nav.setAttribute('aria-label', T.standing);
+        Array.prototype.forEach.call(links, function (a) { nav.appendChild(a); });
+        bar.appendChild(nav);
+      }
+      tuck(bar);
+      // portal-shell.js and edition-toggle.js add their controls after this
+      // runs; anything that lands loose on the bar joins the controls.
+      if ('MutationObserver' in window) {
+        new MutationObserver(function () { tuck(bar); }).observe(bar, { childList: true });
       }
     }
 
@@ -370,35 +302,33 @@
     // institution's. Columns, Cinzel headings under a gold hairline, and one
     // closing rule instead of three.
     var foot = document.createElement('footer');
-    foot.className = 'pch-foot';
+    foot.className = 'px-foot';
     foot.innerHTML =
-      arrivalHTML()
-      + nowHTML()
-      + '<div class="pch-foot-inner">'
-      +   '<div class="pch-col pch-col-brand">'
-      +     '<img class="pch-crest" src="/assets/images/brand-mark.png" alt="" aria-hidden="true" />'
-      +     '<span class="pch-foot-name" data-i18n="brand.full">Sultan Hanafi Royal Schools</span>'
-      +     '<span class="pch-foot-sig">' + esc(T.sig) + '</span>'
-      +     '<p class="pch-note">' + esc(T.note) + '</p>'
+      '<div class="px-foot-in">'
+      +   '<div class="px-foot-top">'
+      +     '<div class="px-foot-brand">'
+      +       '<img class="px-foot-crest" src="/assets/images/brand-mark.png" alt="" aria-hidden="true" />'
+      +       '<span class="px-foot-id">'
+      +         '<span class="px-foot-name" data-i18n="brand.full">Sultan Hanafi Royal Schools</span>'
+      +         '<span class="px-foot-sig">' + esc(T.sig) + '</span>'
+      +       '</span>'
+      +     '</div>'
+      +     nowHTML()
       +   '</div>'
-      +   '<div class="pch-col">'
-      +     '<h2 class="pch-h">' + esc(T.verifyHead) + '</h2>'
-      +     '<nav class="pch-list" data-pch-verify aria-label="' + esc(T.verifyHead) + '"></nav>'
-      +   '</div>'
-      +   '<div class="pch-col">'
-      +     '<h2 class="pch-h">' + esc(T.campusHead) + '</h2>'
-      +     '<nav class="pch-list" aria-label="' + esc(T.standing) + '">'
-      +       '<a class="pch-link" href="/portal/select/">' + esc(T.gateway) + '</a>'
-      +       '<a class="pch-link" href="/">' + esc(T.site) + '</a>'
-      +       '<a class="pch-link" href="/contact/">' + esc(T.contact) + '</a>'
-      +       '<a class="pch-link" href="/policies/">' + esc(T.policies) + '</a>'
+      +   '<div class="px-foot-nav">'
+      +     '<nav class="px-foot-links" data-pch-verify aria-label="' + esc(T.verifyHead) + '"></nav>'
+      +     '<nav class="px-foot-links" aria-label="' + esc(T.campusHead) + '">'
+      +       '<a href="/portal/select/">' + esc(T.gateway) + '</a>'
+      +       '<a href="/">' + esc(T.site) + '</a>'
+      +       '<a href="/contact/">' + esc(T.contact) + '</a>'
+      +       '<a href="/policies/">' + esc(T.policies) + '</a>'
       +     '</nav>'
       +   '</div>'
-      + '</div>'
-      + '<div class="pch-rule" aria-hidden="true"></div>'
-      + '<div class="pch-colophon">'
-      +   '<div class="pch-meta" data-pch-meta></div>'
-      +   '<span class="pch-badge">' + esc(T.governed) + '</span>'
+      +   '<p class="px-foot-note">' + esc(T.note) + '</p>'
+      +   '<div class="px-foot-colophon">'
+      +     '<div class="px-foot-meta" data-pch-meta></div>'
+      +     '<span class="px-foot-gov">' + esc(T.governed) + '</span>'
+      +   '</div>'
       + '</div>';
     document.body.appendChild(foot);
   }
@@ -411,10 +341,10 @@
   function adoptLateFooter() {
     if (!('MutationObserver' in window)) return;
     var obs = new MutationObserver(function () {
-      var late = document.querySelector('footer:not(.pch-foot)');
+      var late = document.querySelector('footer:not(.px-foot)');
       if (!late) return;
       obs.disconnect();
-      var mine = document.querySelector('.pch-foot');
+      var mine = document.querySelector('.px-foot');
       if (!mine || mine.contains(late)) return;
       // It used to be inserted whole as a top stripe, which is what put a row
       // of bare underlined links and a right-orphaned meta line above the
@@ -428,7 +358,7 @@
       var srcMeta = late.querySelector('.portal-shell-footer-meta');
       if (verifyInto && srcLinks.length) {
         Array.prototype.forEach.call(srcLinks, function (a) {
-          a.className = 'pch-link';
+          a.className = '';
           verifyInto.appendChild(a);
         });
       }

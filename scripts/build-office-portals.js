@@ -52,6 +52,7 @@ function pageHtml(office) {
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/clock.css">
 <link rel="stylesheet" href="/css/portal-chrome.css">
+<link rel="stylesheet" href="/css/portal-sx.css">
 <script src="/js/locale-registry.js"></script>
 <script src="/js/i18n-core.js"></script>
 <script src="/js/portal-theme.js"></script>
@@ -320,6 +321,7 @@ function directoryIndexHtml(officesByLayer, layerLabels) {
 <link rel="stylesheet" href="/css/motion.css">
 <link rel="stylesheet" href="/css/clock.css">
 <link rel="stylesheet" href="/css/portal-chrome.css">
+<link rel="stylesheet" href="/css/portal-sx.css">
 <script src="/js/locale-registry.js"></script>
 <script src="/js/i18n-core.js"></script>
 <script src="/js/portal-theme.js"></script>

@@ -34,7 +34,7 @@ const OFFICES = [
   { slug: 'admissions', name: 'Admissions', layer: 'academic', deepLink: { href: '/portal/staff/admissions/', label: 'Open Admissions Review Centre' } },
 
   { slug: 'head-teacher', name: 'Head Teacher — Sultan Hanafi Basic School', layer: 'school_leadership' },
-  { slug: 'principal-royal-college', name: 'Principal — Sultan Hanafi Secular College', layer: 'school_leadership' },
+  { slug: 'principal-royal-college', name: 'Principal — Sultan Hanafi Royal College', layer: 'school_leadership' },
   { slug: 'raees', name: 'Office of the Principal — Sultan Hanafi Islamiyyah College', layer: 'school_leadership' },
   { slug: 'mudeer', name: "Office of the Principal — Sultan Hanafi Qur'an College", layer: 'school_leadership' },
 
