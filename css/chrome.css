@@ -2035,3 +2035,6 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-cell{padding:20px 10px 18px !important;}
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-eyebrow{font-size:.66rem !important; letter-spacing:.24em !important; padding:7px 16px 7px 19px !important;}
 }
+
+/* School names in the footer glance tiles run to two or three lines: keep them centred */
+.foot-dashboard .fd-item span{text-align:center;}

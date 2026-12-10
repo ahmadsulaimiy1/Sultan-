@@ -56,7 +56,7 @@
   {
     "slug": "academics-nursery-primary",
     "output": "academics/nursery-primary/index.html",
-    "title": "Nursery & Primary School — Sultan Hanafi Royal Schools",
+    "title": "Sultan Hanafi Nursery & Primary School — Sultan Hanafi Royal Schools",
     "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 6, ages two to ten, the Nigerian curriculum with daily Islamic formation.",
     "contentFile": "pages/academics-nursery-primary.html",
     "altHref": "/ar/academics/nursery-primary/",
@@ -71,7 +71,7 @@
   {
     "slug": "academics-royal-college",
     "output": "academics/royal-college/index.html",
-    "title": "Royal College — Sultan Hanafi Royal Schools",
+    "title": "Sultan Hanafi Royal College — Sultan Hanafi Royal Schools",
     "description": "Sultan Hanafi Royal College in Ikorodu: JSS 1 to SSS 3 from age ten, seven departments, laboratories, BECE, WAEC and NECO, day and boarding.",
     "contentFile": "pages/academics-royal-college.html",
     "altHref": "/ar/academics/royal-college/",
@@ -86,7 +86,7 @@
   {
     "slug": "academics-arabic-islamic-studies",
     "output": "academics/arabic-islamic-studies/index.html",
-    "title": "School of Islamic & Arabic Studies — Sultan Hanafi Royal Schools",
+    "title": "Sultan Hanafi School of Islamic & Arabic Studies — Sultan Hanafi Royal Schools",
     "description": "Arabic and the Islamic sciences on the Saudi curriculum, for every age, on weekday afternoons and at weekends, in Ikorodu.",
     "contentFile": "pages/academics-arabic-islamic-studies.html",
     "altHref": "/ar/academics/arabic-islamic-studies/",
@@ -101,7 +101,7 @@
   {
     "slug": "academics-quran-college",
     "output": "academics/quran-college/index.html",
-    "title": "Qur'an College — Sultan Hanafi Royal Schools",
+    "title": "Sultan Hanafi Qur'an College — Sultan Hanafi Royal Schools",
     "description": "Sultan Hanafi Qur'an College in Ikorodu: Hifz of the whole Qur'an in 24 to 36 months, by day or as a boarder, leading to the Ijazah.",
     "contentFile": "pages/academics-quran-college.html",
     "altHref": "/ar/academics/quran-college/",
@@ -116,7 +116,7 @@
   {
     "slug": "academics-online-distance-learning",
     "output": "academics/online-distance-learning/index.html",
-    "title": "Online & Distance Learning School — Sultan Hanafi Royal Schools",
+    "title": "Sultan Hanafi Online & Distance Learning School — Sultan Hanafi Royal Schools",
     "description": "The fifth school of Sultan Hanafi Royal Schools, newly constituted: what is settled and what is still to be published.",
     "contentFile": "pages/academics-online-distance-learning.html",
     "altHref": "/ar/academics/online-distance-learning/",
@@ -322,7 +322,7 @@
   {
     "slug": "academics-nursery-primary-ar",
     "output": "ar/academics/nursery-primary/index.html",
-    "title": "مدرسة الحضانة والابتدائية — مدارس السلطان حنفي الملكية",
+    "title": "مدرسة السلطان حنفي للحضانة والابتدائية — مدارس السلطان حنفي الملكية",
     "description": "للأطفال من سنتين إلى عشر سنوات، من الحضانة إلى السادس الابتدائي: المنهج النيجيري مع دراسات إسلامية يومية.",
     "contentFile": "pages/academics-nursery-primary.ar.html",
     "lang": "ar",
@@ -339,7 +339,7 @@
   {
     "slug": "academics-royal-college-ar",
     "output": "ar/academics/royal-college/index.html",
-    "title": "الكلية الملكية — مدارس السلطان حنفي الملكية",
+    "title": "كلية السلطان حنفي الملكية — مدارس السلطان حنفي الملكية",
     "description": "تعليم إعدادي وثانوي من سن العاشرة فأكثر، من JSS 1 إلى SSS 3، حتى امتحانات WAEC وNECO وJAMB وGCSE، مع قسمين للغة العربية والعلوم الإسلامية.",
     "contentFile": "pages/academics-royal-college.ar.html",
     "lang": "ar",
@@ -356,7 +356,7 @@
   {
     "slug": "academics-arabic-islamic-studies-ar",
     "output": "ar/academics/arabic-islamic-studies/index.html",
-    "title": "مدرسة الدراسات الإسلامية والعربية — مدارس السلطان حنفي الملكية",
+    "title": "مدرسة السلطان حنفي للدراسات الإسلامية والعربية — مدارس السلطان حنفي الملكية",
     "description": "اللغة العربية والعلوم الإسلامية على المنهج السعودي، لجميع الأعمار والكبار منهم، بعد الظهر في أيام الأسبوع وفي عطلته.",
     "contentFile": "pages/academics-arabic-islamic-studies.ar.html",
     "lang": "ar",
@@ -373,7 +373,7 @@
   {
     "slug": "academics-quran-college-ar",
     "output": "ar/academics/quran-college/index.html",
-    "title": "كلية القرآن الكريم — مدارس السلطان حنفي الملكية",
+    "title": "كلية السلطان حنفي للقرآن الكريم — مدارس السلطان حنفي الملكية",
     "description": "حفظ القرآن الكريم كاملاً بالتجويد في ٢٤ إلى ٣٦ شهراً، نهارياً أو داخلياً، ويُتوَّج بالإجازة.",
     "contentFile": "pages/academics-quran-college.ar.html",
     "lang": "ar",
@@ -390,7 +390,7 @@
   {
     "slug": "academics-online-distance-learning-ar",
     "output": "ar/academics/online-distance-learning/index.html",
-    "title": "مدرسة التعليم عن بُعد — مدارس السلطان حنفي الملكية",
+    "title": "مدرسة السلطان حنفي للتعليم عن بُعد — مدارس السلطان حنفي الملكية",
     "description": "مدرسة جديدة تحت مكتب رئيس المدارس لتقديم التعليم للطلاب خارج إيكورودو. سيُنشر برنامجها في هذه الصفحة.",
     "contentFile": "pages/academics-online-distance-learning.ar.html",
     "lang": "ar",
