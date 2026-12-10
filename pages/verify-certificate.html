@@ -1,14 +1,22 @@
-<div class="mo-rail" aria-hidden="true"></div>
-<!-- ============ Verify a Certificate · FLAGSHIP ============ -->
 
-<section class="pr-section is-royal mo-spot" id="verify-certificate" style="padding-top:clamp(40px,7vh,74px);">
-  <div class="wrap">
-    <div class="pr-reveal pr-center" style="max-width:760px;margin-inline:auto;">
-      <p class="pr-eyebrow is-centered">Certificate Verification</p>
-      <h1 class="pr-hero-title mo-words" style="font-size:clamp(2rem,5vw,3.3rem);">Verify a Certificate</h1>
-      <p class="pr-lead" style="text-align:center;">Confirm that a certificate issued by Sultan Hanafi Royal Schools is genuine. Enter the certificate number printed on the document, or scan its QR code. This reads the school register as it stands now.</p>
+<section class="vf-top" id="verify-certificate" aria-labelledby="sx-h1">
+  <div class="vf-wrap">
+    <div class="vf-text">
+      <div class="sx">
+        <p class="sx-label sx-rv">Verification</p>
+        <h1 class="sx-display sx-rv" id="sx-h1">Verify a <em>certificate.</em></h1>
+        <p class="sx-lead sx-rv">Certificates and Ijāzahs. Enter the number printed on the document, or scan its QR code. The check reads the school&#39;s register.</p>
+      </div>
+      <div class="vf-panel">
+        <p class="vf-panel-k">Certificate number</p>
+        <form class="cert-verify-form" data-cert-verify-form>
+        <input type="text" data-cert-verify-input placeholder="e.g. SHRS-CERT-IBT-2026-000001-A8F42" aria-label="Verify a Certificate reference" required />
+        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
+      </form>
+        <div data-cert-verify-result></div>
+      </div>
     </div>
-
+    <div class="vf-card" dir="ltr">
     <div class="idc-stage">
       <div class="idc" role="img" aria-label="An illustration of a Sultan Hanafi Royal Schools certificate, turning slowly">
         <div class="idc-face idc-front">
@@ -46,42 +54,25 @@
       </div>
     </div>
     <div class="idc-controls">
+    <div class="idc-controls">
       <button type="button" class="idc-flip" data-idc-flip>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
         Turn it over
       </button>
       <span class="idc-hint">Drag to spin it, or use the arrow keys.</span>
     </div>
-  </div>
-</section>
-
-<section class="pr-section is-ivory">
-  <div class="wrap" style="max-width:760px;">
-    <div class="pr-reveal pr-center">
-      <p class="pr-eyebrow is-centered">Check It</p>
-      <h2 class="pr-h2">Enter the Reference</h2>
-      <p class="pr-lead" style="text-align:center;">It is printed on the document itself.</p>
-    </div>
-    <div class="pr-gilded pr-milklight pr-reveal" style="margin-top:28px;padding:30px 28px;">
-      <form class="cert-verify-form" data-cert-verify-form>
-        <input type="text" data-cert-verify-input placeholder="e.g. SHRS-CERT-IBT-2026-000001-A8F42" aria-label="Verify a Certificate reference" required />
-        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
-      </form>
-      <div data-cert-verify-result></div>
-    </div>
-    <div class="pr-grid cols-3 pr-stagger" style="margin-top:34px;">
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>The Register</h3><p>A certificate is only genuine if the register says so. This checks the register itself, not the paper.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h10M7 16h7"/></svg></div>
-        <h3>Signed and Dated</h3><p>Each award is recorded with its date and the officers who signed it, so an alteration to a printed copy cannot survive a check.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Withdrawn Means Withdrawn</h3><p>A revoked or superseded credential is reported as exactly that. Nothing unconfirmed is shown as valid.</p>
-      </article>
     </div>
   </div>
 </section>
+<div class="sx">
+<section class="sx-sec vf-more" aria-label="How the check works">
+  <div class="sx-wrap">
+    <div class="sx-tiles" style="--cols:3">
+      <article class="sx-tile" data-jewel="ruby"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v15H4a1 1 0 01-1-1V6a1 1 0 011-1zm16 0h-7v15h7a1 1 0 001-1V6a1 1 0 00-1-1z"/></svg></span><h3>The register</h3><p>A certificate is genuine only if the register holds it. The check reads the register, not the paper.</p></article>
+      <article class="sx-tile" data-jewel="sapph"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Signed and dated</h3><p>Each award is recorded with its date and the officers who signed it.</p></article>
+      <article class="sx-tile" data-jewel="emer"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg></span><h3>Withdrawn certificates</h3><p>A revoked or superseded certificate is reported as such.</p></article>
+    </div>
+    <nav class="sx-more" aria-label="Also check"><span>Also check</span><a href="/verify-graduation-document/">A graduation document</a><a href="/graduate-profile/">A graduate profile</a><a href="/verify-identity/">An identity card</a><a href="/verify-receipt/">A receipt</a><a href="/verify/">All checks</a></nav>
+  </div>
+</section>
+</div>

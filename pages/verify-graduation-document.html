@@ -1,14 +1,22 @@
-<div class="mo-rail" aria-hidden="true"></div>
-<!-- ============ Verify a Graduation Document · FLAGSHIP ============ -->
 
-<section class="pr-section is-royal mo-spot" id="verify-graduation-document" style="padding-top:clamp(40px,7vh,74px);">
-  <div class="wrap">
-    <div class="pr-reveal pr-center" style="max-width:760px;margin-inline:auto;">
-      <p class="pr-eyebrow is-centered">Graduation Document Verification</p>
-      <h1 class="pr-hero-title mo-words" style="font-size:clamp(2rem,5vw,3.3rem);">Verify a Graduation Document</h1>
-      <p class="pr-lead" style="text-align:center;">Confirm that a graduation document issued by Sultan Hanafi Royal Schools is genuine. Enter the document number printed on it, or scan its QR code.</p>
+<section class="vf-top" id="verify-graduation-document" aria-labelledby="sx-h1">
+  <div class="vf-wrap">
+    <div class="vf-text">
+      <div class="sx">
+        <p class="sx-label sx-rv">Verification</p>
+        <h1 class="sx-display sx-rv" id="sx-h1">Verify a graduation <em>document.</em></h1>
+        <p class="sx-lead sx-rv">Certificates of graduation, transcripts and diploma supplements. Enter the number printed on the document, or scan its QR code.</p>
+      </div>
+      <div class="vf-panel">
+        <p class="vf-panel-k">Document number</p>
+        <form class="cert-verify-form" data-gd-verify-form>
+        <input type="text" data-gd-verify-input placeholder="e.g. SHRS-CERT-2026-000001" aria-label="Verify a Graduation Document reference" required />
+        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
+      </form>
+        <div data-gd-verify-result></div>
+      </div>
     </div>
-
+    <div class="vf-card" dir="ltr">
     <div class="idc-stage">
       <div class="idc" role="img" aria-label="An illustration of a Sultan Hanafi Royal Schools graduation document, turning slowly">
         <div class="idc-face idc-front">
@@ -46,42 +54,25 @@
       </div>
     </div>
     <div class="idc-controls">
+    <div class="idc-controls">
       <button type="button" class="idc-flip" data-idc-flip>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
         Turn it over
       </button>
       <span class="idc-hint">Drag to spin it, or use the arrow keys.</span>
     </div>
-  </div>
-</section>
-
-<section class="pr-section is-ivory">
-  <div class="wrap" style="max-width:760px;">
-    <div class="pr-reveal pr-center">
-      <p class="pr-eyebrow is-centered">Check It</p>
-      <h2 class="pr-h2">Enter the Reference</h2>
-      <p class="pr-lead" style="text-align:center;">It is printed on the document itself.</p>
-    </div>
-    <div class="pr-gilded pr-milklight pr-reveal" style="margin-top:28px;padding:30px 28px;">
-      <form class="cert-verify-form" data-gd-verify-form>
-        <input type="text" data-gd-verify-input placeholder="e.g. SHRS-CERT-2026-000001" aria-label="Verify a Graduation Document reference" required />
-        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
-      </form>
-      <div data-gd-verify-result></div>
-    </div>
-    <div class="pr-grid cols-3 pr-stagger" style="margin-top:34px;">
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Tied to a Cohort</h3><p>Each document is recorded against the programme and year it was awarded for, not merely a name.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h10M7 16h7"/></svg></div>
-        <h3>Verifiable After Leaving</h3><p>A graduate can have an award confirmed years later, by an employer or an institution, without contacting the office.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>One Source of Truth</h3><p>The register is the record. A printed document is a copy of it.</p>
-      </article>
     </div>
   </div>
 </section>
+<div class="sx">
+<section class="sx-sec vf-more" aria-label="How the check works">
+  <div class="sx-wrap">
+    <div class="sx-tiles" style="--cols:3">
+      <article class="sx-tile" data-jewel="ruby"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6L2 10l10 4 10-4-10-4z"/><path d="M6 12v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V12"/></svg></span><h3>Tied to a cohort</h3><p>Each document is recorded with the programme and year it was awarded for.</p></article>
+      <article class="sx-tile" data-jewel="sapph"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M16 4.8a3.2 3.2 0 010 6.3M18 14.9c1.7.6 2.8 2.3 3 5.1"/></svg></span><h3>For employers and universities</h3><p>An award can be confirmed later by an employer, university, ministry or embassy.</p></article>
+      <article class="sx-tile" data-jewel="emer"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg></span><h3>What the result shows</h3><p>It confirms the document. Grades, conduct records and contact details are not shown.</p></article>
+    </div>
+    <nav class="sx-more" aria-label="Also check"><span>Also check</span><a href="/verify-certificate/">A certificate</a><a href="/graduate-profile/">A graduate profile</a><a href="/verify-identity/">An identity card</a><a href="/verify-receipt/">A receipt</a><a href="/verify/">All checks</a></nav>
+  </div>
+</section>
+</div>

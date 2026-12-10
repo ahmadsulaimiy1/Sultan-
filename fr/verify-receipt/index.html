@@ -89,6 +89,7 @@
 </script>
 <meta name="robots" content="noindex,follow" />
 <link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
+<link rel="stylesheet" href="/css/site.css?v=de75a6326d">
 <link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
 <link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
 <link rel="stylesheet" href="/css/idcard.css?v=d91cd4d597">
@@ -101,7 +102,7 @@
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/verify-receipt/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/verify-receipt/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/verify-receipt/" />
-<meta name="shrs-build" content="shrs-pwa-5c37bc8182">
+<meta name="shrs-build" content="shrs-pwa-2583a4bfce">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -592,17 +593,25 @@
   </div>
 </aside>
 <div lang="en">
-<div class="mo-rail" aria-hidden="true"></div>
-<!-- ============ Verify a Receipt · FLAGSHIP ============ -->
 
-<section class="pr-section is-royal mo-spot" id="verify-receipt" style="padding-top:clamp(40px,7vh,74px);">
-  <div class="wrap">
-    <div class="pr-reveal pr-center" style="max-width:760px;margin-inline:auto;">
-      <p class="pr-eyebrow is-centered">Receipt Verification</p>
-      <h1 class="pr-hero-title mo-words" style="font-size:clamp(2rem,5vw,3.3rem);">Verify a Receipt</h1>
-      <p class="pr-lead" style="text-align:center;">Confirm that a payment receipt issued by Sultan Hanafi Royal Schools is genuine. Enter the receipt number printed on it.</p>
+<section class="vf-top" id="verify-receipt" aria-labelledby="sx-h1">
+  <div class="vf-wrap">
+    <div class="vf-text">
+      <div class="sx">
+        <p class="sx-label sx-rv">Bursary</p>
+        <h1 class="sx-display sx-rv" id="sx-h1">Verify a <em>receipt.</em></h1>
+        <p class="sx-lead sx-rv">Enter the receipt number printed on it, or scan its QR code. The check reads the Bursary&#39;s record.</p>
+      </div>
+      <div class="vf-panel">
+        <p class="vf-panel-k">Receipt number</p>
+        <form class="cert-verify-form" data-receipt-verify-form>
+        <input type="text" data-receipt-verify-input placeholder="e.g. SHR-RCT-2026-000001" aria-label="Verify a Receipt reference" required />
+        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
+      </form>
+        <div data-receipt-verify-result></div>
+      </div>
     </div>
-
+    <div class="vf-card" dir="ltr">
     <div class="idc-stage">
       <div class="idc" role="img" aria-label="An illustration of a Sultan Hanafi Royal Schools payment receipt, turning slowly">
         <div class="idc-face idc-front">
@@ -640,45 +649,28 @@
       </div>
     </div>
     <div class="idc-controls">
+    <div class="idc-controls">
       <button type="button" class="idc-flip" data-idc-flip>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 01-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
         Turn it over
       </button>
       <span class="idc-hint">Drag to spin it, or use the arrow keys.</span>
     </div>
-  </div>
-</section>
-
-<section class="pr-section is-ivory">
-  <div class="wrap" style="max-width:760px;">
-    <div class="pr-reveal pr-center">
-      <p class="pr-eyebrow is-centered">Check It</p>
-      <h2 class="pr-h2">Enter the Reference</h2>
-      <p class="pr-lead" style="text-align:center;">It is printed on the document itself.</p>
-    </div>
-    <div class="pr-gilded pr-milklight pr-reveal" style="margin-top:28px;padding:30px 28px;">
-      <form class="cert-verify-form" data-receipt-verify-form>
-        <input type="text" data-receipt-verify-input placeholder="e.g. SHR-RCT-2026-000001" aria-label="Verify a Receipt reference" required />
-        <button type="submit" class="btn-gold mo-mag" data-mag="5">Verify</button>
-      </form>
-      <div data-receipt-verify-result></div>
-    </div>
-    <div class="pr-grid cols-3 pr-stagger" style="margin-top:34px;">
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Against the Books</h3><p>A receipt is checked against the payment recorded by the Bursary, so a printed copy alone proves nothing.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h4M7 12h10M7 16h7"/></svg></div>
-        <h3>For Your Own Records</h3><p>Families can confirm at any time that a payment they made is on file under the reference they were given.</p>
-      </article>
-      <article class="pr-card pr-tilt mo-lift" data-tilt-max="6">
-        <div class="pr-ico mo-ico-mount mo-float"><svg class="mo-draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3>Disputes, Settled Quickly</h3><p>Where a receipt cannot be found, the office has a reference to trace rather than a conversation to reconstruct.</p>
-      </article>
     </div>
   </div>
 </section>
+<div class="sx">
+<section class="sx-sec vf-more" aria-label="How the check works">
+  <div class="sx-wrap">
+    <div class="sx-tiles" style="--cols:3">
+      <article class="sx-tile" data-jewel="ruby"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0z"/></svg></span><h3>Against the books</h3><p>A receipt is checked against the payment recorded by the Bursary.</p></article>
+      <article class="sx-tile" data-jewel="sapph"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>For your records</h3><p>Families can confirm that a payment is on file under the reference they were given.</p></article>
+      <article class="sx-tile" data-jewel="emer"><span class="sx-medal"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><h3>Easier to trace</h3><p>Where a receipt cannot be found, the office has a reference to trace.</p></article>
+    </div>
+    <nav class="sx-more" aria-label="Also check"><span>Also check</span><a href="/verify-certificate/">A certificate</a><a href="/verify-graduation-document/">A graduation document</a><a href="/graduate-profile/">A graduate profile</a><a href="/verify-identity/">An identity card</a><a href="/verify/">All checks</a></nav>
+  </div>
+</section>
+</div>
 
 </div>
 <footer>
@@ -1609,6 +1601,7 @@
 <script src="/js/chrome.js?v=a3c687b516" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
+<script src="/js/sx.js?v=37e8fac434" defer></script>
 
 </body>
 </html>
