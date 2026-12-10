@@ -1383,3 +1383,35 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 [dir=rtl] .sx .sx-office h3,[dir=rtl] .sx .sx-form-h h3{font-family:var(--sx-arabic);font-weight:700;}
 [dir=rtl] .sx .sx-office-go,[dir=rtl] .sx .sx-onyx-t b,[dir=rtl] .sx .sx-pub span,[dir=rtl] .sx .sx-more span,[dir=rtl] .sx .sx-form .contact-form label{letter-spacing:0;font-family:var(--sx-arabic);font-size:14px;}
 [dir=rtl] .sx .sx-more a{font-family:var(--sx-arabic);}
+
+/* ==== Legibility pass: fuller weights, and no long centred paragraphs on phones ==== */
+.sx .sx-lead{font-weight:500;}
+.sx .sx-opening .sx-lead{color:#3A3732;}
+.sx .sx-place-t{font-weight:600;}
+.sx .sx-campus .sx-place-t{font-size:18px;}
+.sx .sx-campus-s{font:500 13.5px/1.5 var(--sx-sans);color:var(--sx-ink-2);}
+.sx .sx-hours dt{color:var(--sx-ink-2);}
+.sx .sx-hours dd{font-weight:600;}
+.sx .sx-facts span{font-weight:600;}
+.sx .sx-tile h3,.sx .sx-card-name,.sx .sx-faq summary,.sx .sx-office h3,.sx .sx-form-h h3{font-weight:600;}
+.sx .sx-h2{font-weight:600;}
+.sx figcaption{font-weight:500;}
+.sx .sx-more a{font-weight:600;}
+.sx .sx-quote blockquote,.sx .sx-pair blockquote{font-weight:500;}
+.sx .sx-visit-head p,.sx .sx-tile p,.sx .sx-day-text p,.sx .sx-intro,.sx .sx-panel-intro{color:#3F3C37;}
+@media (max-width:760px){
+  .sx .sx-hero-text{text-align:start;}
+  .sx .sx-names{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+  .sx .sx-opening .sx-display{margin:22px 0 0;}
+  .sx .sx-opening .sx-display::after{margin:22px 0 0;}
+  .sx .sx-opening .sx-lead{margin:20px 0 0;}
+  .sx .sx-hero-text .sx-lead{padding-inline:0 !important;max-width:none;}
+  .sx .sx-actions{margin:30px 0 0;max-width:none;}
+  .sx .sx-visit-head{text-align:start;margin:0 0 6px;}
+  .sx .sx-visit-head .sx-label{justify-content:flex-start;}
+  .sx .sx-center{text-align:start;}
+  .sx .sx-onyx{justify-items:start;text-align:start;}
+  .sx .sx-more{justify-content:flex-start;}
+  .sx .sx-more span{text-align:start;}
+  [dir="rtl"] .sx .sx-hero-text{text-align:start;}
+}
