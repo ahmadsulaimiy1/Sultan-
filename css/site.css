@@ -1218,3 +1218,9 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-campus .sx-place-go{margin-top:4px;}
 .sx .sx-campus:hover .sx-place-go{text-decoration:underline;text-underline-offset:4px;}
 [dir="rtl"] .sx .sx-campus-s{font-size:14px;}
+/* timelines of eight milestones: tighter pills on wide screens */
+@media (min-width:761px){
+  .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-name{padding:8px 10px 7px;font-size:10px;letter-spacing:.08em;}
+  [dir="rtl"] .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-name{font-size:13.5px;padding:7px 12px 8px;letter-spacing:0;}
+  .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-note{font-size:14px;}
+}
