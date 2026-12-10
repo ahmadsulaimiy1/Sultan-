@@ -299,69 +299,104 @@
   {
     "slug": "academics-ar",
     "output": "ar/academics/index.html",
-    "title": "الأكاديميات — مدارس السلطان حنفي الملكية",
-    "description": "خمس مؤسسات تحت مجلس حوكمة واحد: المدرسة الأساسية، الكلية العلمانية، الكلية الإسلامية، كلية القرآن الكريم، ومدرسة التعليم عن بُعد.",
+    "title": "البرامج الأكاديمية — مدارس السلطان حنفي الملكية",
+    "description": "خمس مدارس في إيكورودو تحت مجلس حوكمة واحد: الحضانة والابتدائية، والكلية الملكية، وكلية القرآن الكريم، ومدرسة الدراسات الإسلامية والعربية، ومدرسة التعليم عن بُعد.",
     "contentFile": "pages/academics.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/",
     "prestige": true,
-    "homefx": true
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-nursery-primary-ar",
     "output": "ar/academics/nursery-primary/index.html",
-    "title": "المدرسة الأساسية — مدارس السلطان حنفي الملكية",
-    "description": "من سن 2 إلى 10 سنوات — تعليم شامل للسنوات الأولى يجمع بين المناهج العصرية والتعاليم الإسلامية.",
+    "title": "مدرسة الحضانة والابتدائية — مدارس السلطان حنفي الملكية",
+    "description": "للأطفال من سنتين إلى عشر سنوات، من الحضانة إلى السادس الابتدائي: المنهج النيجيري مع دراسات إسلامية يومية.",
     "contentFile": "pages/academics-nursery-primary.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/nursery-primary/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-royal-college-ar",
     "output": "ar/academics/royal-college/index.html",
-    "title": "الكلية العلمانية — مدارس السلطان حنفي الملكية",
-    "description": "تعليم متوسط وثانوي عبر سبعة أقسام أكاديمية، يدمج المنهج الوطني النيجيري بالعلوم العربية والإسلامية.",
+    "title": "الكلية الملكية — مدارس السلطان حنفي الملكية",
+    "description": "تعليم إعدادي وثانوي من سن العاشرة فأكثر، من JSS 1 إلى SSS 3، حتى امتحانات WAEC وNECO وJAMB وGCSE، مع قسمين للغة العربية والعلوم الإسلامية.",
     "contentFile": "pages/academics-royal-college.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/royal-college/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-arabic-islamic-studies-ar",
     "output": "ar/academics/arabic-islamic-studies/index.html",
-    "title": "الكلية الإسلامية — مدارس السلطان حنفي الملكية",
-    "description": "دراسات إسلامية وتعليم للغة العربية أيام الأسبوع ونهايته، وحفظ للقرآن والحديث، مفتوح لعموم الأمة الإسلامية.",
+    "title": "مدرسة الدراسات الإسلامية والعربية — مدارس السلطان حنفي الملكية",
+    "description": "اللغة العربية والعلوم الإسلامية على المنهج السعودي، لجميع الأعمار والكبار منهم، بعد الظهر في أيام الأسبوع وفي عطلته.",
     "contentFile": "pages/academics-arabic-islamic-studies.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/arabic-islamic-studies/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-quran-college-ar",
     "output": "ar/academics/quran-college/index.html",
     "title": "كلية القرآن الكريم — مدارس السلطان حنفي الملكية",
-    "description": "برنامج نهاري وداخلي مدته 24 إلى 36 شهراً لحفظ القرآن الكريم كاملاً وعلومه واللغة العربية، يُختم بالإجازة.",
+    "description": "حفظ القرآن الكريم كاملاً بالتجويد في ٢٤ إلى ٣٦ شهراً، نهارياً أو داخلياً، ويُتوَّج بالإجازة.",
     "contentFile": "pages/academics-quran-college.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/quran-college/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-online-distance-learning-ar",
     "output": "ar/academics/online-distance-learning/index.html",
     "title": "مدرسة التعليم عن بُعد — مدارس السلطان حنفي الملكية",
-    "description": "مدرستنا الخامسة، أُنشئت حديثاً تحت مكتب رئيس المدارس / المدير الإداري ضمن إعادة الهيكلة الحوكمية. تفاصيل البرنامج قادمة.",
+    "description": "مدرسة جديدة تحت مكتب رئيس المدارس لتقديم التعليم للطلاب خارج إيكورودو. سيُنشر برنامجها في هذه الصفحة.",
     "contentFile": "pages/academics-online-distance-learning.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academics/online-distance-learning/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "curriculum-architecture-ar",
