@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      cae7d8b63ff92c6bb6eb7cb27fe0037006406763
-short       cae7d8b
+commit      5eb303961d9f6cab20688623039c05fce1ffdbe7
+short       5eb3039
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-10T04:33:07Z
-assets      shrs-pwa-d13820d813
+subject     Homepage materials: cut-gem medallions in six jewels, Calacatta gold marble, diamond ornaments, stronger photo grade
+built (UTC) 2026-12-10T04:42:17Z
+assets      shrs-pwa-4db65c087f
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run

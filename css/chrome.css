@@ -1741,3 +1741,10 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) #academic-calendar .exam-table td.exam-day{color:#1F4FA8 !important; font-family:'Cinzel',serif; font-weight:700;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) #academic-calendar .exam-table tbody tr:nth-child(even) td{background:#FFFFFF !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) #academic-calendar .exam-table tbody tr td{border-bottom:1px solid #EEF0F4 !important;}
+
+/* Phones: the e-mail and telephone line is dropped from the top bar. The
+   same details sit in the visit section, the footer and the WhatsApp
+   button, and the masthead reaches the page sooner without it. */
+@media (max-width:640px){
+  .topbar .contacts{display:none !important;}
+}
