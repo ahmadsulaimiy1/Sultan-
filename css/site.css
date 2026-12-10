@@ -1441,3 +1441,6 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));animation:sxOnyxSheen 5.5s ease-in-out infinite;}
 @media (prefers-reduced-motion:reduce){.sx .sx-onyx-disc::before,.sx .sx-onyx-disc::after,.sx .sx-onyx-disc i,.sx .sx-onyx-disc i::before,.sx .sx-onyx-disc i::after{animation:none;}}
 @media (max-width:1100px) and (min-width:761px){.sx .sx-offices--3{grid-template-columns:1fr;max-width:760px;}}
+/* Odd final rosette card sits centred */
+@media (min-width:1101px){.sx .sx-offices > :last-child:nth-child(3n+1){grid-column:2;}}
+@media (min-width:761px) and (max-width:1100px){.sx .sx-offices:not(.sx-offices--3) > :last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 11px);}}
