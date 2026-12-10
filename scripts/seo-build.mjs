@@ -122,7 +122,7 @@ function entity() {
     alternateName: ['SHRS', 'Sultan Hanafi Schools'],
     url: ORIGIN + '/',
     logo: ORIGIN + '/assets/images/brand-mark.png',
-    image: ORIGIN + '/assets/images/campus/campus-frontage.jpg',
+    image: ORIGIN + '/assets/images/og-share.jpg',
     description:
       'Sultan Hanafi Royal Schools is an Islamic and national-curriculum school in ' +
       'Ikorodu, Lagos State, Nigeria, comprising a Nursery and Primary School, ' +
