@@ -141,7 +141,13 @@
     "description": "How our two adopted curricula, one CLEVER standard, and seven-stage learning pathway fit together across all five institutions — academic progression, character formation, leadership development, entrepreneurship, financial literacy, and Islamic formation.",
     "contentFile": "pages/curriculum-architecture.html",
     "altHref": "/ar/curriculum/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "faculty",
@@ -449,7 +455,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/curriculum/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "faculty-ar",
