@@ -1925,3 +1925,32 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{outline-color:rgba(110,120,132,.5) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){--fj-steel:linear-gradient(160deg,#C9D0D7 0%,#8A949F 18%,#D9DEE3 34%,#6D7782 52%,#B9C0C8 70%,#7E8893 86%,#C3CAD1 100%);}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)) padding-box,url("/assets/images/marble-calacatta.webp") center/cover padding-box,linear-gradient(#fff,#fff) padding-box,var(--fj-steel) border-box !important;}
+/* Foiled steel: tight mirror-chrome reflection bands repeating along the frame
+   (not one stretched gradient), a whisper of pearl in the bright bands, a cut
+   edge (dark hairline outside, bright bevel inside), and a slow glint of light
+   that travels across each frame in turn. */
+@property --fj-gx{syntax:'<percentage>';inherits:false;initial-value:-30%;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){--fj-chrome:repeating-linear-gradient(118deg,#FDFEFF 0px,#C9D0D8 10px,#6A7480 22px,#3F4852 26px,#AEB7C1 34px,#F2F6FB 42px,#EAF1FB 46px,#9AA4AF 58px,#59636E 66px,#D7DDE4 76px,#F7F1F6 84px,#FDFEFF 92px);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{--fj-glint:linear-gradient(105deg,transparent calc(var(--fj-gx) - 9%),rgba(255,255,255,0) calc(var(--fj-gx) - 4%),rgba(255,255,255,.95) var(--fj-gx),rgba(255,255,255,0) calc(var(--fj-gx) + 4%),transparent calc(var(--fj-gx) + 9%));
+  border-width:4px !important;
+  box-shadow:inset 0 0 0 1px rgba(48,56,66,.45),inset 0 0 0 2px rgba(255,255,255,.95),0 0 0 1px rgba(58,66,76,.55),0 2px 4px rgba(40,48,58,.18),0 14px 28px -16px rgba(40,48,58,.4) !important;
+  animation:fj-glint 9s cubic-bezier(.45,0,.25,1) infinite !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) padding-box,url("/assets/images/marble-calacatta.webp") left top/1200px auto padding-box,linear-gradient(#fff,#fff) padding-box,var(--fj-glint) border-box,var(--fj-chrome) border-box !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(even){background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) padding-box,url("/assets/images/marble-calacatta-m.webp") right top/1200px auto padding-box,linear-gradient(#fff,#fff) padding-box,var(--fj-glint) border-box,var(--fj-chrome) border-box !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)) padding-box,url("/assets/images/marble-calacatta.webp") center/cover padding-box,linear-gradient(#fff,#fff) padding-box,var(--fj-glint) border-box,var(--fj-chrome) border-box !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(2){animation-delay:1.2s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(3){animation-delay:2.4s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(4){animation-delay:3.6s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(5){animation-delay:4.8s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{animation-delay:6s !important}
+@keyframes fj-glint{0%{--fj-gx:-30%}55%,100%{--fj-gx:130%}}
+/* brackets in the same mirror steel, sharper */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::before,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::before{border-image:linear-gradient(135deg,#FFFFFF,#9AA4AF 30%,#3F4852 52%,#E9EEF4 70%,#7C8691) 1 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{outline:1px solid rgba(90,100,112,.38) !important;outline-offset:-12px !important;}
+@media (max-width:640px){html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{border-width:3px !important;}}
+@media (prefers-reduced-motion:reduce){html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{animation:none !important;}}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::before,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::before{border-image:linear-gradient(135deg,#6F7984,#C9D0D8 25%,#3F4852 50%,#B4BCC5 72%,#56606B) 1 !important;}
+@media (min-width:981px){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1.08fr) minmax(0,1.22fr) !important;}
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(5) a[href^="mailto"]{overflow-wrap:anywhere;}
