@@ -1023,7 +1023,7 @@ function renderPartialNotice(page, lang) {
 const PCH_CSS_BASE = ['/css/liveries.css', '/css/islamic-pattern.css', '/css/running-light.css',
   '/css/lively-icons.css', '/css/lively-photos.css', '/css/personalisation.css',
   '/css/announcements.css', '/css/atelier.css', '/css/menu.css', '/css/regalia.css',
-  '/css/site.css'];
+  '/css/i18n.css', '/css/site.css', '/css/prestige.css', '/css/motion.css', '/css/clock.css'];
 const PCH_CSS_CHROME = ['/css/masthead.css', '/css/armorial.css', '/css/kinetic.css',
   '/css/listen.css', '/css/chrome.css', '/css/portal-masthead.css'];
 const PCH_JS = ['/js/locale-registry.js', '/js/i18n-core.js', '/js/i18n.js', '/js/hijri.js',
@@ -1080,7 +1080,10 @@ function injectPortalChrome(manifest) {
       ? (I18N.locales().find((l) => l.code !== I18N.defaultCode()) || I18N.get(lang)).code
       : I18N.defaultCode();
     const altHref = I18N.resolvedPathFor(pagePath, other);
-    const css = (list) => list.map((h) => `<link rel="stylesheet" href="${h}">\n`).join('');
+    const ownCss = html.replace(/<!--SHRS:PCH-CSS2?-->[\s\S]*?<!--\/SHRS:PCH-CSS2?-->/g, '');
+    const haveCss = new Set((ownCss.match(/href="(\/css\/[^"?]+)/g) || []).map((m) => m.slice(6)));
+    const css = (list) => list.filter((h) => !haveCss.has(h))
+      .map((h) => `<link rel="stylesheet" href="${h}">\n`).join('');
     const top = fillTokens(readPartial('topbar', lang), { ALT_HREF: altHref })
       + '\n' + readPartial('header', lang)
       + '\n' + readPartial('announcement-ribbon', lang) + '\n';
