@@ -329,5 +329,7 @@
   "nav.verifyReceipt.desc": "التحقّق من إيصال دفع",
   "footer.policies": "السياسات",
   "footer.gallery": "معرض الصور",
-  "footer.onlineCourses": "الدورات عبر الإنترنت"
+  "footer.onlineCourses": "الدورات عبر الإنترنت",
+  "nav.tasbih": "التسبيح",
+  "nav.tasbih.desc": "عدّادٌ للتسبيح وسائر الأذكار"
 }

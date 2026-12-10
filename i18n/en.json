@@ -329,5 +329,7 @@
   "nav.verifyReceipt.desc": "Confirm a payment receipt",
   "footer.policies": "Policies",
   "footer.gallery": "Gallery",
-  "footer.onlineCourses": "Online Courses"
+  "footer.onlineCourses": "Online Courses",
+  "nav.tasbih": "Tasbīḥ",
+  "nav.tasbih.desc": "A counter for the tasbīḥ and other adhkār"
 }

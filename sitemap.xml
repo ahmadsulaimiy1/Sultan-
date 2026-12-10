@@ -397,6 +397,17 @@
     <image:image><image:loc>https://shroyalschools.com/assets/images/apple-touch-icon.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://shroyalschools.com/tasbih/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shroyalschools.com/tasbih/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/tasbih/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/tasbih/"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/tasbih/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/tasbih/"/>
+    <image:image><image:loc>https://shroyalschools.com/assets/images/apple-touch-icon.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://shroyalschools.com/verify-certificate/</loc>
     <lastmod>2026-12-10</lastmod>
     <priority>0.6</priority>
