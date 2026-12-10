@@ -194,3 +194,28 @@
     });
   }, { passive: true });
 })();
+
+/* Photographs settle into their frames as they come into view: a slow
+   pull back from a slightly closer crop. Only frames that already clip
+   their picture take part, so nothing spills past a border; the hero keeps
+   its own drift. Stands down for visitors who ask for less motion. */
+(function () {
+  var root = document.querySelector('.sx');
+  if (!root || !('IntersectionObserver' in window)) return;
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+      document.documentElement.getAttribute('data-pc-motion') === 'reduced') return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-settled'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  root.querySelectorAll('.sx-img, .sx-card-img').forEach(function (fr) {
+    if (fr.closest('.sx-hero-media') || !fr.querySelector('img')) return;
+    var ov = getComputedStyle(fr).overflow;
+    if (ov !== 'hidden' && ov !== 'clip') return;
+    var r = fr.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) return; // already on screen: leave it be
+    fr.classList.add('sx-settle');
+    io.observe(fr);
+  });
+})();
