@@ -2,7 +2,11 @@
    so the menu grid doubles as wayfinding. Longest matching path wins. */
 (function () {
   var path = location.pathname.replace(/^\/(ar|fr|yo)(?=\/)/, '');
-  if (path === '/' || path === '') return;
+  if (path === '/' || path === '') {
+    var home = document.querySelector('.mnr-item.mnr-home');
+    if (home) home.setAttribute('aria-current', 'page');
+    return;
+  }
   var best = null, bestLen = 0;
   document.querySelectorAll('.mnr-item[href]').forEach(function (a) {
     var href = a.getAttribute('href').replace(/^\/(ar|fr|yo)(?=\/)/, '');
