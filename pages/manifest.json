@@ -160,10 +160,16 @@
     "slug": "admission",
     "output": "admission/index.html",
     "title": "Admission — Sultan Hanafi Royal Schools",
-    "description": "A guided, seven-step digital admission journey, the documents required, and how to enrol your ward at Sultan Hanafi Royal Schools.",
+    "description": "How to apply to Sultan Hanafi Royal Schools in Ikorodu: the Parent Portal application, the documents, which school by age, the assessment, the decision and enrolment.",
     "contentFile": "pages/admission.html",
     "altHref": "/ar/admission/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "facilities",

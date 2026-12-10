@@ -1003,7 +1003,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-sign-cred{font-size:14px;color:var(--sx-ink-2);}
 
 /* on phones, the hero text clears the floating chat buttons */
-@media (max-width:760px){.sx .sx-hero-text .sx-lead{padding-inline:34px !important;}.sx .sx-cards.is-four{grid-template-columns:1fr;}}
+@media (max-width:760px){.sx .sx-hero-text .sx-lead{padding-inline:46px !important;}.sx .sx-cards.is-four{grid-template-columns:1fr;}}
 .sx .sx-hours-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(184,146,58,.22);font:italic 500 15px/1.45 var(--sx-serif);color:var(--sx-ink-2);}
 
 /* ---- Ivory and cream: kept for boxes that hold words to be read slowly ---- */
@@ -1086,3 +1086,66 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-facts.is-crest li:hover .sx-emblem::after{animation:sx-em-shine .9s ease-out 1 forwards;animation-delay:-.55s;}
 }
 @media (prefers-reduced-motion:reduce){.sx .sx-facts.is-crest .sx-emblem,.sx .sx-facts.is-crest .sx-emblem img,.sx .sx-facts.is-crest .sx-emblem::before,.sx .sx-facts.is-crest .sx-emblem::after{animation:none !important;}}
+
+/* ---- Admission ---------------------------------------------------------- */
+.sx .sx-panel-intro{margin:12px 0 0;max-width:620px;color:rgba(255,246,230,.86);font-size:16.5px;line-height:1.65;}
+/* the path: seven stones, each its own jewel, gold at the end */
+.sx .sx-steps.is-path li:nth-child(1){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-steps.is-path li:nth-child(2){--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-steps.is-path li:nth-child(3){--a:var(--ameth-a);--b:var(--ameth-b);--c:var(--ameth-c);}
+.sx .sx-steps.is-path li:nth-child(4){--a:var(--aqua-a);--b:var(--aqua-b);--c:var(--aqua-c);}
+.sx .sx-steps.is-path li:nth-child(5){--a:#FFFFFF;--b:#C9D6E6;--c:#6F84A0;}
+.sx .sx-steps.is-path li:nth-child(5) .sx-stone{color:#26344A;}
+.sx .sx-steps.is-path li:nth-child(6){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-steps.is-path li:nth-child(7){--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+.sx .sx-steps.is-path li:nth-child(7) .sx-stone{color:#4A3308;}
+.sx .sx-steps.is-after li:nth-child(1){--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-steps.is-after li:nth-child(2){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-steps.is-after li:nth-child(3){--a:var(--ameth-a);--b:var(--ameth-b);--c:var(--ameth-c);}
+.sx .sx-steps.is-after li:nth-child(4){--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+.sx .sx-steps.is-after li:nth-child(4) .sx-stone{color:#4A3308;}
+.sx .sx-steps.is-timeline .sx-stone svg{width:24px;height:24px;}
+@media (min-width:1081px){.sx .sx-steps.is-path{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:14px;}.sx .sx-steps.is-path .sx-step-note{font-size:13.5px;max-width:16ch;}.sx .sx-steps.is-after{grid-template-columns:repeat(4,minmax(0,1fr));}}
+/* a signed-in family sees where their child stands */
+.sx .sx-status{display:none;margin:22px 0 0;padding:12px 18px;border-radius:14px;background:rgba(255,248,230,.12);border:1px solid rgba(235,211,138,.5);color:#FFF6E2;font:italic 500 18px/1.4 var(--sx-serif);}
+.sx .sx-status.is-visible{display:block;}
+.sx .sx-steps li.is-complete .sx-stone{filter:saturate(.55) brightness(.92);}
+.sx .sx-steps li.is-complete .sx-step-name::after{content:" \2713";}
+.sx .sx-steps li.is-current .sx-stone{box-shadow:0 0 0 4px rgba(255,235,170,.9),0 0 0 9px rgba(255,235,170,.25),0 0 34px 4px var(--a) !important;}
+.sx .sx-steps li.is-current .sx-step-name{outline:2px solid #F4DC97;outline-offset:3px;border-radius:999px;}
+/* school tiles that are links */
+.sx a.sx-person{text-decoration:none;color:inherit;}
+.sx .sx-people.is-four a.sx-person p{margin-bottom:0;}
+.sx .sx-tiles[style*="--cols:3"]{grid-template-columns:repeat(3,minmax(0,1fr));}
+@media (max-width:900px){.sx .sx-tiles[style*="--cols:3"]{grid-template-columns:1fr;}}
+.sx .sx-wrap > .sx-note{margin-top:26px;}
+
+/* Admission, after the critique panel */
+.sx .sx-steps.is-path{--step-t:.16s;}
+.sx .sx-steps.is-after{--step-t:.2s;}
+/* the second stage panel is white glass, so the page has one crimson moment */
+.sx .sx-panel.is-light{color:var(--sx-ink);background:radial-gradient(ellipse 80% 40% at 30% 0%,rgba(255,255,255,1),rgba(255,255,255,0) 70%) padding-box,linear-gradient(180deg,#FFFFFF,#FAFAFB) padding-box,var(--sx-metal) border-box !important;
+  box-shadow:inset 0 1.5px 0 #fff,0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.2),0 30px 50px -26px rgba(20,24,32,.35) !important;}
+.sx .sx-panel.is-light::before{display:none;}
+.sx .sx-panel.is-light::after{border-color:rgba(184,146,58,.3);}
+.sx .sx-panel.is-light .sx-h2{color:var(--sx-ink);}
+.sx .sx-panel.is-light .sx-label{color:var(--sx-gold-text);}
+.sx .sx-panel.is-light .sx-panel-intro,.sx .sx-panel.is-light .sx-step-note{color:var(--sx-ink-2);}
+.sx .sx-panel.is-light .sx-steps::before{background:rgba(184,146,58,.22);box-shadow:none;}
+.sx .sx-panel.is-light .sx-steps::after{background:var(--sx-metal);box-shadow:0 0 8px rgba(212,174,78,.45);}
+/* documents: compact, medal beside the name, like a list on paper */
+.sx .sx-tiles.is-docs .sx-tile{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:4px;align-items:center;padding:24px 26px;}
+.sx .sx-tiles.is-docs .sx-medal{grid-row:span 2;margin:0;}
+.sx .sx-tiles.is-docs h3{margin:0;}
+.sx .sx-tiles.is-docs p{margin:0;}
+/* a quiet line beneath a grid, not another box */
+.sx .sx-aside{margin:22px 0 0;max-width:720px;color:var(--sx-ink-2);font:italic 500 17px/1.55 var(--sx-serif);}
+/* photograph and text centred against each other */
+.sx .sx-day.is-middle{align-items:center;}
+/* the primary route carries the button */
+.sx .sx-tile > .sx-btn{align-self:flex-start;margin-top:auto;}
+@media (max-width:760px){
+  .sx #admission .sx-panel{padding-bottom:84px;}
+  .sx .sx-hero-media .sx-seal{left:6px;}
+}
+.sx .sx-panel.is-light .sx-step-name{color:#2A2620 !important;text-shadow:0 1px 0 rgba(255,255,255,.7) !important;}
