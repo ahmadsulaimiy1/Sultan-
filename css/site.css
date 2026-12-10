@@ -1282,3 +1282,9 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-cmp-ic svg{width:20px;height:20px;}
   .sx .sx-compare td + td{border-top:1px solid rgba(184,146,58,.16) !important;}
 }
+@media (max-width:900px){
+  .sx .sx-cmp-photo{height:196px;}
+  .sx .sx-cmp-photo::after{background:linear-gradient(180deg,rgba(20,14,4,0) 22%,rgba(20,14,4,.45) 52%,rgba(20,14,4,.88) 100%);}
+  .sx .sx-compare tbody th a{font-size:24px;inset-inline:20px 86px;}
+  [dir="rtl"] .sx .sx-compare tbody th a{font-size:23px;line-height:1.35;}
+}
