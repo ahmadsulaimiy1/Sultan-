@@ -1972,3 +1972,11 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   mask:linear-gradient(#000 0 0) left top/12px 12px no-repeat,linear-gradient(#000 0 0) right top/12px 12px no-repeat,linear-gradient(#000 0 0) left bottom/12px 12px no-repeat,linear-gradient(#000 0 0) right bottom/12px 12px no-repeat !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::after,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::after{display:none !important;content:none !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2 svg{box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(150,159,169,.55),inset 0 -5px 8px rgba(0,0,0,.25) !important;}
+/* Text set in charcoal: headings engraved in deep charcoal (gold kept only for
+   the short rule under them), links in rich charcoal, descriptions and the
+   address in a softer graphite, so the slabs read like a printed directory. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2 span{color:#24282F !important;-webkit-text-fill-color:#24282F !important;background:none !important;text-shadow:0 1px 0 rgba(255,255,255,.9) !important;font-weight:600 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a{color:#2E333A !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a:hover,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a:focus-visible{color:var(--b,#8E1B2C) !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid p,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid address{color:#5A6069 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal .fs-copy{color:#24282F !important;}
