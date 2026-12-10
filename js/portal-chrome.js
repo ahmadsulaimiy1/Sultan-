@@ -20,7 +20,7 @@
   var LANG = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
   var T = {
     en: { standing: 'Digital Campus', gateway: 'The Gateway', site: 'Main site',
-          contact: 'Contact', policies: 'Policies', governed: 'Governed by a Board of Governors',
+          contact: 'Contact', policies: 'Policies', governed: 'Governed by the Board of Governors',
           sig: 'Established July 2016 · Ikorodu, Lagos State',
           note: 'This is a working system of Sultan Hanafi Royal Schools. Records shown here are the school’s own; if anything looks wrong, tell the office rather than acting on it.',
           clock: 'The time in Ikorodu', zone: 'Ikorodu · West Africa Time',
