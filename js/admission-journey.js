@@ -69,7 +69,7 @@
     var isTerminal = TERMINAL_STATUSES[app.status];
     var isAdmitted = app.status === 'admitted';
 
-    flow.querySelectorAll('.flow-stage').forEach(function (stage) {
+    flow.querySelectorAll('[data-stage]').forEach(function (stage) {
       var n = parseInt(stage.getAttribute('data-stage'), 10);
       stage.classList.remove('is-complete', 'is-current', 'is-terminal');
       if (isAdmitted) {
