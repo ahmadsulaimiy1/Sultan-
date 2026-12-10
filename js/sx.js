@@ -128,7 +128,14 @@
     Array.prototype.slice.call(h.childNodes).forEach(function (node) {
       if (node.nodeType !== 3) return;
       var frag = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(function (part) {
+      /* in right-to-left pages a run of Latin words stays in one piece, so its order survives */
+      var parts = node.textContent.split(/(\s+)/), rtl = (document.documentElement.dir || '') === 'rtl', lat = /^[A-Za-z0-9.,'&()\u2019-]+$/;
+      if (rtl) {
+        for (var q = 0; q + 2 < parts.length; ) {
+          if (lat.test(parts[q]) && /^\s+$/.test(parts[q + 1]) && lat.test(parts[q + 2])) { parts.splice(q, 3, parts[q] + parts[q + 1] + parts[q + 2]); } else { q++; }
+        }
+      }
+      parts.forEach(function (part) {
         if (!part) return;
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
         var sp = document.createElement('span'); sp.className = 'sx-w'; sp.style.setProperty('--w', k++); sp.textContent = part; frag.appendChild(sp);

@@ -324,5 +324,8 @@
   "nav.register": "Create an account",
   "nav.register.desc": "One login for every stage of admission",
   "nav.verifyIdentity.desc": "Confirm a student or staff identity card",
-  "nav.verifyReceipt.desc": "Confirm a payment receipt"
+  "nav.verifyReceipt.desc": "Confirm a payment receipt",
+  "footer.policies": "Policies",
+  "footer.gallery": "Gallery",
+  "footer.onlineCourses": "Online Courses"
 }
