@@ -1026,7 +1026,8 @@ const PCH_CSS_BASE = ['/css/liveries.css', '/css/islamic-pattern.css', '/css/run
   '/css/site.css'];
 const PCH_CSS_CHROME = ['/css/masthead.css', '/css/armorial.css', '/css/kinetic.css',
   '/css/listen.css', '/css/chrome.css', '/css/portal-masthead.css'];
-const PCH_JS = ['/js/adhkar-data.js', '/js/reflections-data.js', '/js/prayer-times.js',
+const PCH_JS = ['/js/locale-registry.js', '/js/i18n-core.js', '/js/i18n.js', '/js/hijri.js',
+  '/js/edition-toggle.js', '/js/footer-live.js', '/js/adhkar-data.js', '/js/reflections-data.js', '/js/prayer-times.js',
   '/js/personalisation.js', '/js/livery-prompt.js', '/js/atelier.js', '/js/regalia.js',
   '/js/site.js', '/js/announcements.js', '/js/search.js', '/js/site-chrome.js',
   '/js/listen.js', '/js/mega.js', '/js/edge.js', '/js/chrome.js', '/js/kinetic.js'];
@@ -1063,6 +1064,11 @@ function injectPortalChrome(manifest) {
       else if (d.name === 'index.html' && !built.has(rel)) files.push(rel);
     });
   })('portal');
+  // Hand-authored public pages that also wear the school's chrome. The
+  // application form used to carry a header and footer of its own.
+  ['admission/apply/index.html'].forEach((rel) => {
+    if (fs.existsSync(path.join(ROOT, rel)) && !built.has(rel)) files.push(rel);
+  });
   let n = 0;
   files.forEach((rel) => {
     const file = path.join(ROOT, rel);
@@ -1090,7 +1096,9 @@ function injectPortalChrome(manifest) {
       .map((s) => `<script src="${s}" defer></script>\n`).join('');
     const steps = [
       ['CSS', css(PCH_CSS_BASE), /<link rel="stylesheet" href="\/css\/brand\.css[^>]*>/, 'after'],
-      ['CSS2', css(PCH_CSS_CHROME), /<link rel="stylesheet" href="\/css\/portal-sx\.css[^>]*>/, 'before'],
+      ['CSS2', css(PCH_CSS_CHROME), ...(/portal-sx\.css/.test(html)
+        ? [/<link rel="stylesheet" href="\/css\/portal-sx\.css[^>]*>/, 'before']
+        : [/<link rel="stylesheet" href="\/css\/apply\.css[^>]*>/, 'after'])],
       ['TOP', top, null, 'after-body'],
       ['FOOT', foot, null, 'before-body-end'],
       ['JS', js, null, 'before-body-end'],
@@ -1103,7 +1111,7 @@ function injectPortalChrome(manifest) {
     fs.writeFileSync(file, html);
     n++;
   });
-  console.log(`  portal chrome: ${n} hand-authored portal pages carry the school's masthead and footer`);
+  console.log(`  portal chrome: ${n} hand-authored pages carry the school's masthead and footer`);
 }
 
 function main() {
