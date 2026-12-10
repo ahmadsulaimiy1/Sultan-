@@ -129,7 +129,7 @@
   });
 
   /* lists whose members arrive one after another */
-  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic'].forEach(function (sel) {
+  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four'].forEach(function (sel) {
     root.querySelectorAll(sel).forEach(function (list) {
       list.classList.add('sx-stagger');
       Array.prototype.slice.call(list.children).forEach(function (c, i) { c.style.setProperty('--k', i); });
@@ -145,7 +145,7 @@
 
   /* cards tilt toward the pointer, with a glare that follows it */
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    root.querySelectorAll('.sx-card, .sx-facts, .sx-virtues li, .sx-act, .sx-place').forEach(function (card) {
+    root.querySelectorAll('.sx-card, .sx-facts, .sx-virtues li, .sx-act, .sx-place, .sx-tile').forEach(function (card) {
       var glare = document.createElement('span'); glare.className = 'sx-glare'; glare.setAttribute('aria-hidden', 'true'); card.appendChild(glare);
       var big = card.classList.contains('sx-card') || card.classList.contains('sx-facts');
       var raf = 0;

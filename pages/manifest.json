@@ -17,13 +17,17 @@
   {
     "slug": "about",
     "output": "about/index.html",
-    "title": "Our Story — Sultan Hanafi Royal Schools",
-    "description": "The Director's message, the founding story, the crest, the CLEVER Standard, who answers for each of the five institutions, what happens when something goes wrong, the thirteen rooms on the campus, and the questions families ask most.",
+    "title": "About the School — Sultan Hanafi Royal Schools",
+    "description": "The founding of Sultan Hanafi Royal Schools in Ikorodu in 2016, the founder's letter, the crest, the CLEVER standard, the heads of the five schools, the campus and the questions families ask.",
     "contentFile": "pages/about.html",
     "altHref": "/ar/about/",
     "prestige": true,
-    "homefx": true,
-    "story": true
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "about-governance",
