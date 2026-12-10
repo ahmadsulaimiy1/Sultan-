@@ -426,7 +426,7 @@ body:has(.sx) .gt-rail,.sx .hfx-mark,.sx .rg-edge{display:none;}
 /* the notices bar stays out of sight until there is a notice to show */
 .ann-ribbon:has([data-ann-ribbon-empty]){display:none !important;}
 ::selection{background:#9B1B2E;color:#fff;}
-.sx :focus-visible{outline:2px solid #B8923A;outline-offset:4px;border-radius:12px;}
+.sx :focus-visible{outline:2px solid var(--sx-crimson);outline-offset:4px;}
 @media (min-width:761px){[dir="rtl"] .sx .sx-hero-text{text-align:right;}}
 
 /* ---- Glass slabs: glossy 3D tiles on a pure white face ---------------
@@ -788,8 +788,8 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
 .sx [data-jewel="topaz"]{--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
 .sx [data-jewel="aqua"]{--a:var(--aqua-a);--b:var(--aqua-b);--c:var(--aqua-c);}
 .sx [data-jewel="topaz"] .sx-medal{color:#3A2A08;}
-.sx .sx-medal{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;}
-.sx .sx-medal svg{width:24px;height:24px;}
+.sx .sx-tile .sx-medal{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;}
+.sx .sx-tile .sx-medal svg{width:24px;height:24px;}
 
 /* a section's opening: label, heading, a short introduction */
 .sx .sx-intro{max-width:62ch;margin-top:18px;font-size:18px;line-height:1.7;}
@@ -802,6 +802,7 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
    jewel medal, a heading and a few lines */
 .sx .sx-tiles{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:22px;margin-top:52px;}
 .sx .sx-tile{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:14px;padding:30px 26px 28px;border-radius:24px;border:1.5px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;
   background:radial-gradient(120% 70% at 50% 125%,color-mix(in srgb,var(--a,#E0475F) 10%,transparent),transparent 70%) padding-box,linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;
   box-shadow:var(--sx-glass);transition:transform .45s var(--sx-ease),box-shadow .45s var(--sx-ease);}
 .sx .sx-tile::before{content:"";position:absolute;z-index:-1;left:6%;right:6%;top:6px;height:42%;pointer-events:none;border-radius:0 0 50% 50% / 0 0 30% 30%;
@@ -882,7 +883,7 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
 .sx .sx-card-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:6px;height:6px;transform:rotate(45deg);background:linear-gradient(135deg,var(--a),var(--b));}
 
 /* the letter, when it runs to more than one paragraph */
-.sx .sx-letter-body > p:not(.sx-label):not(.sx-lead){margin-top:20px;font:400 19px/1.7 var(--sx-serif);color:var(--sx-ink-2);max-width:62ch;}
+.sx .sx-letter-body > p:not(.sx-label):not(.sx-lead):not(.sx-sign-cred){margin-top:20px;font:400 19px/1.7 var(--sx-serif);color:var(--sx-ink-2);max-width:62ch;}
 .sx .sx-sign-cred{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--sx-ink-3);max-width:62ch;}
 
 /* responsive */
@@ -902,7 +903,7 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
   .sx .sx-faq summary{padding:18px 20px;font-size:19px;}
   .sx .sx-faq .sx-faq-a{padding:0 20px 20px;}
   .sx .sx-steps.is-timeline{grid-template-columns:repeat(2,minmax(0,1fr));}
-  .sx .sx-letter-body > p:not(.sx-label):not(.sx-lead){font-size:18px;}
+  .sx .sx-letter-body > p:not(.sx-label):not(.sx-lead):not(.sx-sign-cred){font-size:18px;}
 }
 [dir="rtl"] .sx .sx-tile h3,[dir="rtl"] .sx .sx-faq summary,[dir="rtl"] .sx .sx-quote blockquote,[dir="rtl"] .sx .sx-pair blockquote,[dir="rtl"] .sx .sx-facts.is-crest h3,[dir="rtl"] .sx .sx-letter-body > p:not(.sx-label):not(.sx-lead){font-family:var(--sx-arabic);font-style:normal;}
 [dir="rtl"] .sx .sx-person-tag,[dir="rtl"] .sx .sx-person-role,[dir="rtl"] .sx .sx-quote figcaption span{letter-spacing:0;font-family:'Cairo',var(--sx-sans);font-size:13px;}
@@ -931,4 +932,76 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
     var(--sx-ivory) padding-box,var(--sx-metal) border-box !important;
   box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.8),inset 0 -18px 24px -18px rgba(176,140,60,.28),
     0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.2),0 26px 40px -20px rgba(60,45,15,.38) !important;}
-.sx .is-ivory::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0)) !important;}
+.sx .is-ivory:not(.sx-quote)::before{display:none !important;}
+
+/* ---- After the critique panel ------------------------------------------ */
+/* notes: a gilt bar on the reading side, mirrored for Arabic */
+.sx .sx-note,.sx .sx-day .sx-note{position:relative;padding:18px 22px;padding-inline-start:26px;border-radius:16px;color:var(--sx-ink);font:italic 500 19px/1.5 var(--sx-serif);
+  background:linear-gradient(#fff,#fff) padding-box;border-inline-start:3px solid #C9A24A;box-shadow:0 1px 2px rgba(20,24,32,.05),0 14px 28px -20px rgba(20,24,32,.4);}
+.sx .sx-wrap > .sx-note{max-width:760px;}
+/* jewels that are light need darker text */
+.sx .sx-person-tag,.sx .sx-card-tag{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--b),var(--c)) !important;}
+.sx .sx-person-role{color:var(--c,var(--sx-gold-text));}
+.sx .sx-virtues li:nth-child(3){--t:var(--emer-c)}.sx .sx-virtues li:nth-child(5){--t:var(--aqua-c)}
+.sx .sx-btn:focus-visible{border-radius:999px;}
+/* the site's own reduced-motion setting stops every loop */
+html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::before,html[data-pc-motion="reduced"] .sx *::after{animation:none !important;transition:none !important;}
+/* glass reflections: no hard edge line under them */
+.sx .sx-tile::before,.sx .sx-virtues li::before,.sx .sx-facts li::before,.sx .sx-act::before,.sx .sx-place::before,.sx .sx-hours::before{box-shadow:none !important;}
+
+/* timeline: rail runs to the last stone; pearl then gold at the end */
+.sx .sx-steps.is-timeline li:nth-child(5){--a:#FFFFFF;--b:#C9D6E6;--c:#6F84A0;}
+.sx .sx-steps.is-timeline li:nth-child(5) .sx-year{color:#26344A;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+.sx .sx-steps.is-timeline li:nth-child(6){--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+.sx .sx-steps.is-timeline li:nth-child(6) .sx-year{color:#4A3308;text-shadow:0 1px 0 rgba(255,255,255,.5);}
+.sx.is-ready .sx-steps.is-timeline.is-in::after{animation-duration:calc(var(--step-t) * var(--n,6));}
+@media (max-width:760px){
+  .sx .sx-steps.is-timeline{grid-template-columns:1fr;row-gap:22px;--stone:56px;}
+  .sx .sx-steps.is-timeline::before,.sx .sx-steps.is-timeline::after{display:block;left:auto;right:auto;inset-inline-start:calc(var(--stone) / 2 - 2px);top:10px;bottom:10px;width:4px;height:auto;}
+  .sx.is-ready .sx-steps.is-timeline::after{transform-origin:50% 0;transform:scaleY(0);}
+  .sx.is-ready .sx-steps.is-timeline.is-in::after{animation-name:sx-rail-v;}
+  .sx .sx-steps.is-timeline li{display:grid;grid-template-columns:var(--stone) 1fr;column-gap:18px;row-gap:6px;align-items:center;text-align:start;}
+  .sx .sx-steps.is-timeline .sx-stone{grid-row:span 2;}
+  .sx .sx-steps.is-timeline .sx-step-name{justify-self:start;white-space:normal;}
+  .sx .sx-steps.is-timeline .sx-step-note{max-width:none;grid-column:2;}
+}
+
+/* values with a line each: medal beside the text, compact */
+.sx .sx-virtues.is-detailed li{flex-direction:row;align-items:center;gap:20px;text-align:start;padding:24px 24px 22px;}
+.sx .sx-virtues.is-detailed li > span.sx-vt{display:flex;flex-direction:column;gap:6px;}
+.sx .sx-virtues.is-detailed svg{flex:none;width:58px;height:58px;padding:14px;}
+@media (max-width:760px){.sx .sx-virtues.is-detailed{gap:12px;}.sx .sx-virtues.is-detailed li{padding:18px 18px 16px;gap:16px;}.sx .sx-virtues.is-detailed svg{width:50px;height:50px;padding:12px;}}
+
+/* people: four cards sit two by two */
+.sx .sx-people.is-four > *{grid-column:span 3 !important;}
+@media (max-width:1080px){.sx .sx-people.is-four > *{grid-column:auto !important;}}
+
+/* room groups two by two, photos wide; they are not links, so they do not lift */
+.sx .sx-cards.is-four{grid-template-columns:repeat(2,minmax(0,1fr));}
+.sx .sx-cards.is-four .sx-card-img{aspect-ratio:16/10;}
+.sx .sx-cards.is-four .sx-card-img img{width:100%;height:100%;object-fit:cover;}
+.sx .sx-cards.is-four .sx-card:hover{transform:none;}
+.sx .sx-cards.is-four .sx-card::after{display:none;}
+.sx .sx-cards.is-four .sx-card-img{box-shadow:none;}
+.sx .sx-card h3.sx-card-name{margin:0;}
+
+/* landscape photograph beside text */
+.sx .sx-day.is-landscape .sx-img{aspect-ratio:4/3;}
+
+/* mission and vision: text centred in equal panels */
+.sx .sx-pair .sx-tile{justify-content:center;}
+
+/* one measure for the centred blocks */
+.sx .sx-quote,.sx .sx-tile.is-feature,.sx .sx-faq{max-width:920px;}
+.sx .sx-quote::before{top:6px;font-size:120px;}
+.sx .sx-quote{padding-top:96px;}
+.sx .sx-faq summary::after{color:var(--sx-gold-text);}
+
+/* the founder's letter: the seal stays beside the text; the text is darker and larger */
+@media (min-width:1081px){.sx .sx-letter-seal{position:sticky;top:130px;}}
+.sx .sx-letter-body > p:not(.sx-label):not(.sx-lead):not(.sx-sign-cred){font-size:20px;color:#2E2C28;}
+.sx .sx-sign-cred{font-size:14px;color:var(--sx-ink-2);}
+
+/* on phones, the hero text clears the floating chat buttons */
+@media (max-width:760px){.sx .sx-hero-text .sx-lead{padding-inline:34px !important;}.sx .sx-cards.is-four{grid-template-columns:1fr;}}
+.sx .sx-hours-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(184,146,58,.22);font:italic 500 15px/1.45 var(--sx-serif);color:var(--sx-ink-2);}
