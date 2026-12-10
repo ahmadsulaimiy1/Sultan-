@@ -315,7 +315,7 @@ body:has(.sx) .gt-rail,.sx .hfx-mark,.sx .rg-edge{display:none;}
   .sx .sx-reach{grid-template-columns:1fr;gap:12px;}
   .sx .sx-place,.sx .sx-hours{padding:22px 20px 20px;}
   .sx .sx-hours dd{font-size:21px;}
-  .sx .sx-visit-photo figcaption{right:50%;transform:translateX(50%);white-space:nowrap;}
+  .sx .sx-visit-photo figcaption{right:50%;transform:translateX(50%);white-space:nowrap;font-size:8.5px;letter-spacing:.12em;padding:8px 12px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;}
   .sx .sx-visit-card{margin-bottom:84px;border-radius:26px;}
 }
 
