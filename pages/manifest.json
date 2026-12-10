@@ -36,7 +36,13 @@
     "description": "The Board of Governors, Management Team, and key staff members governing Sultan Hanafi Royal Schools.",
     "contentFile": "pages/about-governance.html",
     "altHref": "/ar/about/governance/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics",
@@ -324,7 +330,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/about/governance/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-ar",
