@@ -28,12 +28,12 @@
   };
   var STRINGS = {
     en: {
-      empty: 'Nothing listed here yet.', priceOnEnquiry: 'Price on enquiry',
+      empty: 'Nothing listed here yet.', ask: 'Ask the Bookshop', askNote: 'Availability and price on WhatsApp', priceOnEnquiry: 'Price on enquiry',
       unavailable: 'Currently unavailable', order: 'Enquire to Order',
       sample: 'Sample listing — price pending confirmation',
     },
     ar: {
-      empty: 'لا توجد منتجات مدرجة هنا بعد.', priceOnEnquiry: 'السعر عند الاستفسار',
+      empty: 'لا توجد منتجات مدرجة هنا بعد.', ask: 'اسألوا المكتبة', askNote: 'التوفّر والسعر عبر واتساب', priceOnEnquiry: 'السعر عند الاستفسار',
       unavailable: 'غير متوفر حالياً', order: 'استفسر للطلب',
       sample: 'عرض توضيحي — السعر قيد التأكيد',
     },
@@ -78,9 +78,16 @@
     var grid = section.querySelector('[data-mkt-grid]');
     if (!grid) return;
     if (!items.length) {
+      // In the redesigned store each category is a card: an empty one
+      // offers a direct enquiry rather than an empty-shelf notice.
+      if (section.classList.contains('sx-mkt-cat')) {
+        grid.innerHTML = '<a class="mkt-ask" href="' + waLink(labels[category] || category) + '" target="_blank" rel="noopener"><b>' + escapeHtml(t.ask) + '</b><span>' + escapeHtml(t.askNote) + '</span></a>';
+        return;
+      }
       grid.innerHTML = '<p class="mkt-empty">' + escapeHtml(t.empty) + '</p>';
       return;
     }
+    section.classList.add('has-items');
     grid.innerHTML = items.map(productCard).join('');
   }
 
