@@ -1415,3 +1415,9 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-more span{text-align:start;}
   [dir="rtl"] .sx .sx-hero-text{text-align:start;}
 }
+
+/* Photo on the other side of a .sx-day pair */
+@media (min-width:761px){.sx .sx-day.is-flip > figure{order:2;}}
+.sx .sx-day + .sx-wrap > .sx-tiles{margin-top:56px;}
+.sx .sx-aside{font:500 15.5px/1.65 var(--sx-sans,Inter,system-ui,sans-serif);color:#3F3C37;}
+.sx .sx-aside a{font-weight:600;}
