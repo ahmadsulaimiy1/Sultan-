@@ -1005,3 +1005,30 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 /* on phones, the hero text clears the floating chat buttons */
 @media (max-width:760px){.sx .sx-hero-text .sx-lead{padding-inline:34px !important;}.sx .sx-cards.is-four{grid-template-columns:1fr;}}
 .sx .sx-hours-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(184,146,58,.22);font:italic 500 15px/1.45 var(--sx-serif);color:var(--sx-ink-2);}
+
+/* ---- Ivory and cream: kept for boxes that hold words to be read slowly ---- */
+.sx{--sx-ivory:linear-gradient(172deg,#FFFEF8 0%,#FDF6E6 36%,#F8ECD2 72%,#F3E3C2 100%);
+  --sx-cream:linear-gradient(172deg,#FFFAEE 0%,#FAEFD4 34%,#F4E2B9 72%,#EDD6A2 100%);
+  --sx-gloss:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.62) 27%,rgba(255,255,255,0) 40%);}
+.sx .is-cream{background:var(--sx-gloss) padding-box,
+    radial-gradient(ellipse 85% 40% at 30% 0%,rgba(255,255,255,.9),rgba(255,255,255,0) 64%) padding-box,
+    radial-gradient(ellipse 70% 34% at 78% 100%,rgba(201,162,74,.22),rgba(201,162,74,0) 72%) padding-box,
+    var(--sx-cream) padding-box,var(--sx-metal) border-box !important;
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),inset 0 -22px 28px -20px rgba(160,120,40,.34),
+    0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.22),0 28px 42px -20px rgba(60,45,15,.4) !important;}
+.sx .is-ivory{background:var(--sx-gloss) padding-box,
+    radial-gradient(ellipse 85% 42% at 28% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 62%) padding-box,
+    radial-gradient(ellipse 60% 30% at 80% 100%,rgba(235,211,138,.2),rgba(235,211,138,0) 70%) padding-box,
+    var(--sx-ivory) padding-box,var(--sx-metal) border-box !important;}
+.sx .is-cream:not(.sx-quote)::before{display:none !important;}
+/* notes read as a slip of ivory paper */
+.sx .sx-note,.sx .sx-day .sx-note{background:var(--sx-gloss),var(--sx-ivory);}
+/* opening hours: the marble veining over ivory, not white */
+.sx .sx-hours{background:url("/assets/images/marble-calacatta.webp") 30% 40%/240% auto padding-box,var(--sx-ivory) padding-box,var(--sx-metal) border-box;background-blend-mode:multiply,normal,normal;}
+/* the crest panes: cream vellum inside the gilt frame, so the gold emblems read */
+.sx .sx-facts.is-crest li{
+  background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,250,232,.8) 48%,rgba(255,255,255,.98) 50%,rgba(255,250,232,.8) 52%,rgba(255,255,255,0) 58%) 160% 0/300% 100% no-repeat padding-box,
+    radial-gradient(ellipse 90% 45% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 65%) padding-box,
+    var(--sx-cream) padding-box,var(--sx-metal) border-box !important;}
+.sx .sx-facts.is-crest li::before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0)) !important;}
+.sx .sx-facts.is-crest li::before,.sx .sx-hours::before{display:none !important;}
