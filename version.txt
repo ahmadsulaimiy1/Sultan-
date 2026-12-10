@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      57d629b9e3ad7f5b6d796402f7d943ae3b58bc64
-short       57d629b9
+commit      af1a47034d0ea5c88639f6bd111cd232ac792a41
+short       af1a4703
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge main
-built (UTC) 2026-12-10T05:52:54Z
-assets      shrs-pwa-17ea847630
+subject     Rebuild after merge
+built (UTC) 2026-12-10T05:55:51Z
+assets      shrs-pwa-82e3dc6044
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
