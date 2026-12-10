@@ -145,9 +145,9 @@
 
   /* cards tilt toward the pointer, with a glare that follows it */
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    root.querySelectorAll('.sx-card, .sx-facts li, .sx-virtues li, .sx-act, .sx-place').forEach(function (card) {
+    root.querySelectorAll('.sx-card, .sx-facts, .sx-virtues li, .sx-act, .sx-place').forEach(function (card) {
       var glare = document.createElement('span'); glare.className = 'sx-glare'; glare.setAttribute('aria-hidden', 'true'); card.appendChild(glare);
-      var big = card.classList.contains('sx-card');
+      var big = card.classList.contains('sx-card') || card.classList.contains('sx-facts');
       var raf = 0;
       card.addEventListener('pointermove', function (ev) {
         var r = card.getBoundingClientRect(); var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
