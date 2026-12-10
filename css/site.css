@@ -1892,8 +1892,52 @@ html:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]) .sx-adk .adk-fav-b
 }
 @media (max-width:760px){
   .sx .sx-top .sx-tiles{gap:14px;margin-top:44px;}
-  .sx .sx-top .sx-tile{display:grid!important;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:4px 16px;padding:20px 20px 20px!important;min-height:0!important;}
-  .sx .sx-top .sx-tile .sx-medal{grid-row:span 2;width:52px;height:52px;margin:0!important;}
-  .sx .sx-top .sx-tile h3{margin:4px 0 0!important;font-size:21px;}
-  .sx .sx-top .sx-tile p{margin:0!important;}
+  .sx .vf-more .sx-tiles{gap:14px;}
+  .sx :is(.sx-top,.vf-more) .sx-tile{display:grid!important;grid-template-columns:52px minmax(0,1fr);align-items:start;gap:4px 16px;padding:20px 20px 20px!important;min-height:0!important;}
+  .sx :is(.sx-top,.vf-more) .sx-tile .sx-medal{grid-row:span 2;width:52px;height:52px;margin:0!important;}
+  .sx :is(.sx-top,.vf-more) .sx-tile h3{margin:4px 0 0!important;font-size:21px;}
+  .sx :is(.sx-top,.vf-more) .sx-tile p{margin:0!important;}
 }
+
+/* ---- Verification pages: text and form beside the turning card -------- */
+.vf-top{position:relative;background:#fff;padding:80px 0 30px;overflow:hidden;}
+.vf-top .vf-wrap{position:relative;max-width:1240px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
+.vf-top .sx{overflow:visible;background:none;}
+.vf-top .sx .sx-display{font-size:clamp(42px,5.4vw,74px);margin-top:16px;}
+.vf-top .sx .sx-lead{margin-top:20px;max-width:560px;}
+.vf-panel{margin-top:36px;padding:26px 26px 22px;border-radius:26px;border:1.5px solid transparent;
+  background:linear-gradient(180deg,#fff,#FBF8F1) padding-box,linear-gradient(160deg,#EBD38A 0%,#B8923A 22%,#86671F 45%,#C9A24A 62%,#F1DE9C 78%,#9C7A2A 100%) border-box;
+  box-shadow:0 1px 2px rgba(20,24,32,.06),0 26px 50px -28px rgba(20,24,32,.45);}
+.vf-panel-k{margin:0 0 12px;font:700 11.5px/1.4 'Cinzel','Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;color:#8C6B22;}
+.vf-panel .cert-verify-form{display:flex;gap:10px;flex-wrap:nowrap;margin:0!important;}
+.vf-panel .cert-verify-form input{flex:1;min-width:0;font:500 17px/1.2 'Inter',system-ui,sans-serif!important;letter-spacing:.02em;padding:17px 18px!important;border-radius:16px!important;
+  border:1px solid #E3DED2!important;background:#fff!important;color:#141414!important;box-shadow:inset 0 1px 2px rgba(20,24,32,.06)!important;}
+.vf-panel .cert-verify-form input:focus{outline:none;border-color:#B8923A!important;box-shadow:0 0 0 4px rgba(184,146,58,.16)!important;}
+.vf-panel .cert-verify-form button{flex:none;border:0!important;border-radius:16px!important;padding:0 26px!important;min-height:56px;cursor:pointer;
+  font:700 13px/1 'Cinzel','Cormorant Garamond',serif!important;letter-spacing:.16em!important;text-transform:uppercase;color:#fff!important;
+  background:linear-gradient(180deg,#B8243C 0%,#9B1B2E 50%,#6E0F1C 100%)!important;box-shadow:0 14px 26px -14px rgba(155,27,46,.8),inset 0 1px 0 rgba(255,255,255,.25)!important;}
+.vf-panel .cert-verify-form button:hover{filter:brightness(1.06);}
+.vf-panel .cert-verify-result{max-width:none;margin-top:18px;border-radius:18px;box-shadow:none;}
+.vf-panel [data-gp-result]:empty,.vf-panel [class]:empty{display:none;}
+.vf-card{min-width:0;}
+.vf-card .idc-stage{padding:20px 0 34px;}
+.vf-card .idc{width:min(100%,500px);}
+.vf-card .idc-hint{color:#76716A!important;font-size:14px;}
+.vf-card .idc-flip{font-size:14px;padding:11px 20px;}
+[dir="rtl"] .vf-card .idc-controls{direction:rtl;}
+.sx .vf-more{padding-top:70px;}
+.sx .vf-more .sx-tiles{margin-top:0;}
+@media (max-width:960px){
+  .vf-top{padding-top:56px;}
+  .vf-top .vf-wrap{grid-template-columns:1fr;gap:20px;}
+}
+@media (max-width:560px){
+  .vf-top .vf-wrap{padding:0 18px;}
+  .vf-panel{padding:20px 16px 16px;}
+  .vf-panel .cert-verify-form{flex-wrap:wrap;}
+  .vf-panel .cert-verify-form input{flex-basis:100%;}
+  .vf-panel .cert-verify-form button{flex:1 1 100%;}
+  .sx .vf-more{padding-top:40px;}
+  .sx .vf-more .sx-tiles{grid-template-columns:1fr;}
+}
+@media (min-width:761px){.sx .sx-offices.vf-hub{max-width:none;margin-top:30px;}.sx .sx-offices.vf-hub>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 11px);}}
