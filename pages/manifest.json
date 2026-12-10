@@ -264,7 +264,13 @@
     "description": "The school's non-profit arm: literacy promotion, mosque construction, educational and medical support, and economic empowerment.",
     "contentFile": "pages/foundation.html",
     "altHref": "/ar/foundation/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "policies",
@@ -622,7 +628,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/foundation/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "policies-ar",
