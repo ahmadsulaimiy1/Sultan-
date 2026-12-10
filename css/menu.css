@@ -85,11 +85,11 @@
     --fm-wash-foot:222,202,163;
     --fm-grain:rgba(92,66,26,.026);
     /* the ink */
-    --fm-ink:#241809;
-    --fm-ink-2:#5A4630;
+    --fm-ink:#141414;
+    --fm-ink-2:#4A4A4A;
     /* the metal that carries words */
     --fm-gold:#8E6A26;
-    --fm-gold-deep:#5C4116;
+    --fm-gold-deep:#6E5015;
     /* the metal that carries none — a rim, a sheen, a struck edge, and
        so allowed to be brighter than the ink rules permit */
     --fm-gilt:#C9A961;
@@ -109,7 +109,7 @@
     --fm-bar-rule:rgba(201,169,97,.42);
     /* the one door */
     --fm-plate-bg:linear-gradient(158deg,#FFFCF2 0%,#EFDFBE 100%);
-    --fm-plate-ink:#4E360F;
+    --fm-plate-ink:#3A3A3A;
     --fm-plate-edge:rgba(142,106,38,.55);
     --fm-seal-op:.20;
     /* The house lozenge, struck once and reused everywhere: under each
@@ -134,9 +134,9 @@
      livery uses. More specific selector than .navlinks alone, so it
      wins without needing !important on top of the rule already here. */
   [data-pc-livery="pearl"] .navlinks{
-    --fm-plate-bg:linear-gradient(158deg,#8C2A3C 0%,#6E2622 100%);
+    --fm-plate-bg:linear-gradient(158deg,#8C2A3C 0%,#9B1B2E 100%);
     --fm-plate-ink:#FFFFFF;
-    --fm-plate-edge:rgba(110,38,34,.55);
+    --fm-plate-edge:rgba(155,27,46,.55);
   }
 
   /* ---------- The sheet ----------

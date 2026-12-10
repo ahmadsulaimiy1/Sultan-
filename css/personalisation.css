@@ -436,13 +436,13 @@ html[data-pc-imagery="lean"] .mo-par-img img{transform:none!important;}
    meant every swatch was repainted in the livery currently on — so all six
    looked alike and the chooser showed nothing to choose between. A swatch
    must always be its own livery's accent, band and paper, whatever is on. */
-.pc-lv-swatch[data-lv="royal"]   {background:linear-gradient(100deg,#E9CE8A 0 34%,#3B2A1D 34% 67%,#F7EEDF 67% 100%);}
+.pc-lv-swatch[data-lv="royal"]   {background:linear-gradient(100deg,#E9CE8A 0 34%,#1F1F1F 34% 67%,#F7EEDF 67% 100%);}
 .pc-lv-swatch[data-lv="coffee"]  {background:linear-gradient(100deg,#E9CE8A 0 34%,#200E07 34% 67%,#EEDFD1 67% 100%);}
 .pc-lv-swatch[data-lv="sapphire"]{background:linear-gradient(100deg,#C1D3E6 0 34%,#252F39 34% 67%,#EAEFF6 67% 100%);}
 .pc-lv-swatch[data-lv="emerald"] {background:linear-gradient(100deg,#AFDAC5 0 34%,#213029 34% 67%,#E5F2EC 67% 100%);}
 .pc-lv-swatch[data-lv="garnet"]  {background:linear-gradient(100deg,#E9CD9A 0 34%,#45232C 34% 67%,#F7EEE0 67% 100%);}
 .pc-lv-swatch[data-lv="obsidian"]{background:linear-gradient(100deg,#CFD0D3 0 34%,#2D2E2F 34% 67%,#EFEFF0 67% 100%);}
-.pc-lv-swatch[data-lv="pearl"]   {background:linear-gradient(100deg,#FDFCFC 0 42%,#E0BC78 42% 78%,#6E2622 78% 87%,#3E2A18 87% 100%);}
+.pc-lv-swatch[data-lv="pearl"]   {background:linear-gradient(100deg,#FDFCFC 0 42%,#E0BC78 42% 78%,#9B1B2E 78% 87%,#141414 87% 100%);}
 .pc-lv-name{font-family:var(--font-label);font-size:.8rem;line-height:1.2;}
 .pc-lv-sub{font-size:.68rem;opacity:.72;line-height:1.3;}
 
