@@ -115,7 +115,7 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
-    root.querySelectorAll('.sx-words, .sx-stagger, .sx-sign-who').forEach(function (el) { io.observe(el); });
+    root.querySelectorAll('.sx-words, .sx-stagger, .sx-sign').forEach(function (el) { io.observe(el); });
   }
 
   /* cards tilt toward the pointer, with a glare that follows it */
