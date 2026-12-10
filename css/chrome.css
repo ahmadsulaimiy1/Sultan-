@@ -1746,5 +1746,5 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
    same details sit in the visit section, the footer and the WhatsApp
    button, and the masthead reaches the page sooner without it. */
 @media (max-width:640px){
-  .topbar .contacts{display:none !important;}
+  .topbar .contacts,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .topbar .contacts{display:none !important;}
 }
