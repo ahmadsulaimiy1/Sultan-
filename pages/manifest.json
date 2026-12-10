@@ -236,14 +236,19 @@
   {
     "slug": "about-ar",
     "output": "ar/about/index.html",
-    "title": "قصتنا — مدارس السلطان حنفي الملكية",
-    "description": "كلمة المدير، وقصة تأسيس مدارس السلطان حنفي الملكية، وشعارنا، ورسالتنا ورؤيتنا ومعيار CLEVER.",
+    "title": "نبذة عن المدرسة — مدارس السلطان حنفي الملكية",
+    "description": "تأسيس مدارس السلطان حنفي الملكية في إيكورودو عام ٢٠١٦، ورسالة المؤسس، والشعار، ومعيار CLEVER، ورؤساء المدارس الخمس، والحرم المدرسي، وأسئلة الأسر.",
     "contentFile": "pages/about.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/about/",
     "prestige": true,
-    "homefx": true
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "about-governance-ar",
