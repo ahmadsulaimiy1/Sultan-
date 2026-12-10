@@ -176,11 +176,17 @@
   {
     "slug": "boarding",
     "output": "boarding/index.html",
-    "title": "Boarding Facility — Sultan Hanafi Royal Schools",
-    "description": "Full and half boarding for College & Qur'an memorisation students aged 9–16, in a home-like, supportive environment.",
+    "title": "Boarding — Sultan Hanafi Royal Schools",
+    "description": "Full and half boarding for students of Sultan Hanafi Royal College and Sultan Hanafi Qur'an College aged nine to sixteen: the daily routine, supervision, and the Boarding Regulations.",
     "contentFile": "pages/boarding.html",
     "altHref": "/ar/boarding/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "student-life",
@@ -488,7 +494,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/boarding/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "student-life-ar",
