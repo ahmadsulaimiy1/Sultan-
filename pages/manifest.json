@@ -3,7 +3,7 @@
     "slug": "home",
     "output": "index.html",
     "title": "Sultan Hanafi Royal Schools — A Flagship of Royal Islamic & Secular Education",
-    "description": "Sultan Hanafi Royal Schools — a hybrid Islamic and secular institution in Ikorodu, Lagos, comprising the Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur'an College, and the Online & Distance Learning School.",
+    "description": "Sultan Hanafi Royal Schools — an Islamic and national-curriculum school in Ikorodu, Lagos, comprising the Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur'an College, and the Online & Distance Learning School.",
     "contentFile": "pages/home.html",
     "altHref": "/ar/",
     "prestige": true,
@@ -306,16 +306,22 @@
     "slug": "announcements",
     "output": "announcements/index.html",
     "title": "Announcements — Sultan Hanafi Royal Schools",
-    "description": "Admissions notices, ceremonies, academic notices, and institutional communications from Sultan Hanafi Royal Schools, filterable by category.",
+    "description": "Admissions notices, events, academic notices and letters to parents from Sultan Hanafi Royal Schools, by category.",
     "contentFile": "pages/announcements.html",
     "altHref": "/ar/announcements/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "home-ar",
     "output": "ar/index.html",
     "title": "مدارس السلطان حنفي الملكية — منارة للتعليم الملكي الإسلامي والعصري",
-    "description": "مدارس السلطان حنفي الملكية — مؤسسة تعليمية إسلامية وعصرية في إكورودو، لاغوس، تضم المدرسة الأساسية، الكلية العلمانية، الكلية الإسلامية، كلية القرآن الكريم، ومدرسة التعليم عن بُعد.",
+    "description": "مدارس السلطان حنفي الملكية — مؤسسة تعليمية إسلامية وعصرية في إكورودو، لاغوس، تضم مدرسة الحضانة والابتدائية، والكلية الملكية، ومدرسة الدراسات الإسلامية والعربية، وكلية القرآن الكريم، ومدرسة التعليم عن بُعد.",
     "contentFile": "pages/home.ar.html",
     "lang": "ar",
     "dir": "rtl",
@@ -692,12 +698,18 @@
     "slug": "announcements-ar",
     "output": "ar/announcements/index.html",
     "title": "الإعلانات — مدارس السلطان حنفي الملكية",
-    "description": "إشعارات القبول والاحتفالات والإشعارات الأكاديمية والبلاغات المؤسسية من مدارس السلطان حنفي الملكية، قابلة للتصفية حسب التصنيف.",
+    "description": "القبول والفعاليات والإشعارات الأكاديمية ورسائل أولياء الأمور من مدارس السلطان حنفي الملكية، حسب التصنيف.",
     "contentFile": "pages/announcements.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/announcements/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "marketplace",
