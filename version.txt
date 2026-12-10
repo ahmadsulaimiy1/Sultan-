@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      5eb303961d9f6cab20688623039c05fce1ffdbe7
-short       5eb3039
+commit      d64ed5083d7283235be290ac82d027cc1e997ab3
+short       d64ed50
 branch      ccr-1f67b7a5-n4ggdy
-subject     Homepage materials: cut-gem medallions in six jewels, Calacatta gold marble, diamond ornaments, stronger photo grade
-built (UTC) 2026-12-10T04:42:17Z
+subject     Merge main
+built (UTC) 2026-12-10T04:43:08Z
 assets      shrs-pwa-4db65c087f
 pages       143
 
