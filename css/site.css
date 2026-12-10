@@ -705,3 +705,46 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
 @media (max-width:760px){.sx .sx-letter-seal::before{inset:-11px}.sx .sx-letter-seal::after{inset:-18px}}
 @media (max-width:760px){.sx .sx-letter-seal{width:150px;padding:22px;}}
 .sx .sx-letter-seal::before{padding:3px;}
+
+/* the facts: one slab cut into four. A single gilt-rimmed plate; four raised,
+   bevelled panes sit in it, parted by recessed gilded channels; only the
+   plate's outer corners are fully round, so it reads as one piece. An
+   eight-pointed khatam star in gold sits at each junction. */
+.sx .sx-facts{--sx-groove:9px;position:relative;gap:var(--sx-groove) !important;padding:var(--sx-groove) !important;border-radius:30px !important;border:1.5px solid transparent !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(120,88,22,.10)) padding-box,var(--sx-metal) padding-box,var(--sx-metal) border-box !important;
+  box-shadow:inset 0 2px 5px rgba(70,50,10,.45),inset 0 -1px 2px rgba(255,255,255,.55),0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 5px 1px rgba(110,80,21,.2),0 30px 50px -24px rgba(20,24,32,.45) !important;
+  transform-style:preserve-3d;}
+.sx .sx-facts li{overflow:visible !important;border:0 !important;border-radius:9px !important;padding:24px 22px 22px !important;
+  background:radial-gradient(130% 100% at 28% 0%,#FFFFFF 0%,#FBFBFC 45%,#EFF1F4 100%) !important;
+  box-shadow:inset 1.5px 1.5px 0 #FFFFFF,inset -1px -1.5px 0 rgba(110,90,50,.16),inset 0 -12px 18px -14px rgba(60,50,30,.18),
+    0 1px 0 rgba(255,255,255,.7),0 2px 2px rgba(55,40,10,.28),0 6px 10px -4px rgba(55,40,10,.35) !important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;}
+.sx .sx-facts li::before{border-radius:0 0 50% 50% / 0 0 30% 30% !important;}
+@media (hover:hover) and (pointer:fine){
+  .sx .sx-facts li:hover{transform:translateZ(14px) translateY(-2px);box-shadow:inset 1.5px 1.5px 0 #fff,inset -1px -1.5px 0 rgba(110,90,50,.16),inset 0 -12px 18px -14px rgba(60,50,30,.18),0 2px 3px rgba(55,40,10,.25),0 14px 22px -8px rgba(55,40,10,.45) !important;}
+}
+/* outer corners follow the plate; inner corners stay tight */
+@media (min-width:1081px){.sx .sx-facts li:first-child{border-start-start-radius:21px !important;border-end-start-radius:21px !important;}
+.sx .sx-facts li:last-child{border-start-end-radius:21px !important;border-end-end-radius:21px !important;}}
+/* the khatam: an eight-pointed star of gold, set in the channel */
+.sx .sx-facts li:nth-child(n+2)::after{content:"";position:absolute;z-index:3;top:50%;inset-inline-start:calc(var(--sx-groove) / -2);width:24px;height:24px;margin-top:-12px;margin-inline-start:-12px;pointer-events:none;
+  clip-path:polygon(50% 0%,63.8% 16.7%,85.4% 14.6%,83.3% 36.2%,100% 50%,83.3% 63.8%,85.4% 85.4%,63.8% 83.3%,50% 100%,36.2% 83.3%,14.6% 85.4%,16.7% 63.8%,0% 50%,16.7% 36.2%,14.6% 14.6%,36.2% 16.7%);
+  background:radial-gradient(circle,#FFF6D6 0 14%,#7A5A14 15% 19%,transparent 20%),conic-gradient(from 22.5deg,#FCEBB0,#B8923A,#F6E3A6,#8A6416,#FCEBB0,#B8923A,#F6E3A6,#8A6416,#FCEBB0);}
+@media (max-width:1080px){
+  .sx .sx-facts li{border-radius:9px !important;}
+  .sx .sx-facts li:nth-child(1){border-start-start-radius:21px !important;}
+  .sx .sx-facts li:nth-child(2){border-start-end-radius:21px !important;}
+  .sx .sx-facts li:nth-child(3){border-end-start-radius:21px !important;}
+  .sx .sx-facts li:nth-child(4){border-end-end-radius:21px !important;}
+  .sx .sx-facts li:nth-child(n+2)::after{display:none;}
+  .sx .sx-facts::after{content:"";position:absolute;z-index:3;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;
+    clip-path:polygon(50% 0%,63.8% 16.7%,85.4% 14.6%,83.3% 36.2%,100% 50%,83.3% 63.8%,85.4% 85.4%,63.8% 83.3%,50% 100%,36.2% 83.3%,14.6% 85.4%,16.7% 63.8%,0% 50%,16.7% 36.2%,14.6% 14.6%,36.2% 16.7%);
+    background:radial-gradient(circle,#FFF6D6 0 13%,#7A5A14 14% 18%,transparent 19%),conic-gradient(from 22.5deg,#FCEBB0,#B8923A,#F6E3A6,#8A6416,#FCEBB0,#B8923A,#F6E3A6,#8A6416,#FCEBB0);
+    filter:drop-shadow(0 1px 1px rgba(60,40,5,.5));}
+}
+@media (max-width:760px){.sx .sx-facts{--sx-groove:7px;border-radius:26px !important;}.sx .sx-facts li{padding:20px 16px 18px !important;}
+  .sx .sx-facts li:nth-child(1){border-start-start-radius:19px !important;}.sx .sx-facts li:nth-child(2){border-start-end-radius:19px !important;}.sx .sx-facts li:nth-child(3){border-end-start-radius:19px !important;}.sx .sx-facts li:nth-child(4){border-end-end-radius:19px !important;}}
+.sx .sx-facts{background:linear-gradient(180deg,#FBEDBE 0%,#E9C96E 22%,#D4AE4E 50%,#E6C468 76%,#F8E6AE 100%) padding-box,var(--sx-metal) border-box !important;
+  box-shadow:inset 0 2px 4px rgba(120,86,14,.35),inset 0 -1px 1px rgba(255,255,255,.7),0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 5px 1px rgba(110,80,21,.18),0 30px 50px -24px rgba(20,24,32,.4) !important;}
+.sx .sx-facts li{background:radial-gradient(130% 100% at 28% 0%,#FFFFFF 0%,#FFFFFF 55%,#F5F6F8 100%) !important;}
+.sx .sx-facts li::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0)) !important;box-shadow:none !important;}
