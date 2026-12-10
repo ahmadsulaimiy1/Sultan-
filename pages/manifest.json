@@ -42,11 +42,16 @@
     "slug": "academics",
     "output": "academics/index.html",
     "title": "Academics — Sultan Hanafi Royal Schools",
-    "description": "Five institutions under one Board of Governors: the Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur'an College, and the Online & Distance Learning School. Compare them and find the right fit.",
+    "description": "The five schools of Sultan Hanafi Royal Schools in Ikorodu: ages, curricula, Royal College departments, examinations and what a student leaves with.",
     "contentFile": "pages/academics.html",
     "altHref": "/ar/academics/",
     "prestige": true,
-    "homefx": true
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-nursery-primary",
