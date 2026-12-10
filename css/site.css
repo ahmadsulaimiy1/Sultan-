@@ -604,3 +604,46 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
   .sx .sx-words .sx-w,.sx .sx-stagger > *,.sx .sx-sign-who{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}
 }
 html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"] .sx .sx-sign-who{opacity:1 !important;clip-path:none !important;animation:none !important;}
+
+/* ---- Glass school cards and framed boxes ------------------------------
+   Every remaining white box takes the glass-slab finish: a bright bevel,
+   a gilded thickness under the lower edge and a curved reflection. Each
+   school card also wears its own jewel: in the tag, the round arrow, a
+   fine line along the photograph and the name on hover. */
+.sx{--sx-glass:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -16px 20px -18px rgba(110,80,21,.24),
+    0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.2),0 26px 40px -20px rgba(20,24,32,.4);
+  --sx-glass-hi:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -16px 20px -18px rgba(110,80,21,.24),
+    0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.2),0 40px 60px -24px rgba(20,24,32,.48);}
+.sx .sx-card,.sx .sx-visit-card,.sx .sx-letter,.sx .sx-mosaic figure,.sx .sx-frame{box-shadow:var(--sx-glass);}
+.sx .sx-card:hover,.sx .sx-card:focus-visible{box-shadow:var(--sx-glass-hi);}
+.sx .sx-card{isolation:isolate;--a:var(--aqua-a);--b:var(--aqua-b);--c:var(--aqua-c);}
+.sx .sx-card[data-school="rc"]{--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-card[data-school="ais"]{--a:var(--ameth-a);--b:var(--ameth-b);--c:var(--ameth-c);}
+.sx .sx-card[data-school="qc"]{--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-card[data-school="odl"]{--a:var(--ruby-a);--b:var(--ruby-b);--c:var(--ruby-c);}
+/* the reflection on the glass below the photograph */
+.sx .sx-card-body{position:relative;}
+.sx .sx-card-body::before{content:"";position:absolute;z-index:-1;left:6%;right:6%;top:6px;height:46%;pointer-events:none;border-radius:0 0 50% 50% / 0 0 30% 30%;
+  background:linear-gradient(180deg,rgba(255,255,255,1),rgba(255,255,255,0));box-shadow:0 1px 0 #fff,0 2px 2px -1px rgba(110,80,21,.08);}
+.sx .sx-card-body::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(120% 70% at 50% 120%,color-mix(in srgb,var(--a) 9%,transparent),transparent 70%);}
+/* a fine line of the school's jewel along the foot of the photograph */
+.sx .sx-card-img{box-shadow:0 2px 0 -0.5px var(--b),0 3px 10px -4px var(--a);}
+/* a light streak across the card as it arrives and on hover */
+.sx .sx-card::after{content:"";position:absolute;z-index:3;top:-30%;bottom:-30%;left:-60%;width:30%;pointer-events:none;transform:skewX(-18deg);opacity:0;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,246,214,.7) 45%,rgba(255,255,255,.95) 50%,rgba(255,246,214,.7) 55%,rgba(255,255,255,0));}
+.sx.is-ready .sx-card.is-in::after{animation:sx-sweep 1.6s var(--sx-ease) .3s both;}
+.sx .sx-card:hover::after{animation:sx-sweep 1.1s var(--sx-ease) both;}
+/* the tag becomes a glossy pill of the school's jewel */
+.sx .sx-card-tag{border:1px solid rgba(255,255,255,.55);
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,var(--a),var(--b) 60%,var(--c));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.25),0 0 0 1.5px rgba(235,211,138,.8),0 10px 18px -8px var(--c);text-shadow:0 1px 1px rgba(0,0,0,.35);}
+/* the round arrow becomes a cut stone in a gilt bezel */
+.sx .sx-card-go{color:var(--b);}
+.sx .sx-card-go span{width:38px;height:38px;border:2px solid transparent;font-size:16px;
+  background:radial-gradient(ellipse 60% 32% at 50% 18%,rgba(255,255,255,.9),rgba(255,255,255,0) 72%) padding-box,var(--facets) padding-box,
+    radial-gradient(circle at 50% 30%,var(--a),var(--b) 55%,var(--c)) padding-box,var(--sx-metal-v) border-box;
+  box-shadow:0 0 0 2.5px #fff,0 0 0 3.5px rgba(184,146,58,.55),inset 0 -5px 8px rgba(0,0,0,.25),0 10px 16px -8px var(--c);text-shadow:0 1px 1px rgba(0,0,0,.4);}
+.sx .sx-card:hover .sx-card-name{color:var(--b);}
+.sx .sx-card-text{color:var(--sx-ink-2);}
+@media (prefers-reduced-motion:reduce){.sx .sx-card::after{display:none;}}
