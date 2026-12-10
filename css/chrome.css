@@ -1852,3 +1852,54 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal .crest-shimmer-wrap{flex:none;margin:6px 8px !important;}
 }
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal .crest-shimmer-wrap img{max-width:none !important;max-height:none !important;}
+
+/* ---- The directory as carved stone ------------------------------------
+   What is tapped is glass and jewels; what is permanent is stone. The
+   link columns, and the copyright beneath them, are flat slabs of white
+   Calacatta with square corners and no shadow, as if set into a wall: a
+   fine gold inlay inside the edge, gilt brackets on the four angles, a
+   cut diamond as keystone, and the slabs book-matched, each second one
+   the mirror of the first so the veining runs across the row. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{border-radius:0 !important;box-shadow:none !important;border:1.5px solid transparent !important;
+  outline:1px solid rgba(184,146,58,.75);outline-offset:-10px;
+  background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) padding-box,url("/assets/images/marble-calacatta.webp") left top/1200px auto padding-box,#fff padding-box,var(--fj-metal) border-box !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(even){background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) padding-box,url("/assets/images/marble-calacatta-m.webp") right top/1200px auto padding-box,#fff padding-box,var(--fj-metal) border-box !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) padding-box,url("/assets/images/marble-calacatta.webp") center/cover padding-box,#fff padding-box,var(--fj-metal) border-box !important;position:relative;}
+/* gilt brackets on the angles */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::before,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::before{content:"" !important;display:block !important;position:absolute;inset:16px;pointer-events:none;border:2px solid #B8923A;
+  border-image:linear-gradient(135deg,#EBD38A,#B8923A 40%,#86671F 60%,#E2C46F) 1;
+  -webkit-mask:linear-gradient(#000 0 0) left top/18px 18px no-repeat,linear-gradient(#000 0 0) right top/18px 18px no-repeat,linear-gradient(#000 0 0) left bottom/18px 18px no-repeat,linear-gradient(#000 0 0) right bottom/18px 18px no-repeat;
+  mask:linear-gradient(#000 0 0) left top/18px 18px no-repeat,linear-gradient(#000 0 0) right top/18px 18px no-repeat,linear-gradient(#000 0 0) left bottom/18px 18px no-repeat,linear-gradient(#000 0 0) right bottom/18px 18px no-repeat;
+  background:none !important;box-shadow:none !important;animation:none !important;opacity:1 !important;}
+/* the diamond keystone */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::after,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::after{content:"" !important;display:block !important;position:absolute;left:50%;top:-8px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);pointer-events:none;
+  background:conic-gradient(from 45deg,#FFFFFF 0 12%,#CFE3F5 0 25%,#FFFFFF 0 37%,#A9C4DE 0 50%,#F4FAFF 0 62%,#BCD3EA 0 75%,#FFFFFF 0 87%,#DCE9F6 0) !important;
+  box-shadow:0 0 0 1.5px #C9A24A,0 0 0 3px #fff,0 0 10px rgba(169,196,222,.9) !important;animation:fj-twinkle 4s ease-in-out infinite !important;opacity:1 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(2)::after{animation-delay:.8s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(3)::after{animation-delay:1.6s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(4)::after{animation-delay:2.4s !important}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:nth-child(5)::after{animation-delay:3.2s !important}
+@keyframes fj-twinkle{0%,100%{box-shadow:0 0 0 1.5px #C9A24A,0 0 0 3px #fff,0 0 6px rgba(169,196,222,.6)}50%{box-shadow:0 0 0 1.5px #C9A24A,0 0 0 3px #fff,0 0 16px 3px rgba(255,255,255,1),0 0 22px rgba(169,196,222,.9)}}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{padding-top:16px !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div{padding:32px 30px 30px !important;}
+/* the stones on the headings sit inlaid, flush with the slab */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2 svg{box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(184,146,58,.7),inset 0 -5px 8px rgba(0,0,0,.25) !important;}
+/* engraved lettering */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2{text-shadow:0 1px 0 rgba(255,255,255,.9);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid p,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a{text-shadow:0 1px 0 rgba(255,255,255,.85);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal{margin-top:40px !important;}
+@media (prefers-reduced-motion:reduce){html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div::after,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal::after{animation:none !important;}}
+@media (min-width:981px){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{display:grid !important;grid-template-columns:1.3fr 1.25fr 1fr 1fr 1.15fr !important;gap:22px !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div{padding:34px 26px 30px !important;min-width:0;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div:first-child h2{line-height:1.35 !important;}
+}
+@media (min-width:981px){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2{letter-spacing:.1em !important;gap:10px !important;overflow:visible !important;white-space:normal !important;min-width:0;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid h2 svg{width:36px !important;height:36px !important;padding:8px;}
+}
+@media (min-width:981px){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(0,1.05fr) minmax(0,1.12fr) minmax(0,1.1fr) !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid > div{padding:34px 22px 30px !important;}
+}
