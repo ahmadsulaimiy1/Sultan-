@@ -579,3 +579,45 @@
   .ap-choice.ap-choice-wrap{ display:flex; }
   .ap-choice.ap-choice-wrap label{ flex:1 1 calc(50% - 5px); }
 }
+
+/* ==========================================================================
+   White and ivory, as the rest of the site. The head and foot were the
+   last coffee-brown bands on the public side; the ground was beige.
+   ========================================================================== */
+body:has(.ap-shell){ background:#FFFFFF; }
+.ap-shell{ background:#FFFFFF; }
+.ap-topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBF8F1 100%);
+  border-bottom:1px solid rgba(184,146,58,.32);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.8), 0 12px 28px -22px rgba(40,30,15,.35);
+}
+.ap-brand b{ color:#1A1A1A; }
+.ap-brand span{ color:#8C6834; }
+.ap-standing{ color:#8C6834; }
+.ap-back-link{ color:#6B4E22; border-color:rgba(184,146,58,.45);
+  background:linear-gradient(168deg,#FFFFFF,#FBF6EA); box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px rgba(107,78,34,.35); }
+.ap-back-link:hover{ color:#1A1A1A; background:rgba(233,206,138,.2); border-color:#B8923A; }
+
+.ap-foot{
+  background:radial-gradient(1000px 280px at 50% -8%,rgba(198,161,91,.12),transparent 68%),
+    linear-gradient(180deg,#FDFBF6 0%,#F7F1E4 100%);
+  color:#2A1C10; border-top:1px solid rgba(184,146,58,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+.ap-foot-name{ color:#1A1A1A; }
+.ap-foot-motto{ color:#8C6834; }
+.ap-foot-addr{ color:rgba(42,28,16,.72); }
+.ap-foot-col h4{ color:#8C6834; }
+.ap-foot-col a{ color:rgba(42,28,16,.8); }
+.ap-foot-col a:hover, .ap-foot-col a:focus-visible{ color:#9B1B2E; }
+.ap-foot-base{ border-top-color:rgba(184,146,58,.3); }
+.ap-foot-base p{ color:rgba(42,28,16,.62); }
+
+.ap-done-crest{
+  color:#FFF6DF;
+  background:radial-gradient(circle at 50% 28%,#C23A4C 0%,#9B1B2E 55%,#6E0F1F 100%);
+  border-color:rgba(233,206,138,.6);
+  box-shadow:0 16px 30px -14px rgba(110,15,31,.55), inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 10px rgba(233,206,138,.14);
+}
+.ap-ref{ color:#241A0E; background:linear-gradient(135deg,#C6A15B,#E9CE8A 55%,#D4B26A);
+  border-color:rgba(247,235,205,.7); box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -12px rgba(120,88,28,.5); }
