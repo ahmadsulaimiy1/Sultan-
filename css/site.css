@@ -1674,3 +1674,11 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 @media (min-width:1101px){.sx .sx-offices--4{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}.sx .sx-offices--4 > :last-child:nth-child(3n+1){grid-column:auto;}.sx .sx-offices--4 .sx-office{flex-direction:column;}}
 @media (min-width:1101px){.sx .sx-offices--4 .sx-office{grid-template-columns:1fr;gap:16px;padding:28px 24px 26px;}}
 @media (min-width:1101px){.sx .sx-offices--4 .sx-office{align-content:start;}.sx .sx-offices--4 .sx-office-t{align-self:start;justify-content:flex-start;}}
+
+/* Emblem beside text (badges and award marks shown whole, never cropped) */
+.sx .sx-emblem{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:72px;align-items:center;}
+.sx .sx-emblem-plate{display:grid;place-items:center;aspect-ratio:1;border-radius:32px;padding:34px;border:1.5px solid transparent;background:var(--sx-gloss) padding-box,radial-gradient(circle at 50% 40%,#FFFFFF,#F6EEDB) padding-box,var(--sx-metal) border-box;box-shadow:var(--sx-lift-hi);}
+.sx .sx-emblem-plate img{width:100%;height:100%;object-fit:contain;}
+.sx .sx-emblem-t p{max-width:52ch;}
+@media (max-width:860px){.sx .sx-emblem{grid-template-columns:1fr;gap:36px;}.sx .sx-emblem-plate{max-width:340px;width:100%;margin:0 auto;padding:24px;}}
+@media (min-width:761px){.sx .sx-offices--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;}}

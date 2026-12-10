@@ -839,7 +839,13 @@
     "description": "The self-service Alumni Portal for Sultan Hanafi Royal Schools graduates — verified credential access, giving, events, and the alumni directory.",
     "contentFile": "pages/alumni-portal.html",
     "altHref": "/ar/alumni-portal/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "alumni-portal-ar",
@@ -850,7 +856,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/alumni-portal/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "press",
@@ -927,7 +939,13 @@
     "description": "What digital learning already exists at SHRS today, and what is genuinely being planned.",
     "contentFile": "pages/online-courses.html",
     "altHref": "/ar/online-courses/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "online-courses-ar",
@@ -938,7 +956,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/online-courses/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "quran-centre",
@@ -947,7 +971,13 @@
     "description": "What's real today toward a daily Qur'an companion, and the legally-clean path for the full Madinah-style reader.",
     "contentFile": "pages/quran-centre.html",
     "altHref": "/ar/quran-centre/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "quran-centre-ar",
@@ -958,7 +988,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/quran-centre/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "portal-gateway",
