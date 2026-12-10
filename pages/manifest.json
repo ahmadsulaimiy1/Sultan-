@@ -240,7 +240,13 @@
     "description": "Address, phone, email, and social channels for Sultan Hanafi Royal Schools in Ikorodu, Lagos State.",
     "contentFile": "pages/contact.html",
     "altHref": "/ar/contact/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "announcements",
@@ -554,7 +560,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/contact/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "announcements-ar",
