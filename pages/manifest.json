@@ -1125,15 +1125,17 @@
     "slug": "portal-gateway",
     "output": "portal/select/index.html",
     "title": "SHRS Digital Campus Gateway — Sultan Hanafi Royal Schools",
-    "description": "Eight doors, one Digital Campus. Executive, Administrative, Academic Staff, Student, Parent/Guardian, Applicant, Alumni and Public Verification — each explained, each leading to the real system behind it.",
+    "description": "The school's portals: executive, administrative, academic staff, student, parent and guardian, applicant, alumni and public verification, with who each is for and what is needed to sign in.",
     "contentFile": "pages/portal-gateway.html",
     "noindex": true,
     "bodyClass": "portal-body",
     "extraCss": [
-      "/css/portal.css"
+      "/css/portal.css",
+      "/css/site.css"
     ],
     "extraScripts": [
-      "/js/portal-gateway.js"
+      "/js/portal-gateway.js",
+      "/js/sx.js"
     ],
     "prestige": true
   }
