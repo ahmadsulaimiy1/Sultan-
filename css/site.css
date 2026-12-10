@@ -543,3 +543,62 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 
 /* the footer's campus map repeats the visit section on this page */
 .foot-map-section{display:none !important;}
+
+/* ---- Motion, second layer --------------------------------------------- */
+/* typed headline: untyped characters hold their place, unseen */
+.sx .sx-display .sx-tw-rest{visibility:hidden;}
+.sx .sx-caret{position:relative;display:inline-block;width:0;height:0;vertical-align:baseline;}
+.sx .sx-caret::after{content:"";position:absolute;left:2px;bottom:-.12em;width:2.5px;height:1.05em;border-radius:2px;
+  background:linear-gradient(180deg,#F6E3A6,#C9A24A 50%,#86671F);box-shadow:0 0 10px rgba(201,162,74,.8);animation:sx-blink 1s steps(1) infinite;}
+.sx .sx-caret.is-big::after{width:4px;bottom:-.1em;height:.95em;}
+[dir="rtl"] .sx .sx-caret::after{left:auto;right:2px;}
+.sx .is-typing .sx-caret::after,.sx .sx-typer-w:not(.is-hold) .sx-caret::after{animation:none;}
+.sx .sx-caret.is-gone{opacity:0;transition:opacity .8s ease;}
+@keyframes sx-blink{0%{opacity:1}50%{opacity:0}}
+/* the gold of the headline catches the light now and then */
+.sx .sx-display em{background-size:220% 100%;animation:sx-foil 7s ease-in-out 3s infinite;}
+@keyframes sx-foil{0%,55%{background-position:0% 0}80%{background-position:100% 0}100%{background-position:0% 0}}
+
+/* the five schools, typed and erased in turn */
+.sx .sx-typer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:20px;min-height:2.2em;}
+.sx .sx-typer-k{font:700 11px/1.4 var(--sx-display);letter-spacing:.22em;text-transform:uppercase;color:var(--sx-ink-3);}
+.sx .sx-typer-k::after{content:"";display:inline-block;width:20px;height:1.5px;margin-inline-start:14px;vertical-align:middle;background:var(--sx-metal);}
+.sx .sx-typer-w{font:italic 600 clamp(22px,2.2vw,28px)/1.2 var(--sx-serif);color:var(--sx-crimson);white-space:nowrap;}
+[dir="rtl"] .sx .sx-typer-k{font-size:14px;}
+[dir="rtl"] .sx .sx-typer-w{font-style:normal;font-weight:700;}
+@media (max-width:760px){.sx .sx-typer{justify-content:center;flex-direction:column;align-items:center;gap:6px;min-height:4.4em;}.sx .sx-typer-k::after{display:none;}}
+
+/* headings rise word by word, from blur to sharp */
+.sx .sx-words .sx-w{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(-55deg);transform-origin:50% 100%;filter:blur(8px);
+  transition:opacity .7s var(--sx-ease),transform .9s cubic-bezier(.2,.8,.2,1),filter .8s var(--sx-ease);transition-delay:calc(var(--w) * 90ms + .1s);}
+.sx .sx-words.is-on .sx-w{opacity:1;transform:none;filter:none;}
+
+/* members of a list arrive one after another */
+@keyframes sx-rise{from{opacity:0;transform:translateY(34px) scale(.94) rotateX(18deg)}to{opacity:1;transform:none}}
+@keyframes sx-unveil{from{opacity:0;clip-path:inset(100% 0 0 0 round 22px);transform:scale(1.04)}to{opacity:1;clip-path:inset(0 0 0 0 round 22px);transform:none}}
+.sx .sx-stagger:not(.is-on) > *{opacity:0;}
+.sx .sx-stagger.is-on > *{animation:sx-rise .95s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 120ms + .05s) backwards;}
+.sx .sx-mosaic.sx-stagger.is-on > *{animation:sx-unveil 1.15s cubic-bezier(.65,0,.25,1) calc(var(--k) * 140ms) backwards;}
+
+/* the signature is drawn across, as if by pen */
+.sx.is-motion .sx-sign-who{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1) .2s;}
+[dir="rtl"] .sx.is-motion .sx-sign-who{clip-path:inset(0 0 0 100%);}
+.sx.is-motion .sx-sign-who.is-on,[dir="rtl"] .sx.is-motion .sx-sign-who.is-on{clip-path:inset(0 0 0 0);}
+
+/* the Established seal is pressed on like a stamp once the photograph is in */
+@keyframes sx-stamp{0%{opacity:0;transform:scale(1.9) rotate(-24deg)}55%{opacity:1;transform:scale(.9) rotate(4deg)}75%{transform:scale(1.05) rotate(-1deg)}100%{opacity:1;transform:none}}
+.sx.is-ready .sx-hero-media.is-in .sx-seal{animation:sx-stamp .9s cubic-bezier(.3,.7,.4,1) 1.3s backwards;}
+/* the hero photograph breathes slowly */
+@keyframes sx-drift{from{scale:1}to{scale:1.07}}
+.sx .sx-hero-media .sx-img img{animation:sx-drift 16s ease-in-out 1.5s infinite alternate;}
+
+/* tilt glare */
+.sx .sx-glare{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light;}
+.sx .is-tilt .sx-glare,.sx .is-tilt > .sx-glare{opacity:1;}
+.sx .sx-card.is-tilt,.sx .sx-facts li.is-tilt,.sx .sx-virtues li.is-tilt,.sx .sx-act.is-tilt,.sx .sx-place.is-tilt{transition:transform .12s linear,box-shadow .35s ease;will-change:transform;}
+
+@media (prefers-reduced-motion:reduce){
+  .sx .sx-words .sx-w,.sx .sx-stagger > *,.sx .sx-sign-who{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}
+}
+html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"] .sx .sx-sign-who{opacity:1 !important;clip-path:none !important;animation:none !important;}

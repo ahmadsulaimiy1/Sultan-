@@ -21,3 +21,133 @@
   map.parentNode.removeChild(map);
   document.querySelectorAll('a[href="#campus-map"]').forEach(function (a) { a.setAttribute('href', '#visit'); });
 })();
+
+/* Homepage motion, second layer: the headline typed in with a gold caret,
+   a line that types and erases the names of the five schools, headings
+   that rise word by word, lists that arrive in turn, cards that tilt
+   under the pointer with a glare, and a slow drift on the hero. All of it
+   stands down for visitors who ask for less motion. */
+(function () {
+  var root = document.querySelector('.sx');
+  if (!root) return;
+  var reduced = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    document.documentElement.getAttribute('data-pc-motion') === 'reduced';
+  var chars = function (t) { return Array.from ? Array.from(t) : t.split(''); };
+
+  function fillTyper(el) {
+    var words = (el.getAttribute('data-words') || '').split('|');
+    if (reduced) { el.textContent = words[0] || ''; return; }
+    var txt = document.createElement('span'); var caret = document.createElement('span');
+    caret.className = 'sx-caret'; el.appendChild(txt); el.appendChild(caret);
+    var w = 0, n = 0, dir = 1;
+    (function tick() {
+      var cs = chars(words[w]);
+      if (dir > 0) {
+        n++; txt.textContent = cs.slice(0, n).join('');
+        if (n >= cs.length) { dir = -1; el.classList.add('is-hold'); return setTimeout(function () { el.classList.remove('is-hold'); tick(); }, 2000); }
+        return setTimeout(tick, 55 + Math.random() * 45);
+      }
+      n--; txt.textContent = cs.slice(0, n).join('');
+      if (n <= 0) { dir = 1; w = (w + 1) % words.length; return setTimeout(tick, 380); }
+      setTimeout(tick, 26);
+    })();
+  }
+
+  var h1 = root.querySelector('.sx-display');
+  var typer = root.querySelector('.sx-typer-w');
+  if (h1 && !reduced) {
+    /* every character stays in place from the start, hidden until typed,
+       so the lines break exactly as they will at the end */
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    var segs = [];
+    Array.prototype.slice.call(h1.childNodes).forEach(function (node) {
+      var host = node;
+      if (node.nodeType === 3) { if (!node.textContent.length) return; host = document.createElement('span'); h1.replaceChild(host, node); host.textContent = node.textContent; }
+      var text = host.textContent; host.textContent = '';
+      var t = document.createElement('span'), r = document.createElement('span');
+      r.className = 'sx-tw-rest'; r.textContent = text; host.appendChild(t); host.appendChild(r);
+      segs.push({ t: t, r: r, cs: chars(text) });
+    });
+    var caret = document.createElement('span'); caret.className = 'sx-caret is-big';
+    h1.classList.add('is-typing');
+    var si = 0, ci = 0;
+    var step = function () {
+      var s = segs[si];
+      if (!s) { h1.classList.remove('is-typing'); h1.classList.add('is-typed'); setTimeout(function () { caret.classList.add('is-gone'); }, 2600); if (typer) setTimeout(function () { fillTyper(typer); }, 400); return; }
+      if (ci === 0) s.r.parentNode.insertBefore(caret, s.r);
+      ci++; s.t.textContent = s.cs.slice(0, ci).join(''); s.r.textContent = s.cs.slice(ci).join('');
+      var ch = s.cs[ci - 1];
+      if (ci >= s.cs.length) { si++; ci = 0; }
+      setTimeout(step, /[,،.]/.test(ch) ? 380 : 48 + Math.random() * 52);
+    };
+    setTimeout(step, 650);
+  } else if (typer) fillTyper(typer);
+
+  if (reduced) return;
+  root.classList.add('is-motion');
+
+  /* headings rise word by word as they come into view */
+  var heads = root.querySelectorAll('.sx-h2');
+  heads.forEach(function (h) {
+    var k = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function (node) {
+      if (node.nodeType !== 3) return;
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var sp = document.createElement('span'); sp.className = 'sx-w'; sp.style.setProperty('--w', k++); sp.textContent = part; frag.appendChild(sp);
+      });
+      h.replaceChild(frag, node);
+    });
+    h.classList.add('sx-words');
+  });
+
+  /* lists whose members arrive one after another */
+  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic'].forEach(function (sel) {
+    root.querySelectorAll(sel).forEach(function (list) {
+      list.classList.add('sx-stagger');
+      Array.prototype.slice.call(list.children).forEach(function (c, i) { c.style.setProperty('--k', i); });
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
+    root.querySelectorAll('.sx-words, .sx-stagger, .sx-sign-who').forEach(function (el) { io.observe(el); });
+  }
+
+  /* cards tilt toward the pointer, with a glare that follows it */
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    root.querySelectorAll('.sx-card, .sx-facts li, .sx-virtues li, .sx-act, .sx-place').forEach(function (card) {
+      var glare = document.createElement('span'); glare.className = 'sx-glare'; glare.setAttribute('aria-hidden', 'true'); card.appendChild(glare);
+      var big = card.classList.contains('sx-card');
+      var raf = 0;
+      card.addEventListener('pointermove', function (ev) {
+        var r = card.getBoundingClientRect(); var x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          var m = big ? 7 : 9;
+          card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * m).toFixed(2) + 'deg) rotateY(' + ((x - 0.5) * m).toFixed(2) + 'deg) translateY(-6px)';
+          card.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+          card.classList.add('is-tilt');
+        });
+      });
+      card.addEventListener('pointerleave', function () { cancelAnimationFrame(raf); card.style.transform = ''; card.classList.remove('is-tilt'); });
+    });
+  }
+
+  /* the calligraphy and the hero photograph drift at their own pace */
+  var callig = root.querySelector('.sx-callig'), arch = root.querySelector('.sx-arch');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 1200);
+      if (callig) callig.style.translate = '0 ' + (y * 0.25).toFixed(1) + 'px';
+      if (arch) arch.style.translate = '0 ' + (y * -0.06).toFixed(1) + 'px';
+      ticking = false;
+    });
+  }, { passive: true });
+})();
