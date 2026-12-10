@@ -1008,6 +1008,104 @@ function renderPartialNotice(page, lang) {
 `;
 }
 
+/* ---------------------------------------------------------------------
+   THE PORTAL WEARS THE SCHOOL'S OWN MASTHEAD AND FOOTER
+   ---------------------------------------------------------------------
+   The Digital Campus pages are hand-authored, not assembled from the
+   manifest, so they used to carry a header and footer of their own. They
+   now carry the real ones: the same topbar, masthead, notices ribbon,
+   footer, search and personalisation panel every public page is built
+   from, rendered here from the same partials in the page's own language.
+   Nothing is copied: change a partial and the portal follows on the next
+   build. Each insertion sits between SHRS:PCH markers and is replaced
+   whole on every build, so running the build twice changes nothing.
+   --------------------------------------------------------------------- */
+const PCH_CSS_BASE = ['/css/liveries.css', '/css/islamic-pattern.css', '/css/running-light.css',
+  '/css/lively-icons.css', '/css/lively-photos.css', '/css/personalisation.css',
+  '/css/announcements.css', '/css/atelier.css', '/css/menu.css', '/css/regalia.css',
+  '/css/site.css'];
+const PCH_CSS_CHROME = ['/css/masthead.css', '/css/armorial.css', '/css/kinetic.css',
+  '/css/listen.css', '/css/chrome.css', '/css/portal-masthead.css'];
+const PCH_JS = ['/js/adhkar-data.js', '/js/reflections-data.js', '/js/prayer-times.js',
+  '/js/personalisation.js', '/js/livery-prompt.js', '/js/atelier.js', '/js/regalia.js',
+  '/js/site.js', '/js/announcements.js', '/js/search.js', '/js/site-chrome.js',
+  '/js/listen.js', '/js/mega.js', '/js/edge.js', '/js/chrome.js', '/js/kinetic.js'];
+
+function pchBlock(name, body) {
+  return `<!--SHRS:PCH-${name}-->\n${body}<!--/SHRS:PCH-${name}-->`;
+}
+function pchPut(html, name, body, anchor, where) {
+  const re = new RegExp(`<!--SHRS:PCH-${name}-->[\\s\\S]*?<!--/SHRS:PCH-${name}-->\\n?`);
+  html = html.replace(re, '');
+  const block = pchBlock(name, body) + '\n';
+  if (where === 'after-body') {
+    return html.replace(/<body[^>]*>\n?/, (m) => m + block);
+  }
+  if (where === 'before-body-end') {
+    return html.replace(/<\/body>/, block + '</body>');
+  }
+  const i = html.search(anchor);
+  if (i === -1) return null;
+  if (where === 'before') return html.slice(0, i) + block + html.slice(i);
+  const m = html.slice(i).match(anchor);
+  const j = i + m[0].length;
+  const nl = html.indexOf('\n', j);
+  return html.slice(0, nl + 1) + block + html.slice(nl + 1);
+}
+
+function injectPortalChrome(manifest) {
+  const built = new Set(manifest.map((p) => p.output));
+  const files = [];
+  (function walk(dir) {
+    fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).forEach((d) => {
+      const rel = path.posix.join(dir, d.name);
+      if (d.isDirectory()) walk(rel);
+      else if (d.name === 'index.html' && !built.has(rel)) files.push(rel);
+    });
+  })('portal');
+  let n = 0;
+  files.forEach((rel) => {
+    const file = path.join(ROOT, rel);
+    let html = fs.readFileSync(file, 'utf8');
+    const langMatch = html.match(/<html[^>]*\blang="([a-z]{2})/);
+    const lang = langMatch && I18N.get(langMatch[1]) ? langMatch[1] : I18N.defaultCode();
+    const pagePath = '/' + rel.replace(/index\.html$/, '');
+    const other = lang === I18N.defaultCode()
+      ? (I18N.locales().find((l) => l.code !== I18N.defaultCode()) || I18N.get(lang)).code
+      : I18N.defaultCode();
+    const altHref = I18N.resolvedPathFor(pagePath, other);
+    const css = (list) => list.map((h) => `<link rel="stylesheet" href="${h}">\n`).join('');
+    const top = fillTokens(readPartial('topbar', lang), { ALT_HREF: altHref })
+      + '\n' + readPartial('header', lang)
+      + '\n' + readPartial('announcement-ribbon', lang) + '\n';
+    const foot = readPartial('footer', lang) + '\n'
+      + readPartial('search', lang) + '\n'
+      + fillTokens(readPartial('personalisation', lang), { ALT_HREF: altHref }) + '\n'
+      // portal-shell.js adds its own thin footer unless one is present; the
+      // school's footer above carries everything it did.
+      + '<div class="portal-shell-footer" hidden></div>\n';
+    const own = html.replace(/<!--SHRS:PCH-JS-->[\s\S]*?<!--\/SHRS:PCH-JS-->/, '');
+    const have = new Set((own.match(/src="([^"?]+)/g) || []).map((m) => m.slice(5)));
+    const js = PCH_JS.filter((s) => !have.has(s))
+      .map((s) => `<script src="${s}" defer></script>\n`).join('');
+    const steps = [
+      ['CSS', css(PCH_CSS_BASE), /<link rel="stylesheet" href="\/css\/brand\.css[^>]*>/, 'after'],
+      ['CSS2', css(PCH_CSS_CHROME), /<link rel="stylesheet" href="\/css\/portal-sx\.css[^>]*>/, 'before'],
+      ['TOP', top, null, 'after-body'],
+      ['FOOT', foot, null, 'before-body-end'],
+      ['JS', js, null, 'before-body-end'],
+    ];
+    for (const [name, body, anchor, where] of steps) {
+      const next = pchPut(html, name, body, anchor, where);
+      if (next === null) { console.warn(`  ! ${rel}: no anchor for ${name}; portal chrome left out`); return; }
+      html = next;
+    }
+    fs.writeFileSync(file, html);
+    n++;
+  });
+  console.log(`  portal chrome: ${n} hand-authored portal pages carry the school's masthead and footer`);
+}
+
 function main() {
   /* Parity gate, before anything is written. A key missing from one
      dictionary renders as ⟦nav.academics⟧ on a live page, and the page still
@@ -1032,6 +1130,7 @@ function main() {
   buildLocaleRuntime(manifest);
   manifest.forEach((page) => buildPage(page, manifest));
   buildSearchIndex(manifest);
+  injectPortalChrome(manifest);
   const assetVersion = updateServiceWorkerVersion();
   versionAllHtml(assetVersion);
   writeBuildStamp(manifest.length, assetVersion);

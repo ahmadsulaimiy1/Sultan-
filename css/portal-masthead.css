@@ -1,0 +1,87 @@
+/* =====================================================================
+   THE PORTAL UNDER THE SCHOOL'S MASTHEAD
+   ---------------------------------------------------------------------
+   Every portal page now carries the public site's own topbar, masthead
+   and footer (injected at build time from partials/, see
+   injectPortalChrome in scripts/build.js). What remains of the portal's
+   own bar is the account bar: the room you are in, the doors of this
+   office, and your account. One slim white band with a gilt rule.
+   ===================================================================== */
+html body.portal-body .portal-topbar.px-acct:not(#px-x){
+  position:relative;z-index:20;display:flex !important;align-items:center !important;flex-wrap:nowrap !important;
+  gap:14px 28px !important;min-height:64px !important;margin:0 !important;
+  padding:0 max(clamp(18px,3vw,44px),calc((100vw - 1320px) / 2)) !important;
+  background:#FFFFFF !important;border:0 !important;
+  box-shadow:0 1px 0 #ECEAE6,0 18px 34px -30px rgba(20,24,32,.45) !important;}
+html body.portal-body .portal-topbar.px-acct:not(#px-x)::before{display:none !important;}
+html body.portal-body .portal-topbar.px-acct:not(#px-x)::after{
+  content:"" !important;display:block !important;position:absolute !important;left:0;right:0;bottom:0;height:2px !important;top:auto !important;
+  background:linear-gradient(90deg,transparent,#B8923A 12%,#EBD38A 50%,#B8923A 88%,transparent) !important;opacity:1 !important;}
+html body.portal-body .portal-topbar.px-acct > *{order:0 !important;margin:0 !important;}
+
+/* the room */
+html body.portal-body .px-acct-room:not(#px-x){
+  display:inline-flex !important;align-items:center !important;gap:12px !important;flex:none;white-space:nowrap;
+  padding:0 !important;color:#141414;}
+html body.portal-body .px-acct-room::before,html body.portal-body .px-acct-room::after{display:none !important;}
+html body.portal-body .px-acct-seal{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  background:url("/assets/images/brand-mark.png") center/74% no-repeat,radial-gradient(circle at 34% 28%,#FFFFFF,#FBF6EA 70%);
+  box-shadow:0 0 0 1.5px #D8BE7A,0 6px 12px -6px rgba(110,80,21,.45);}
+html body.portal-body .px-acct-t{
+  font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#141414;}
+html body.portal-body .px-acct-room .portal-pilot-badge:not(#px-x){
+  display:inline-flex !important;align-items:center;min-height:28px !important;padding:0 12px 0 24px !important;border-radius:999px !important;
+  font-family:'Cinzel',serif !important;font-size:.56rem !important;font-weight:700 !important;letter-spacing:.16em !important;text-transform:uppercase;white-space:nowrap;}
+
+/* the doors of this office */
+html body.portal-body .portal-topbar.px-acct > .px-acct-nav:not(#px-x){
+  flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px 26px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  padding:0 0 0 26px !important;margin:0 !important;border:0 !important;border-inline-start:1px solid #E2DCCF !important;background:none !important;}
+html body.portal-body .portal-topbar.px-acct > .px-acct-nav::-webkit-scrollbar{display:none;}
+html body.portal-body .portal-topbar.px-acct .px-acct-nav .portal-topbar-link:not(#px-x){
+  position:relative;flex:none;white-space:nowrap;padding:6px 0 !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;
+  font-family:'Cinzel',serif !important;font-size:.66rem !important;font-weight:700 !important;letter-spacing:.16em !important;text-transform:uppercase;
+  color:#4A4741 !important;-webkit-text-fill-color:#4A4741 !important;text-decoration:none !important;transform:none !important;}
+html body.portal-body .portal-topbar.px-acct .px-acct-nav .portal-topbar-link:not(#px-x):hover{color:#9B1B2E !important;-webkit-text-fill-color:#9B1B2E !important;}
+
+/* the account */
+html body.portal-body .portal-topbar.px-acct > .pch-utility:not(#px-x){
+  margin-inline-start:auto !important;display:flex !important;align-items:center !important;gap:10px !important;flex:none !important;flex-wrap:nowrap !important;
+  padding:0 !important;border:0 !important;background:none !important;}
+html body.portal-body .portal-topbar.px-acct :is(.portal-brand,.lang-switch-mount,.portal-theme-toggle,.rlx):not(#px-x){display:none !important;}
+html body.portal-body .portal-topbar.px-acct :is(.portal-topbar-calendar,.office-switcher-toggle,.portal-logout):not(#px-x){
+  min-height:38px !important;display:inline-flex !important;align-items:center !important;gap:8px;padding:0 16px !important;border-radius:999px !important;white-space:nowrap;
+  font-family:'Cinzel',serif !important;font-size:.62rem !important;font-weight:700 !important;letter-spacing:.15em !important;text-transform:uppercase !important;margin:0 !important;}
+html body.portal-body .portal-topbar.px-acct :is(.portal-topbar-calendar,.office-switcher-toggle):not(#px-x){
+  color:#141414 !important;-webkit-text-fill-color:#141414 !important;opacity:1 !important;border:1.5px solid transparent !important;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#82631D,#C9A24A 22%,#EBD38A 30%,#9C7A2A 52%,#E2C46F 74%,#86671F) border-box !important;
+  box-shadow:0 1px 2px rgba(20,24,32,.06),0 10px 20px -14px rgba(20,24,32,.45) !important;}
+html body.portal-body .portal-topbar.px-acct .portal-topbar-calendar svg{width:15px;height:15px;color:#B8923A;}
+html body.portal-body .portal-topbar.px-acct .portal-logout:not(#px-x){
+  color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;border:1px solid #6E0F1C !important;
+  background:linear-gradient(180deg,#B8243C 0%,#9B1B2E 50%,#6E0F1C 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #5E0C18,0 12px 22px -12px rgba(126,17,32,.7) !important;}
+
+@media (max-width:900px){
+  html body.portal-body .portal-topbar.px-acct:not(#px-x){flex-wrap:wrap !important;padding:10px 16px 0 !important;gap:10px 14px !important;min-height:0 !important;}
+  html body.portal-body .portal-topbar.px-acct > .pch-utility:not(#px-x){margin-inline-start:auto !important;}
+  html body.portal-body .portal-topbar.px-acct > .px-acct-nav:not(#px-x){order:5 !important;flex:0 0 calc(100% + 32px);margin:0 -16px !important;padding:12px 16px 13px !important;border-inline-start:0 !important;border-top:1px solid #ECEAE6 !important;}
+  html body.portal-body .portal-topbar.px-acct .portal-topbar-calendar:not(#px-x){width:36px;padding:0 !important;justify-content:center;}
+  html body.portal-body .portal-topbar.px-acct .portal-topbar-calendar:not(#px-x) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  html body.portal-body .px-acct-room .portal-pilot-badge:not(#px-x){display:none !important;}
+  html body.portal-body .portal-topbar.px-acct:not(#px-x){padding-bottom:10px !important;}
+  html body.portal-body .portal-topbar.px-acct:has(.px-acct-nav):not(#px-x){padding-bottom:0 !important;}
+}
+@media (max-width:480px){
+  html body.portal-body .px-acct-t{font-size:.6rem;letter-spacing:.2em;}
+  html body.portal-body .portal-topbar.px-acct :is(.office-switcher-toggle,.portal-logout):not(#px-x){min-height:34px !important;padding:0 12px !important;font-size:.56rem !important;}
+}
+
+/* The sign-in rooms: the school's masthead above, the room below it. */
+html body.portal-body.pg-body .pg:not(#px-x){padding-top:clamp(36px,5vw,64px);}
+html body.portal-body > footer:not(.px-foot):not(.portal-shell-footer){margin-top:88px;}
+@media (max-width:520px){
+  html body.portal-body .portal-topbar.px-acct .px-acct-t{display:none;}
+  html body.portal-body .portal-topbar.px-acct:not(#px-x){flex-wrap:wrap !important;}
+}
