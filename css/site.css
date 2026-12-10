@@ -748,3 +748,26 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
   box-shadow:inset 0 2px 4px rgba(120,86,14,.35),inset 0 -1px 1px rgba(255,255,255,.7),0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 5px 1px rgba(110,80,21,.18),0 30px 50px -24px rgba(20,24,32,.4) !important;}
 .sx .sx-facts li{background:radial-gradient(130% 100% at 28% 0%,#FFFFFF 0%,#FFFFFF 55%,#F5F6F8 100%) !important;}
 .sx .sx-facts li::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0)) !important;box-shadow:none !important;}
+/* the panes in the slab, glazed like the school cards: gilt edge, gilded
+   thickness, curved reflection, a glow of each pane's jewel from below and a
+   light streak across the glass as it arrives and on hover */
+.sx .sx-facts li:nth-child(1){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-facts li:nth-child(2){--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-facts li:nth-child(3){--a:var(--ruby-a);--b:var(--ruby-b);--c:var(--ruby-c);}
+.sx .sx-facts li:nth-child(4){--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+.sx .sx-facts li{border:1.5px solid transparent !important;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,246,214,.75) 48%,rgba(255,255,255,.98) 50%,rgba(255,246,214,.75) 52%,rgba(255,255,255,0) 58%) 160% 0/300% 100% no-repeat padding-box,
+    radial-gradient(120% 70% at 50% 125%,color-mix(in srgb,var(--a) 12%,transparent),transparent 70%) padding-box,
+    linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box !important;
+  box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -16px 20px -18px rgba(110,80,21,.24),
+    0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.25),0 12px 18px -8px rgba(20,24,32,.35) !important;}
+.sx .sx-facts li::before{left:6% !important;right:6% !important;top:6px !important;height:46% !important;border-radius:0 0 50% 50% / 0 0 30% 30% !important;
+  background:linear-gradient(180deg,rgba(255,255,255,1),rgba(255,255,255,0)) !important;box-shadow:0 1px 0 #fff,0 2px 2px -1px rgba(110,80,21,.08) !important;}
+@keyframes sx-pane-sweep{from{background-position:160% 0,0 0,0 0,0 0}to{background-position:-60% 0,0 0,0 0,0 0}}
+.sx .sx-facts.is-on li{animation:sx-rise .9s var(--sx-ease) calc(var(--k,0) * .12s) backwards,sx-pane-sweep 1.6s var(--sx-ease) calc(.5s + var(--k,0) * .15s) backwards;}
+@media (hover:hover) and (pointer:fine){
+  .sx .sx-facts li:hover{animation:sx-pane-sweep 1.1s var(--sx-ease) both;
+    box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -16px 20px -18px rgba(110,80,21,.24),0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.25),0 22px 26px -10px rgba(20,24,32,.42) !important;}
+  .sx .sx-facts li:hover b + *,.sx .sx-facts li:hover span{color:var(--b);}
+}
+@media (prefers-reduced-motion:reduce){.sx .sx-facts li,.sx .sx-facts.is-on li,.sx .sx-facts li:hover{animation:none !important;}}
