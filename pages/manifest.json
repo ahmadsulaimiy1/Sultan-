@@ -140,11 +140,17 @@
   {
     "slug": "faculty",
     "output": "faculty/index.html",
-    "title": "Faculty Directory — Sultan Hanafi Royal Schools",
-    "description": "The named educators leading and teaching across our five institutions, organised by school.",
+    "title": "Faculty — Sultan Hanafi Royal Schools",
+    "description": "The principals, heads and teachers of the five Sultan Hanafi schools, with their qualifications and subjects.",
     "contentFile": "pages/faculty.html",
     "altHref": "/ar/faculty/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "digital-campus",
@@ -436,13 +442,19 @@
   {
     "slug": "faculty-ar",
     "output": "ar/faculty/index.html",
-    "title": "دليل أعضاء هيئة التدريس — مدارس السلطان حنفي الملكية",
+    "title": "هيئة التدريس — مدارس السلطان حنفي الملكية",
     "description": "أعضاء هيئة التدريس المُسمّون الذين يقودون ويُدرّسون في مؤسساتنا الخمس، مرتّبون حسب المدرسة.",
     "contentFile": "pages/faculty.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/faculty/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academic-calendar",
@@ -806,22 +818,36 @@
   {
     "slug": "gallery",
     "output": "gallery/index.html",
-    "title": "The Campus Gallery — Sultan Hanafi Royal Schools",
-    "description": "Real photographs from across Sultan Hanafi Royal Schools campus, academics, and Islamic life.",
+    "title": "Gallery — Sultan Hanafi Royal Schools",
+    "description": "Photographs from the Imowonla and AP Bus Stop campuses of Sultan Hanafi Royal Schools: rooms, worship, classes, competitions and occasions.",
     "contentFile": "pages/gallery.html",
     "altHref": "/ar/gallery/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/sx-lightbox.js"
+    ]
   },
   {
     "slug": "gallery-ar",
     "output": "ar/gallery/index.html",
-    "title": "معرض الحرم الجامعي — مدارس السلطان حنفي الملكية",
+    "title": "المعرض — مدارس السلطان حنفي الملكية",
     "description": "صور حقيقية من الحرم الجامعي والأكاديميا والحياة الإسلامية بمدارس السلطان حنفي الملكية.",
     "contentFile": "pages/gallery.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/gallery/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/sx-lightbox.js"
+    ]
   },
   {
     "slug": "online-courses",
