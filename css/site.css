@@ -583,7 +583,7 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 /* the signature is drawn across, as if by pen */
 .sx.is-motion .sx-sign-who{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1) .2s;}
 [dir="rtl"] .sx.is-motion .sx-sign-who{clip-path:inset(0 0 0 100%);}
-.sx.is-motion .sx-sign-who.is-on,[dir="rtl"] .sx.is-motion .sx-sign-who.is-on{clip-path:inset(0 0 0 0);}
+.sx.is-motion .sx-sign.is-on .sx-sign-who,[dir="rtl"] .sx.is-motion .sx-sign.is-on .sx-sign-who{clip-path:inset(0 0 0 0);}
 
 /* the Established seal is pressed on like a stamp once the photograph is in */
 @keyframes sx-stamp{0%{opacity:0;transform:scale(1.9) rotate(-24deg)}55%{opacity:1;transform:scale(.9) rotate(4deg)}75%{transform:scale(1.05) rotate(-1deg)}100%{opacity:1;transform:none}}
