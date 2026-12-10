@@ -421,7 +421,8 @@
   /* The Foundation stands alone — it has no pages beneath it, so its
      rule would engrave off an empty space. A division with nothing
      under it ends at its own name, and keeps only the lozenge. */
-  .navlinks .nav-drop--foundation .nav-drop-trigger::after{
+  .navlinks .nav-drop--foundation .nav-drop-trigger::after, and keeps only the lozenge. */
+  .navlinks .nav-drop--home .nav-drop-trigger::after{
     background-size:7px 7px, 84px 1px;
   }
   .navlinks .nav-drop-trigger:hover,
