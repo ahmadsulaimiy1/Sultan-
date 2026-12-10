@@ -1421,3 +1421,22 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-day + .sx-wrap > .sx-tiles{margin-top:56px;}
 .sx .sx-aside{font:500 15.5px/1.65 var(--sx-sans,Inter,system-ui,sans-serif);color:#3F3C37;}
 .sx .sx-aside a{font-weight:600;}
+/* Onyx medallion: living sun, turning rays, travelling gleam */
+@keyframes sxOnyxTurn{to{transform:rotate(360deg);}}
+@keyframes sxOnyxTurnBack{to{transform:rotate(-360deg);}}
+@keyframes sxOnyxBreathe{0%,100%{box-shadow:0 0 14px rgba(235,211,138,.45),0 0 0 2px rgba(7,9,16,.8),0 0 0 3px #C9A24A;}50%{box-shadow:0 0 30px 6px rgba(246,224,150,.8),0 0 0 2px rgba(7,9,16,.8),0 0 0 3px #E8C766;}}
+@keyframes sxOnyxSheen{0%,55%{transform:translateX(-140%) rotate(25deg);}85%,100%{transform:translateX(140%) rotate(25deg);}}
+@keyframes sxOnyxRays{0%,100%{opacity:.82;}50%{opacity:1;}}
+.sx .sx-onyx-disc{overflow:visible;}
+.sx .sx-onyx-disc::before{animation:sxOnyxTurn 38s linear infinite,sxOnyxRays 4.8s ease-in-out infinite;}
+.sx .sx-onyx-disc::after{inset:-3px;background:conic-gradient(from 0deg,rgba(255,244,200,0) 0deg,rgba(255,244,200,.95) 18deg,rgba(255,244,200,0) 40deg,rgba(255,244,200,0) 180deg,rgba(255,244,200,.7) 198deg,rgba(255,244,200,0) 220deg);
+  -webkit-mask:radial-gradient(circle,transparent calc(50% - 3px),#000 calc(50% - 2px));mask:radial-gradient(circle,transparent calc(50% - 3px),#000 calc(50% - 2px));
+  box-shadow:none;animation:sxOnyxTurnBack 9s linear infinite;}
+.sx .sx-onyx-disc i{overflow:hidden;animation:sxOnyxBreathe 4.8s ease-in-out infinite;
+  background:radial-gradient(circle at 38% 30%,#FFF8D8 0%,#F1DB94 20%,#C9A24A 52%,#7A5C18 100%);}
+.sx .sx-onyx-disc i::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.9) 0 9%,rgba(255,255,255,0) 26%),conic-gradient(from 0deg,rgba(255,255,255,0),rgba(255,248,214,.35),rgba(255,255,255,0) 30%,rgba(122,92,24,.25) 60%,rgba(255,255,255,0));
+  animation:sxOnyxTurn 14s linear infinite;}
+.sx .sx-onyx-disc i::after{content:"";position:absolute;top:-30%;bottom:-30%;left:30%;width:28%;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));animation:sxOnyxSheen 5.5s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce){.sx .sx-onyx-disc::before,.sx .sx-onyx-disc::after,.sx .sx-onyx-disc i,.sx .sx-onyx-disc i::before,.sx .sx-onyx-disc i::after{animation:none;}}
