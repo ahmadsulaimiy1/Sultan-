@@ -894,3 +894,50 @@ body:has(.ap-shell){ background:#FFFFFF; }
   .ap-shell .ap-emb svg{width:21px;height:21px;}
   .ap-shell .ap-campus{font-size:.56rem;letter-spacing:.1em;padding:5px 10px 5px 9px;}
 }
+
+/* =========================================================================
+   FOIL, NOT ENAMEL
+   The medallions are stamped rather than moulded: a white disc, a fine
+   rim of metal leaf, the icon struck in gold foil (an SVG gradient defined
+   once on the page). No doming, no inner shading: the finish of a printed
+   certificate rather than a button. Crimson is kept for the one step you
+   are on and the one choice you have made.
+   ========================================================================= */
+.ap-shell{--ax-foil-rim:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#7A5A16,#C9A24A 28%,#F3E1A0 46%,#B8923A 60%,#6E5012) border-box;
+  --ax-foil-fill:linear-gradient(135deg,#8C6A1F 0%,#C9A24A 26%,#F3E1A0 46%,#D4B26A 58%,#9C7A2A 80%,#7A5A16 100%);
+  --ax-lift:0 1px 1px rgba(20,24,32,.06),0 6px 14px -8px rgba(20,24,32,.35);}
+.ap-shell .ap-facts i,.ap-shell .ap-help a i,.ap-shell .ap-help a[href^="https://wa.me"] i,.ap-shell .ap-emb{
+  color:#B8923A;border:1.5px solid transparent;background:var(--ax-foil-rim) !important;
+  box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 0 0 4px #EFE3C4,var(--ax-lift) !important;}
+.ap-shell .ap-facts i svg,.ap-shell .ap-help a i svg,.ap-shell .ap-emb svg{stroke:url(#ax-foil);stroke-width:1.6;}
+.ap-shell .ap-inst-sapphire .ap-emb,.ap-shell .ap-inst-emerald .ap-emb,.ap-shell .ap-inst-gold .ap-emb{color:#B8923A;}
+.ap-shell .ap-inst:hover .ap-emb{transform:translateY(-1px);}
+.ap-shell .ap-inst:has(input:checked) .ap-emb{transform:none;background:linear-gradient(#FFFBF0,#FFFBF0) padding-box,linear-gradient(135deg,#7A5A16,#C9A24A 28%,#F3E1A0 46%,#B8923A 60%,#6E5012) border-box !important;}
+.ap-shell .ap-inst:has(input:checked) .ap-emb svg{stroke:url(#ax-foil-c);}
+
+/* steps: struck numerals; the current one a flat disc of leaf */
+.ap-shell .ap-rail button{background:var(--ax-foil-rim);color:#8C6B22;box-shadow:var(--ax-lift);}
+.ap-shell .ap-rail .is-current button{color:#3A2A08;border:1.5px solid #FFFFFF;transform:none;
+  background:var(--ax-foil-fill);box-shadow:0 0 0 1.5px #C9A24A,0 0 0 5px #FFFFFF,0 0 0 6px #E6D3A1,0 8px 16px -8px rgba(110,80,21,.55);}
+.ap-shell .ap-rail .is-done button{color:#FFFFFF;border:1.5px solid transparent;
+  background:linear-gradient(135deg,#8C1A2C,#B8243C 50%,#7E1120) padding-box,linear-gradient(135deg,#7A5A16,#F3E1A0 46%,#6E5012) border-box;
+  box-shadow:var(--ax-lift);}
+
+/* the radio: a gold-leaf ring with a flat crimson seal */
+.ap-shell .ap-choice label::before{border:1.5px solid transparent;background:var(--ax-foil-rim);box-shadow:none;}
+.ap-shell .ap-choice label:has(input:checked)::before{border:1.5px solid transparent;
+  background:radial-gradient(circle,#9B1B2E 0 42%,#FFFFFF 44%) padding-box,linear-gradient(135deg,#7A5A16,#C9A24A 28%,#F3E1A0 46%,#B8923A 60%,#6E5012) border-box;
+  box-shadow:0 4px 10px -6px rgba(94,12,24,.5);}
+
+/* the save light and the finished crest, flat too */
+.ap-shell .ap-save::before{background:#1E7A4C;box-shadow:0 0 0 3px rgba(30,122,76,.14);}
+.ap-shell .ap-done-crest{color:#B8923A;background:var(--ax-foil-rim);border:2px solid transparent;
+  box-shadow:inset 0 0 0 5px #FFFFFF,inset 0 0 0 6px #EFE3C4,0 0 0 6px #FFFFFF,0 0 0 7px #E6D3A1,0 18px 30px -16px rgba(20,24,32,.4);}
+.ap-shell .ap-done-crest svg{stroke:url(#ax-foil);stroke-width:1.8;}
+.ap-shell .ap-facts i svg,.ap-shell .ap-emb svg{width:27px;height:27px;stroke-width:2.1;}
+.ap-shell .ap-help a i svg{width:21px;height:21px;stroke-width:2.1;}
+.ap-shell .ap-done-crest svg{stroke-width:2.2;}
+.ap-shell .ap-rail button{font-weight:700;}
+.ap-shell .ap-side .ap-save{white-space:nowrap;font-size:.54rem;letter-spacing:.1em;justify-content:center;}
+@media (max-width:720px){.ap-shell .ap-facts i svg{width:23px;height:23px;}.ap-shell .ap-emb svg{width:24px;height:24px;}}
+@media (max-width:1100px){.ap-shell .ap-side .ap-save{font-size:.6rem;letter-spacing:.14em;}}
