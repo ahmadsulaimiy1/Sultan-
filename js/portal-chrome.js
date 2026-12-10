@@ -204,8 +204,8 @@
     var loose = [];
     Array.prototype.forEach.call(bar.children, function (c) {
       if (c === u) return;
-      if (c.classList.contains('portal-brand') || c.classList.contains('pch-standing')
-          || c.classList.contains('px-nav')) return;
+      if (c.classList.contains('pch-standing') || c.classList.contains('px-nav')) return;
+      if (c.classList.contains('portal-brand') && !bar.classList.contains('px-acct')) return;
       loose.push(c);
     });
     if (!loose.length) return;
@@ -217,11 +217,81 @@
     loose.forEach(function (c) { u.insertBefore(c, u.firstChild); });
   }
 
+  function markStates() {
+    var STATE = '[id$="-error"], [data-portal-error-card], [data-founder-error-card]';
+    Array.prototype.forEach.call(document.querySelectorAll(STATE), function (el) {
+      var card = el.classList && el.classList.contains('portal-card') ? el : el.closest('.portal-card');
+      if (card) card.classList.add('pch-state');
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll('[data-error-message], [data-portal-error-message]'), function (el) {
+        var card = el.closest('.portal-card');
+        if (card) card.classList.add('pch-state');
+      });
+
+  }
+
+  /* THE ACCOUNT BAR — the portal's controls under the school's masthead:
+     where you are, the doors of this office, and your account. */
+  function dressAccountBar(bar) {
+    if (bar.classList.contains('px-acct') || bar.classList.contains('cmd-header')) return;
+    bar.classList.add('px-acct');
+    var cluster = null, kids = bar.children, ki;
+    for (ki = 0; ki < kids.length; ki++) {
+      if (kids[ki].tagName === 'DIV' && !kids[ki].className) { cluster = kids[ki]; break; }
+    }
+    if (cluster) cluster.classList.add('pch-utility');
+    var room = document.createElement('span');
+    room.className = 'pch-standing px-acct-room';
+    room.innerHTML = '<span class="px-acct-seal" aria-hidden="true"></span>'
+      + '<span class="px-acct-t">' + esc(T.standing) + '</span>';
+    var badge = bar.querySelector('.portal-pilot-badge');
+    if (badge) room.appendChild(badge);
+    bar.insertBefore(room, bar.firstChild);
+    var util = bar.querySelector('.pch-utility');
+    var links = util ? util.querySelectorAll(':scope > a.portal-topbar-link') : [];
+    if (!links.length) links = bar.querySelectorAll(':scope > a.portal-topbar-link');
+    if (links.length) {
+      var nav = document.createElement('nav');
+      nav.className = 'px-nav px-acct-nav';
+      nav.setAttribute('aria-label', T.standing);
+      Array.prototype.forEach.call(links, function (a) { nav.appendChild(a); });
+      room.parentNode.insertBefore(nav, room.nextSibling);
+    }
+    tuck(bar);
+    if ('MutationObserver' in window) {
+      new MutationObserver(function () { tuck(bar); }).observe(bar, { childList: true });
+    }
+    // Signed in, the masthead's "Login to Portal" is the wrong door: it
+    // becomes the way back to the Digital Campus, in the reader's language.
+    if (bar.querySelector('.portal-logout')) {
+      Array.prototype.forEach.call(document.querySelectorAll(
+        'header.nav a.mqr-cta[href="/portal/select/"], header.nav a.nav-cta[href="/portal/select/"]'), function (a) {
+        var label = a.querySelector('[data-i18n="quick.login"]');
+        if (!label) {
+          label = document.createElement('span');
+          Array.prototype.slice.call(a.childNodes).forEach(function (n) {
+            if (n.nodeType === 3 && n.textContent.trim()) n.parentNode.replaceChild(label, n);
+          });
+        }
+        label.setAttribute('data-i18n', 'nav.digitalCampus');
+        label.textContent = T.standing;
+      });
+    }
+  }
+
   function mount() {
     var bar = document.querySelector('.portal-topbar');
     var hasHeader = document.querySelector('header.nav');
     var hasFooter = document.querySelector('footer, .pch-foot, .px-foot');
-    if (hasHeader) return;                    // a real masthead already
+    if (hasHeader) {
+      // The school's own masthead is on the page (the build puts it on every
+      // portal page). The portal's bar stays as what it really is: the
+      // account bar of the room you are in, under that masthead.
+      if (bar) dressAccountBar(bar);
+      markStates();
+      return;
+    }
     document.documentElement.classList.add('has-portal-chrome');
 
     // The utility cluster is an unclassed <div> in sixty-eight hand-authored
@@ -244,16 +314,7 @@
     // application form also carries a .portal-back-link — so the cards that are
     // genuinely a *state* rather than a page are named by the two things only
     // they have: an id ending -error, or an error-message slot.
-    var STATE = '[id$="-error"], [data-portal-error-card], [data-founder-error-card]';
-    Array.prototype.forEach.call(document.querySelectorAll(STATE), function (el) {
-      var card = el.classList && el.classList.contains('portal-card') ? el : el.closest('.portal-card');
-      if (card) card.classList.add('pch-state');
-    });
-    Array.prototype.forEach.call(
-      document.querySelectorAll('[data-error-message], [data-portal-error-message]'), function (el) {
-        var card = el.closest('.portal-card');
-        if (card) card.classList.add('pch-state');
-      });
+    markStates();
 
     // --- the head ----------------------------------------------------
     /* One masthead, one row. The calendar band that used to sit above the
