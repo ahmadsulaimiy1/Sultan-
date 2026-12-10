@@ -1117,6 +1117,22 @@
     ]
   },
   {
+    "slug": "tasbih",
+    "output": "tasbih/index.html",
+    "title": "Tasbīḥ — Sultan Hanafi Royal Schools",
+    "description": "A tasbīḥ counter for the remembrance after prayer and before sleep, and for other adhkār, each with its count and source.",
+    "contentFile": "pages/tasbih.html",
+    "altHref": "/ar/tasbih/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/tasbih.js"
+    ]
+  },
+  {
     "slug": "quran-centre-ar",
     "output": "ar/quran-centre/index.html",
     "title": "مركز القرآن الرقمي — مدارس السلطان حنفي الملكية",
@@ -1131,6 +1147,24 @@
     ],
     "extraScripts": [
       "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "tasbih-ar",
+    "output": "ar/tasbih/index.html",
+    "title": "التسبيح — مدارس السلطان حنفي الملكية",
+    "description": "عدّادٌ للتسبيح بعد الصلاة وقبل النوم ولأذكارٍ أخرى، كلٌّ بعدده ومصدره.",
+    "contentFile": "pages/tasbih.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/tasbih/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/tasbih.js"
     ]
   },
   {

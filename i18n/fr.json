@@ -340,5 +340,7 @@
   "nav.verifyReceipt.desc": "Vérifier un reçu de paiement",
   "footer.policies": "Politiques",
   "footer.gallery": "Galerie",
-  "footer.onlineCourses": "Cours en ligne"
+  "footer.onlineCourses": "Cours en ligne",
+  "nav.tasbih": "Tasbīḥ",
+  "nav.tasbih.desc": "Un compteur pour le tasbīḥ et les autres adhkār"
 }
