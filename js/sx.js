@@ -11,3 +11,13 @@
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+/* The homepage has its own visit section, so the footer's campus map
+   would only repeat it here: take it out and send its tile to #visit. */
+(function () {
+  var visit = document.getElementById('visit');
+  var map = document.getElementById('campus-map');
+  if (!visit || !map) return;
+  map.parentNode.removeChild(map);
+  document.querySelectorAll('a[href="#campus-map"]').forEach(function (a) { a.setAttribute('href', '#visit'); });
+})();

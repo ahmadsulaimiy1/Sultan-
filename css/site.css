@@ -371,18 +371,63 @@ body:has(.sx) .gt-rail,.sx .hfx-mark,.sx .rg-edge{display:none;}
 }
 
 /* ---- Right-to-left --------------------------------------------------- */
+/* Arabic: Amiri for display and reading text, Cairo for labels and body.
+   Arabic letters must never be tracked apart, and the small capitals the
+   Latin labels use are set a size larger so the script stays legible. */
+[dir="rtl"] .sx{--sx-serif:'Amiri','Traditional Arabic',serif;--sx-sans:'Cairo','Inter',system-ui,sans-serif;--sx-display:'Cairo','Inter',sans-serif;font-size:17.5px;line-height:1.9;}
+[dir="rtl"] .sx *:not(.sx-en){letter-spacing:0 !important;}
+[dir="rtl"] .sx .sx-display{font-size:clamp(44px,6vw,80px);line-height:1.3;}
+[dir="rtl"] .sx .sx-display em{font-style:normal;}
+[dir="rtl"] .sx .sx-h2{line-height:1.35;}
+[dir="rtl"] .sx .sx-lead{line-height:1.85;}
+[dir="rtl"] .sx .sx-label{font-size:15px;font-weight:700;}
+[dir="rtl"] .sx .sx-btn{font-size:16px;}
+[dir="rtl"] .sx .sx-names .sx-ar{font-size:26px;}
+[dir="rtl"] .sx .sx-seal-k,[dir="rtl"] .sx .sx-seal-p{font-size:12px;}
+[dir="rtl"] .sx .sx-seal-y{font-family:'Amiri',serif;font-size:38px;}
+[dir="rtl"] .sx .sx-cap-k,[dir="rtl"] .sx .sx-facts b,[dir="rtl"] .sx .sx-card-tag,[dir="rtl"] .sx .sx-mosaic figcaption,[dir="rtl"] .sx .sx-visit-photo figcaption,[dir="rtl"] .sx .sx-place-t b,[dir="rtl"] .sx .sx-act b,[dir="rtl"] .sx .sx-hours-h b{font-size:13px;line-height:1.2;}
+[dir="rtl"] .sx .sx-sign-title{font-size:14px;}
+[dir="rtl"] .sx .sx-card-go,[dir="rtl"] .sx .sx-place-go{font-size:14px;}
+[dir="rtl"] .sx .sx-step-name{font-size:15px;padding:8px 18px 9px;}
+[dir="rtl"] .sx figcaption,[dir="rtl"] .sx .sx-day figcaption{font-style:normal;}
+[dir="rtl"] .sx .sx-link{background-position:100% 100%;}
+[dir="rtl"] .sx .sx-letter .sx-lead::first-letter{float:none !important;font:inherit !important;padding:0 !important;background:none !important;color:inherit !important;-webkit-background-clip:border-box !important;}
+[dir="rtl"] .sx .sx-callig{right:auto;left:-2%;}
+[dir="rtl"] .sx .sx-seal{left:auto;right:0;}
+[dir="rtl"] .sx .sx-hero-media figcaption{right:auto;left:-6px;}
+[dir="rtl"] .sx .sx-sign::before{left:auto;right:0;}
+[dir="rtl"] .sx .sx-card-tag{left:auto;right:14px;}
+[dir="rtl"] .sx .sx-card:hover .sx-card-go span{transform:translateX(-5px);}
+[dir="rtl"] .sx .sx-mosaic figcaption{left:auto;right:16px;}
+[dir="rtl"] .sx .sx-visit-photo figcaption{right:auto;left:18px;}
+[dir="rtl"] .sx .sx-steps::after{background:linear-gradient(270deg,#5B8DEB,#3FD19A 25%,#B07CE8 50%,#5FE0E6 75%,#F6E3A6);transform-origin:100% 50%;}
+[dir="rtl"] .sx bdi{unicode-bidi:isolate;}
+@media (max-width:760px){
+  [dir="rtl"] .sx .sx-display{font-size:clamp(40px,11vw,56px);}
+  [dir="rtl"] .sx .sx-hero-text{text-align:center;}
+  [dir="rtl"] .sx .sx-seal{right:-6px;left:auto;}
+  [dir="rtl"] .sx .sx-hero-media figcaption{left:auto;right:50%;}
+  [dir="rtl"] .sx .sx-mosaic figcaption{right:10px;font-size:11px;}
+  [dir="rtl"] .sx .sx-visit-photo figcaption{left:auto;right:50%;font-size:11.5px;}
+  [dir="rtl"] .sx .sx-steps{padding:0 4px 0 0;}
+  [dir="rtl"] .sx .sx-steps::before,[dir="rtl"] .sx .sx-steps::after{left:auto;right:calc(4px + var(--stone) / 2 - 2px);}
+  [dir="rtl"] .sx .sx-steps::after{background:linear-gradient(180deg,#5B8DEB,#3FD19A 25%,#B07CE8 50%,#5FE0E6 75%,#F6E3A6);transform-origin:50% 0;}
+  [dir="rtl"] .sx .sx-steps li{text-align:right;}
+}
 [dir="rtl"] .sx .sx-letter .sx-lead::first-letter{float:right;padding:10px 0 0 14px;}
 [dir="rtl"] .sx figcaption{text-align:right;}
 [dir="rtl"] .sx .sx-facts{text-align:right;}
 [dir="rtl"] .sx .sx-facts li + li{border-left:0;border-right:1px solid var(--sx-hair);}
 [dir="rtl"] .sx .sx-letter::before{right:auto;left:48px;}
-[dir="rtl"] .sx .sx-hours dd{margin-left:0;margin-right:auto;}
+[dir="rtl"] .sx .sx-hours dd{margin:0;font:600 19px/1.4 var(--sx-sans);}
+[dir="rtl"] .sx .sx-hours dd i{padding:0 8px;}
+[dir="rtl"] .sx .sx-hours dt{font-size:14px;}
 
 /* the notices bar stays out of sight until there is a notice to show */
 .ann-ribbon:has([data-ann-ribbon-empty]){display:none !important;}
 ::selection{background:#9B1B2E;color:#fff;}
 .sx :focus-visible{outline:2px solid #B8923A;outline-offset:4px;border-radius:12px;}
-[dir="rtl"] .sx .sx-hero-text{text-align:right;}
+@media (min-width:761px){[dir="rtl"] .sx .sx-hero-text{text-align:right;}}
 
 /* ---- Glass slabs: glossy 3D tiles on a pure white face ---------------
    The face stays #FFFFFF. Depth comes from a bright bevel at the rim, a
@@ -495,3 +540,6 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 
 @media (max-width:1080px){.sx .sx-facts li + li,.sx .sx-facts li:nth-child(3),.sx .sx-facts li:nth-child(n+3){border-top:1.5px solid transparent !important;border-left:1.5px solid transparent !important;}}
 @media (max-width:760px){.sx .sx-facts{gap:12px;}.sx .sx-facts li{padding:18px 14px 16px;}.sx .sx-facts span{font-size:18px;}.sx .sx-facts svg{width:48px;height:48px;padding:11px;}}
+
+/* the footer's campus map repeats the visit section on this page */
+.foot-map-section{display:none !important;}

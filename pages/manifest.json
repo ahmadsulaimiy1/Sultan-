@@ -7,8 +7,12 @@
     "contentFile": "pages/home.html",
     "altHref": "/ar/",
     "prestige": true,
-    "extraCss": ["/css/site.css"],
-    "extraScripts": ["/js/sx.js"]
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "about",
@@ -211,7 +215,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "about-ar",
