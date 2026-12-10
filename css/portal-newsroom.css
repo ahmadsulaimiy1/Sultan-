@@ -10,7 +10,7 @@
  * single ink colour is legible across that traverse: light ink vanishes
  * at the foot, dark ink vanishes at the head. Measured, not assumed —
  * the first draft of this page inherited the portal ink and the section
- * headings came out at rgb(59,42,29) on rgb(36,26,16).
+ * headings came out at rgb(31,31,31) on rgb(36,26,16).
  *
  * So the newsroom does not sit on that card. It lays its own sheet, and
  * every colour below is a literal, because a surface that does not
@@ -25,11 +25,11 @@
 .nr-sheet {
   --nr-paper: #F6EFDF;
   --nr-paper-2: #FBF6EA;
-  --nr-ink: #241809;
-  --nr-ink-2: #5A4630;
+  --nr-ink: #141414;
+  --nr-ink-2: #4A4A4A;
   --nr-ink-3: #6E5A3E;
   --nr-gilt: #8E6A26;
-  --nr-gilt-deep: #5C4116;
+  --nr-gilt-deep: #6E5015;
   --nr-rule: rgba(92, 65, 22, 0.24);
   --nr-rule-soft: rgba(92, 65, 22, 0.13);
 
@@ -232,7 +232,7 @@
 .nr-notice {
   border: 1px solid rgba(198, 161, 91, 0.5);
   border-left: 3px solid #C6A15B;
-  background: #241809;
+  background: #141414;
   color: #F1E7D6;
   padding: 11px 15px;
   font-size: 0.88rem;

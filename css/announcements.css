@@ -281,14 +281,14 @@ html[data-pc-theme="light"] .ann-countdown-unit{
   border-color:rgba(140,104,52,.34);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.95),
-    inset 0 -1px 0 rgba(59,42,29,.10),
-    0 1px 2px rgba(59,42,29,.10),
-    0 12px 22px -14px rgba(59,42,29,.35);
+    inset 0 -1px 0 rgba(20,20,20,.10),
+    0 1px 2px rgba(20,20,20,.10),
+    0 12px 22px -14px rgba(20,20,20,.35);
 }
 html[data-pc-theme="light"] .ann-countdown-num{
   color:#6B4E22;
   text-shadow:0 1px 0 rgba(255,255,255,.9);
 }
-html[data-pc-theme="light"] .ann-countdown-label{ color:rgba(59,42,29,.78); }
+html[data-pc-theme="light"] .ann-countdown-label{ color:rgba(20,20,20,.78); }
 html[data-pc-theme="light"] .ann-countdown-sep{ color:rgba(140,104,52,.45); }
-html[data-pc-theme="light"] .ann-countdown-empty{ color:rgba(59,42,29,.7); }
+html[data-pc-theme="light"] .ann-countdown-empty{ color:rgba(20,20,20,.7); }
