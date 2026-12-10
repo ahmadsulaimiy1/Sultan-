@@ -756,7 +756,6 @@ ${personalisation}
 <script src="/js/footer-live.js" defer></script>
 <script src="/js/mega.js" defer></script>
 <script src="/js/edge.js" defer></script>
-<script src="/js/clock.js" defer></script>
 ${elevateScripts}${prestigeScripts}${idcardScripts}${homefxScript}${storyScript}<script src="/js/chrome.js" defer></script>
 <script src="/js/kinetic.js" defer></script>
 <script src="/js/thrift.js" defer></script>
