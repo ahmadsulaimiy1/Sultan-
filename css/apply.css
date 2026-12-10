@@ -761,3 +761,136 @@ body:has(.ap-shell){ background:#FFFFFF; }
   .ap-shell .ap-choice label{padding:18px 18px 18px 58px;}
   .ap-shell .ap-choice label::before{left:18px;top:19px;}
 }
+
+/* =========================================================================
+   THE DOSSIER
+   On a desktop the form reads as a dossier: a standing sidebar holding the
+   ten steps (named, in order, with the gilt thread showing how far you have
+   come) and the Registrar's help line, beside the plate you are filling in.
+   On a phone the sidebar dissolves: the steps become a single row with the
+   current step named beneath it, and the help line follows the form.
+   ========================================================================= */
+.ap-shell .ap-wrap{width:min(1260px,100% - clamp(1.25rem,5vw,3rem)*2);}
+.ap-shell .ap-head{max-width:900px;margin-inline:auto;}
+.ap-shell .ap-head .ap-lead{color:var(--ax-ink-2);font-size:1.08rem;line-height:1.75;max-width:56ch;margin:22px auto 0;}
+
+/* three facts, as plates */
+.ap-shell .ap-facts{list-style:none;margin:30px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:860px;}
+.ap-shell .ap-facts li{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:20px;
+  border:1.5px solid transparent;background:var(--ax-soft-rim);
+  box-shadow:0 1px 2px rgba(20,24,32,.05),0 18px 32px -24px rgba(20,24,32,.5);}
+.ap-shell .ap-facts i,.ap-shell .ap-help a i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;color:#FFFFFF;
+  border:2px solid transparent;
+  background:radial-gradient(circle at 34% 28%,#D4495E 0%,#9B1B2E 48%,#5E0C18 100%) padding-box,linear-gradient(160deg,#F1DE9C,#B8923A 35%,#86671F 60%,#EBD38A) border-box;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 8px 16px -8px rgba(94,12,24,.55);}
+.ap-shell .ap-facts span{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ap-shell .ap-facts b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.22rem;line-height:1.15;color:var(--ax-ink);}
+.ap-shell .ap-facts small{font-size:.84rem;font-weight:500;color:var(--ax-ink-3);line-height:1.35;}
+.ap-shell .ap-head .ap-save{margin-top:26px;}
+
+/* the two columns */
+.ap-shell .ap-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,3vw,44px);align-items:start;margin-top:clamp(2.4rem,4vw,3.4rem);}
+.ap-shell .ap-side{position:sticky;top:24px;padding:26px 24px 24px;border-radius:28px;border:1.5px solid transparent;background:var(--ax-rim);
+  box-shadow:0 2px 4px rgba(20,24,32,.05),0 30px 60px -40px rgba(20,24,32,.5),0 0 0 6px #FFFFFF,0 0 0 7px #F1E7CF;}
+.ap-shell .ap-side-k{margin:0 0 18px;padding-bottom:14px;font-family:'Cinzel',serif;font-weight:700;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#9B1B2E;
+  background:linear-gradient(90deg,#82631D,#EBD38A 40%,#B8923A 70%,transparent) bottom left/100% 2px no-repeat;}
+
+/* the ten steps, standing */
+@media (min-width:1101px){
+  .ap-shell .ap-rail{display:block;margin:0;--ap-row:52px;}
+  .ap-shell .ap-rail li{display:flex;align-items:center;gap:16px;height:var(--ap-row);text-align:left;}
+  .ap-shell .ap-rail button{margin:0;flex:none;width:42px;height:42px;}
+  .ap-shell .ap-rail .is-current button{transform:none;}
+  .ap-shell .ap-rail::before,.ap-shell .ap-rail::after{left:20px;right:auto;top:calc(var(--ap-row) / 2);width:2px;}
+  .ap-shell .ap-rail::before{height:calc(var(--ap-row) * (var(--ap-steps,10) - 1));}
+  .ap-shell .ap-rail::after{height:calc(var(--ap-row) * var(--ap-progress,0));background:linear-gradient(180deg,#B8923A,#EBD38A 50%,#B8923A);transition:height .6s cubic-bezier(.16,1,.3,1);}
+  .ap-shell .ap-rail em{font-size:.74rem;letter-spacing:.14em;line-height:1.3;color:var(--ax-ink-3);}
+  .ap-shell .ap-rail .is-done em{color:#6E5418;}
+  .ap-shell .ap-rail .is-current em{color:#9B1B2E;font-size:.8rem;}
+  .ap-shell .ap-rail .is-current em::after{content:"In progress";display:block;margin-top:3px;font-family:'Inter',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--ax-ink-3);}
+  .ap-shell .ap-rail .is-done button{cursor:pointer;}
+}
+
+/* help, in the sidebar */
+.ap-shell .ap-help{margin:22px 0 0;padding:20px 0 0;text-align:left;font-size:.92rem;line-height:1.55;
+  background:linear-gradient(90deg,transparent,#E6D3A1 20%,#C9A24A 50%,#E6D3A1 80%,transparent) top/100% 1.5px no-repeat;}
+.ap-shell .ap-help p{margin:0;color:var(--ax-ink-2);}
+.ap-shell .ap-help .ap-help-h{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:1.35rem;color:var(--ax-ink);margin-bottom:4px;}
+.ap-shell .ap-help a{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 14px 8px 8px;border-radius:999px;
+  border:1.5px solid transparent !important;background:var(--ax-soft-rim);color:var(--ax-ink) !important;font-weight:600;font-size:.92rem;text-decoration:none;
+  box-shadow:0 1px 2px rgba(20,24,32,.05),0 12px 22px -16px rgba(20,24,32,.45);transition:transform .25s ease,box-shadow .25s ease;}
+.ap-shell .ap-help a:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(20,24,32,.06),0 16px 26px -16px rgba(20,24,32,.5);}
+.ap-shell .ap-help a i{width:40px;height:40px;}
+.ap-shell .ap-help a i svg{width:19px;height:19px;}
+.ap-shell .ap-help a[href^="https://wa.me"] i{
+  background:radial-gradient(circle at 34% 28%,#5FD08E 0%,#1E7A4C 50%,#0E4A2C 100%) padding-box,linear-gradient(160deg,#F1DE9C,#B8923A 35%,#86671F 60%,#EBD38A) border-box;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 8px 16px -8px rgba(14,74,44,.55);}
+
+/* the plate, beside the sidebar */
+.ap-shell .ap-body{min-width:0;}
+.ap-shell .ap-card{margin:0;}
+
+/* the four institutions, each with its emblem */
+.ap-shell .ap-choice label.ap-inst{padding:24px 96px 22px 64px;min-height:132px;}
+.ap-shell .ap-inst b{font-size:1.45rem;line-height:1.15;}
+.ap-shell .ap-inst small{font-size:.9rem;margin-top:7px;}
+.ap-shell .ap-campus{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px 5px 10px;border-radius:999px;
+  background:#FBF6EA;border:1px solid #E6D3A1;font-family:'Cinzel',serif;font-weight:700;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#6E5418;}
+.ap-shell .ap-campus::before{content:"";width:7px;height:7px;border-radius:50%;background:linear-gradient(160deg,#EBD38A,#86671F);}
+.ap-shell .ap-emb{position:absolute;right:20px;top:20px;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#FFFFFF;
+  border:2px solid transparent;--j1:#D4495E;--j2:#9B1B2E;--j3:#5E0C18;
+  background:radial-gradient(circle at 34% 28%,var(--j1) 0%,var(--j2) 48%,var(--j3) 100%) padding-box,linear-gradient(160deg,#F1DE9C,#B8923A 35%,#86671F 60%,#EBD38A) border-box;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 0 0 3px #FFFFFF,0 0 0 4px #EADCB8,0 10px 18px -8px rgba(20,24,32,.45);
+  transition:transform .35s cubic-bezier(.16,1,.3,1);}
+.ap-shell .ap-emb svg{width:26px;height:26px;}
+.ap-shell .ap-inst-sapphire .ap-emb{--j1:#5B86D6;--j2:#1F4E9E;--j3:#0E2A5E;}
+.ap-shell .ap-inst-emerald .ap-emb{--j1:#5FD08E;--j2:#1E7A4C;--j3:#0E4A2C;}
+.ap-shell .ap-inst-gold .ap-emb{--j1:#FBEAB0;--j2:#C9A24A;--j3:#7A5A16;color:#3A2A08;}
+.ap-shell .ap-inst:hover .ap-emb,.ap-shell .ap-inst:has(input:checked) .ap-emb{transform:scale(1.06) rotate(-4deg);}
+
+/* below the desktop: one column, the steps in a row, the help after the form */
+@media (max-width:1100px){
+  .ap-shell .ap-layout{grid-template-columns:minmax(0,1fr);gap:0;}
+  .ap-shell .ap-side{display:contents;}
+  .ap-shell .ap-side-k{display:none;}
+  .ap-shell .ap-rail{order:1;}
+  .ap-shell .ap-body{order:2;}
+  .ap-shell .ap-help{order:3;margin:clamp(2rem,4vw,2.6rem) auto 0;width:100%;max-width:560px;padding:24px 24px 22px;border-radius:24px;
+    border:1.5px solid transparent;background:var(--ax-rim);box-shadow:0 2px 4px rgba(20,24,32,.05),0 24px 48px -32px rgba(20,24,32,.5);}
+  /* the current step, named beneath the row */
+  .ap-shell .ap-rail{counter-reset:apstep;padding-bottom:40px;}
+  .ap-shell .ap-rail li{counter-increment:apstep;position:static;}
+  .ap-shell .ap-rail li button{position:relative;z-index:1;}
+  .ap-shell .ap-rail .is-current em{display:block !important;position:absolute;left:0;right:0;bottom:0;text-align:center;
+    font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.16em;color:#9B1B2E;}
+  .ap-shell .ap-rail .is-current em::before{content:"Step " counter(apstep) " of 10 \00B7  ";color:var(--ax-ink-3);}
+}
+@media (max-width:720px){
+  .ap-shell .ap-facts{grid-template-columns:minmax(0,1fr);gap:12px;max-width:420px;}
+  .ap-shell .ap-facts li{padding:12px 16px 12px 12px;}
+  .ap-shell .ap-facts i{width:44px;height:44px;}
+  .ap-shell .ap-choice label.ap-inst{padding:20px 84px 20px 58px;min-height:0;}
+  .ap-shell .ap-inst b{font-size:1.3rem;}
+  .ap-shell .ap-emb{width:50px;height:50px;right:16px;top:18px;}
+  .ap-shell .ap-emb svg{width:23px;height:23px;}
+}
+@media (prefers-reduced-motion:reduce){.ap-shell .ap-emb,.ap-shell .ap-help a{transition:none;}}
+/* the save note now sits at the head of the sidebar */
+.ap-shell .ap-side .ap-save{display:flex;width:100%;justify-content:flex-start;margin:0 0 18px;padding:9px 14px;font-size:.58rem;letter-spacing:.14em;}
+.ap-shell .ap-campus{white-space:nowrap;}
+@media (max-width:1100px){
+  .ap-shell .ap-side .ap-save{order:0;width:auto;justify-self:center;margin:0 auto 22px;}
+}
+@media (max-width:720px){
+  .ap-shell .ap-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:none;}
+  .ap-shell .ap-facts li{flex-direction:column;text-align:center;gap:8px;padding:14px 6px 12px;border-radius:18px;}
+  .ap-shell .ap-facts span{align-items:center;}
+  .ap-shell .ap-facts i{width:42px;height:42px;}
+  .ap-shell .ap-facts i svg{width:19px;height:19px;}
+  .ap-shell .ap-facts b{font-size:1rem;}
+  .ap-shell .ap-facts small{display:none;}
+  .ap-shell .ap-choice label.ap-inst{padding:20px 74px 20px 56px;}
+  .ap-shell .ap-emb{width:46px;height:46px;right:14px;}
+  .ap-shell .ap-emb svg{width:21px;height:21px;}
+  .ap-shell .ap-campus{font-size:.56rem;letter-spacing:.1em;padding:5px 10px 5px 9px;}
+}

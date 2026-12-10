@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
 <!--/SHRS:PCH-CSS-->
-<link rel="stylesheet" href="/css/apply.css?v=d063f826b7">
+<link rel="stylesheet" href="/css/apply.css?v=b4f4cb6707">
 <!--SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/masthead.css?v=27003ad13d">
 <link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
@@ -44,7 +44,7 @@
 <meta property="og:image" content="https://shroyalschools.com/assets/images/campus/campus-frontage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="/js/measure.js?v=1c428831fe"></script>
-<meta name="shrs-build" content="shrs-pwa-a5d8c88d1b">
+<meta name="shrs-build" content="shrs-pwa-f95fffcef3">
 </head>
 <body>
 <!--SHRS:PCH-TOP-->
@@ -536,9 +536,18 @@
     <div class="ap-head">
       <p class="eyebrow">Admission &middot; Stage II</p>
       <h1>Application for Admission</h1>
-      <p>Ten steps &mdash; the programme, your child, your family, their schooling so far, their health, their Qur&rsquo;an and Arabic, the documents, a little more, the permissions we need from you, and one last read. Everything you enter is kept on this device as you go, so you may stop at any point and return to finish later. Most families complete it in about half an hour.</p>
-      <p class="ap-save" id="ap-save-note">Your progress saves automatically</p>
+      <p class="ap-lead">Tell us about your child and your family, add the documents, and read it all through once before you send it. You may stop at any point and come back to finish.</p>
+      <ul class="ap-facts">
+        <li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></i><span><b>Ten steps</b><small>From programme to review</small></span></li>
+        <li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></i><span><b>About half an hour</b><small>For most families</small></span></li>
+        <li><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-3 7.6-7 9-4-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Kept on this device</b><small>Nothing is sent until you submit</small></span></li>
+      </ul>
     </div>
+
+    <div class="ap-layout">
+    <aside class="ap-side" aria-label="Your application">
+      <p class="ap-side-k">Your application</p>
+      <p class="ap-save" id="ap-save-note">Your progress saves automatically</p>
 
     <ol class="ap-rail" id="ap-rail" aria-label="Application progress">
       <li class="is-current"><button type="button"><span>1</span></button><em>Programme</em></li>
@@ -552,7 +561,14 @@
       <li><button type="button" disabled><span>9</span></button><em>Permissions</em></li>
       <li><button type="button" disabled><span>10</span></button><em>Review</em></li>
     </ol>
-
+      <div class="ap-help">
+        <p class="ap-help-h">Need a hand?</p>
+        <p>The Registrar&rsquo;s office will complete the form with you.</p>
+        <a href="tel:+2348073747650"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 005.7 5.7l1.4-2.2 4 1.6V18a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z"/></svg></i><span>+234&nbsp;807&nbsp;374&nbsp;7650</span></a>
+        <a href="https://wa.me/2348073747650"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1z"/><path d="M9 9.5c.3 2 1.9 3.9 4 4.5l1.2-1.1 1.8.8"/></svg></i><span>Message on WhatsApp</span></a>
+      </div>
+    </aside>
+    <div class="ap-body">
     <div class="ap-card">
       <form id="ap-form" novalidate>
 
@@ -562,14 +578,14 @@
           <p class="ap-step-s">If you are not certain, choose the one closest to your child's age — the Registrar will guide you at assessment, and no application is ever refused for choosing the wrong door.</p>
 
           <div class="ap-choice" data-required-group="institution" role="radiogroup" aria-label="Institution">
-            <label><input type="radio" name="institution" value="Nursery &amp; Primary School" required>
-              <b>Nursery &amp; Primary School</b><small>Ages 2–10 &middot; Day</small></label>
-            <label><input type="radio" name="institution" value="Royal College">
-              <b>Royal College</b><small>Ages 10+ &middot; Day &middot; Seven departments</small></label>
-            <label><input type="radio" name="institution" value="School of Islamic &amp; Arabic Studies">
-              <b>Islamic &amp; Arabic Studies</b><small>All ages &middot; Weekday &amp; weekend</small></label>
-            <label><input type="radio" name="institution" value="Qur'an College">
-              <b>Qur'an College</b><small>Hifz to Ijazah &middot; Day or boarding</small></label>
+            <label class="ap-inst ap-inst-crimson"><input type="radio" name="institution" value="Nursery &amp; Primary School" required>
+              <b>Nursery &amp; Primary School</b><small>Ages 2–10 &middot; Day</small><span class="ap-campus">Imowonla campus</span><i class="ap-emb" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-5h6v5"/><path d="M4 20h16"/></svg></i></label>
+            <label class="ap-inst ap-inst-sapphire"><input type="radio" name="institution" value="Royal College">
+              <b>Royal College</b><small>Ages 10+ &middot; Day &middot; Seven departments</small><span class="ap-campus">AP Bus Stop campus</span><i class="ap-emb" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 9v5"/></svg></i></label>
+            <label class="ap-inst ap-inst-emerald"><input type="radio" name="institution" value="School of Islamic &amp; Arabic Studies">
+              <b>Islamic &amp; Arabic Studies</b><small>All ages &middot; Weekday &amp; weekend</small><span class="ap-campus">Imowonla campus</span><i class="ap-emb" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.6 1.4-4 3.6-4 6v2h8V9c0-2.4-1.4-4.6-4-6z"/><path d="M6 21v-8h12v8"/><path d="M10 21v-4a2 2 0 014 0v4"/><path d="M4 21h16"/></svg></i></label>
+            <label class="ap-inst ap-inst-gold"><input type="radio" name="institution" value="Qur'an College">
+              <b>Qur'an College</b><small>Hifz to Ijazah &middot; Day or boarding</small><span class="ap-campus">AP Bus Stop campus</span><i class="ap-emb" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></i></label>
             <p class="err full" style="display:none;color:#7C1F2E;font-size:.8rem">Please choose an institution.</p>
           </div>
           <!-- The school has five institutions and this list offers four. The
@@ -1220,11 +1236,8 @@
         <p style="margin-top:28px"><a class="ap-btn ap-btn-quiet" href="/">Return to the school</a></p>
       </div>
     </div>
-
-    <p class="ap-help">
-      Difficulty with any part of this form? Telephone <a href="tel:+2348073747650">+234&nbsp;807&nbsp;374&nbsp;7650</a>
-      or <a href="https://wa.me/2348073747650">message us on WhatsApp</a>, and the Registrar's office will complete it with you.
-    </p>
+    </div>
+    </div>
   </div>
 </main>
 
