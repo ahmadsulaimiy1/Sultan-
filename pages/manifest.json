@@ -706,7 +706,13 @@
     "description": "Textbooks, uniforms, stationery, Qur'an and Arabic learning materials, and SHRS's own publications.",
     "contentFile": "pages/marketplace.html",
     "altHref": "/ar/marketplace/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "marketplace-ar",
@@ -717,7 +723,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/marketplace/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "verify-certificate",
