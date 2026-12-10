@@ -1577,3 +1577,18 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 @media (max-width:900px){.sx .sx-clever{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}}
 @media (max-width:420px){.sx .sx-clever-l{width:62px;height:62px;font-size:34px;}.sx .sx-clever b{font-size:16px;}}
 .sx .sx-path-along b{color:#fff !important;}
+
+/* ---------- Phases chart (scales, never stacks) ---------- */
+.sx .sx-phases{container-type:inline-size;margin:56px auto 0;max-width:1100px;}
+.sx .sx-phases-row{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqi;}
+.sx .sx-phases-row::before{content:"";position:absolute;top:4.4cqi;left:12.5%;right:12.5%;height:max(1.5px,.22cqi);background:var(--sx-metal);}
+.sx .sx-phase{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1cqi;}
+.sx .sx-phase-n{position:relative;z-index:1;display:grid;place-items:center;width:8.8cqi;height:8.8cqi;border-radius:50%;font:600 max(11px,3.2cqi)/1 var(--sx-serif);color:#fff;border:max(2px,.3cqi) solid transparent;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 42%) padding-box,radial-gradient(circle at 50% 60%,var(--a),var(--b) 55%,var(--c)) padding-box,var(--sx-metal-v) border-box;text-shadow:0 2px 3px rgba(0,0,0,.35);box-shadow:0 1.2cqi 2.4cqi -1.2cqi rgba(20,24,32,.6);}
+.sx .sx-phase-card{flex:1;width:100%;display:flex;flex-direction:column;gap:.7cqi;padding:1.8cqi 1.4cqi;border-radius:1.6cqi;border:max(1px,.14cqi) solid transparent;background:var(--sx-gloss) padding-box,linear-gradient(180deg,#FFFEFA,#FAF5E8) padding-box,var(--sx-metal) border-box;box-shadow:0 1.6cqi 3cqi -1.8cqi rgba(20,24,32,.4);}
+.sx .sx-phase-card i{font:700 max(6.5px,1cqi)/1.3 var(--sx-display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--sx-gold-text);}
+.sx .sx-phase-card i.is-live{color:var(--sx-crimson);}
+.sx .sx-phase-card b{font:600 max(9px,1.9cqi)/1.2 var(--sx-serif);color:var(--sx-ink);}
+.sx .sx-phase-card span{font:500 max(7px,1.2cqi)/1.45 var(--sx-sans);color:var(--sx-ink-2);}
+[dir="rtl"] .sx .sx-phase-card i{letter-spacing:0;font-family:'Cairo',var(--sx-sans);font-size:max(7.5px,1.1cqi);}
+[dir="rtl"] .sx .sx-phase-card b{font-family:'Cairo',var(--sx-sans);font-weight:700;}

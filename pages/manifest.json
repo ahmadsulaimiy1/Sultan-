@@ -180,7 +180,13 @@
     "description": "Where Sultan Hanafi Royal Schools stands today, and what the Board of Governors and Management Team are developing next.",
     "contentFile": "pages/strategic-plan.html",
     "altHref": "/ar/strategic-plan/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "adhkar",
@@ -520,7 +526,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/strategic-plan/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "adhkar-ar",
