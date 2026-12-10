@@ -364,6 +364,38 @@
     ]
   },
   {
+    "slug": "heritage",
+    "output": "about/heritage/index.html",
+    "title": "History & Heritage — Sultan Hanafi Royal Schools",
+    "description": "The dates in the history of Sultan Hanafi Royal Schools since July 2016, each with its source: press reports, public registries and the school's own record.",
+    "contentFile": "pages/heritage.html",
+    "altHref": "/ar/about/heritage/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "heritage-ar",
+    "output": "ar/about/heritage/index.html",
+    "title": "التاريخ والتراث — مدارس السلطان حنفي الملكية",
+    "description": "محطات تاريخ مدارس السلطان حنفي الملكية منذ يوليو ٢٠١٦، ولكلّ منها مصدرها: تقارير صحفية وسجلات رسمية وسجلّ المدرسة.",
+    "contentFile": "pages/heritage.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/about/heritage/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
     "slug": "about-governance-ar",
     "output": "ar/about/governance/index.html",
     "title": "الحوكمة والقيادة — مدارس السلطان حنفي الملكية",
