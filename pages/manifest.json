@@ -222,10 +222,16 @@
     "slug": "facilities",
     "output": "facilities/index.html",
     "title": "Facilities — Sultan Hanafi Royal Schools",
-    "description": "A tour of the campus estate: laboratories, library, ICT room, workshops, sick bay, and recreation grounds.",
+    "description": "Laboratories, workshops, an ICT room, a studio, a library, a sick bay, recreation spaces and the Imowonla masjid at Sultan Hanafi Royal Schools.",
     "contentFile": "pages/facilities.html",
     "altHref": "/ar/facilities/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "foundation",
@@ -551,7 +557,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/facilities/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "foundation-ar",
