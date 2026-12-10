@@ -494,7 +494,7 @@ function buildPage(page, manifest) {
     // ogImage in the manifest overrides the crest fallback — a page whose
     // subject has a real photograph (the Press Centre's graduation shot)
     // should share as that photograph, not as the app icon.
-    OG_IMAGE: `${SITE_ORIGIN}${page.ogImage || '/assets/images/apple-touch-icon.png'}`,
+    OG_IMAGE: `${SITE_ORIGIN}${page.ogImage || '/assets/images/og-share.jpg'}`,
   });
   /* The legacy {{ALT_HREF}} token addressed "the other language" — a question
      that only has an answer while there are exactly two. The real N-way

@@ -100,7 +100,7 @@ const PAGES = [
    it does not — never a blank, because a link shared to WhatsApp with no
    image is the commonest way a school link dies in a parents' group. And in
    this market WhatsApp IS the distribution channel. */
-const DEFAULT_OG = ORIGIN + '/assets/images/campus/campus-frontage.jpg';
+const DEFAULT_OG = ORIGIN + '/assets/images/og-share.jpg';
 
 function setTag(html, re, tag) {
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', tag + '\n</head>');
