@@ -848,9 +848,14 @@
     "contentFile": "pages/press.html",
     "altHref": "/ar/press/",
     "prestige": true,
-    "homefx": true,
     "story": true,
-    "ogImage": "/assets/images/campus/graduation-prize-giving.jpg"
+    "ogImage": "/assets/images/campus/graduation-prize-giving.jpg",
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "press-ar",
@@ -861,7 +866,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/press/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "gallery",
