@@ -505,7 +505,13 @@
     "description": "Third Term 2025/2026 key dates: First Continuous Assessment, examinations, rehearsal, and Graduation & End-of-Year Programme.",
     "contentFile": "pages/academic-calendar.html",
     "altHref": "/ar/academic-calendar/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academic-calendar-ar",
@@ -516,7 +522,13 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/academic-calendar/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "digital-campus-ar",
