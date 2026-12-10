@@ -349,3 +349,55 @@
       block.insertAdjacentElement('afterend', btn);
     });
   });
+
+// Full menu as an accordion: each division folds open and shut with a
+// smooth height animation; one open at a time; the division holding the
+// current page opens on its own. The division's hub page is kept as an
+// "Overview" line at the top of its list, since the title now folds.
+(function(){
+  var nav=document.querySelector('.navlinks'); if(!nav) return;
+  var lang=(document.documentElement.lang||'en').slice(0,2);
+  var OV={en:'Overview',ar:'نظرة عامة',fr:'Vue d’ensemble',yo:'Àkópọ̀'}[lang]||'Overview';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var drops=[].slice.call(nav.querySelectorAll('.nav-drop:not(.nav-drop--portal)')).filter(function(d){
+    var p=d.querySelector('.nav-drop-panel'); return p && p.querySelector('a[href]');
+  });
+  var here=location.pathname.replace(/index\.html$/,''), here2=here.replace(/^\/(ar|fr|yo)\//,'/');
+  drops.forEach(function(d){
+    d.classList.add('fm-has');
+    var t=d.querySelector('.nav-drop-trigger'), p=d.querySelector('.nav-drop-panel');
+    t.setAttribute('aria-expanded','false'); t.setAttribute('role','button');
+    var hub=t.getAttribute('href');
+    var hrefs=[].filter.call(p.querySelectorAll('a[href]'),function(a){var c=getComputedStyle(a);return c.display!=='none'&&c.visibility!=='hidden'&&(!a.parentElement||getComputedStyle(a.parentElement).display!=='none');}).map(function(a){return a.getAttribute('href').split('#')[0];});
+    if(hub && hrefs.indexOf(hub)<0){
+      var a=document.createElement('a'); a.href=hub; a.className='nav-mega-item fm-overview';
+      a.innerHTML='<span class="t">'+OV+'</span>';
+      p.insertBefore(a,p.firstChild);
+    }
+    if([].some.call(p.querySelectorAll('a[href]'),function(a){var h=a.getAttribute('href').split('#')[0];h=h.replace(/^\/(ar|fr|yo)\//,'/');return h!=='/'&&h===here2;})) d.classList.add('fm-open','fm-here');
+    if(d.classList.contains('fm-open')) t.setAttribute('aria-expanded','true');
+  });
+  window.addEventListener('click',function(e){
+    if(!nav.classList.contains('open')) return;
+    var t=e.target.closest&&e.target.closest('.nav-drop.fm-has > .nav-drop-trigger');
+    if(!t||!nav.contains(t)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); toggle(t.closest('.nav-drop'));
+  },true);
+  function setH(d,open){
+    var p=d.querySelector('.nav-drop-panel'), t=d.querySelector('.nav-drop-trigger');
+    t.setAttribute('aria-expanded',open?'true':'false');
+    if(reduce){ d.classList.toggle('fm-open',open); return; }
+    var from=open?0:p.scrollHeight;
+    p.style.height=from+'px'; p.offsetHeight;
+    d.classList.toggle('fm-open',open);
+    p.style.height=(open?p.scrollHeight:0)+'px';
+    var done=function(ev){ if(ev && ev.propertyName!=='height') return; p.style.height=''; p.removeEventListener('transitionend',done); };
+    p.addEventListener('transitionend',done); setTimeout(done,700);
+  }
+  function toggle(d){
+    var open=!d.classList.contains('fm-open');
+    drops.forEach(function(o){ if(o!==d && o.classList.contains('fm-open')) setH(o,false); });
+    setH(d,open);
+    if(open) setTimeout(function(){ var r=d.getBoundingClientRect(); if(r.top<70) d.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); },480);
+  }
+})();
