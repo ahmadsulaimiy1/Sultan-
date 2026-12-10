@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      1a2bcd5f188c5c9155fb0ecfef9a7048399d1e60
-short       1a2bcd5
+commit      f1cedaf0dfa839f53cbcc8632af68565b6b9eb6e
+short       f1cedaf
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-10T04:17:00Z
-assets      shrs-pwa-33e4921614
+subject     Homepage rebuilt: gilt-framed hero, Head's letter card, photo cards for the schools, gallery mosaic, admission journey, virtue medallions and a visit card
+built (UTC) 2026-12-10T04:25:04Z
+assets      shrs-pwa-0e72f692fc
 pages       143
 
 If the commit above is not the one you expect, the deploy has not run
