@@ -198,10 +198,16 @@
     "slug": "adhkar",
     "output": "adhkar/index.html",
     "title": "Morning & Evening Adhkār — Sultan Hanafi Royal Schools",
-    "description": "The Morning & Evening Adhkār Centre — Qur'an and authenticated Hadith remembrances with Arabic text, translation, transliteration, and references.",
+    "description": "The morning and evening adhkār and the remembrance for each occasion of the day, with Arabic, transliteration, meaning, source, a counter and recitation.",
     "contentFile": "pages/adhkar.html",
     "altHref": "/ar/adhkar/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "boarding",
@@ -574,12 +580,18 @@
     "slug": "adhkar-ar",
     "output": "ar/adhkar/index.html",
     "title": "أذكار الصباح والمساء — مدارس السلطان حنفي الملكية",
-    "description": "مركز أذكار الصباح والمساء — أذكار من القرآن الكريم والسنة الصحيحة، مع النص العربي والترجمة والمصدر.",
+    "description": "أذكار الصباح والمساء وأذكار مواضع اليوم، بالنصّ العربي والنطق والمعنى والمصدر، مع العدّاد والتلاوة.",
     "contentFile": "pages/adhkar.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/adhkar/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "boarding-ar",
