@@ -324,5 +324,8 @@
   "nav.register": "إنشاء حساب",
   "nav.register.desc": "دخول واحد لكل مراحل القبول",
   "nav.verifyIdentity.desc": "التحقّق من بطاقة هوية طالب أو موظف",
-  "nav.verifyReceipt.desc": "التحقّق من إيصال دفع"
+  "nav.verifyReceipt.desc": "التحقّق من إيصال دفع",
+  "footer.policies": "السياسات",
+  "footer.gallery": "معرض الصور",
+  "footer.onlineCourses": "الدورات عبر الإنترنت"
 }

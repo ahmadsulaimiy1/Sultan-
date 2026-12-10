@@ -144,9 +144,10 @@
   }
   function gap(mins) {
     var h = Math.floor(mins / 60), m = mins % 60;
-    if (h && m) return h + ' h ' + m + ' m';
-    if (h) return h + ' h';
-    return m + ' m';
+    var ar = LANG.slice(0, 2) === 'ar', H = ar ? '\u00a0س' : ' h', M = ar ? '\u00a0د' : ' m';
+    if (h && m) return h + H + ' ' + m + M;
+    if (h) return h + H;
+    return m + M;
   }
   function dayName(d) {
     var ref = new Date(Date.UTC(2024, 0, 7 + d)); // 7 Jan 2024 was a Sunday

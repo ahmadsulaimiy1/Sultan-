@@ -429,12 +429,18 @@
     "slug": "admission-ar",
     "output": "ar/admission/index.html",
     "title": "القبول — مدارس السلطان حنفي الملكية",
-    "description": "رحلة قبول رقمية موجّهة من سبع خطوات، والمستندات المطلوبة، وكيفية تسجيل ابنك في مدارس السلطان حنفي الملكية.",
+    "description": "القبول في مدارس السلطان حنفي الملكية: مراحل الطلب من بوابة أولياء الأمور، والوثائق المطلوبة، والمدرسة المناسبة لكل عمر، والتقييم والقرار والتسجيل.",
     "contentFile": "pages/admission.ar.html",
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/admission/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "facilities-ar",

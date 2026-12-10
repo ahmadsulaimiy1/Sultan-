@@ -335,5 +335,8 @@
   "nav.register": "Créer un compte",
   "nav.register.desc": "Un identifiant pour toutes les étapes",
   "nav.verifyIdentity.desc": "Vérifier une carte d'identité d'élève ou de personnel",
-  "nav.verifyReceipt.desc": "Vérifier un reçu de paiement"
+  "nav.verifyReceipt.desc": "Vérifier un reçu de paiement",
+  "footer.policies": "Politiques",
+  "footer.gallery": "Galerie",
+  "footer.onlineCourses": "Cours en ligne"
 }
