@@ -1,0 +1,301 @@
+# Handover brief: shroyalschools.com redesign
+
+Read this whole file before changing anything. It records the owner's standing
+instructions, the confirmed facts about the school, the design system, the
+working method, and the pages still to rebuild.
+
+---
+
+## The project
+
+- Website of **Sultan Hanafi Royal Schools** (Arabic: **مدارس السلطان حنفي الملكية**;
+  the short Arabic name is always **السلطان حنفي**), Ikorodu, Lagos State, Nigeria.
+- Repository: `ahmadsulaimiy1/Sultan-` (this repo). Live site: https://shroyalschools.com.
+  Cloudflare deploys `main` automatically, normally within about a minute.
+- The repository `ahmadsulaimiy1/shroyalschools` holds photographs only.
+- The school's older website, **shroyalschools.ng**, is a source of facts and news.
+  Use it when you need information, but never invent facts.
+
+## The goal
+
+Every public page is being rebuilt to match the homepage, using the shared `sx`
+design system in `css/site.css`. Each page is built in English and in Arabic.
+French and Yoruba pages receive styling only, through the build. Verification
+pages (`/verify/…`) receive styling only, and **their URLs must never change**.
+
+**Done:** Home, About, Admission, Academics, the five school pages, Contact, Boarding
+(English and Arabic for each).
+
+**Remaining**, in the owner's order:
+- **Next:** Student Life, Facilities, Faculty, Gallery.
+- **Then:** About › Governance, Curriculum Architecture, Digital Campus, Strategic
+  Plan, Adhkār, Foundation, Policies, Announcements, Academic Calendar, Marketplace,
+  Graduate Profile, Alumni Portal, Press, Online Courses, Qur'ān Centre, Portal Gateway.
+- **Last, styling only:** the verify pages.
+
+To list pages not yet on the new system, find `pages/manifest.json` entries whose
+`extraCss` does not include `/css/site.css`.
+
+---
+
+## The owner's standing rules
+
+### Approval and deployment
+
+The owner said: "Go ahead and merge it to main always." After each change, follow
+the workflow below without asking. Ask only when a fact is genuinely unknown.
+
+### Visual rules
+
+- **Background.** The ordinary page background is pure **#FFFFFF**. Cards sit
+  visibly apart from the background, using shadow and gilt hairlines.
+- **Ivory.** *Some* boxes, not all, get rich glossy ivory or cream, only where it
+  helps.
+- **Crimson** is for actions and emphasis only, where it is needed.
+- **Gold** must look like real metallic gold, using `--sx-metal` and `--sx-metal-v`.
+  Never flat yellow.
+- **Banned colours:** never coffee brown, never burgundy. Watch photographs for
+  brown or yellow casts and grade them (see "Photographs" below).
+- **Overall feel:** flashy, elegant, prestigious and expensive. Never cheap,
+  never clip-art, never generic template look.
+- **Icons:** the owner likes images and **large prestigious icons** where required:
+  jewelled medallions, rosettes and porcelain stones in the house style.
+- **The logo artwork must never be altered.**
+- **Footer link cards** have a very restrained thin satin-steel hairline border and
+  charcoal text.
+- **Weight and alignment.** Text must not look thin: use fuller weights (Cormorant
+  600 for headings and values). On phones, long paragraphs must not be centred;
+  align them to the start.
+- **Check both screen sizes.** Always check desktop (1440px) and mobile (Pixel 7)
+  in English and Arabic before shipping.
+
+### Writing rules
+
+- **Tone:** refined, professional, academic prose. Plain and exact.
+- **Banned wording:** no AI or template phrasing, no slogans, no embellishment, no
+  jargon, no counted or numbered lists in page copy.
+- **No invented facts.** If unsure, leave it out or ask the owner.
+- **The founder's letter** must be left exactly as it is. Do not reword it, and do
+  not put new first-person words in the founder's mouth.
+- **Expert standard:** think as an expert would, critique your own work, and do
+  more than the minimum.
+
+### Images supplied by the owner
+
+- **Do not use** stock or AI photos of people as if they were the school's pupils
+  or staff. This includes watermarked "pngtree" images, "Meta AI" images, celebrity
+  photos and photos of unrelated officials. Visitors read every face on a school
+  website as the school's own.
+- **Do not use clip-art.** Redraw any idea you need as gilt or jewelled SVG/CSS
+  ornament instead.
+- **Decorative backgrounds** (arches, lanterns, rosettes, cartouches, lattice) are
+  redrawn in CSS/SVG rather than pasted in.
+- **Kept for later:**
+  - a cut-out of an open Qur'ān on a rehal (owner's upload) for the Qur'ān College
+    and Adhkār pages, if it does not read as brown;
+  - two sunset silhouettes (a man in prayer, a man facing the sea) as atmospheric
+    images for Student Life, Adhkār or the Graduate Profile.
+  These are not in the repo; ask the owner to resend them.
+- **The school's own photos** in `assets/images/` are always preferred.
+
+---
+
+## Confirmed facts (owner-approved; use exactly)
+
+### The five schools
+
+Always use the full names, in English and Arabic, in headings, cards, menus,
+breadcrumbs and the footer. On French and Yoruba pages, keep the **English** full
+names.
+
+| English | Arabic |
+|---|---|
+| Sultan Hanafi Nursery & Primary School | مدرسة السلطان حنفي للحضانة والابتدائية |
+| Sultan Hanafi Royal College | كلية السلطان حنفي الملكية |
+| Sultan Hanafi Qur'an College | كلية السلطان حنفي للقرآن الكريم |
+| Sultan Hanafi School of Islamic & Arabic Studies | مدرسة السلطان حنفي للدراسات الإسلامية والعربية |
+| Sultan Hanafi Online & Distance Learning School | مدرسة السلطان حنفي للتعليم عن بُعد |
+
+### Two campuses (never "one campus")
+
+- **Imowonla campus:** 22, H Road, Olaife Estate, Imowonla Town, Ikorodu, Lagos State.
+  - Houses the Nursery & Primary School and the School of Islamic & Arabic Studies.
+  - Maps link: `https://www.google.com/maps/search/?api=1&query=22+H+Road+Olaife+Estate+Imowonla+Ikorodu+Lagos`
+- **AP Bus Stop campus:** 15, Imowonla Road, AP Bus Stop, off Gberigbe Agura Road,
+  Ikorodu, Lagos.
+  - Houses Royal College and Qur'an College.
+  - The green gate photo (`campus-gate`) is this campus.
+  - Maps link: `https://www.google.com/maps/search/?api=1&query=15+Imowonla+Road+AP+Bus+Stop+Ikorodu+Lagos`
+
+### Dates and recognition
+
+- **Founded:** 2016.
+- **Moved to Imowonla:** 2017.
+- **Royal College opened:** 2021.
+- **Qur'an College opened:** 2023. Any seal or card for Qur'an College says 2023;
+  the Islamic & Arabic Studies seal stays at 2016.
+- **Commissioning:** the school was commissioned and honoured by **Seyi Makinde,
+  Governor of Oyo State, on 10 November 2024**.
+- **Lagos approval:** provisional approval from the **Lagos State Ministry of Basic
+  and Secondary Education**, presented on 15 October 2026.
+
+### Governance
+
+- Write "governed by the Board of Governors" or "under the Board of Governors".
+  Never "a Board" and never "one board".
+- Arabic: مجلس الحوكمة.
+
+### Ages, boarding and results
+
+- **Ages:** Royal College is for ages **10 and above**. Nursery & Primary covers
+  ages two to ten. Islamic & Arabic Studies is open to any age, adults included.
+- **Boarding:** for **Royal College and Qur'an College**, ages **nine to sixteen**.
+  Full boarding runs Monday to Sunday, half boarding Monday to Friday, and other
+  arrangements follow the family's schedule.
+- **Results:** Royal College graduates achieved outstanding results in WAEC, NECO,
+  JAMB and the GCSE; results are published by the Registrar's Office.
+  - Never say WAEC and NECO are set by the same body.
+  - Never say no cohort has graduated.
+
+### Admissions, health and contacts
+
+- **Nursery & Primary assessment:** a written paper and an interview, as set by
+  the admissions office.
+- **First aid:** say **"competent first aiders"**, never "certified". There is no
+  school nurse. Beyond first aid, the partner hospital is used and the guardian is
+  informed.
+- **The masjid photo** (`islamic-prayer-hall`) is the **Sultan Hanafi Aliy Masjid**
+  (مسجد السلطان حنفي علي). It is not a hall, a house or a dormitory.
+- **Telephones:** +234 807 374 7650 and +234 807 058 6860.
+- **Email:** info@shroyalschools.com.
+- **WhatsApp:** `https://wa.me/2348073747650`.
+- **Opening hours:**
+  - Monday to Wednesday, 7:30 am – 6:00 pm.
+  - Thursday and Friday, 7:30 am – 4:00 pm.
+  - Saturday and Sunday, 9:00 am – 3:00 pm.
+  - Out of term, the Registrar and Admissions offices remain open.
+
+### Open questions (ask the owner; do not guess)
+
+- Ustadh Sherifudeen Olaifa's qualification.
+- Whether the Imowonla map link lands correctly, or a Google Maps link from the
+  owner.
+- Which campus the home and about hero building photos show.
+- A real photo of the boarding house.
+
+---
+
+## How the site is built
+
+- `npm run build` assembles `partials/*.tpl.html` and `pages/*.html`, as listed in
+  `pages/manifest.json`, into the static output folders (`about/index.html`,
+  `ar/about/index.html`, `fr/…`, `yo/…`).
+  - Commit the generated output as well as the sources.
+  - **Never edit generated `index.html` files by hand.**
+- **Translations** live in `i18n/{en,ar,fr,yo}.json`. Partials use `{{t:key}}`
+  tokens. The menu names of the schools are the `nav.*` keys.
+- **Breadcrumbs** come from each manifest entry's `title`, taking the part before " — ".
+- **Moving a page onto the new system:** its manifest entry needs
+  `"extraCss": ["/css/site.css"]` and `"extraScripts": ["/js/sx.js"]`, and must have
+  no `homefx`. Its whole content is wrapped in `<div class="sx">…</div>`. The Arabic
+  entry has `"lang":"ar","dir":"rtl"` and its file is `pages/<name>.ar.html`.
+- **Styling scope:** all new-system styling is scoped under `.sx` in `css/site.css`.
+  Add new components at the end of that file, with RTL rules
+  (`[dir=rtl] .sx …`) and a `@media (max-width:760px)` block.
+- **Header, footer and the "The School, Right Now" plaque** are styled in
+  `css/chrome.css` and `css/brand.css`.
+- **Contact forms** use `class="contact-form"` with formsubmit.co. `js/site.js`
+  handles them; keep the field names and hidden inputs.
+
+### Reusable components (copy markup from finished pages)
+
+- **Page opening:** `.sx-opening` holding `.sx-callig`, `.sx-hero`
+  (`.sx-hero-text`: `.sx-names`, `h1.sx-display` with an `<em>`, `.sx-lead`,
+  `.sx-actions` with `a.sx-btn` and `a.sx-btn.is-ghost`) and `figure.sx-hero-media`
+  (`.sx-arch > .sx-img > img`, the `.sx-seal` coin, `figcaption` with `.sx-cap-k`).
+  Below it, the facts strip `ul.sx-facts`. See `pages/admission.html`.
+- **Section shell:** `.sx-sec > .sx-wrap`. Section heading: `.sx-head` holding
+  `p.sx-label`, `h2.sx-h2` and `p.sx-intro`, with an optional `a.sx-link`.
+- **Cards and tiles:**
+  - `.sx-tiles` (with `style="--cols:3"`), each `.sx-tile[data-jewel=…]` holding a
+    `.sx-medal` icon, `h3` and `p`;
+  - `.sx-cards` / `.sx-card` (photo cards);
+  - `.sx-people` / `.sx-person` (school cards with a `.sx-person-tag`);
+  - `.sx-pair`.
+- **Jewel colours:** `data-jewel` is one of `ruby`, `sapph`, `emer`, `ameth`,
+  `aqua` or `topaz`. Avoid topaz on gold-heavy elements.
+- **Photo beside text:** `.sx-day.is-landscape.is-middle` holding a figure
+  (`.sx-frame > .sx-img > img`) and `.sx-day-text`.
+- **Timeline:** `.sx-panel.is-story` holding `ol.sx-steps.is-timeline`
+  (`style="--n:8"`), with each `li` holding `.sx-stone`, `.sx-step-name` and
+  `.sx-step-note`. Keep step names to one short word for eight steps.
+- **Visit card:** `.sx-visit-card` with both campuses (`.sx-place.is-campuses`),
+  hours (`.sx-hours`) and contact actions (`.sx-reach > a.sx-act`). Copy it from
+  `pages/admission.html` or `pages/contact.html`.
+- **Questions:** `.sx-faq` holding `details` / `summary` / `.sx-faq-a`.
+- **From the Contact page:**
+  - `.sx-rose` (a jewelled 16-point gilt rosette medallion);
+  - `.sx-offices` / `.sx-office` (directory banners);
+  - `.sx-onyx` (an onyx-and-gold seal note);
+  - `.sx-forms` / `.sx-form` (ivory forms in a gilt frame);
+  - `.sx-lantern` (hanging SVG lanterns);
+  - `.sx-pub` (channel chips);
+  - `.sx-more` (the "Continue exploring" link row);
+  - `.sx-inl` (inline crimson link).
+- **Comparison table:** `.sx-compare` (Academics).
+- **Seals and medals:** `.sx-medal`, `.sx-seal`.
+
+### Photographs
+
+- **Colour grading:** graded copies live in `assets/images/graded/<name>-800.webp`
+  and `<name>-lg.webp`. Use `srcset` with both.
+- **Grading a new photo with Pillow:**
+  - neutralise the colour cast (grey-world balance, about 60%);
+  - apply a mild auto-contrast and some clarity;
+  - lift saturation by about 1.15;
+  - save as WEBP at 800px and up to 1600px wide, quality 86.
+  - Reduce yellow and brown casts; never leave a muddy brown or yellow photo.
+- **Image attributes:** set real `width` and `height` on every image. Use
+  `loading="lazy"`, except for the hero, which uses `fetchpriority="high"`.
+
+---
+
+## Working method (every change)
+
+- **Branch:** work on your session's branch.
+- **Before shipping:** build, take screenshots locally with Playwright, look at
+  them, and fix problems.
+  - Route `http://site.local/*` to files in the repo, with directories resolving
+    to `index.html`.
+  - Take full-page screenshots at desktop 1440×900 and mobile Pixel 7.
+  - Scroll the page once so the reveal animations fire, then wait about 9 seconds.
+- **Ship:**
+  1. Commit.
+  2. Merge the latest main with
+     `git fetch -q origin main && git merge -q -X ours origin/main -m "Merge main"`.
+  3. Run `npm run build` again and commit the output ("Rebuild after merge").
+  4. Push.
+  5. Open a pull request into `main`.
+  6. Squash-merge it (standing approval).
+  7. Poll the live URL with a cache-buster until the change appears.
+  8. Take screenshots of the live page and show them to the owner.
+- **Do not commit:** screenshots or scratch scripts.
+- **No model names:** keep model identifiers out of commits and pull requests.
+- **Privacy:** keep the owner's personal details out of commits and pull requests.
+- **Reporting:** report briefly in plain language what changed, with screenshots.
+  Ask a question only when a fact is unknown.
+
+## Ideas worth carrying forward
+
+- **Student Life:** prayer (the masjid), recitation assemblies, competitions,
+  games. Photos: `games-recreation`, `recitation-assembly-1`, `spelling-competition-2`,
+  `competition-medallists`, `hifz-prize-presentation`, `scholarly-visit-*`.
+- **Facilities:** a large tiled directory of facilities with jewelled medallions
+  and graded photos: labs, ICT, workshop, masjid, college hall, recreation ground.
+  Keep the existing `#facility-…` anchors, because other pages link to them.
+- **Faculty:** real names and roles only, no invented credentials. Without real
+  portraits, use elegant monogram medallions, not stock faces.
+- **Gallery:** a refined masonry layout with captions. Every caption must be
+  accurate.
+- **Existing anchors and URLs:** keep every anchor (`id`) that other pages link to.
+  Search the repo for `/<page>/#` before renaming any id.
