@@ -1204,3 +1204,5 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-compare td::before{content:attr(data-k);display:inline-block;min-width:8.5em;font:700 10px/1.6 var(--sx-display);letter-spacing:.16em;text-transform:uppercase;color:var(--sx-gold-text);}
 }
 .sx .sx-tiles.is-depts .sx-note.is-cell{margin:0;align-self:stretch;display:flex;align-items:center;max-width:none;}
+/* a school's timetable, standing on its own */
+.sx .sx-hours.is-timetable{max-width:620px;margin:46px auto 0;}

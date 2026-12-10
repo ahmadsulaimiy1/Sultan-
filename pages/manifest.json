@@ -56,47 +56,77 @@
   {
     "slug": "academics-nursery-primary",
     "output": "academics/nursery-primary/index.html",
-    "title": "Basic School — Sultan Hanafi Royal Schools",
-    "description": "Ages 2 to 10 — holistic early-years education blending secular and Islamic teachings, led by Head Teacher Mrs. Mariam Tope Anofi-AbdulKareem.",
+    "title": "Nursery & Primary School — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 6, ages two to ten, the Nigerian curriculum with daily Islamic formation.",
     "contentFile": "pages/academics-nursery-primary.html",
     "altHref": "/ar/academics/nursery-primary/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-royal-college",
     "output": "academics/royal-college/index.html",
     "title": "Royal College — Sultan Hanafi Royal Schools",
-    "description": "Junior and senior secondary education across seven academic departments, integrating the Nigerian National Curriculum with Arabic and Islamic Sciences.",
+    "description": "Sultan Hanafi Royal College in Ikorodu: JSS 1 to SSS 3 from age ten, seven departments, laboratories, BECE, WAEC and NECO, day and boarding.",
     "contentFile": "pages/academics-royal-college.html",
     "altHref": "/ar/academics/royal-college/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-arabic-islamic-studies",
     "output": "academics/arabic-islamic-studies/index.html",
-    "title": "School of Islamic and Arabic Studies — Sultan Hanafi Royal Schools",
-    "description": "Weekday and weekend Islamic studies, Arabic proficiency, and Qur'an & Hadith memorisation, open to the wider Muslim Ummah.",
+    "title": "School of Islamic & Arabic Studies — Sultan Hanafi Royal Schools",
+    "description": "Arabic and the Islamic sciences on the Saudi curriculum, for every age, on weekday afternoons and at weekends, in Ikorodu.",
     "contentFile": "pages/academics-arabic-islamic-studies.html",
     "altHref": "/ar/academics/arabic-islamic-studies/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-quran-college",
     "output": "academics/quran-college/index.html",
     "title": "Qur'an College — Sultan Hanafi Royal Schools",
-    "description": "A 24-to-36 month day & boarding programme in full Qur'an memorisation, Qur'anic sciences, and Arabiyyah, culminating in Ijazaat.",
+    "description": "Sultan Hanafi Qur'an College in Ikorodu: Hifz of the whole Qur'an in 24 to 36 months, by day or as a boarder, leading to the Ijazah.",
     "contentFile": "pages/academics-quran-college.html",
     "altHref": "/ar/academics/quran-college/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "academics-online-distance-learning",
     "output": "academics/online-distance-learning/index.html",
     "title": "Online & Distance Learning School — Sultan Hanafi Royal Schools",
-    "description": "Our fifth school, newly constituted under the Head of Schools / Administrator's office as part of the governance restructuring. Programme details to follow.",
+    "description": "The fifth school of Sultan Hanafi Royal Schools, newly constituted: what is settled and what is still to be published.",
     "contentFile": "pages/academics-online-distance-learning.html",
     "altHref": "/ar/academics/online-distance-learning/",
-    "prestige": true
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   },
   {
     "slug": "curriculum-architecture",
