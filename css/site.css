@@ -1224,3 +1224,24 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   [dir="rtl"] .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-name{font-size:13.5px;padding:7px 12px 8px;letter-spacing:0;}
   .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-note{font-size:14px;}
 }
+/* Compare table on phones: one gilt porcelain card per school */
+@media (max-width:900px){
+  .sx .sx-compare{padding:0;background:none;box-shadow:none;border-radius:0;}
+  .sx .sx-compare table{background:none;border-radius:0;overflow:visible;}
+  .sx .sx-compare tbody{display:grid !important;gap:18px;}
+  .sx .sx-compare tbody tr{padding:0 !important;border:1.5px solid transparent !important;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF6 100%) padding-box,var(--sx-metal) border-box;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.9),inset 0 0 0 5px rgba(184,146,58,.16),0 1px 0 #EADFC6,0 2px 0 #E2D5B7,0 18px 30px -18px rgba(60,40,10,.45);}
+  .sx .sx-compare tbody tr:hover{background:linear-gradient(180deg,#FFFFFF 0%,#FDFBF6 100%) padding-box,var(--sx-metal) border-box;}
+  .sx .sx-compare tbody th{display:flex !important;align-items:center;gap:12px;margin:0 !important;padding:18px 22px 16px !important;
+    font-size:23px;line-height:1.2;
+    background:radial-gradient(70% 120% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(180deg,#FFFDF6 0%,#F7EEDA 100%);
+    border-bottom:1px solid rgba(184,146,58,.35) !important;}
+  .sx .sx-compare tbody th::before{content:"";flex:0 0 auto;width:9px;height:9px;transform:rotate(45deg);
+    background:linear-gradient(135deg,#FFF4CC 0%,#D4AF4F 45%,#8A6417 100%);box-shadow:0 0 0 2px #FFFDF6,0 0 0 3px rgba(184,146,58,.6);}
+  .sx .sx-compare td{padding:13px 22px 14px !important;font-size:16px;line-height:1.5;}
+  .sx .sx-compare td + td{border-top:1px solid rgba(184,146,58,.16) !important;}
+  .sx .sx-compare td:nth-child(2){font-weight:400;}
+  .sx .sx-compare td::before{display:block !important;min-width:0 !important;margin:0 0 4px !important;font-size:10px;letter-spacing:.2em;}
+  [dir="rtl"] .sx .sx-compare td::before{font-size:12.5px;letter-spacing:0;}
+}
