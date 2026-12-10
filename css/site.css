@@ -1206,3 +1206,5 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-tiles.is-depts .sx-note.is-cell{margin:0;align-self:stretch;display:flex;align-items:center;max-width:none;}
 /* a school's timetable, standing on its own */
 .sx .sx-hours.is-timetable{max-width:620px;margin:46px auto 0;}
+/* RTL: Arabic labels in the stacked compare table */
+[dir="rtl"] .sx .sx-compare td::before{letter-spacing:0;font-size:12px;min-width:7em;margin-inline-end:8px;}
