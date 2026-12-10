@@ -1173,3 +1173,34 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-panel.is-light .sx-step-name{color:#7A1426 !important;}
 .sx .sx-steps li.is-complete .sx-stone{filter:none;opacity:.78;}
 .sx .sx-steps li.is-current .sx-stone{box-shadow:0 0 0 4px rgba(255,235,170,.95),0 0 0 9px rgba(255,235,170,.22),0 0 30px 4px rgba(243,222,154,.6) !important;}
+
+/* ── Academics ─────────────────────────────────────────────────────────── */
+.sx .sx-actions.is-center{justify-content:center;}
+.sx .sx-tiles.is-depts{grid-template-columns:repeat(4,minmax(0,1fr));}
+.sx .sx-tiles.is-depts .sx-tile p{font-size:14.5px;}
+.sx .sx-tiles.is-depts + .sx-note{margin-top:26px;}
+.sx .sx-steps.is-ages .sx-year{font-size:13px;letter-spacing:0;}
+@media (max-width:1080px){.sx .sx-tiles.is-depts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:760px){.sx .sx-tiles.is-depts{grid-template-columns:1fr;}}
+/* comparison: an ivory ledger in a gilt frame */
+.sx .sx-compare{margin-top:46px;border-radius:22px;padding:6px;background:var(--sx-metal-v);box-shadow:0 26px 50px -30px rgba(60,40,10,.45);}
+.sx .sx-compare table{width:100%;border-collapse:separate;border-spacing:0;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,#FFFFFF,#FBF8F1);font-size:15px;line-height:1.5;color:#2A2620;}
+.sx .sx-compare thead th{padding:18px 22px;text-align:start;font:700 10.5px/1.3 var(--sx-display);letter-spacing:.2em;text-transform:uppercase;color:var(--sx-gold-text);background:linear-gradient(180deg,#FFFDF7,#F6EFDD);border-bottom:1px solid rgba(184,146,58,.45);}
+.sx .sx-compare tbody th,.sx .sx-compare td{padding:20px 22px;text-align:start;vertical-align:top;border-bottom:1px solid rgba(184,146,58,.18);}
+.sx .sx-compare tbody tr:last-child > *{border-bottom:0;}
+.sx .sx-compare tbody th{font:400 20px/1.25 var(--sx-serif,var(--sx-display));white-space:nowrap;}
+.sx .sx-compare tbody th a{color:#1E1A15;text-decoration:none;background:linear-gradient(var(--sx-gold),var(--sx-gold)) 0 100%/0 1px no-repeat;transition:background-size .3s ease;}
+.sx .sx-compare tbody th a:hover{background-size:100% 1px;color:#7A1426;}
+.sx .sx-compare tbody tr{transition:background .2s ease;}
+.sx .sx-compare tbody tr:hover{background:rgba(243,222,154,.12);}
+.sx .sx-compare td:nth-child(2){white-space:nowrap;font-weight:600;}
+@media (max-width:900px){
+  .sx .sx-compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+  .sx .sx-compare table,.sx .sx-compare tbody,.sx .sx-compare tr,.sx .sx-compare th,.sx .sx-compare td{display:block;}
+  .sx .sx-compare tbody tr{padding:18px 20px;border-bottom:1px solid rgba(184,146,58,.25);}
+  .sx .sx-compare tbody tr:last-child{border-bottom:0;}
+  .sx .sx-compare tbody th,.sx .sx-compare td{padding:3px 0;border:0;white-space:normal;}
+  .sx .sx-compare tbody th{margin-bottom:6px;}
+  .sx .sx-compare td::before{content:attr(data-k);display:inline-block;min-width:8.5em;font:700 10px/1.6 var(--sx-display);letter-spacing:.16em;text-transform:uppercase;color:var(--sx-gold-text);}
+}
+.sx .sx-tiles.is-depts .sx-note.is-cell{margin:0;align-self:stretch;display:flex;align-items:center;max-width:none;}
