@@ -1208,3 +1208,13 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-hours.is-timetable{max-width:620px;margin:46px auto 0;}
 /* RTL: Arabic labels in the stacked compare table */
 [dir="rtl"] .sx .sx-compare td::before{letter-spacing:0;font-size:12px;min-width:7em;margin-inline-end:8px;}
+/* Two campuses in one visit card */
+.sx .sx-place.is-campuses{gap:4px;}
+.sx .sx-campus{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;padding:14px 0 16px;}
+.sx .sx-campus + .sx-campus{border-top:1px solid rgba(184,146,58,.28);}
+.sx .sx-campus .sx-place-t{font-size:17px;}
+.sx .sx-campus-s{font:400 13px/1.5 var(--sx-sans,inherit);color:#6B6258;}
+.sx .sx-place > .sx-campus-s{margin-top:-6px;}
+.sx .sx-campus .sx-place-go{margin-top:4px;}
+.sx .sx-campus:hover .sx-place-go{text-decoration:underline;text-underline-offset:4px;}
+[dir="rtl"] .sx .sx-campus-s{font-size:14px;}
