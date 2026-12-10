@@ -1032,3 +1032,18 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
     var(--sx-cream) padding-box,var(--sx-metal) border-box !important;}
 .sx .sx-facts.is-crest li::before{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0)) !important;}
 .sx .sx-facts.is-crest li::before,.sx .sx-hours::before{display:none !important;}
+
+/* the crest: drawn emblems in jewelled medallions, no cut-out pictures */
+.sx .sx-facts.is-crest li:nth-child(1){--a:var(--emer-a);--b:var(--emer-b);--c:var(--emer-c);}
+.sx .sx-facts.is-crest li:nth-child(2){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+.sx .sx-facts.is-crest li:nth-child(3){--a:var(--ruby-a);--b:var(--ruby-b);--c:var(--ruby-c);}
+.sx .sx-facts.is-crest li:nth-child(4){--a:var(--topaz-a);--b:var(--topaz-b);--c:var(--topaz-c);}
+@media (max-width:760px){
+  .sx .sx-facts.is-crest{grid-template-columns:1fr !important;}
+  .sx .sx-facts.is-crest::after{display:none !important;}
+  .sx .sx-facts.is-crest li{display:grid !important;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;align-items:center;border-radius:9px !important;padding:18px 18px 16px !important;}
+  .sx .sx-facts.is-crest li > svg{grid-row:span 2;align-self:start;}
+  .sx .sx-facts.is-crest li:first-child{border-start-start-radius:19px !important;border-start-end-radius:19px !important;}
+  .sx .sx-facts.is-crest li:last-child{border-end-start-radius:19px !important;border-end-end-radius:19px !important;}
+  .sx .sx-facts.is-crest h3{font-size:21px;}
+}
