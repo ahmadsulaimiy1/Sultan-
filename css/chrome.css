@@ -1983,3 +1983,55 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a:hover,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid a:focus-visible{color:var(--b,#8E1B2C) !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid p,html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .foot-grid address{color:#5A6069 !important;}
 html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .foot-seal .fs-copy{color:#24282F !important;}
+
+/* ===== The School, Right Now: ivory-pearl plaque (Dec 2026) =====
+   A warm champagne-ivory field with a faint gilt girih lattice, matching
+   the header slab. The three live readings sit on raised white porcelain
+   plaques in gilt frames; the eyebrow is a small crimson enamel ribbon. */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel{
+  background:
+    radial-gradient(60% 46% at 50% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%) padding-box,
+    linear-gradient(100deg,rgba(255,240,236,.35) 0%,rgba(255,255,255,0) 24%,rgba(240,246,255,.32) 48%,rgba(255,255,255,0) 68%,rgba(255,244,222,.45) 100%) padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B8923A' stroke-width='.7' opacity='.22'%3E%3Cpath d='M32 14l5.3 12.7L50 32l-12.7 5.3L32 50l-5.3-12.7L14 32l12.7-5.3z'/%3E%3Cpath d='M32 20l8.5 3.5L44 32l-3.5 8.5L32 44l-8.5-3.5L20 32l3.5-8.5z'/%3E%3Cpath d='M0 0l14 32L0 64M64 0L50 32l14 32M0 0l32 14L64 0M0 64l32-14 32 14'/%3E%3C/g%3E%3C/svg%3E") center top/64px 64px padding-box,
+    linear-gradient(180deg,#FFFDF8 0%,#FBF5E7 42%,#F4EAD2 100%) padding-box,
+    var(--ch-metal) border-box !important;
+  box-shadow:
+    0 0 0 1px #FFFDF6, 0 0 0 2px rgba(184,146,58,.6),
+    inset 0 2px 0 rgba(255,255,255,.95), inset 0 0 0 5px rgba(255,253,246,.7), inset 0 0 0 6px rgba(184,146,58,.28),
+    inset 0 -30px 60px -30px rgba(184,146,58,.22),
+    0 2px 0 2px #EDE4CF, 0 4px 0 2px #E4D9BE, 0 6px 0 2px #DACDAE, 0 8px 0 2px #D0C19F,
+    0 14px 10px -4px rgba(58,42,8,.14),
+    0 34px 50px -18px rgba(58,42,8,.24),
+    0 70px 90px -50px rgba(58,42,8,.30) !important;
+}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel::before{border-color:rgba(184,146,58,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 1px 0 rgba(255,255,255,.8);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .np-gloss{background:linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(255,253,246,.7) 82%, rgba(255,255,255,.92) 100%); box-shadow:0 1px 0 rgba(255,255,255,.95), 0 4px 8px -3px rgba(120,90,20,.10);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-panel::after{background:linear-gradient(105deg, rgba(255,255,255,0) 45%, rgba(255,250,232,.65) 50%, rgba(255,255,255,0) 55%) no-repeat !important; background-size:300% 100% !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .np-crown img{filter:drop-shadow(0 1px 0 #FFFFFF) drop-shadow(0 4px 6px rgba(58,42,8,.28));}
+/* crimson enamel ribbon for the eyebrow */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-eyebrow{display:inline-block; padding:8px 22px 8px 25px !important; border-radius:999px; font-family:'Cinzel',serif !important; font-weight:600;
+  color:#F6E3A6 !important; -webkit-text-fill-color:#F6E3A6 !important; background:
+    linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 48%, rgba(255,255,255,0) 52%) padding-box,
+    linear-gradient(180deg,#B3233A 0%,#951A2D 60%,#7A1426 100%) padding-box,
+    var(--ch-metal) border-box !important;
+  border:1.5px solid transparent !important; text-shadow:0 1px 0 rgba(0,0,0,.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 1px 0 #6A1020, 0 8px 14px -8px rgba(122,20,38,.6);}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-place{color:#5A4E3A !important;}
+/* porcelain plaques */
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-grid{gap:18px !important; max-width:900px;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-cell{padding:22px 14px 20px !important; border-radius:20px; border:1.5px solid transparent !important;
+  background:
+    radial-gradient(90% 60% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 70%) padding-box,
+    linear-gradient(180deg,#FFFFFF 0%,#FDFBF6 100%) padding-box,
+    var(--ch-metal) border-box !important;
+  box-shadow:inset 0 1px 0 #FFFFFF, inset 0 0 0 4px rgba(255,255,255,.9), inset 0 0 0 5px rgba(184,146,58,.18),
+    0 1px 0 #EADFC6, 0 2px 0 #E2D5B7, 0 14px 22px -14px rgba(58,42,8,.35) !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-cell + .now-cell::before{display:none !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-clock{color:#1A1714 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-hours{color:#1A1714 !important;}
+html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-foot{color:#6E6352 !important;}
+@media (max-width:760px){
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-grid{gap:14px !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-cell{padding:20px 10px 18px !important;}
+  html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .now-eyebrow{font-size:.66rem !important; letter-spacing:.24em !important; padding:7px 16px 7px 19px !important;}
+}
