@@ -56,8 +56,11 @@
   /* type an element's text in place: every character holds its position
      from the start, hidden until typed, so lines break exactly as they
      will at the end */
-  function typeIn(el, o, done) {
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  /* split an element for typing: the real text goes to a visually hidden
+     copy for screen readers, the typed copy is hidden from them */
+  function prepType(el) {
+    if (el._tw) return el._tw;
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
     var segs = [];
     Array.prototype.slice.call(el.childNodes).forEach(function (node) {
       var host = node;
@@ -65,8 +68,15 @@
       var text = host.textContent; host.textContent = '';
       var t = document.createElement('span'), r = document.createElement('span');
       r.className = 'sx-tw-rest'; r.textContent = text; host.appendChild(t); host.appendChild(r);
+      host.setAttribute('aria-hidden', 'true');
       segs.push({ t: t, r: r, cs: chars(text) });
     });
+    var sr = document.createElement('span'); sr.className = 'sx-visually-hidden'; sr.textContent = full; el.appendChild(sr);
+    el._tw = segs; return segs;
+  }
+
+  function typeIn(el, o, done) {
+    var segs = prepType(el); el.classList.remove('sx-tw-wait');
     var caret = document.createElement('span'); caret.className = 'sx-caret' + (o.big ? ' is-big' : '');
     el.classList.add('is-typing');
     var si = 0, ci = 0;
@@ -93,7 +103,7 @@
   var letter = root.querySelector('.sx-letter .sx-lead');
   var sign = root.querySelector('.sx-sign');
   if (letter && !reduced && 'IntersectionObserver' in window) {
-    letter.classList.add('sx-tw-wait');
+    prepType(letter);
     var lio = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; lio.disconnect();
       letter.classList.remove('sx-tw-wait');
@@ -105,7 +115,7 @@
       });
     }, { threshold: 0.4 });
     lio.observe(letter);
-    if (sign) { sign.classList.add('sx-sign-wait'); sign.querySelectorAll('.sx-sign-who, .sx-sign-title').forEach(function (e) { e.classList.add('sx-tw-wait'); }); }
+    if (sign) { sign.classList.add('sx-sign-wait'); sign.querySelectorAll('.sx-sign-who, .sx-sign-title').forEach(prepType); }
   }
 
   if (reduced) return;
@@ -129,7 +139,7 @@
   });
 
   /* lists whose members arrive one after another */
-  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic'].forEach(function (sel) {
+  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four'].forEach(function (sel) {
     root.querySelectorAll(sel).forEach(function (list) {
       list.classList.add('sx-stagger');
       Array.prototype.slice.call(list.children).forEach(function (c, i) { c.style.setProperty('--k', i); });
@@ -145,7 +155,7 @@
 
   /* cards tilt toward the pointer, with a glare that follows it */
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    root.querySelectorAll('.sx-card, .sx-facts, .sx-virtues li, .sx-act, .sx-place').forEach(function (card) {
+    root.querySelectorAll('a.sx-card, .sx-facts, .sx-virtues li, .sx-act, .sx-place, .sx-tile').forEach(function (card) {
       var glare = document.createElement('span'); glare.className = 'sx-glare'; glare.setAttribute('aria-hidden', 'true'); card.appendChild(glare);
       var big = card.classList.contains('sx-card') || card.classList.contains('sx-facts');
       var raf = 0;
