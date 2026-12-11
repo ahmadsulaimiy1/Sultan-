@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      dddf2422b5f57d582572884f7296433c55f83953
-short       dddf2422
+commit      2148fe811a76688ac43b5bdd6b1e91c6b75febc9
+short       2148fe81
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-11T04:54:50Z
+subject     Floating buttons turn to a close mark when open; WhatsApp menu redesigned; shorter chat hint
+built (UTC) 2026-12-11T04:55:16Z
 assets      shrs-pwa-02c2a0d588
 pages       151
 
