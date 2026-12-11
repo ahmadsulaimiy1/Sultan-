@@ -602,7 +602,7 @@
     for (var i = 0; i < firstDayWeekday; i++) html += '<span class="pc-hcal-cell is-empty"></span>';
     for (var day = 1; day <= daysCount; day++) {
       var weekday = (firstDayWeekday + (day - 1)) % 7;
-      var cls = 'pc-hcal-cell' + (day === todayH.day ? ' is-today' : '') + (weekday === 5 ? ' is-friday' : '');
+      var cls = 'pc-hcal-cell' + (day === todayH.day ? ' is-today' : '') + (day < todayH.day ? ' is-past' : '') + (weekday === 5 ? ' is-friday' : '');
       html += '<span class="' + cls + '">' + day + '</span>';
     }
     html += '</div>';

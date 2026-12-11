@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      9e2b82bdf1707f1cd8284758341a3658dcd6451d
-short       9e2b82bd
+commit      dc9c1caac2cc4871bd87e9182c68876d236de7b9
+short       dc9c1caa
 branch      ccr-1f67b7a5-n4ggdy
-subject     Header ribbon: deeper cut-glass slabs with a ten-step edge, bevelled face, lift and key press
-built (UTC) 2026-12-11T09:30:32Z
-assets      shrs-pwa-d1b09c5e5e
+subject     Personalisation: plain wording throughout; Islamic panel redesigned
+built (UTC) 2026-12-11T09:53:33Z
+assets      shrs-pwa-7f281616cd
 pages       151
 
 If the commit above is not the one you expect, the deploy has not run
