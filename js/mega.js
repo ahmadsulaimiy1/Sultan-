@@ -187,3 +187,116 @@
     if (!mq.matches) close();
   });
 })();
+
+/* ===================================================================
+   THE RIBBON'S ENTRANCE, AND ITS DIAMOND LIGHT
+   1. On a phone, where the section plates run off the edge, the row
+      glides to its last plate as the page opens, rests, and comes back
+      to the plate of the page being read; each plate catches the light
+      as it passes the centre. The crimson quick row follows a beat
+      later. Any touch, wheel or key stops the tour where it is.
+   2. Every plate carries a cut-diamond light that runs round its rim,
+      and two small stars that turn and catch at its corners. The light
+      pauses while the ribbon is off screen.
+   Reduced motion: no tour, no running light; the rim stays still.
+   =================================================================== */
+(function () {
+  'use strict';
+  var ribbon = document.querySelector('.mobile-nav-ribbon');
+  if (!ribbon) return;
+  var root = document.documentElement;
+  function reduced() {
+    return root.getAttribute('data-pc-motion') === 'reduced' ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // --- 2. The light on every plate -----------------------------------
+  var tiles = Array.prototype.slice.call(ribbon.querySelectorAll('.mnr-item'));
+  tiles.forEach(function (t, i) {
+    if (t.querySelector('.mnr-dia')) return;
+    var rim = document.createElement('i');
+    rim.className = 'mnr-dia';
+    rim.setAttribute('aria-hidden', 'true');
+    rim.style.setProperty('--d', (-i * 0.55).toFixed(2) + 's');
+    rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-star s1"></i><i class="mnr-star s2"></i><i class="mnr-flash"></i>';
+    t.appendChild(rim);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { ribbon.classList.toggle('is-dia-live', e.isIntersecting); });
+    }).observe(ribbon);
+  } else { ribbon.classList.add('is-dia-live'); }
+
+  // --- 1. The tour ---------------------------------------------------
+  var rtl = (getComputedStyle(ribbon).direction === 'rtl');
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function tour(row, items, done) {
+    var max = row.scrollWidth - row.clientWidth;
+    if (max < 24) { if (done) done(); return; }
+    var sign = rtl ? -1 : 1;
+    var stopped = false, raf = 0, timer = 0;
+    function stop() {
+      if (stopped) return;
+      stopped = true; cancelAnimationFrame(raf); clearTimeout(timer);
+      row.classList.remove('is-touring');
+      ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { row.removeEventListener(ev, stop); });
+      if (done) done();
+    }
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { row.addEventListener(ev, stop, { passive: true }); });
+    function lightPass() {
+      if (!items) return;
+      var rb = row.getBoundingClientRect(), mid = rb.left + rb.width / 2;
+      items.forEach(function (it) {
+        if (it.__lit) return;
+        var r = it.getBoundingClientRect();
+        if (r.left < mid && r.right > mid - 10) {
+          it.__lit = true;
+          it.classList.remove('is-caught'); void it.offsetWidth; it.classList.add('is-caught');
+        }
+      });
+    }
+    function glide(from, to, ms, next) {
+      var t0 = performance.now();
+      (function step(now) {
+        if (stopped) return;
+        var k = Math.min(1, (now - t0) / ms);
+        row.scrollLeft = sign * (from + (to - from) * ease(k));
+        lightPass();
+        if (k < 1) raf = requestAnimationFrame(step); else next();
+      })(t0);
+    }
+    var cur = row.querySelector('[aria-current="page"]');
+    var back = 0;
+    if (cur) {
+      var off = rtl ? (row.getBoundingClientRect().right - cur.getBoundingClientRect().right)
+                    : (cur.getBoundingClientRect().left - row.getBoundingClientRect().left);
+      back = Math.max(0, Math.min(max, Math.abs(row.scrollLeft) + off - 16));
+    }
+    row.classList.add('is-touring');
+    var start = Math.abs(row.scrollLeft);
+    glide(start, max, Math.max(1300, Math.min(2200, max * 2.6)), function () {
+      timer = setTimeout(function () {
+        glide(max, back, 1300, stop);
+      }, 650);
+    });
+  }
+
+  function begin() {
+    if (reduced()) return;
+    if (ribbon.scrollWidth - ribbon.clientWidth < 24) return; // desktop: the row fits
+    tiles.forEach(function (t) { t.__lit = false; });
+    tour(ribbon, tiles, null);
+    var quick = document.querySelector('.mobile-quick-row');
+    if (quick) setTimeout(function () { tour(quick, null, null); }, 500);
+  }
+
+  function whenReady(fn) {
+    // Let the gold curtain lift first.
+    var wait = 1150;
+    if (document.readyState === 'complete') setTimeout(fn, wait);
+    else window.addEventListener('load', function () { setTimeout(fn, wait); }, { once: true });
+  }
+  // Coming back through the history cache replays nothing.
+  whenReady(begin);
+})();

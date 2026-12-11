@@ -2061,3 +2061,45 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 .navlinks.open .nav-drop.fm-has.fm-open{box-shadow:0 1px 2px rgba(20,24,32,.06),0 22px 40px -20px rgba(60,44,12,.45) !important;}
 .navlinks .fm-overview .t{font-weight:600;}
 @media (prefers-reduced-motion:reduce){.navlinks.open .nav-drop.fm-has .nav-drop-panel{transition:none !important;}}
+
+/* ================================================================ RIBBON: DIAMOND LIGHT */
+/* A cut-diamond highlight runs round the rim of every section plate:
+   white fire with an ice-blue and a gold facet, two of them opposite each
+   other. Two four-point stars turn and catch at the corners in turn, and
+   a plate flashes once as the opening tour carries it past the centre. */
+@property --mnr-a{syntax:'<angle>';inherits:false;initial-value:0deg;}
+.mobile-nav-ribbon.is-touring,.mobile-quick-row.is-touring{scroll-snap-type:none !important;}
+.mobile-nav-ribbon .mnr-item .mnr-dia{position:absolute !important;inset:0;width:auto;height:auto;margin:0;display:block;border-radius:inherit;pointer-events:none;z-index:3;}
+.mnr-dia-rim{position:absolute;inset:0;border-radius:inherit;padding:2.4px;
+  background:conic-gradient(from var(--mnr-a),
+    transparent 0deg 40deg, rgba(184,146,58,0) 44deg, #B8923A 58deg, #F3E1A0 72deg, #FFFFFF 82deg, #8EC5FF 88deg, #FFFFFF 93deg, #E2C46F 104deg, rgba(184,146,58,0) 118deg,
+    transparent 118deg 220deg, rgba(184,146,58,0) 224deg, #B8923A 238deg, #F3E1A0 252deg, #FFFFFF 262deg, #B9DAFF 268deg, #FFFFFF 273deg, #E2C46F 284deg, rgba(184,146,58,0) 298deg, transparent 298deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  filter:drop-shadow(0 0 1.5px rgba(184,146,58,.9)) drop-shadow(0 0 4px rgba(142,197,255,.6));}
+.mnr-item[aria-current="page"] .mnr-dia-rim{padding:3px;filter:drop-shadow(0 0 3px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(226,196,111,.8));}
+.mnr-star{position:absolute;width:18px;height:18px;opacity:0;
+  background:radial-gradient(circle,#fff 0 16%,rgba(255,255,255,0) 22%),linear-gradient(135deg,#E2C46F,#FFFFFF 35%,#8EC5FF 55%,#F3E1A0 75%,#B8923A);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  filter:drop-shadow(0 0 2px rgba(184,146,58,.9)) drop-shadow(0 0 6px rgba(142,197,255,.8));}
+.mnr-star.s1{top:4px;right:6px;}
+.mnr-star.s2{bottom:6px;left:6px;width:13px;height:13px;}
+[dir="rtl"] .mnr-star.s1{right:auto;left:7px;}
+[dir="rtl"] .mnr-star.s2{left:auto;right:7px;}
+.mnr-flash{position:absolute;inset:0;border-radius:inherit;opacity:0;
+  background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.95) 46%,rgba(220,235,255,.8) 50%,rgba(243,225,160,.75) 54%,rgba(255,255,255,0) 70%) no-repeat;
+  background-size:250% 100%;background-position:120% 0;mix-blend-mode:screen;}
+@media (prefers-reduced-motion:no-preference){
+  .mobile-nav-ribbon.is-dia-live .mnr-dia-rim{animation:mnr-turn 5.2s linear infinite;animation-delay:var(--d,0s);}
+  .mobile-nav-ribbon.is-dia-live .mnr-star.s1{animation:mnr-twinkle 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3);}
+  .mobile-nav-ribbon.is-dia-live .mnr-star.s2{animation:mnr-twinkle 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3 + 1.8s);}
+  .mnr-item.is-caught .mnr-flash{animation:mnr-flash .9s cubic-bezier(.2,.7,.2,1) both;}
+  .mnr-item.is-caught > svg{animation:mnr-lift .9s cubic-bezier(.2,.7,.2,1);}
+  @keyframes mnr-turn{to{--mnr-a:360deg}}
+  @keyframes mnr-twinkle{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}72%{opacity:1;transform:scale(1.15) rotate(45deg)}84%{opacity:.85;transform:scale(.8) rotate(90deg)}}
+  @keyframes mnr-flash{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
+  @keyframes mnr-lift{0%,100%{transform:none}40%{transform:translateY(-3px) scale(1.08)}}
+}
+html[data-pc-motion="reduced"] .mnr-dia-rim,html[data-pc-motion="reduced"] .mnr-star,html[data-pc-motion="reduced"] .mnr-flash,html[data-pc-motion="reduced"] .mnr-item > svg{animation:none !important;}
+html[data-pc-motion="reduced"] .mnr-star{opacity:0 !important;}
+html[data-pc-theme="dark"] .mnr-dia-rim{opacity:.7;}
