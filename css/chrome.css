@@ -2090,15 +2090,15 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
   background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.95) 46%,rgba(220,235,255,.8) 50%,rgba(243,225,160,.75) 54%,rgba(255,255,255,0) 70%) no-repeat;
   background-size:250% 100%;background-position:120% 0;mix-blend-mode:screen;}
 @media (prefers-reduced-motion:no-preference){
-  .mobile-nav-ribbon.is-dia-live .mnr-dia-rim{animation:mnr-turn 5.2s linear infinite;animation-delay:var(--d,0s);}
-  .mobile-nav-ribbon.is-dia-live .mnr-star.s1{animation:mnr-twinkle 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3);}
-  .mobile-nav-ribbon.is-dia-live .mnr-star.s2{animation:mnr-twinkle 3.6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3 + 1.8s);}
-  .mnr-item.is-caught .mnr-flash{animation:mnr-flash .9s cubic-bezier(.2,.7,.2,1) both;}
-  .mnr-item.is-caught > svg{animation:mnr-lift .9s cubic-bezier(.2,.7,.2,1);}
+  .mobile-nav-ribbon.is-dia-live .mnr-dia-rim{animation:mnr-turn 12s linear infinite;animation-delay:var(--d,0s);}
+  .mobile-nav-ribbon.is-dia-live .mnr-star.s1{animation:mnr-twinkle 7s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3);}
+  .mobile-nav-ribbon.is-dia-live .mnr-star.s2{animation:mnr-twinkle 7s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1.3 + 3.5s);}
+  .mnr-item.is-caught .mnr-flash{animation:mnr-flash 1.8s cubic-bezier(.45,0,.25,1) both;}
+  .mnr-item.is-caught > svg{animation:mnr-lift 1.8s cubic-bezier(.45,0,.25,1);}
   @keyframes mnr-turn{to{--mnr-a:360deg}}
   @keyframes mnr-twinkle{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}72%{opacity:1;transform:scale(1.15) rotate(45deg)}84%{opacity:.85;transform:scale(.8) rotate(90deg)}}
   @keyframes mnr-flash{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
-  @keyframes mnr-lift{0%,100%{transform:none}40%{transform:translateY(-3px) scale(1.08)}}
+  @keyframes mnr-lift{0%,100%{transform:none}45%{transform:translateY(-2px) scale(1.05)}}
 }
 html[data-pc-motion="reduced"] .mnr-dia-rim,html[data-pc-motion="reduced"] .mnr-star,html[data-pc-motion="reduced"] .mnr-flash,html[data-pc-motion="reduced"] .mnr-item > svg{animation:none !important;}
 html[data-pc-motion="reduced"] .mnr-star{opacity:0 !important;}
