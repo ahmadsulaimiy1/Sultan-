@@ -559,7 +559,7 @@
     if (!el) return;
     el.innerHTML =
       '<form class="admin-form" id="content-form">'
-      + '<p class="template-framework-note" style="padding:0 0 14px;">Leave a field blank to keep showing the generic template on the public portal. Enter real, Board/Executive-adopted text to replace it — this appears immediately, with no redesign.</p>'
+      + '<p class="template-framework-note" style="padding:0 0 14px;">Leave a field blank to keep showing the generic template on the public portal. Enter the text adopted by the Board or Executive to replace it; it appears immediately.</p>'
       + '<div class="admin-field" style="margin-bottom:14px;"><label>Strategic Priorities (one per line)</label><textarea name="strategicPriorities">' + esc(office.strategicPriorities || '') + '</textarea></div>'
       + '<div class="admin-field" style="margin-bottom:14px;"><label>Annual Objectives (one per line)</label><textarea name="annualObjectives">' + esc(office.annualObjectives || '') + '</textarea></div>'
       + '<div class="admin-form-actions"><button type="submit" class="btn-gold">Save Content</button><span class="admin-form-status" id="content-form-status"></span></div>'
@@ -756,7 +756,7 @@
     document.querySelectorAll('.admin-office-row').forEach(function (r) { r.classList.remove('is-selected'); });
     var el = document.getElementById('admin-right-panel');
     el.innerHTML =
-      '<div class="portal-child-card"><div class="portal-child-head"><h2>New Office</h2><div class="meta">Adds a real office to the Organisational Directory. Static portal pages are generated separately (node scripts/build-office-portals.js) once a slug/layer are added to scripts/office-portal-config.js.</div></div>'
+      '<div class="portal-child-card"><div class="portal-child-head"><h2>New Office</h2><div class="meta">Adds an office to the Organisational Directory. Static portal pages are generated separately (node scripts/build-office-portals.js) once a slug/layer are added to scripts/office-portal-config.js.</div></div>'
       + '<form class="admin-form" id="new-office-form">'
       + '<div class="admin-form-grid">'
       + '<div class="admin-field"><label>Name</label><input name="name" required /></div>'
@@ -784,7 +784,7 @@
     document.querySelectorAll('.admin-office-row').forEach(function (r) { r.classList.remove('is-selected'); });
     var el = document.getElementById('admin-right-panel');
     el.innerHTML =
-      '<div class="portal-child-card"><div class="portal-child-head"><h2>New Staff Record</h2><div class="meta">Creates a real personnel record. Staff never choose their own password — this generates an activation link, exactly like every other login on this platform.</div></div>'
+      '<div class="portal-child-card"><div class="portal-child-head"><h2>New Staff Record</h2><div class="meta">Creates a personnel record and an activation link. Staff set their password through that link.</div></div>'
       + '<form class="admin-form" id="new-staff-form">'
       + '<div class="admin-form-grid">'
       + '<div class="admin-field"><label>Full Name</label><input name="fullName" required /></div>'

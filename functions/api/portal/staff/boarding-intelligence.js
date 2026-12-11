@@ -13,12 +13,12 @@ import { effectiveGrants, checkGrants } from '../../../_lib/permissions.js';
 import { hasPermission } from '../../../_lib/permission-matrix.js';
 
 const SUB_CAPABILITIES = [
-  { key: 'dormitory', label: 'Dormitory Management', description: 'Nightly room checks per student, per SD-04 §7.2 — the real boarding-attendance mechanism.' },
-  { key: 'welfare', label: 'Welfare Monitoring', description: 'Real welfare entries across health, homesickness/settling-in, and weekend/leave-out matters.' },
+  { key: 'dormitory', label: 'Dormitory Management', description: 'Nightly room checks per student, per SD-04 §7.2 , the boarding attendance record.' },
+  { key: 'welfare', label: 'Welfare Monitoring', description: 'Welfare entries for health, settling-in, and weekend and leave-out matters.' },
   { key: 'attendance', label: 'Attendance', description: 'Present/absent recorded nightly per student, distinct from day-school period attendance.' },
   { key: 'health', label: 'Health', description: 'Health and medical entries logged per SD-04 §7.4, cross-referencing the First Aid Policy (SW-06).' },
   { key: 'discipline', label: 'Discipline', description: 'Boarding-specific disciplinary matters per SD-04 §7.7, alongside the Student Code of Conduct.' },
-  { key: 'boarding_analytics', label: 'Boarding Analytics', description: 'Aggregate open-welfare-entry and room-check-completion counts, computed from real data as it accumulates.' },
+  { key: 'boarding_analytics', label: 'Boarding Analytics', description: 'Aggregate open-welfare-entry and room-check-completion counts, computed from recorded data.' },
 ];
 
 async function requireStaffSession(request, env) {

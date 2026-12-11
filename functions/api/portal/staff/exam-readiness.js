@@ -18,12 +18,12 @@ import { hasPermission } from '../../../_lib/permission-matrix.js';
 
 function subCapabilities(examBody) {
   return [
-    { key: 'candidate_tracking', label: 'Candidate Tracking', description: 'Every ' + examBody + ' candidate on a real register, tied to the actual student record.' },
-    { key: 'registration_tracking', label: 'Registration Tracking', description: 'Not Registered → Registered → Confirmed → Sat — the real registration lifecycle.' },
+    { key: 'candidate_tracking', label: 'Candidate Tracking', description: 'Every ' + examBody + ' candidate on the register, linked to the student record.' },
+    { key: 'registration_tracking', label: 'Registration Tracking', description: 'Not Registered → Registered → Confirmed → Sat ' },
     { key: 'subject_readiness', label: 'Subject Readiness', description: 'Per-subject syllabus-coverage status: On Track, At Risk, or Critical.' },
-    { key: 'mock_examinations', label: 'Mock Examinations', description: 'Real mock scores logged per subject and round, the actual input to risk flagging.' },
+    { key: 'mock_examinations', label: 'Mock Examinations', description: 'Mock scores by subject and round, used to identify candidates at risk.' },
     { key: 'risk_indicators', label: 'Risk Indicators', description: 'Five standard readiness risk factors — registration, coverage, mock performance, attendance, fees.' },
-    { key: 'performance_forecasts', label: 'Performance Forecasts', description: 'Aggregate readiness-by-subject counts, computed from real mock and coverage data as it accumulates — not a projected score.' },
+    { key: 'performance_forecasts', label: 'Performance Forecasts', description: 'Aggregate readiness-by-subject counts, computed from recorded mock and syllabus-coverage data.' },
   ];
 }
 

@@ -477,7 +477,7 @@ export async function onRequestPost({ request, env }) {
         SELECT id FROM disciplinary_cases
         WHERE student_id = ${record.student_id} AND severity = 'serious' AND status IN ('open', 'under_investigation')`;
       if (seriousCases.rows.length) {
-        return json({ error: 'A Testimonial cannot be honestly issued while a serious disciplinary case remains open for this student (Master Spec §16.4).' }, 409);
+        return json({ error: 'A Testimonial cannot be issued while a serious disciplinary case remains open for this student (Master Spec §16.4).' }, 409);
       }
 
       const approvalRequest = await createApprovalRequest(sql, {

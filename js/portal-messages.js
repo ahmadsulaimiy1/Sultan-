@@ -61,7 +61,7 @@
         '<h2>Institutional Messaging</h2>' +
         '<button type="button" class="portal-submit" data-new-message style="width:auto;padding:8px 16px;">+ New Message</button>' +
       '</div>' +
-      '<p class="registrar-hint" style="padding:0 20px;">Write directly to an office and get a real reply from staff — separate from the AI Assistant, which answers general questions but does not reach a person.</p>' +
+      '<p class="registrar-hint" style="padding:0 20px;">Write to an office and receive a reply from its staff. The website assistant answers general questions only.</p>' +
       '<div style="padding:0 20px 16px;">' + rows + '</div>';
 
     mount.querySelector('[data-new-message]').addEventListener('click', function () { renderCompose(mount, state); });

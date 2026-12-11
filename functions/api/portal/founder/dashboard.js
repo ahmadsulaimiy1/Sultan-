@@ -409,11 +409,11 @@ export async function onRequestGet({ request, env }) {
           ? `Not yet computed — fewer than ${ACADEMIC_HEALTH_MIN_RECORDS} result records on file school-wide.`
           : 'Average total score across every recorded result, all institutions.',
         governanceHealthPercent: governanceFillPercent,
-        governanceHealthNote: 'Share of real office/committee/council seats currently filled (not vacant "Pending Appointment").',
+        governanceHealthNote: 'Share of office, committee and council seats currently filled (not vacant "Pending Appointment").',
         institutionalHealthScore,
         institutionalHealthScoreNote: institutionalHealthScore == null
           ? 'Not yet computed — none of the underlying rates (attendance, fee collection, governance fill) have enough data yet.'
-          : 'Computed as the plain average of measured attendance rate, fee collection rate, and governance seat-fill rate — not a subjective rating, and it moves automatically as more real data is recorded.',
+          : 'Computed as the plain average of measured attendance rate, fee collection rate, and governance seat-fill rate — it updates as data is recorded.',
       },
       schools,
       schoolRanking,
@@ -456,7 +456,7 @@ export async function onRequestGet({ request, env }) {
       },
       academics: {
         resultRecordsOnFile: resultsRecordedRes.rows[0] ? resultsRecordedRes.rows[0].n : 0,
-        note: 'Result records exist, but with too few real entries yet to report a meaningful school-wide performance metric — see docs/founder-dashboard.md.',
+        note: 'Result records exist, but with too few entries to report a school-wide performance figure — see docs/founder-dashboard.md.',
       },
       hifz: {
         enrolledCount: hifzEnrolledRes.rows[0] ? hifzEnrolledRes.rows[0].n : 0,
@@ -483,7 +483,7 @@ export async function onRequestGet({ request, env }) {
           return Math.round((t.total_paid / t.total_invoiced) * 1000) / 10;
         })(),
         scholarshipExposure: scholarshipExposureRes.rows[0] ? (scholarshipExposureRes.rows[0].total_discount || 0) : 0,
-        note: 'Real revenue and collection figures computed from the actual invoice/receipt ledger built in Priority 3 — includes only recorded, staff-entered payments; no online payment gateway exists yet.',
+        note: 'Revenue and collection figures computed from the invoice and receipt ledger. Includes only payments recorded by staff.',
       },
       notYetAvailable: [
         { label: 'Boarding occupancy', reason: 'Boarding classes can be recorded, but there is no room/occupancy data model yet.' },

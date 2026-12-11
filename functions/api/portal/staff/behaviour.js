@@ -19,13 +19,13 @@ import { generateWithRetryOnConflict } from '../../../_lib/generate-with-retry.j
 
 const SUB_CAPABILITIES = [
   { key: 'behaviour_categories', label: 'Behaviour Categories', description: 'A seeded merit/demerit taxonomy — demerit tiers transcribed from SD-02 §7.1-7.3, merit categories built as new recognition structure.' },
-  { key: 'incident_recording', label: 'Incident Recording', description: 'Every merit and demerit event logged against the real student record, with the recording staff member on file.' },
+  { key: 'incident_recording', label: 'Incident Recording', description: 'Every merit and demerit recorded against the student, with the name of the recording staff member.' },
   { key: 'merit_system', label: 'Merit System', description: 'Positive recognition — academic, leadership, Islamic character, community service, and sporting achievement.' },
-  { key: 'demerit_system', label: 'Demerit System', description: 'Minor / Moderate / Serious tiers, matching SD-02’s real graded-response structure — no invented severity scale.' },
+  { key: 'demerit_system', label: 'Demerit System', description: 'Minor / Moderate / Serious tiers, as set by SD-02.' },
   { key: 'intervention_workflows', label: 'Intervention Workflows', description: 'Recorded → Under Review → Intervention → Resolved / Escalated, with every step logged.' },
   { key: 'parent_engagement_log', label: 'Parent Engagement Log', description: 'A recorded parent-notified flag on every demerit incident, matching SD-02 §7.12’s same-day communication standard.' },
-  { key: 'escalation_path', label: 'Escalation Path', description: 'Class teacher → VP Administration → Principal, exactly as SD-02 §6 defines the real reporting line.' },
-  { key: 'behaviour_analytics', label: 'Behaviour Analytics', description: 'Aggregate counts by category and status — real numbers, not placeholder charts, once incidents exist.' },
+  { key: 'escalation_path', label: 'Escalation Path', description: 'Class teacher → VP Administration → Principal, as set out in SD-02 §6.' },
+  { key: 'behaviour_analytics', label: 'Behaviour Analytics', description: 'Counts by category and status.' },
 ];
 
 async function requireStaffSession(request, env) {

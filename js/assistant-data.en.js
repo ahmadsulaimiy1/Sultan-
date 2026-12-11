@@ -5,7 +5,7 @@ window.ASSISTANT_CONFIG = {
   "strings": {
     "title": "Digital Academic Assistant",
     "subtitle": "Sultan Hanafi Royal Schools",
-    "disclosure": "I'm an AI assistant, not a staff member — I can answer questions about the school and help with schoolwork, but for anything official please use the contact details below.",
+    "disclosure": "This assistant is an automated service and does not act on behalf of the school. It answers general questions about the school and helps with schoolwork. For official matters, please use the contact details below.",
     "greeting": "Hello! Choose a topic below, or type your own question about the school or your schoolwork.",
     "inputPlaceholder": "Type your question…",
     "send": "Send",

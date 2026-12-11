@@ -71,8 +71,8 @@
       if(path === '/' || path === '/ar/'){
         var lang = html.lang === 'ar' ? 'ar' : 'en';
         var targets = {
-          en: { portal: '/portal/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
-          ar: { portal: '/portal/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
+          en: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
+          ar: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
         };
         var target = targets[lang][p.landingPage];
         if(target) location.replace(target);

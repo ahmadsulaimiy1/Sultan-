@@ -17,11 +17,11 @@ import { hasPermission } from '../../../_lib/permission-matrix.js';
 import { generateWithRetryOnConflict } from '../../../_lib/generate-with-retry.js';
 
 const SUB_CAPABILITIES = [
-  { key: 'observations', label: 'Classroom Observations', description: 'Real observation records against five standard domains (planning, classroom management, delivery, assessment, professional responsibilities).' },
+  { key: 'observations', label: 'Classroom Observations', description: 'Observation records against five standard domains (planning, classroom management, delivery, assessment, professional responsibilities).' },
   { key: 'lesson_monitoring', label: 'Lesson Monitoring', description: 'Every observation status-tracked from Scheduled through Completed to any required follow-up.' },
-  { key: 'professional_development', label: 'Professional Development', description: 'A real log of training completed, by provider and hours, per teacher.' },
-  { key: 'performance_reviews', label: 'Performance Reviews', description: 'Periodic reviews with a real four-tier rating scale, strengths, and named growth areas.' },
-  { key: 'growth_plans', label: 'Growth Plans & Metrics', description: 'Growth areas from each review are the real input to that teacher’s next observation cycle — not a separate invented metric.' },
+  { key: 'professional_development', label: 'Professional Development', description: 'Training completed by each teacher, by provider and hours.' },
+  { key: 'performance_reviews', label: 'Performance Reviews', description: 'Periodic reviews on a four-tier scale, with strengths and growth areas.' },
+  { key: 'growth_plans', label: 'Growth Plans & Metrics', description: 'Growth areas from each review inform the teacher’s next observation cycle.' },
 ];
 
 async function requireStaffSession(request, env) {

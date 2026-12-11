@@ -161,7 +161,7 @@
       head.appendChild(el('span', 'portal-status-badge', statusLabel));
     }
     if(child.isSampleData){
-      head.appendChild(el('span', 'portal-demo-flag', 'Sample Institutional Record — not a real record'));
+      head.appendChild(el('span', 'portal-demo-flag', 'Sample Institutional Record'));
     }
     card.appendChild(head);
 

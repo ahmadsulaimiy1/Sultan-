@@ -21,7 +21,7 @@
     en: { standing: 'Digital Campus', gateway: 'The Gateway', site: 'Main site',
           contact: 'Contact', policies: 'Policies', governed: 'Governed by the Board of Governors',
           sig: 'Established July 2016 · Ikorodu, Lagos State',
-          note: 'This is a working system of Sultan Hanafi Royal Schools. Records shown here are the school’s own; if anything looks wrong, tell the office rather than acting on it.',
+          note: 'This is a working system of Sultan Hanafi Royal Schools. Records shown here are the school’s own. Report any error to the relevant office.',
           clock: 'The time in Ikorodu', zone: 'Ikorodu · West Africa Time',
           verifyHead: 'Verification', campusHead: 'The Campus' },
     ar: { standing: 'الحرم الرقمي', gateway: 'البوابة', site: 'الموقع الرئيسي',

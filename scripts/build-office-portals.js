@@ -24,7 +24,7 @@ function pageHtml(office) {
   const deepLinkBanner = office.deepLink
     ? `<a class="office-deeplink-banner" href="${esc(office.deepLink.href)}">
       <span>${esc(office.deepLink.label)}</span>
-      <span class="odb-sub">A dedicated operational tool exists for this office beyond this general portal &rarr;</span>
+      <span class="odb-sub">Open this office's dedicated system &rarr;</span>
     </a>`
     : '';
   return `<!DOCTYPE html>
@@ -126,7 +126,7 @@ ${deepLinkBanner}
 
     <div class="office-panel" id="panel-operations">
       <div class="portal-child-card">
-        <div class="portal-child-head"><h2 data-i18n="portal.operationsCentre">Operations Centre</h2><div class="meta">Real, institution-scoped daily-operations data &mdash; students, staff, attendance, and admissions for this school specifically.</div></div>
+        <div class="portal-child-head"><h2 data-i18n="portal.operationsCentre">Operations Centre</h2><div class="meta">Daily operations for this school: students, staff, attendance and admissions.</div></div>
         <div class="exec-stat-grid" style="padding:0 26px 22px;" id="operations-stats"></div>
       </div>
       <div class="portal-child-card" id="operations-hifz-section" hidden>
@@ -141,11 +141,11 @@ ${deepLinkBanner}
         <div style="padding:0 26px 20px;"><a class="portal-back-link" href="/portal/staff/admissions/">Open Admissions Review Centre &rarr;</a></div>
       </div>
       <div class="portal-child-card" id="operations-frameworks-section" hidden>
-        <div class="portal-child-head"><h2>Institutional Capability Frameworks</h2><div class="meta">Real schema, real Permission Engine grants, real data as it accumulates &mdash; Operational Framework Ready, not fabricated.</div></div>
+        <div class="portal-child-head"><h2>Institutional Capability Frameworks</h2><div class="meta">Frameworks configured for this office. Figures are drawn from records as they are entered.</div></div>
         <div id="operations-frameworks"></div>
       </div>
       <div class="portal-child-card">
-        <div class="portal-child-head"><h2 data-i18n="portal.notYetTracked">Not Yet Tracked</h2><div class="meta" data-i18n="portal.namedHonestly">Named honestly &mdash; no fabricated figures stand in for these.</div></div>
+        <div class="portal-child-head"><h2 data-i18n="portal.notYetTracked">Not Recorded</h2><div class="meta" data-i18n="portal.namedHonestly">Figures appear here once they are recorded.</div></div>
         <div id="operations-not-tracked"></div>
       </div>
     </div>
@@ -204,7 +204,7 @@ ${deepLinkBanner}
 
     <div class="office-panel" id="panel-messages">
       <div class="portal-child-card">
-        <div class="portal-child-head"><h2 data-i18n="portal.messages">Messages</h2><div class="meta">Real correspondence from parents and guardians, addressed to this office directly.</div></div>
+        <div class="portal-child-head"><h2 data-i18n="portal.messages">Messages</h2><div class="meta">Correspondence from parents and guardians addressed to this office.</div></div>
         <div id="office-messages-body"></div>
       </div>
     </div>
@@ -352,7 +352,7 @@ function directoryIndexHtml(officesByLayer, layerLabels) {
   <div class="office-index-wrap">
     <p class="portal-aside-eyebrow" style="color:var(--gold);">INSTITUTIONAL PORTAL ECOSYSTEM</p>
     <h1 style="font-family:'Cormorant Garamond','Amiri',serif;font-size:2.1rem;color:var(--portal-heading);margin:6px 0 8px;" data-i18n="portal.allOffices">All Offices</h1>
-    <p style="color:var(--ink-soft);max-width:640px;margin-bottom:8px;">Every office in the Sultan Hanafi Royal Schools digital campus, grouped by layer. Offices without a confirmed appointment show an honest "Vacant &mdash; Awaiting Appointment" seat, not a fabricated name.</p>
+    <p style="color:var(--ink-soft);max-width:640px;margin-bottom:8px;">Every office in the Sultan Hanafi Royal Schools digital campus, grouped by layer. Offices without a confirmed appointment are shown as "Vacant &mdash; Awaiting Appointment".</p>
     <p style="margin-bottom:8px;"><a href="/portal/staff/org-chart/" style="color:var(--gold-bright,var(--gold));font-weight:600;">Organisational Chart &rarr;</a></p>
     <p style="margin-bottom:28px;"><a href="/portal/admin/centre/" style="color:var(--gold-bright,var(--gold));font-weight:600;">Institutional Administration Centre &rarr;</a> <span style="color:var(--ink-soft);font-size:0.82rem;">(sysadmin token required)</span></p>
 ${layerBlocks}
