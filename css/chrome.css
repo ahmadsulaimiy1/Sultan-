@@ -2069,7 +2069,7 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
    rests for some seconds before it passes again. A plate carried past the
    centre by the opening drift warms briefly, beneath its lettering. */
 .mobile-nav-ribbon.is-touring,.mobile-quick-row.is-touring,.mobile-nav-ribbon.is-free,.mobile-quick-row.is-free{scroll-snap-type:none !important;}
-html[lang]:not(#_a):not(#_b) .mobile-nav-ribbon.is-touring > *,html[lang]:not(#_a):not(#_b) .mobile-quick-row.is-touring > *{transition:none !important;will-change:transform;}
+html[lang]:not(#_a):not(#_b):not(#_c):not(#_d) .mobile-nav-ribbon.is-touring > *,html[lang]:not(#_a):not(#_b):not(#_c):not(#_d) .mobile-quick-row.is-touring > *{transition:none !important;will-change:transform;}
 .mobile-nav-ribbon .mnr-item .mnr-dia{position:absolute !important;inset:0;width:auto;height:auto;margin:0;display:block;border-radius:inherit;pointer-events:none;z-index:0;}
 .mobile-nav-ribbon .mnr-item > svg,.mobile-nav-ribbon .mnr-item > span{position:relative;z-index:1;}
 /* The glass: a cool depth gathering toward the foot, a bright curved
@@ -2107,3 +2107,63 @@ html[lang]:not(#_a):not(#_b) .mobile-nav-ribbon.is-touring > *,html[lang]:not(#_
 }
 html[data-pc-motion="reduced"] .mnr-dia-glint,html[data-pc-motion="reduced"] .mnr-flash,html[data-pc-motion="reduced"] .mnr-item > svg{animation:none !important;}
 html[data-pc-theme="dark"] .mnr-dia-rim{opacity:.6;}
+
+/* ================================================================ RIBBON: THE SLAB */
+/* The plates stand as cut glass blocks: a ten-step edge that darkens as
+   it falls away, a bevelled face lit from the top-left, a crisp contact
+   shadow and a wide soft one beneath. A plate rises under the pointer and
+   presses down like a key when it is taken; the plate of the page being
+   read stands on a gilt edge. */
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]){
+  --mnr-edge:
+    0 1px 0 #E9ECF0, 0 2px 0 #E2E6EB, 0 3px 0 #DBDFE5, 0 4px 0 #D4D9E0, 0 5px 0 #CDD3DA,
+    0 6px 0 #C6CCD4, 0 7px 0 #BFC6CF, 0 8px 0 #B8BFC9, 0 9px 0 #B1B9C4, 0 10px 0 #A6AEBA;
+  --mnr-edge-gold:
+    0 1px 0 #F3E6C1, 0 2px 0 #EEDDB0, 0 3px 0 #E8D39E, 0 4px 0 #E1C88B, 0 5px 0 #D9BC78,
+    0 6px 0 #D0B067, 0 7px 0 #C6A458, 0 8px 0 #BB984B, 0 9px 0 #B08C40, 0 10px 0 #9C7A33;
+  --mnr-face:
+    inset 0 0 0 1px #FFFFFF, inset 0 2px 1px #FFFFFF, inset 2px 0 2px rgba(255,255,255,.9),
+    inset -2px 0 3px rgba(30,40,60,.05), inset 0 -4px 7px rgba(30,40,60,.08);
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mobile-nav-ribbon{padding-bottom:26px !important;}
+@media (min-width:861px){
+  html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mobile-nav-ribbon{padding-bottom:30px !important;}
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item{
+  box-shadow:var(--mnr-face), var(--mnr-edge),
+    0 12px 5px -4px rgba(20,24,32,.20),
+    0 24px 26px -12px rgba(20,24,32,.30),
+    0 42px 46px -28px rgba(20,24,32,.36) !important;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s cubic-bezier(.2,.8,.2,1), border-color .4s ease !important;
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]{
+  box-shadow:var(--mnr-face), var(--mnr-edge-gold),
+    0 12px 5px -4px rgba(110,80,21,.22),
+    0 24px 26px -12px rgba(110,80,21,.30),
+    0 42px 46px -28px rgba(20,24,32,.34) !important;
+}
+@media (hover:hover){
+  html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:hover,
+  html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:focus-visible{
+    transform:translateY(-4px) !important;
+    box-shadow:var(--mnr-face), var(--mnr-edge), 0 11px 0 #A1A9B6, 0 12px 0 #9AA3B0,
+      0 17px 7px -5px rgba(20,24,32,.20),
+      0 32px 30px -14px rgba(20,24,32,.32),
+      0 54px 56px -32px rgba(20,24,32,.40) !important;
+  }
+  html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item[aria-current="page"]:hover{
+    box-shadow:var(--mnr-face), var(--mnr-edge-gold), 0 11px 0 #977530, 0 12px 0 #8E6E2C,
+      0 17px 7px -5px rgba(110,80,21,.22), 0 32px 30px -14px rgba(110,80,21,.30), 0 54px 56px -32px rgba(20,24,32,.38) !important;
+  }
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mnr-item:active{
+  transform:translateY(7px) !important;
+  transition-duration:.12s !important;
+  box-shadow:inset 0 0 0 1px #fff, inset 0 3px 8px rgba(30,40,60,.12),
+    0 1px 0 #E2E6EB, 0 2px 0 #D4D9E0, 0 3px 0 #A6AEBA,
+    0 5px 6px -3px rgba(20,24,32,.25) !important;
+}
+@media (prefers-reduced-motion:reduce){
+  html[lang]:not(#_a):not(#_b) .mnr-item{transition:none !important;}
+}
+html[data-pc-motion="reduced"]:not(#_a) .mnr-item{transition:none !important;}
