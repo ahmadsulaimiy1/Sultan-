@@ -7,7 +7,7 @@ window.ASSISTANT_CONFIG = {
     "subtitle": "Sultan Hanafi Royal Schools",
     "disclosure": "I'm an AI assistant, not a staff member — I can answer questions about the school and help with schoolwork, but for anything official please use the contact details below.",
     "greeting": "Hello! Choose a topic below, or type your own question about the school or your schoolwork.",
-    "inputPlaceholder": "Ask about admissions, programmes, or get help with schoolwork…",
+    "inputPlaceholder": "Type your question…",
     "send": "Send",
     "stop": "Stop",
     "thinking": "Thinking",
