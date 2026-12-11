@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      41ce206e7379ee4221aa98d6258b04049cc7064c
-short       41ce206e
+commit      3409bd981ca37c19ced1f2ecc5ec616232e207b7
+short       3409bd98
 branch      ccr-1f67b7a5-n4ggdy
-subject     Header ribbon: a still gilt edge and one travelling gleam in place of the diamond light
-built (UTC) 2026-12-11T09:11:31Z
-assets      shrs-pwa-148eec3734
+subject     Header ribbon: glass plates with a curved reflection, silver bevel and inner gilt frame
+built (UTC) 2026-12-11T09:19:21Z
+assets      shrs-pwa-31f9b5c983
 pages       151
 
 If the commit above is not the one you expect, the deploy has not run

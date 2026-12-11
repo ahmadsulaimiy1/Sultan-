@@ -2072,18 +2072,31 @@ html[lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch
 html[lang]:not(#_a):not(#_b) .mobile-nav-ribbon.is-touring > *,html[lang]:not(#_a):not(#_b) .mobile-quick-row.is-touring > *{transition:none !important;will-change:transform;}
 .mobile-nav-ribbon .mnr-item .mnr-dia{position:absolute !important;inset:0;width:auto;height:auto;margin:0;display:block;border-radius:inherit;pointer-events:none;z-index:0;}
 .mobile-nav-ribbon .mnr-item > svg,.mobile-nav-ribbon .mnr-item > span{position:relative;z-index:1;}
+/* The glass: a cool depth gathering toward the foot, a bright curved
+   reflection over the upper half, and a fine diagonal streak near the
+   top corner, as on a polished glass plate. */
+.mnr-glass{position:absolute;inset:0;border-radius:inherit;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(232,236,243,.7) 62%,rgba(214,221,232,.85) 100%);}
+.mnr-glass::before{content:"";position:absolute;left:3px;right:3px;top:3px;height:54%;
+  border-radius:11px 11px 50% 50% / 11px 11px 26px 26px;
+  background:linear-gradient(180deg,#FFFFFF 0%,rgba(255,255,255,.96) 55%,rgba(255,255,255,.75) 92%,rgba(255,255,255,0) 100%);
+  box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(255,255,255,.6);}
+.mnr-glass::after{content:"";position:absolute;top:-30%;left:12%;width:16%;height:90%;transform:rotate(28deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75) 50%,rgba(255,255,255,0));opacity:.7;}
+[dir="rtl"] .mnr-glass::after{left:auto;right:12%;transform:rotate(-28deg);}
+.mnr-item[aria-current="page"] .mnr-glass{background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(246,236,210,.7) 62%,rgba(236,220,178,.85) 100%);}
 .mnr-dia-rim,.mnr-dia-glint{position:absolute;inset:0;border-radius:inherit;padding:1.25px;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);}
-.mnr-dia-rim{background:linear-gradient(135deg,#B8923A,#E9D08A 30%,#C9A24A 55%,#F1DE9C 78%,#A9852F);opacity:.9;}
-.mnr-item[aria-current="page"] .mnr-dia-rim{padding:1.75px;opacity:1;}
+.mnr-dia-rim{inset:3px;border-radius:11px;padding:1px;background:linear-gradient(135deg,#B8923A,#E9D08A 30%,#C9A24A 55%,#F1DE9C 78%,#A9852F);opacity:.85;}
+.mnr-item[aria-current="page"] .mnr-dia-rim{inset:0;border-radius:inherit;padding:1.75px;opacity:1;}
 .mnr-dia-glint{padding:1.75px;opacity:0;
   background:linear-gradient(115deg,rgba(255,250,235,0) 35%,rgba(255,248,225,.95) 47%,#FFFFFF 50%,rgba(243,225,160,.95) 53%,rgba(255,250,235,0) 65%) no-repeat;
   background-size:300% 100%;background-position:100% 0;
   filter:drop-shadow(0 0 2px rgba(243,225,160,.9));}
 .mnr-star{display:none !important;}
 .mnr-flash{position:absolute;inset:0;border-radius:inherit;opacity:0;
-  background:radial-gradient(120% 90% at 50% 40%,rgba(243,225,160,.32),rgba(243,225,160,0) 70%);}
+  background:radial-gradient(120% 90% at 50% 40%,rgba(243,225,160,.18),rgba(243,225,160,0) 70%);}
 @media (prefers-reduced-motion:no-preference){
   .mobile-nav-ribbon.is-dia-live .mnr-dia-glint{animation:mnr-glint 16s cubic-bezier(.45,0,.55,1) infinite;animation-delay:var(--d,0s);}
   .mnr-item.is-caught .mnr-flash{animation:mnr-warm 4.2s cubic-bezier(.45,0,.55,1) both;}

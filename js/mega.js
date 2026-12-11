@@ -219,7 +219,7 @@
     rim.setAttribute('aria-hidden', 'true');
     // the gleam reaches each plate 0.75s after the one before it
     rim.style.setProperty('--d', (i * 0.75).toFixed(2) + 's');
-    rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-dia-glint"></i><i class="mnr-flash"></i>';
+    rim.innerHTML = '<i class="mnr-glass"></i><i class="mnr-dia-rim"></i><i class="mnr-dia-glint"></i><i class="mnr-flash"></i>';
     t.appendChild(rim);
   });
   if ('IntersectionObserver' in window) {
