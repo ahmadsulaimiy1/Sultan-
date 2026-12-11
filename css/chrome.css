@@ -2167,3 +2167,99 @@ html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="roy
   html[lang]:not(#_a):not(#_b) .mnr-item{transition:none !important;}
 }
 html[data-pc-motion="reduced"]:not(#_a) .mnr-item{transition:none !important;}
+
+/* ================================================================ PERSONALISATION: THE ISLAMIC PANEL */
+/* Today on a glass plate under a crescent medallion; the month as a
+   calendar of round cells, today in crimson enamel inside a gilt ring,
+   Fridays marked with a gold point; the day's verse, hadith and adhkar
+   on gilt-rimmed glass. */
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"]{
+  --is-metal:linear-gradient(135deg,#82631D,#C9A24A 22%,#F3E1A0 40%,#B8923A 58%,#E2C46F 76%,#86671F);
+  --is-soft:linear-gradient(135deg,#EADCB8,#C9A24A 40%,#F1DE9C 60%,#D8BE7A);
+  --is-enamel:radial-gradient(circle at 34% 26%,#D4495E 0%,#9B1B2E 50%,#5E0C18 100%);
+  --is-plate:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#F6F7F9 100%);
+  --is-shadow:0 1px 2px rgba(20,24,32,.06),0 18px 34px -22px rgba(20,24,32,.42);
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] :is(.pc-islamic-preview,.pc-hcal-widget,.pc-card){
+  position:relative;border:1.5px solid transparent !important;border-radius:22px !important;
+  background:var(--is-plate) padding-box,var(--is-soft) border-box !important;
+  box-shadow:var(--is-shadow),inset 0 1px 0 #fff !important;margin-bottom:18px !important;
+}
+/* today */
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview{padding:22px 22px 16px !important;margin-top:4px;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0 !important;border-top:1px solid #EFE8D6;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row:first-child{
+  display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;align-items:center;border-top:0;padding:0 0 18px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row:first-child::before{
+  content:"";grid-row:1 / span 2;width:56px;height:56px;border-radius:50%;border:2px solid transparent;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F6E7B0'/%3E%3Cstop offset='.5' stop-color='%23E2C46F'/%3E%3Cstop offset='1' stop-color='%23B8923A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M15.5 4.2A8.2 8.2 0 1 0 19.8 16a6.6 6.6 0 1 1-4.3-11.8z' fill='url(%23g)'/%3E%3Cpath d='M17.6 7.2l.55 1.45 1.55.07-1.21.97.42 1.5-1.31-.86-1.31.86.42-1.5-1.21-.97 1.55-.07z' fill='url(%23g)'/%3E%3C/svg%3E") center/30px 30px no-repeat padding-box,
+    var(--is-enamel) padding-box,var(--is-metal) border-box;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 -4px 7px rgba(0,0,0,.28),0 8px 16px -8px rgba(94,12,24,.65);}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-label{
+  font-family:'Cinzel',serif !important;font-size:.66rem !important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8C6B22 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-value{
+  font-family:'Cormorant Garamond',Georgia,serif !important;font-size:1.18rem !important;font-weight:600;color:#141414 !important;text-align:end;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row:first-child .pc-islamic-preview-value{
+  font-size:1.85rem !important;line-height:1.1;text-align:start;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-icon-label svg{display:none;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] [data-pc-locate]{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px 16px;border-radius:999px;
+  font-size:.86rem;font-weight:600;color:#141414 !important;text-decoration:none !important;border:1.5px solid transparent;
+  background:linear-gradient(#FFFBF0,#FFFBF0) padding-box,var(--is-soft) border-box !important;box-shadow:0 8px 16px -12px rgba(20,24,32,.45);}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] [data-pc-locate]::before{
+  content:"";width:16px;height:16px;flex:none;background:#9B1B2E;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='black'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='black'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3'/%3E%3C/svg%3E") center/contain no-repeat;}
+/* the month */
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-widget{padding:22px 16px 18px !important;margin-bottom:10px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-month{
+  display:flex;align-items:center;gap:14px;margin:0 6px 18px !important;font-family:'Cinzel',serif !important;font-weight:700;font-size:.9rem !important;letter-spacing:.16em;color:#141414 !important;text-transform:uppercase;white-space:nowrap;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-month::before,
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-month::after{
+  content:"";flex:1;height:1.5px;background:linear-gradient(90deg,rgba(184,146,58,0),#C9A24A 60%,#F3E1A0);}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-month::after{background:linear-gradient(90deg,#F3E1A0,#C9A24A 40%,rgba(184,146,58,0));}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dow{gap:4px !important;margin-bottom:8px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dow span{
+  font-family:'Cinzel',serif;font-weight:700;font-size:.62rem !important;letter-spacing:.1em;color:#8C6B22 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dow span:nth-child(6){color:#9B1B2E !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-grid{gap:6px 4px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell{
+  position:relative;display:grid;place-items:center;aspect-ratio:1;width:100%;max-width:44px;margin:0 auto;padding:0 !important;border-radius:50% !important;
+  font-family:'Cormorant Garamond',Georgia,serif !important;font-size:1.12rem !important;font-weight:600 !important;color:#2A2723 !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;transform:none;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-past{color:#ABA59B !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-friday{color:#9B1B2E !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-friday.is-past{color:#C9909A !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-friday::after{
+  content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--is-metal);box-shadow:0 0 0 1px rgba(255,255,255,.9);}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-today{
+  color:#FFFFFF !important;font-weight:700 !important;border:2px solid transparent !important;
+  background:var(--is-enamel) padding-box,var(--is-metal) border-box !important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 8px 16px -8px rgba(94,12,24,.7),0 0 0 4px #FFF8E6 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell.is-today::after{background:#F3E1A0;box-shadow:none;}
+@media (hover:hover){
+  html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-cell:not(.is-empty):not(.is-today):hover{background:#FBF6EA !important;}
+}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-legend{
+  justify-content:center;gap:8px !important;margin:0 0 24px !important;font-size:.78rem !important;color:#55514B !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dot{width:12px !important;height:12px !important;border-radius:50% !important;border:0 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dot.is-today{background:var(--is-enamel) padding-box,var(--is-metal) border-box !important;border:1.5px solid transparent !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-hcal-dot.is-friday{width:7px !important;height:7px !important;background:var(--is-metal) !important;margin-inline-start:10px;}
+/* the day's readings */
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-card{padding:22px 22px 20px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-card .pc-card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-card .pc-card-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#D9BE7A,rgba(217,190,122,0));}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) [dir="rtl"] .pc-panel[data-pc-panel="islamic"] .pc-card .pc-card-head::after{background:linear-gradient(270deg,#D9BE7A,rgba(217,190,122,0));}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-verse-arabic{text-align:center;font-size:1.55rem !important;color:#141414 !important;margin:6px 0 10px !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-verse-translation{
+  font-family:'Cormorant Garamond',Georgia,serif !important;font-style:italic;font-size:1.22rem !important;line-height:1.5 !important;color:#2A2723 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-verse-ref{
+  font-family:'Cinzel',serif !important;font-size:.7rem !important;letter-spacing:.12em;color:#9B1B2E !important;margin-top:10px;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] :is(.pc-hcal-cell,.pc-islamic-preview-value,.pc-hcal-month,.pc-verse-ref){font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row[data-pc-jumuah-row]{display:block;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row[data-pc-jumuah-row][hidden]{display:none;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row[data-pc-jumuah-row] .pc-islamic-preview-value{display:block;text-align:start;margin-top:6px;font-size:1.08rem !important;line-height:1.4;color:#2A2723 !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] [data-pc-adhkar-continue]{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-family:'Cinzel',serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#9B1B2E !important;text-decoration:none !important;}
+html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-adhkar-period{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:600;color:#141414;}
