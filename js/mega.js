@@ -189,15 +189,15 @@
 })();
 
 /* ===================================================================
-   THE RIBBON'S ENTRANCE, AND ITS DIAMOND LIGHT
+   THE RIBBON'S ENTRANCE, AND ITS GILT EDGE
    1. On a phone, where the section plates run off the edge, the row
-      glides to its last plate as the page opens, rests, and comes back
-      to the plate of the page being read; each plate catches the light
-      as it passes the centre. The crimson quick row follows a beat
-      later. Any touch, wheel or key stops the tour where it is.
-   2. Every plate carries a cut-diamond light that runs round its rim,
-      and two small stars that turn and catch at its corners. The light
-      pauses while the ribbon is off screen.
+      drifts slowly to its last plate as the page opens, rests, and
+      drifts back to the plate of the page being read; each plate warms
+      as it passes the centre. The crimson quick row drifts as the
+      plates turn for home. Any touch, wheel or key stops it in place.
+   2. Every plate is edged in a still gold hairline, and one gleam of
+      light travels along the row, catching each edge in turn. It pauses
+      while the ribbon is off screen.
    Reduced motion: no tour, no running light; the rim stays still.
    =================================================================== */
 (function () {
@@ -217,8 +217,9 @@
     var rim = document.createElement('i');
     rim.className = 'mnr-dia';
     rim.setAttribute('aria-hidden', 'true');
-    rim.style.setProperty('--d', (-i * 2.1).toFixed(2) + 's');
-    rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-star s1"></i><i class="mnr-star s2"></i><i class="mnr-flash"></i>';
+    // the gleam reaches each plate 0.75s after the one before it
+    rim.style.setProperty('--d', (i * 0.75).toFixed(2) + 's');
+    rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-dia-glint"></i><i class="mnr-flash"></i>';
     t.appendChild(rim);
   });
   if ('IntersectionObserver' in window) {
