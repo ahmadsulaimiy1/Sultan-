@@ -38,7 +38,7 @@ window.ASSISTANT_CONFIG = {
     "whatsappPrefill": "Hello, I was chatting with your digital assistant about:"
   },
   "starters": [
-    { "label": "Our four institutions", "prompt": "What are the four institutions at Sultan Hanafi Royal Schools, and how do they differ?" },
+    { "label": "Our five schools", "prompt": "What are the five schools at Sultan Hanafi Royal Schools, and how do they differ?" },
     { "label": "Admissions process", "prompt": "Walk me through your admissions process, step by step." },
     { "label": "Boarding facility", "prompt": "Tell me about the boarding facility — who is it for and what does it involve?" },
     { "label": "Help with schoolwork", "prompt": "Can you help me revise a topic for school?" }
