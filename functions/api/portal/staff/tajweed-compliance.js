@@ -10,12 +10,12 @@ import { effectiveGrants, checkGrants } from '../../../_lib/permissions.js';
 import { hasPermission } from '../../../_lib/permission-matrix.js';
 
 const SUB_CAPABILITIES = [
-  { key: 'makharij', label: 'Makharij', description: 'Real per-student assessment of correct letter-articulation points.' },
+  { key: 'makharij', label: 'Makharij', description: 'Per-student assessment of letter articulation (makhārij).' },
   { key: 'sifaat', label: 'Sifaat', description: 'Assessment of each letter’s inherent pronunciation characteristics.' },
   { key: 'ahkam', label: 'Ahkam', description: 'Rules governing letter interaction — noon/meem rulings, madd, qalqalah.' },
-  { key: 'application', label: 'Applied Recitation', description: 'Fluent, rule-compliant recitation of continuous passages at real pace.' },
-  { key: 'assessment_cycles', label: 'Assessment Cycles', description: 'Every assessment tagged to a real cycle, so progress is comparable over time.' },
-  { key: 'remediation_plans', label: 'Remediation Plans', description: 'A real, recorded remediation plan wherever compliance is below Proficient.' },
+  { key: 'application', label: 'Applied Recitation', description: 'Fluent recitation of continuous passages at normal pace, observing the rules.' },
+  { key: 'assessment_cycles', label: 'Assessment Cycles', description: 'Each assessment is dated to a cycle, so progress can be compared over time.' },
+  { key: 'remediation_plans', label: 'Remediation Plans', description: 'A recorded remediation plan wherever a student is below Proficient.' },
 ];
 
 async function requireStaffSession(request, env) {

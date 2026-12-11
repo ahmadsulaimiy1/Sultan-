@@ -699,6 +699,9 @@
   var CHANNEL_LABELS = STRIP_LANG === 'ar'
     ? { channel_website: 'الموقع الإلكتروني', channel_email: 'البريد الإلكتروني', channel_whatsapp: 'واتساب', channel_sms: 'رسائل نصية' }
     : { channel_website: 'Website', channel_email: 'Email', channel_whatsapp: 'WhatsApp', channel_sms: 'SMS' };
+  var SECURITY_SIGN_IN = STRIP_LANG === 'ar'
+    ? '<p class="pc-notice">سجّل الدخول إلى بوابة أولياء الأمور لإدارة إعدادات الأمان. <a href="/portal/login/">تسجيل الدخول →</a></p>'
+    : '<p class="pc-notice">Sign in to the Parent Portal to manage your security settings. <a href="/portal/login/">Sign in →</a></p>';
   var SIGN_IN_NOTICE = STRIP_LANG === 'ar'
     ? '<p class="pc-notice">سجّل الدخول إلى بوابة أولياء الأمور لإدارة تفضيلات الإشعارات. <a href="/portal/login/">تسجيل الدخول →</a></p>'
     : '<p class="pc-notice">Sign in to the Parent Portal to manage notification preferences. <a href="/portal/login/">Sign in →</a></p>';
@@ -821,12 +824,12 @@
 
   function renderNotificationsForm(body, p){
     var liveBadge = STRIP_LANG === 'ar' ? 'مُفعّل' : 'Live';
-    var soonBadge = STRIP_LANG === 'ar' ? 'قريبًا' : 'Coming soon';
+    var soonBadge = STRIP_LANG === 'ar' ? 'غير مفعّل بعد' : 'Not yet active';
     var channelsHtml = ['channel_website', 'channel_email', 'channel_whatsapp', 'channel_sms'].map(function(key){
       var isWebsite = key === 'channel_website';
       var checked = isWebsite ? true : !!p[key];
       return '<div class="pc-toggle-row"><div><span class="pc-option-title">' + CHANNEL_LABELS[key] + '</span> <span class="pc-badge">' + (isWebsite ? liveBadge : soonBadge) + '</span></div>' +
-        '<button type="button" class="pc-switch' + (checked ? ' is-on' : '') + '" data-notif-field="' + key + '" role="switch" aria-checked="' + checked + '"' + (isWebsite ? ' disabled title="Always on — this is what powers your in-portal notification bell"' : '') + '><span class="pc-switch-knob"></span></button></div>';
+        '<button type="button" class="pc-switch' + (checked ? ' is-on' : '') + '" data-notif-field="' + key + '" role="switch" aria-checked="' + checked + '"' + (isWebsite ? ' disabled title="Always on: notifications are delivered in the portal"' : '') + '><span class="pc-switch-knob"></span></button></div>';
     }).join('');
     var typesHtml = Object.keys(NOTIF_TYPE_LABELS).map(function(key){
       var checked = p[key] !== false;
@@ -894,12 +897,12 @@
       .then(function(res){ return res.status === 200 ? res.json() : null; })
       .then(function(data){
         if(!data){
-          body.innerHTML = SIGN_IN_NOTICE;
+          body.innerHTML = SECURITY_SIGN_IN;
           return;
         }
         renderChangePasswordForm(body);
       })
-      .catch(function(){ body.innerHTML = SIGN_IN_NOTICE; });
+      .catch(function(){ body.innerHTML = SECURITY_SIGN_IN; });
   }
 
   function renderChangePasswordForm(body){
@@ -1051,8 +1054,8 @@
     if(!isHome) return;
     var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
     var targets = {
-      en: { portal: '/portal/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
-      ar: { portal: '/portal/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
+      en: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
+      ar: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
     };
     var target = targets[lang][prefs.landingPage];
     if(target) location.replace(target);

@@ -300,10 +300,14 @@ function verifyEntityUrls() {
 const verified = verifyEntityUrls();
 const pages = walk(ROOT).sort((a, b) => a.full.localeCompare(b.full));
 const injected = injectEntity(pages);
-writeFileSync(join(ROOT, 'sitemap.xml'), sitemap(pages));
+/* A page that asks not to be indexed has no place in the sitemap: listing it
+   sends search engines a contradictory signal. */
+const indexable = pages.filter(({ full }) =>
+  !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(readFileSync(full, 'utf8')));
+writeFileSync(join(ROOT, 'sitemap.xml'), sitemap(indexable));
 
 console.log(`entity urls verified: ${verified} (0 broken)`);
 console.log(`public pages found : ${pages.length}`);
 console.log(`entity injected on : ${injected}`);
-console.log(`sitemap urls       : ${pages.length} (was 30)`);
+console.log(`sitemap urls       : ${indexable.length}`);
 console.log(`hreflang per url   : en + ar + fr + yo + x-default`);

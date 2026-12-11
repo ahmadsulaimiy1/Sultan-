@@ -650,7 +650,7 @@
     if(authStatusEl){
       var whoText = data.authMethod === 'staff_session'
         ? 'Signed in as ' + (data.viewedBy || 'an Executive-role staff account')
-        : 'Viewed via the legacy Founder token — sign in with a real Executive-role staff account once one exists.';
+        : 'Viewed with the Founder token. Sign in with an Executive staff account where one is available.';
       authStatusEl.textContent = whoText + ' · Data generated ' + new Date(data.generatedAt).toLocaleString();
     }
 

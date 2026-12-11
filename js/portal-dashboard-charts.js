@@ -39,7 +39,7 @@
   function sampleFlag(on) {
     if (!on) return;
     document.querySelectorAll('[data-cmd-sample]').forEach(function (n) {
-      n.textContent = 'Sample data — not a live record';
+      n.textContent = 'Sample data';
       n.hidden = false;
     });
   }

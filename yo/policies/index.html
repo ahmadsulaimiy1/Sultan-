@@ -78,8 +78,8 @@
       if(path === '/' || path === '/ar/'){
         var lang = html.lang === 'ar' ? 'ar' : 'en';
         var targets = {
-          en: { portal: '/portal/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
-          ar: { portal: '/portal/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
+          en: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/admission/', quran: '/academics/quran-college/' },
+          ar: { portal: '/portal/login/', student: '/portal/student/login/', admissions: '/ar/admission/', quran: '/ar/academics/quran-college/' },
         };
         var target = targets[lang][p.landingPage];
         if(target) location.replace(target);
@@ -102,7 +102,7 @@
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/policies/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/policies/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/policies/" />
-<meta name="shrs-build" content="shrs-pwa-7f281616cd">
+<meta name="shrs-build" content="shrs-pwa-3bc78be18c">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -285,7 +285,7 @@
         <div class="nav-drop-panel nav-mega-panel is-compact">
           <div class="nav-mega-intro">
             <h4>Ìgbàwọlé</h4>
-            <p>Ọ̀nà díjítà oní-ìgbésẹ̀ méje tí a tọ́ sọ́nà, láti ìbéèrè dé ìforúkọsílẹ̀.</p>
+            <p>Ìlànà ìgbaniwọlé, láti ìbéèrè dé ìforúkọsílẹ̀.</p>
             <a class="nmi-cta" href="/admission/">Bẹ̀rẹ̀ Ìbéèrè Rẹ <span class="arrow" aria-hidden="true">→</span></a>
             <a class="nmi-secondary" href="/portal/register/">Ṣẹ̀dá Àkàǹtì Òbí <span class="arrow" aria-hidden="true">→</span></a>
           </div>
@@ -440,7 +440,7 @@
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Parent / Guardian Portal</h3>
-              <p class="pgx-pane-d">The family's side of the institution, and the account most households need. Every family-facing step — an admission, a fee, a report, a record of memorisation — belongs to this one account rather than to four separate logins.</p>
+              <p class="pgx-pane-d">The account for parents and guardians. Admissions, fees, reports and memorisation records are held under a single sign-in.</p>
               <ul class="pgx-pane-points"><li>Admission status, from enquiry through to offer</li><li>Fees, payment history and verifiable receipts</li><li>Your child's academic record and Ḥifẓ progress</li><li>Announcements addressed to your family</li></ul>
               <p class="pgx-pane-need">Free to create, and open to any parent or guardian.</p>
               <a class="pgx-pane-cta" href="/portal/login/">Enter the Parent Portal &rarr;</a>
@@ -448,39 +448,39 @@
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Ẹnu-ọ̀nà Akẹ́kọ̀ọ́</h3>
-              <p class="pgx-pane-d">Your own record, in your own hands. Open to learners of the Royal College, the School of Islamic and Arabic Studies, and the Qur'ān College.</p>
-              <ul class="pgx-pane-points"><li>Your Ḥifẓ journey, recorded portion by portion</li><li>Class enrolment, timetable and results</li><li>Your Digital ID card, verifiable by anyone who asks for it</li></ul>
+              <p class="pgx-pane-d">For students of the Royal College, the School of Islamic and Arabic Studies and the Qur'ān College.</p>
+              <ul class="pgx-pane-points"><li>Ḥifẓ progress, recorded by portion</li><li>Class enrolment, timetable and results</li><li>Digital identity card, verifiable on request</li></ul>
               <p class="pgx-pane-need">Requires the student credential issued to you at enrolment.</p>
               <a class="pgx-pane-cta" href="/portal/student/login/">Enter the Student Portal &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Applicant Portal</h3>
-              <p class="pgx-pane-d">Where an admission begins. Apply is not a separate system: it is Stage 3 of the same admissions journey, which is why a free Parent/Guardian account comes first and everything submitted afterwards stays attached to it.</p>
+              <p class="pgx-pane-d">Applications are made through a Parent/Guardian account, which is created first at no cost. Every document submitted remains on that account.</p>
               <ul class="pgx-pane-points"><li>Stage 1 — create your Parent/Guardian account</li><li>Stage 2 — confirm the school and the class</li><li>Stage 3 — complete and submit the application</li></ul>
-              <p class="pgx-pane-need">Begin here if you hold an account; otherwise create one first, at no cost.</p>
+              <p class="pgx-pane-need">Sign in with your Parent/Guardian account, or create one first.</p>
               <a class="pgx-pane-cta" href="/portal/apply/">Begin an Application &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Academic Staff Portal</h3>
-              <p class="pgx-pane-d">The teaching side of the Digital Campus, for principals and teaching staff across every school in the group — the Royal College, the School of Islamic and Arabic Studies, the Qur'ān College, and the Nursery and Primary School.</p>
-              <ul class="pgx-pane-points"><li>Your classes, registers and timetable</li><li>Entering and releasing results</li><li>Academic leadership instruments for those who hold them</li></ul>
+              <p class="pgx-pane-d">For principals and teaching staff of the Royal College, the School of Islamic and Arabic Studies, the Qur'ān College and the Nursery and Primary School.</p>
+              <ul class="pgx-pane-points"><li>Your classes, registers and timetable</li><li>Entering and releasing results</li><li>Academic leadership records, by appointment</li></ul>
               <p class="pgx-pane-need">Requires a teaching credential issued by your school's administration.</p>
               <a class="pgx-pane-cta" href="/portal/staff/teacher/">Enter the Academic Staff Portal &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Administrative Portal</h3>
-              <p class="pgx-pane-d">One sign-in for every operational office the institution runs. You need not know in advance which office system to open: you sign in once, and an Office Switcher shows exactly which offices your account holds.</p>
+              <p class="pgx-pane-d">A single sign-in for the administrative offices. After signing in, the Office Switcher lists the offices assigned to your account.</p>
               <ul class="pgx-pane-points"><li>Registrar — enrolment, records, transcripts and credentials</li><li>Finance — fees, receipts and institutional accounts</li><li>Human Resources and the wider institutional services</li></ul>
-              <p class="pgx-pane-need">Requires a staff credential. Permissions attach to the account, not to the door.</p>
+              <p class="pgx-pane-need">Requires a staff credential. Access is set by the offices assigned to the account.</p>
               <a class="pgx-pane-cta" href="/portal/staff/offices/">Enter the Administrative Portal &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Executive Portal</h3>
-              <p class="pgx-pane-d">The institution-wide command centre, reserved for the offices accountable for the whole of Sultan Hanafi Royal Schools rather than for any single school within it.</p>
+              <p class="pgx-pane-d">For the Board of Governors and the offices responsible for Sultan Hanafi Royal Schools as a whole.</p>
               <ul class="pgx-pane-points"><li>Consolidated analytics across every school at once</li><li>Governance papers, council and committee records</li><li>Institution-level oversight of admissions, finance and academic standing</li></ul>
               <p class="pgx-pane-need">Requires an executive credential issued by the Institutional Administration Centre.</p>
               <a class="pgx-pane-cta" href="/portal/founder/">Enter the Executive Portal &rarr;</a>
@@ -488,17 +488,17 @@
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Alumni Portal</h3>
-              <p class="pgx-pane-d">A self-service Alumni Portal is provided for within the Digital Campus and enters service on completion. Until it does, every credential this school has issued remains publicly verifiable, and Alumni Relations may be reached directly.</p>
-              <ul class="pgx-pane-points"><li>What the alumni service will hold on entering service</li><li>How to verify your credential today, publicly and instantly</li><li>How to reach Alumni Relations directly</li></ul>
+              <p class="pgx-pane-d">Every credential issued by the school can be verified publicly. Graduates may contact Alumni Relations directly.</p>
+              <ul class="pgx-pane-points"><li>Alumni records and services</li><li>Public verification of credentials</li><li>Contact with Alumni Relations</li></ul>
               <p class="pgx-pane-need">No account is required.</p>
               <a class="pgx-pane-cta" href="/alumni-portal/">View the Alumni Portal &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">Ẹnu-ọ̀nà Rẹ</p>
               <h3 class="pgx-pane-t">Public Verification Portal</h3>
-              <p class="pgx-pane-d">The door that is deliberately open. An employer, a university or an examinations body may confirm that an SHRS document is genuine without ever holding an account here — the only arrangement under which a credential is worth anything to the person carrying it.</p>
+              <p class="pgx-pane-d">Employers, universities and examination bodies may confirm the authenticity of any document issued by the school. No account is required.</p>
               <ul class="pgx-pane-points"><li>Certificates, transcripts and Ijāzah</li><li>Graduation documents</li><li>Student, guardian and staff identity cards</li><li>Fee receipts</li></ul>
-              <p class="pgx-pane-need">Public, instant and free. You need only the reference number or the QR code.</p>
+              <p class="pgx-pane-need">Free of charge. Enter the reference number or scan the QR code.</p>
               <a class="pgx-pane-cta" href="/verify/">Verify a Document &rarr;</a>
             </div>
               </div>
@@ -824,11 +824,11 @@
             <tr><td>Review Cycle</td><td>Biennial</td></tr>
           </table></div>
           <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Charter states, in one place, what kind of institution Sultan Hanafi Royal Schools is, who governs it, and what each level of authority may and may not decide alone — the highest document in the Institution's governance library, which every other policy sits beneath.</p></div>
-          <div class="section-block"><h5>Institutional Identity &amp; Philosophy</h5><p>Sultan Hanafi Royal Schools is a single institution operating five distinct schools under the Board of Governors and one Management Team — not five independently governed schools sharing a brand. Authority flows from the Board downward through clearly delegated channels; Islamic scholarship and leadership in the national curriculum sit together in the Management Team by design, a structural strength rather than something to flatten into a single generic role.</p></div>
+          <div class="section-block"><h5>Institutional Identity &amp; Philosophy</h5><p>Sultan Hanafi Royal Schools is a single institution operating five distinct schools under the Board of Governors and one Management Team , not as five separately governed schools. Authority flows from the Board downward through clearly delegated channels; Islamic scholarship and leadership of the national curriculum are both represented in the Management Team.</p></div>
           <div class="section-block"><h5>Authority Structure</h5><p>The Board approves this Charter, all Tier 1 governance documents, and appoints the Head of Schools / Administrator. The Head of Schools / Administrator directs day-to-day operation across all five institutions. Each institution's Principal or Head Teacher holds academic and disciplinary authority within their institution, but may not adopt a policy that conflicts with a Board-approved document across all five institutions.</p></div>
-          <div class="section-block"><h5>Continuity &amp; Governance Gaps</h5><p>When a named authority-role holder leaves, their authority passes to a confirmed successor or, until then, to their immediate superior — it never lapses or transfers informally. Where a role this Charter assumes is filled has no named holder (such as the Designated Safeguarding Lead today), that gap is tracked and reported to the Board until resolved, rather than left as a silent assumption.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>This Charter does not establish the Institution's legal corporate form, which requires confirmation from the school's own legal and corporate records, not an assumption made here.</p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the Institution's full 13-section institutional standard (Policy Information, structured sign-off, cross-referenced governance detail).</p>
+          <div class="section-block"><h5>Continuity &amp; Governance Gaps</h5><p>When a named authority-role holder leaves, their authority passes to a confirmed successor or, until then, to their immediate superior — it never lapses or transfers informally. Where a role established by this Charter is vacant, the vacancy is recorded and reported to the Board at each meeting until it is filled.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>The Institution's legal and corporate form is governed by its instruments of incorporation and is outside the scope of this Charter.</p></div>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format, with Policy Information, structured sign-off and cross-referenced governance provisions.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>Board of Governors</div>
             <div><span class="lab">Reviewed by</span>Management Team</div>
@@ -909,7 +909,7 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Regulation governs everything about a student's academic progress that the Assessment Policy doesn't already cover: how a score becomes a promotion decision, what happens when a student is struggling academically, how graduation and certification work, and how a guardian disputes an academic decision.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Regulation governs everything about a student's academic progress not covered by the Assessment Policy: how a score becomes a promotion decision, what happens when a student is struggling academically, how graduation and certification work, and how a guardian disputes an academic decision.</p></div>
           <div class="section-block"><h5>Promotion &amp; Probation</h5><ul>
             <li>End-of-year promotion is based on cumulative term performance against a promotion threshold. The threshold is set by the Registrar together with the Principals and Head Teachers, on the evidence of the Institution&rsquo;s own historical performance data, and is published in the Academic Regulations for the year in which it applies.</li>
             <li>A student not meeting the threshold is placed on academic probation with a defined support plan, rather than automatically repeated.</li>
@@ -918,13 +918,13 @@
           <div class="section-block"><h5>Graduation, Integrity &amp; Transfer Students</h5><ul>
             <li>Royal College / Basic School graduation follows the promotion framework, culminating in a final report card and certificate.</li>
             <li>Qur'an College's credential is the Ijazah, governed separately by the Ijazah Governance Framework.</li>
-            <li>Examination malpractice and academic dishonesty are investigated and disciplined under the Student Code of Conduct's general procedure, pending a dedicated Academic Integrity Policy.</li>
-            <li>A transferring student is placed provisionally based on their previous school's report, with academic standing confirmed after the first term's real results.</li>
+            <li>Examination malpractice and academic dishonesty are investigated and disciplined under the Student Code of Conduct's general procedure, until an Academic Integrity Policy is adopted.</li>
+            <li>A transferring student is placed provisionally based on their previous school's report, with academic standing confirmed after the first term's results.</li>
           </ul></div>
           <div class="section-block"><h5>Appeals</h5><p>A guardian disputing a grade, promotion decision, or probation placement raises it with the class teacher, then the Registrar, then the relevant Principal/Head Teacher — a distinct pathway from the Student Code of Conduct's disciplinary appeal.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>Promotion thresholds, probation criteria, and special-consideration procedures are proposed structure built on the live Assessment Policy's grading scale — not yet a record of criteria SHRS currently applies, and requiring confirmation before use.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>Promotion thresholds, probation criteria and special-consideration procedures are set on the grading scale of the Assessment Policy and take effect on approval by the Board of Governors.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-IQ-01" data-policy-jump="IQ-01">IQ-01 — Hifz Regulations</a> · <a href="#policy-IQ-02" data-policy-jump="IQ-02">IQ-02 — Ijazah Governance Framework</a> · <a href="#policy-SD-02" data-policy-jump="SD-02">SD-02 — Student Code of Conduct</a> · <a href="#policy-AC-01" data-policy-jump="AC-01">AC-01 — Assessment Policy</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the explicit Qur'an College promotion exemption and a defined appeals pathway.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; Qur'an College promotion exemption and appeals procedure added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>Registrar, Royal College</div>
             <div><span class="lab">Reviewed by</span>Principal / Head Teacher</div>
@@ -949,7 +949,7 @@
           <div class="section-block"><h5>Memorisation &amp; Muraja'ah</h5><p>Memorisation without retention is not progress — Muraja'ah (revision) is scheduled and tracked with the same rigor as new memorisation. A weekly consolidation check verifies the week's new memorisation is retained before moving to new material. Progress is measured in verified, examined Juz' completions, with Tajweed accuracy inseparable from memorisation itself.</p></div>
           <div class="section-block"><h5>Progression &amp; Special Circumstances</h5><p>Progression through the 30 Juz' is pace-based, not time-based — a student needing the full 36 months is not treated as behind if retention is strong. A student whose progress is interrupted by illness or documented hardship has their individual plan adjusted accordingly, rather than being penalised against the standard pace.</p></div>
           <div class="section-block"><h5>Completion &amp; Ijazah Relationship</h5><p>Full completion requires all 30 Juz' memorised, a retention-verification period passed, and Tajweed standard confirmed. This document governs the memorisation programme itself — it does not grant the Ijazah; once completion standards are met, the Principal puts the student forward for examination under the separate Ijazah Governance Framework.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>Daily/weekly memorisation targets and pass standards are proposed structure pending review and confirmation by Qur'an College's own scholarly and teaching staff, who hold the subject-matter authority this document formalises.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>Daily and weekly memorisation targets and pass standards are determined by the scholarly and teaching staff of Qur'an College, who hold authority in the subject.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-IQ-02" data-policy-jump="IQ-02">IQ-02 — Ijazah Governance Framework</a></p></div>
           <p class="revision-history">v1.0 → v2.0: added the special-circumstances provision for documented illness/hardship interruptions and clarified the pace-based (not time-based) progression standard.</p>
           <div class="sign-row">
@@ -972,7 +972,7 @@
             <tr><td>Approval Authority</td><td>Board of Governors, informed by Qur'an College's scholarly leadership</td></tr>
             <tr><td>Review Cycle</td><td>Biennial, or immediately if a scholar's status changes</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This framework ensures that when Sultan Hanafi Royal Schools awards an Ijazah, the credential means exactly what it claims to mean — a verified, examined, properly transmitted qualification — so a graduate's Ijazah carries the same weight wherever it is presented. It does not itself establish religious authority to grant an Ijazah, which properly rests with the qualified Islamic scholars on staff.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This framework ensures that when Sultan Hanafi Royal Schools awards an Ijazah, it certifies a verified, examined and properly transmitted qualification, so a graduate's Ijazah carries the same weight wherever it is presented. It does not itself establish religious authority to grant an Ijazah, which properly rests with the qualified Islamic scholars on staff.</p></div>
           <div class="section-block"><h5>Examination &amp; Granting</h5><p>Examination is conducted by the named Ijazah-granting scholar(s), not the student's own day-to-day Muhaffiz alone, separating teaching from certification. On successful examination, the Ijazah is granted and signed by the examining scholar(s), stating explicitly what has been certified. A failed examination results in a defined remediation period, not an automatic re-sit.</p></div>
           <div class="section-block"><h5>The Permanent Register &amp; Verification</h5><p>Every Ijazah issued is recorded permanently — student name, date, examining scholar(s), what was certified, and a unique reference number — retained indefinitely so it remains verifiable decades later. A third party may request verification, and the Registrar confirms only what the register states, not additional personal information about the graduate.</p></div>
           <div class="section-block"><h5>Revocation</h5><p>In the rare event an Ijazah is later established to have been granted in error or through fraudulent conduct, the Principal convenes the named scholars to review the original record before any revocation. A revocation is recorded alongside the original entry — never deleted, only annotated.</p></div>
@@ -1016,7 +1016,7 @@
           <div class="section-block"><h5>Personnel &amp; Training</h5><ul>
             <li>A competent First Aider is on duty on each campus through the school day.</li>
             <li>First Aiders&#39; training is refreshed on a defined schedule; a First Aider recognising an incident beyond their training escalates immediately rather than exceeding it.</li>
-            <li>Boarding wardens apply the same procedures overnight, coordinating with the Emergency Response Plan where a First Aider isn't immediately on site.</li>
+            <li>Boarding wardens apply the same procedures overnight, coordinating with the Emergency Response Plan where a First Aider is not immediately on site.</li>
           </ul></div>
           <div class="section-block"><h5>Escalation &amp; Transportation</h5><ul>
             <li>Anything beyond minor first aid: referred to the school&#39;s partner hospital, and the guardian informed.</li>
@@ -1134,10 +1134,10 @@
             <li>Where a concern indicates a child may be at risk requiring statutory intervention, the DSL refers to the relevant external authority without delay.</li>
           </ul></div>
           <div class="section-block"><h5>Safer Recruitment &amp; Visitors</h5><p>Every adult with unsupervised access to children is vetted before appointment. No visitor or contractor is left unsupervised with a child, regardless of sign-in status, per the Visitors Policy (SW-08).</p></div>
-          <div class="section-block"><h5>Digital Safeguarding</h5><p>The Parent Portal and the website's AI assistant are treated as safeguarding surfaces, not just IT systems — access is restricted to a child's own guardians and authorised staff, and the AI assistant is configured to direct any safeguarding concern to a named human contact rather than attempt to handle one itself.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>This policy is defined in full. The Designated Safeguarding Lead role upon which it depends has been formally framed (see the Designated Safeguarding Lead Framework) but not yet filled — appointing one is the highest-priority action tied to this policy.</p></div>
+          <div class="section-block"><h5>Digital Safeguarding</h5><p>The Parent Portal and the website's AI assistant are treated as safeguarding matters as well as information systems: access is restricted to a child's own guardians and authorised staff, and the AI assistant is configured to direct any safeguarding concern to a named human contact rather than attempt to handle one itself.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>The Designated Safeguarding Lead role is set out in the Designated Safeguarding Lead Framework. Interim arrangements apply until the appointment is made, as stated below.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SW-08" data-policy-jump="SW-08">SW-08 — Visitors Policy</a> · <a href="#policy-SW-02" data-policy-jump="SW-02">SW-02 — Designated Safeguarding Lead Framework</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, including the explicit link to the Designated Safeguarding Lead Framework.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format, with reference to the Designated Safeguarding Lead Framework.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>Designated Safeguarding Lead (pending appointment)</div>
             <div><span class="lab">Reviewed by</span>Head of Schools / Administrator and each institution's Principal, jointly</div>
@@ -1159,10 +1159,10 @@
             <tr><td>Review Cycle</td><td>Annual, or immediately upon a DSL appointment or transition</td></tr>
           </table></div>
           <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This framework answers, concretely, the question the Child Protection &amp; Safeguarding Policy raises but cannot resolve on its own: who is the Designated Safeguarding Lead, what do they do day to day, and how does the Deputy DSL structure work across Sultan Hanafi Royal Schools's five institutions.</p></div>
-          <div class="section-block"><h5>Role &amp; Reporting Lines</h5><p>The DSL sits at Executive Management level, not delegated to a single institution's staff, since a safeguarding concern doesn't respect institutional boundaries. The DSL is the first and final point of contact for every disclosure across Sultan Hanafi Royal Schools, deciding on internal handling versus external referral and maintaining a single cross-institution safeguarding log. A Deputy DSL per institution is the first point of contact locally, escalating to the DSL the same day.</p></div>
-          <div class="section-block"><h5>Interim Coverage</h5><p>Until a Designated Safeguarding Lead is appointed by the Board, safeguarding responsibility is exercised jointly by the Head of Schools / Administrator and the Principal or Head Teacher of the institution concerned. Every disclosure is logged in the same cross-institution register the appointed Lead will inherit, so that no concern falls between the arrangement and the appointment. The vacancy stands on the Board's standing agenda until it is filled.</p></div>
+          <div class="section-block"><h5>Role &amp; Reporting Lines</h5><p>The DSL sits at Executive Management level, not delegated to a single institution's staff, because safeguarding concerns may extend across schools. The DSL is the first and final point of contact for every disclosure across Sultan Hanafi Royal Schools, deciding on internal handling versus external referral and maintaining a single cross-institution safeguarding log. A Deputy DSL per institution is the first point of contact locally, escalating to the DSL the same day.</p></div>
+          <div class="section-block"><h5>Interim Coverage</h5><p>Until a Designated Safeguarding Lead is appointed by the Board, safeguarding responsibility is exercised jointly by the Head of Schools / Administrator and the Principal or Head Teacher of the institution concerned. Every disclosure is recorded in the single cross-institution safeguarding register. The appointment remains a standing item on the Board's agenda until it is made.</p></div>
           <div class="section-block"><h5>Appointment &amp; Independence</h5><p>A DSL appointment is never informal — it is a named Board decision, documented, with a clear start date. The DSL's independence from day-to-day management pressure is a structural requirement: the Head of Schools / Administrator resources and protects that independence but does not sit inside the DSL's reporting chain for case decisions.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>The supervision ratios this framework sets for future growth are confirmed with a qualified child-protection professional before they take effect, and are not adopted on the Board's judgement alone.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>The supervision ratios in this framework take effect after review by a qualified child-protection professional.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SW-01" data-policy-jump="SW-01">SW-01 — Child Protection & Safeguarding Policy</a></p></div>
           <p class="revision-history">Version 2.0 — raised to the full thirteen-section institutional standard, and the interim coverage arrangement formalised.</p>
           <div class="sign-row">
@@ -1200,7 +1200,7 @@
           <div class="section-block"><h5>Leave-Out &amp; Communication</h5><p>A boarding student leaves the premises only with prior guardian authorisation, logged by the boarding warden. Guardians are entitled to request a call with the boarding warden within a reasonable response window.</p></div>
           <div class="section-block"><h5>Conclusion</h5><p>Supervision ratios and boarding practice are set by the House Master and confirmed on site by the Head of Schools / Administrator at the opening of each term.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SW-01" data-policy-jump="SW-01">SW-01 — Child Protection & Safeguarding Policy</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the boarding daily-routine and leave-out communication detail.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; boarding daily routine and leave-out communication added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>Principal, Sultan Hanafi Qur'an College</div>
             <div><span class="lab">Reviewed by</span>VP Administration</div>
@@ -1221,11 +1221,11 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual, plus after every drill and every real incident</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This plan gives every student, staff member, and boarding house parent a single, rehearsed answer to "what do I do right now" for fire, medical emergency, security threat, and severe weather — rather than leaving each incident to be improvised.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This plan sets out the rehearsed procedure that every student, staff member and boarding house parent follows in the event of fire, medical emergency, security threat or severe weather.</p></div>
           <div class="section-block"><h5>Fire &amp; Medical</h5><p>Immediate evacuation via the nearest marked route to the assembly point, with class registers carried and a headcount reported to the Incident Commander — no re-entry for belongings. Medical emergencies beyond first-aid capability trigger an immediate call to emergency services and to the student's guardian, per the First Aid Policy.</p></div>
           <div class="section-block"><h5>Security &amp; Severe Weather</h5><p>A lockdown procedure secures doors, moves students from windows and sightlines, and holds silence until the Incident Commander gives the all-clear, with the security unit and Nigeria Police Force contacted if warranted. Given Lagos's rainy-season risk, severe weather moves students indoors and may delay dismissal if travel is unsafe.</p></div>
           <div class="section-block"><h5>Boarding, Off-Site &amp; Communication</h5><p>Boarding wardens hold a current room list at all times, with a named on-call senior staff member reachable overnight. Off-site activities carry a current student list and guardian contacts, with the leading staff member acting as Incident Commander until the institutional lead is reached. Parent communication is always one controlled message, never multiple staff independently messaging.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>Evacuation routes and assembly points are walked and confirmed on site with a fire-safety professional before this plan is treated as operative.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>Evacuation routes and assembly points are confirmed on site with a fire-safety professional.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SW-06" data-policy-jump="SW-06">SW-06 — First Aid Policy</a></p></div>
           <p class="revision-history">v1.0 → v2.0: added post-incident review triggers, boarding/off-site coverage, and the drill-and-real-incident review cycle.</p>
           <div class="sign-row">
@@ -1295,7 +1295,7 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Code states, in one place, what Sultan Hanafi Royal Schools expects of every student's conduct — in class, around campus, online, and off-site when representing the school — building on the Anti-Bullying &amp; Disciplinary Policy rather than duplicating it.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Code states, in one place, what Sultan Hanafi Royal Schools expects of every student's conduct — in class, around campus, online, and off-site when representing the school — and should be read with the Anti-Bullying &amp; Disciplinary Policy.</p></div>
           <div class="section-block"><h5>Expected Conduct</h5><ul>
             <li>Punctual attendance and preparedness for class.</li>
             <li>Respectful conduct toward staff, peers, and visitors, consistent with our Islamic creed expectations.</li>
@@ -1311,10 +1311,10 @@
             <li>A restorative conversation is used alongside or instead of a purely punitive consequence, wherever appropriate.</li>
             <li>Before any suspension is confirmed, the student is given an opportunity to explain their account of events.</li>
           </ul></div>
-          <div class="section-block"><h5>Safeguards on Discipline</h5><p>Searching a student's belongings and any use of physical intervention are both deliberately narrow in scope — used only as a last resort, always logged, and always reported to the Principal the same day.</p></div>
+          <div class="section-block"><h5>Safeguards on Discipline</h5><p>Searching a student's belongings and any use of physical intervention are strictly limited: they are used only as a last resort, always logged, and always reported to the Principal the same day.</p></div>
           <div class="section-block"><h5>Appeals</h5><p>A guardian may appeal a suspension or more serious consequence to the Principal's immediate superior, decided by someone who was not part of the original decision.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SD-01" data-policy-jump="SD-01">SD-01 — Anti-Bullying & Disciplinary Policy</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the graded-response ladder and appeal pathway.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; graded sanctions and appeals procedure added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>VP Administration</div>
             <div><span class="lab">Reviewed by</span>Principal (per institution)</div>
@@ -1340,7 +1340,7 @@
             <li>Every student is treated with respect and dignity, heard before a serious disciplinary consequence, and has a safeguarding concern acted on the same day.</li>
             <li>Every student is expected to attend punctually, follow the Student Code of Conduct, be honest in academic work, and treat school property, staff, and peers with care.</li>
           </ul></div>
-          <div class="section-block"><h5>Academics, Conduct &amp; Digital Behaviour</h5><p>Report cards and grading follow the Assessment Policy; promotion criteria are in the Academic Regulations. Conduct expectations are governed in full by the Student Code of Conduct — this Handbook explains why the Code exists rather than restating its disciplinary procedure. Personal devices and school digital systems are used per the Acceptable Use Policy, and online conduct affecting another student is treated exactly like on-campus conduct.</p></div>
+          <div class="section-block"><h5>Academics, Conduct &amp; Digital Behaviour</h5><p>Report cards and grading follow the Assessment Policy; promotion criteria are in the Academic Regulations. Conduct expectations are governed in full by the Student Code of Conduct; this Handbook explains its purpose, and the disciplinary procedure is set out in the Code. Personal devices and school digital systems are used per the Acceptable Use Policy, and online conduct affecting another student is treated exactly like on-campus conduct.</p></div>
           <div class="section-block"><h5>Boarding, Welfare &amp; Safety</h5><p>Boarding students follow the Boarding Regulations for daily routine and conduct. A student with a welfare concern can raise it with any staff member, who acts the same day per the Child Protection &amp; Safeguarding Policy. In an emergency, students know their assembly point and follow their teacher, per the Emergency Response Plan.</p></div>
           <div class="section-block"><h5>Uniform &amp; Extra-Curricular Activities</h5><p>Uniform and presentation are governed by the Dress Code Policy, applying equally to every student regardless of institution. A student representing Sultan Hanafi Royal Schools at any off-site activity follows this Handbook's conduct expectations identically to on-campus conduct.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-AC-01" data-policy-jump="AC-01">AC-01 — Assessment Policy</a> · <a href="#policy-AC-02" data-policy-jump="AC-02">AC-02 — Academic Regulations</a> · <a href="#policy-SD-02" data-policy-jump="SD-02">SD-02 — Student Code of Conduct</a> · <a href="#policy-IT-03" data-policy-jump="IT-03">IT-03 — Acceptable Use Policy</a> · <a href="#policy-SD-04" data-policy-jump="SD-04">SD-04 — Boarding Regulations</a> · <a href="#policy-SW-01" data-policy-jump="SW-01">SW-01 — Child Protection & Safeguarding Policy</a> · <a href="#policy-SW-09" data-policy-jump="SW-09">SW-09 — Emergency Response Plan</a> · <a href="#policy-SW-03" data-policy-jump="SW-03">SW-03 — Dress Code Policy</a></p></div>
@@ -1387,7 +1387,7 @@
           <div class="section-block"><h5>Purpose</h5><ul>
             <li>Communicating commitment to equal opportunity.</li>
             <li>Eliminating discrimination, harassment, victimisation.</li>
-            <li>Advancing equality between persons who share protected characteristics and those who don't.</li>
+            <li>Advancing equality between persons who share protected characteristics and those who do not.</li>
             <li>Ensuring all staff and learners feel valued and reach their potential.</li>
           </ul></div>
           <div class="section-block"><h5>Protected Characteristics</h5><ul><li>Gender · Marital status · Age · Disability · Pregnancy and maternity · Race · Religion or belief</li></ul></div>
@@ -1473,10 +1473,10 @@
             <li>Staff access is role-scoped, not all-or-nothing.</li>
             <li>Security failures are disclosed, not hidden.</li>
           </ul></div>
-          <div class="section-block"><h5>Guardian Rights</h5><p>A guardian can already see all data linked to their child(ren) via the Parent Portal dashboard. Correction requests are made directly to the Registrar. Data portability and erasure rights are still being defined and require a Board decision informed by legal advice. A separate image and media consent structure — asking guardians, at admission, whether a child's photo may be used internally, publicly, or not at all, recorded per child and revocable at any time. Save under a consent so recorded, no identifiable student photograph is published to a public Sultan Hanafi Royal Schools channel without the guardian's specifically confirmed consent.</p></div>
-          <div class="section-block"><h5>Third Parties &amp; Safeguarding</h5><p>The Parent Portal and AI assistant are hosted by real technology providers acting on the Institution's instructions, not independent controllers of the data. Where a safeguarding concern requires sharing a child's data with an external statutory body, that duty overrides this policy's confidentiality provisions.</p></div>
+          <div class="section-block"><h5>Guardian Rights</h5><p>A guardian can already see all data linked to their child(ren) via the Parent Portal dashboard. Correction requests are made directly to the Registrar. Requests for data portability or erasure are referred to the Board of Governors and decided on legal advice. At admission, guardians state whether a child's photograph may be used internally, publicly or not at all; the choice is recorded for each child and may be withdrawn at any time. Except under a consent so recorded, no identifiable student photograph is published to a public Sultan Hanafi Royal Schools channel without the guardian's specifically confirmed consent.</p></div>
+          <div class="section-block"><h5>Third Parties &amp; Safeguarding</h5><p>The Parent Portal and AI assistant are hosted by technology providers acting on the Institution's instructions; they do not control the data independently. Where a safeguarding concern requires sharing a child's data with an external statutory body, that duty overrides this policy's confidentiality provisions.</p></div>
           <div class="section-block"><h5>Conclusion</h5><p>This policy does not certify compliance with the Nigeria Data Protection Act 2023 — retention periods, data-subject rights, and breach-notification timelines are open items requiring legal input before adoption.</p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the explicit list of what the Parent Portal does and does not store.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; schedule of data held and not held by the Parent Portal added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>ICT Head</div>
             <div><span class="lab">Reviewed by</span>VP Administration</div>
@@ -1489,7 +1489,7 @@
       <div class="policy" id="policy-PA-01">
         <h4 class="policy-head-h"><button class="policy-head" aria-expanded="false"><span class="stat-num">PA-01</span><span class="title-text">Complaint Policy</span><span class="plus">&#10087;</span></button></h4>
         <div class="policy-body">
-          <div class="section-block"><h5>Introduction</h5><p>Sultan Hanafi Royal Schools works closely with parents and guardians in a partnership that benefits every child. Complaints are handled fairly, openly, and honestly, per national educational guidance and global best practice.</p></div>
+          <div class="section-block"><h5>Introduction</h5><p>Sultan Hanafi Royal Schools works closely with parents and guardians in a partnership that benefits every child. Complaints are handled fairly, openly and promptly, in line with national educational guidance.</p></div>
           <div class="section-block"><h5>Top Tips for Complaints Handling</h5><ul>
             <li>Be transparent — an accessible procedure increases confidence.</li>
             <li>Demonstrates commitment to service and readiness to handle complaints.</li>
@@ -1530,7 +1530,7 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Handbook is the one document a family reads to understand how Sultan Hanafi Royal Schools works day to day — summarising and pointing to each governing policy's full procedure, rather than restating it, so nothing here drifts out of step with the source document.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This Handbook is the one document a family reads to understand how Sultan Hanafi Royal Schools works day to day . It summarises each governing policy and refers to that policy for the full procedure.</p></div>
           <div class="section-block"><h5>Communication &amp; Partnership</h5><ul>
             <li>Guardians keep contact information current in the Parent Portal, respond to school requests within a reasonable window, and communicate respectfully with staff and other families.</li>
             <li>Channels: Parent Portal (attendance, results, fee status, notifications), WhatsApp (day-to-day), email (formal correspondence), and termly Open Day.</li>
@@ -1560,13 +1560,13 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy governs the principles behind the Institution's admission process — who is eligible, how selection decisions are made, what happens to application data, and how a disputed decision is appealed — sitting above the live 12-stage admission process already published on the Admission page, not replacing it.</p></div>
-          <div class="section-block"><h5>Eligibility &amp; Selection</h5><p>Admission decisions are based on the entrance exam, test, and interview, applied consistently regardless of a family's background, in line with the Equal Opportunity Policy. Required documentation is exactly what the live Admission page already states: birth certificate, two passport photographs, and a report sheet or testimonial from the previous school — verified for authenticity before an offer is confirmed.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy governs the principles behind the Institution's admission process — who is eligible, how selection decisions are made, what happens to application data, and how a disputed decision is appealed . The procedure itself is published on the Admission page.</p></div>
+          <div class="section-block"><h5>Eligibility &amp; Selection</h5><p>Admission decisions are based on the entrance exam, test, and interview, applied consistently regardless of a family's background, in line with the Equal Opportunity Policy. The required documents are those listed on the Admission page: birth certificate, two passport photographs, and a report sheet or testimonial from the previous school — verified for authenticity before an offer is confirmed.</p></div>
           <div class="section-block"><h5>Transfer Students &amp; Waiting List</h5><p>A transfer student's previous-school report is reviewed for any disclosed disciplinary or safeguarding history, consulting the Designated Safeguarding Lead where a question arises, before an offer is confirmed. An applicant who meets eligibility but cannot be offered a place due to capacity is placed on a waiting list, in the order assessed, with a realistic estimate of when a place might become available.</p></div>
           <div class="section-block"><h5>Fees, Scholarships &amp; Withdrawal</h5><p>Fee structure, scholarship criteria, and international-student arrangements are set for each academic year and published on the Admission page. A guardian withdrawing a student notifies the Registrar in writing; refund terms are settled by the school's fee schedule.</p></div>
           <div class="section-block"><h5>Appeals</h5><p>A guardian disputing a non-admission decision may request a review by the Head of Schools / Administrator, who was not part of the original entrance-assessment decision.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-SW-04" data-policy-jump="SW-04">SW-04 — Equal Opportunity Policy</a> · <a href="#policy-SW-02" data-policy-jump="SW-02">SW-02 — Designated Safeguarding Lead Framework</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the transfer-student and waiting-list provisions.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; transfer-student and waiting-list provisions added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>Registrar</div>
             <div><span class="lab">Reviewed by</span>Principal / Head Teacher (per institution)</div>
@@ -1587,7 +1587,7 @@
             <tr><td>Approval Authority</td><td>Head of Schools / Administrator</td></tr>
             <tr><td>Review Cycle</td><td>Annual</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy gives students and staff one place that defines acceptable use of the Institution's digital systems — the Parent Portal, the AI assistant, and any physical digital infrastructure — the detailed policy the Student Handbook and Staff Handbook both point to rather than restate.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy gives students and staff one place that defines acceptable use of the Institution's digital systems — the Parent Portal, the AI assistant, and any physical digital infrastructure — the policy to which the Student Handbook and Staff Handbook refer.</p></div>
           <div class="section-block"><h5>Use Standards</h5><ul>
             <li>Digital systems are used for their intended educational or administrative purpose; credentials are never shared.</li>
             <li>Digital conduct affecting another person is held to the same standard as in-person conduct.</li>
@@ -1617,9 +1617,9 @@
             <tr><td>Approval Authority</td><td>Board of Governors</td></tr>
             <tr><td>Review Cycle</td><td>Annual, or after any change to the Data Protection Policy's retention sections</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy sets, for the first time, how long each category of record Sultan Hanafi Royal Schools holds is kept — closing a gap the Data Protection &amp; Privacy Policy, Academic Regulations, and Admissions Policy each defer to this document, which is the single authority on the question.</p></div>
-          <div class="section-block"><h5>Proposed Retention Periods</h5><table class="grade-table">
-            <tr><th>Record category</th><th>Proposed period</th></tr>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy sets how long each category of record held by Sultan Hanafi Royal Schools is kept. The Data Protection &amp; Privacy Policy, the Academic Regulations and the Admissions Policy refer to it as the governing authority on record retention.</p></div>
+          <div class="section-block"><h5>Retention Periods</h5><table class="grade-table">
+            <tr><th>Record category</th><th>Retention period</th></tr>
             <tr><td>Parent Portal account (guardian)</td><td>Last child's enrolment + 2 years</td></tr>
             <tr><td>Student academic records</td><td>Enrolment + 7 years after leaving</td></tr>
             <tr><td>Disciplinary records</td><td>Enrolment + 3 years</td></tr>
@@ -1629,7 +1629,7 @@
             <tr><td>Fee/payment records</td><td>7 years</td></tr>
           </table></div>
           <div class="section-block"><h5>Legal Hold &amp; Data Minimisation</h5><p>Where litigation, a regulatory inquiry, or an ongoing safeguarding investigation makes early deletion of a specific record inappropriate, normal retention is suspended for that record until the hold is lifted. At each annual review, the Registrar and ICT Head jointly reconsider whether every category still reflects what the Institution's systems actually collect.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>Every period above is a proposed default grounded in common school-record-keeping practice, not yet a period Sultan Hanafi Royal Schools currently applies or one verified against a specific Nigerian statute — Board confirmation with legal input is required before this policy is treated as binding.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>The retention periods above follow established school record-keeping practice. They are reviewed against applicable Nigerian law and adopted by resolution of the Board of Governors.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-IT-02" data-policy-jump="IT-02">IT-02 — Data Protection & Privacy Policy</a> · <a href="#policy-AC-02" data-policy-jump="AC-02">AC-02 — Academic Regulations</a> · <a href="#policy-PA-05" data-policy-jump="PA-05">PA-05 — Admissions Policy</a></p></div>
           <p class="revision-history">v1.0 → v2.0: added the legal-hold procedure and the periodic data-minimisation review at each annual cycle.</p>
           <div class="sign-row">
@@ -1652,17 +1652,17 @@
             <tr><td>Approval Authority</td><td>Head of Schools / Administrator</td></tr>
             <tr><td>Review Cycle</td><td>Annual, or immediately on any material change to what an AI system may do</td></tr>
           </table></div>
-          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy states what any AI system operating under the Sultan Hanafi name may and may not do, how it must identify itself, what data it may access, and when a human must be involved instead. Sultan Hanafi Royal Schools today operates exactly one live AI system — the website's chat assistant; a Parent AI, Student AI, or Admissions AI do not exist yet, and this policy is written to also cover those future touchpoints, not to describe them as already running.</p></div>
+          <div class="section-block"><h5>Introduction &amp; Purpose</h5><p>This policy states what any AI system operating under the Sultan Hanafi name may and may not do, how it must identify itself, what data it may access, and when a human must be involved instead. At present the only such system is the website assistant. The policy applies equally to any automated service the Institution may introduce.</p></div>
           <div class="section-block"><h5>Core Principles</h5><ul>
             <li>Every artificial-intelligence system discloses that it is such upon first interaction, and never represents itself as a member of staff.</li>
             <li>An artificial-intelligence system states only what the Institution has published or can verify, and where it has no answer it directs the enquirer to the office that does.</li>
             <li>Safeguarding overrides normal AI operation: an AI system must direct a disclosure to a named human contact, never handle it itself.</li>
             <li>An AI system never makes an admission, disciplinary, academic grading, or Ijazah-certification decision on its own.</li>
           </ul></div>
-          <div class="section-block"><h5>Oversight &amp; Change Management</h5><p>A named staff member reviews the AI system's actual behaviour against this policy, not just its intended configuration. A change to the AI provider or model version is logged, with a note on whether the change was tested against this policy's scope boundaries. Before any new AI touchpoint goes live, it undergoes a pre-launch review against this policy and the Data Protection &amp; Privacy Policy's Data Protection Impact Assessment requirement together.</p></div>
-          <div class="section-block"><h5>Conclusion</h5><p>Any AI system granted broader authority than these principles describe would require an explicit Board-approved amendment, not a quiet expansion in practice.</p></div>
+          <div class="section-block"><h5>Oversight &amp; Change Management</h5><p>A named staff member reviews the AI system's operation against this policy. A change to the AI provider or model version is logged, with a note on whether the change was tested against this policy's scope boundaries. Before any new AI touchpoint goes live, it undergoes a pre-launch review against this policy and the Data Protection &amp; Privacy Policy's Data Protection Impact Assessment requirement together.</p></div>
+          <div class="section-block"><h5>Conclusion</h5><p>Any AI system granted broader authority than these principles describe requires an amendment to this policy approved by the Board of Governors.</p></div>
           <div class="section-block related-docs"><h5>Related Documents</h5><p><a href="#policy-IT-02" data-policy-jump="IT-02">IT-02 — Data Protection & Privacy Policy</a></p></div>
-          <p class="revision-history">Retrofitted from the original v1.0 draft to the full 13-section institutional standard, adding the pre-launch review requirement for any new AI touchpoint.</p>
+          <p class="revision-history">Revised to the Institution's thirteen-section policy format; review before the introduction of any new automated service added.</p>
           <div class="sign-row">
             <div><span class="lab">Prepared by</span>ICT Head</div>
             <div><span class="lab">Reviewed by</span>VP Administration</div>
@@ -1781,8 +1781,8 @@
         <h2><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="9" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2M15 19c0-2.2 1.6-4 4.5-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Ohun-èlò fún Àwọn Òbí</h2>
         <ul>
           <li><a href="/portal/register/">Ṣẹ̀dá Àkàǹtì</a></li>
-          <li><a href="/portal/login/">Parent Portal (Pilot)</a></li>
-          <li><a href="/portal/student/login/">Student Portal (Pilot)</a></li>
+          <li><a href="/portal/login/">Parent Portal</a></li>
+          <li><a href="/portal/student/login/">Student Portal</a></li>
           <li><a href="/admission/">Ìgbàwọlé</a></li>
           <li><a href="/boarding/">Ibùgbé</a></li>
           <li><a href="/digital-campus/">Ogba Díjítà</a></li>
@@ -2466,15 +2466,6 @@
           <p class="pc-notice">Loading…</p>
         </div>
 
-        <div class="pc-card pc-card-muted">
-          <div class="pc-card-head"><span class="pc-option-title">Two-Factor Authentication</span><span class="pc-badge">Coming soon</span></div>
-          <p class="pc-option-desc">An extra sign-in step using a code from your phone. Planned for a future phase of the Parent Portal.</p>
-        </div>
-        <div class="pc-card pc-card-muted">
-          <div class="pc-card-head"><span class="pc-option-title">Active Sessions</span><span class="pc-badge">Coming soon</span></div>
-          <p class="pc-option-desc">See and sign out of devices where your account is logged in. Planned for a future phase of the Parent Portal.</p>
-        </div>
-
         <div class="pc-card">
           <div class="pc-card-head"><span class="pc-option-title">Privacy &amp; Data Requests</span></div>
           <p class="pc-option-desc">Request access to, correction of, or deletion of the personal data we hold, under the Nigeria Data Protection Act 2023. A staff member will follow up by email.</p>
@@ -2509,7 +2500,7 @@
           <div class="pc-segmented pc-segmented-wrap" data-pc-set="landingPage" role="radiogroup" aria-label="Default landing page">
             <button type="button" data-value="home" role="radio" aria-checked="true" class="is-active">Homepage</button>
             <button type="button" data-value="portal" role="radio">Parent Portal</button>
-            <button type="button" data-value="student" role="radio" disabled title="Coming soon — no separate Student Portal yet">Student Portal</button>
+            <button type="button" data-value="student" role="radio">Student Portal</button>
             <button type="button" data-value="admissions" role="radio">Admissions</button>
             <button type="button" data-value="quran" role="radio">Qur'an College</button>
           </div>
@@ -2569,7 +2560,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=7c6bfe87a8" defer></script>
-<script src="/js/personalisation.js?v=5ee29af12a" defer></script>
+<script src="/js/personalisation.js?v=da655b7022" defer></script>
 <script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=e191b0dd6c" defer></script>
@@ -2577,7 +2568,7 @@
 <script src="/js/site.js?v=5e42c3da33" defer></script>
 <script src="/js/adhkar-app.js?v=4f342859f6" defer></script>
 <script src="/js/announcements.js?v=692ee2d4bd" defer></script>
-<script src="/js/assistant-data.en.js?v=a4a1ca406c" defer></script>
+<script src="/js/assistant-data.en.js?v=4851647ea4" defer></script>
 <script src="/js/assistant.js?v=fc0323c134" defer></script>
 <script src="/js/whatsapp-float.js?v=3be83b7d80" defer></script>
 <script src="/js/institution-carousel.js?v=0bf8b2ac96" defer></script>

@@ -10,12 +10,12 @@ import { effectiveGrants, checkGrants } from '../../../_lib/permissions.js';
 import { hasPermission } from '../../../_lib/permission-matrix.js';
 
 const SUB_CAPABILITIES = [
-  { key: 'reading', label: 'Reading Proficiency', description: 'Real per-student assessments against the five-tier band scale.' },
+  { key: 'reading', label: 'Reading Proficiency', description: 'Per-student assessments on the five-tier scale.' },
   { key: 'writing', label: 'Writing Proficiency', description: 'Independent assessment cycle, tracked separately from reading.' },
   { key: 'listening', label: 'Listening Proficiency', description: 'Comprehension assessed on its own cycle.' },
   { key: 'speaking', label: 'Speaking Proficiency', description: 'Oral production assessed on its own cycle.' },
-  { key: 'assessment_cycles', label: 'Assessment Cycles', description: 'Every assessment tagged to a real term/cycle label, so progress is comparable over time.' },
-  { key: 'placement_bands', label: 'Placement Bands', description: 'A real five-tier scale (Beginner/Elementary/Intermediate/Advanced/Fluent) each student is placed against.' },
+  { key: 'assessment_cycles', label: 'Assessment Cycles', description: 'Each assessment is dated to a term, so progress can be compared over time.' },
+  { key: 'placement_bands', label: 'Placement Bands', description: 'A five-tier scale: Beginner, Elementary, Intermediate, Advanced, Fluent.' },
 ];
 
 async function requireStaffSession(request, env) {

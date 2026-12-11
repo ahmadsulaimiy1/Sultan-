@@ -391,11 +391,11 @@ export async function onRequestGet({ request, env, params }) {
       // yet, so they stay honestly named rather than upgraded.
       const NOT_YET_TRACKED = {
         'head-teacher': [
-          { label: 'Parent Concerns Triage', reason: 'Institutional Messaging (see the Messages tab) carries real parent correspondence, but nothing categorizes a message as a "concern" requiring escalation yet.' },
+          { label: 'Parent Concerns Triage', reason: 'Institutional Messaging (see the Messages tab) holds parent correspondence; messages are not yet categorised as concerns for escalation.' },
           { label: 'Teacher Workload', reason: 'No timetable/workload data model exists yet.' },
         ],
         'principal-royal-college': [
-          { label: 'Student Rankings', reason: 'Too few real term_results entries school-wide to compute a meaningful ranking — see the Founder Command Centre\'s Academic Health note.' },
+          { label: 'Student Rankings', reason: 'Too few term results recorded to compute a ranking — see the Founder Command Centre\'s Academic Health note.' },
           { label: 'Academic Intervention Cases', reason: 'No intervention/support-plan tracking exists yet.' },
         ],
         raees: [
@@ -403,7 +403,7 @@ export async function onRequestGet({ request, env, params }) {
           { label: 'Curriculum Completion', reason: 'No syllabus-coverage tracking exists yet.' },
         ],
         mudeer: [
-          { label: "Muraja'ah Health", reason: 'Hifz stage progress is real (below); a separate revision-retention metric is not yet tracked.' },
+          { label: "Muraja'ah Health", reason: 'Ḥifẓ stage progress is shown below; revision retention is not recorded separately.' },
           { label: 'Teacher Capacity', reason: 'No Muhaffiz/Muhaffizah caseload-capacity model exists yet.' },
           { label: 'Student Risk Alerts', reason: 'No at-risk flagging system exists yet.' },
         ],

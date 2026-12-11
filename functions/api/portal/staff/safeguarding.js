@@ -26,9 +26,9 @@ import { generateWithRetryOnConflict } from '../../../_lib/generate-with-retry.j
 const SUB_CAPABILITIES = [
   { key: 'incident_tracking', label: 'Incident Tracking', description: 'Every reported concern is logged the same day, with category, narrative, and reporting staff member on record.' },
   { key: 'risk_classification', label: 'Risk Classification', description: 'A seeded four-tier Low/Medium/High/Critical scale the DSL applies case by case, never a default hierarchy of concern types.' },
-  { key: 'escalation_workflow', label: 'Escalation Workflow', description: 'Reported → Under Review → Early Help / External Referral → Resolved → Closed, matching SW-01 §7.4’s real decision structure.' },
+  { key: 'escalation_workflow', label: 'Escalation Workflow', description: 'Reported → Under Review → Early Help / External Referral → Resolved → Closed, as set out in SW-01 §7.4.' },
   { key: 'parent_notification_workflow', label: 'Parent Notification Workflow', description: 'A recorded parent-notified flag and timestamp on every case, honouring SW-01 §7.5’s "unless it would place the child at greater risk" judgement call.' },
-  { key: 'resolution_audit_trail', label: 'Resolution Audit Trail', description: 'A dedicated, confidential case log (safeguarding_case_log) — separate from academic and disciplinary records, exactly as SW-01 §7.3 requires.' },
+  { key: 'resolution_audit_trail', label: 'Resolution Audit Trail', description: 'A dedicated, confidential case log (safeguarding_case_log) — separate from academic and disciplinary records, as SW-01 §7.3 requires.' },
 ];
 
 async function requireStaffSession(request, env) {

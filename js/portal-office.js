@@ -472,7 +472,7 @@
   function genericObjectives(officeName) {
     return [
       'Complete a full review of ' + officeName + '’s current responsibilities and confirm them with the Executive.',
-      'Establish real, working meeting and reporting rhythms for ' + officeName + '.',
+      'Establish regular meeting and reporting cycles for ' + officeName + '.',
       'Set the first set of institution-specific, adopted priorities to replace this template.',
     ];
   }
@@ -486,7 +486,7 @@
       return;
     }
     el.innerHTML = '<span class="template-framework-badge">Template &mdash; Pending Adoption</span>'
-      + '<p class="template-framework-note">This is a generic institutional planning scaffold, generated for structural completeness. It has not been reviewed or adopted by this office or the Board of Governors. Real, adopted content will replace it once set through the administration panel.</p>'
+      + '<p class="template-framework-note">Standard planning framework. It has not yet been adopted by this office or the Board of Governors and will be replaced by the adopted text.</p>'
       + '<ul class="priority-list">' + generatedList.map(function (line) {
         return '<li class="priority-item">' + esc(line) + '</li>';
       }).join('') + '</ul>';
@@ -757,7 +757,7 @@
       return '<div class="kpi-tile"><div class="kpi-label">' + esc(label) + '</div>'
         + '<div class="kpi-value is-placeholder">No data available</div>' + kpiGraphShell() + '</div>';
     }).join('') + '</div>';
-    el.innerHTML = grid + '<div class="portal-empty">These are placeholder KPI slots, not real figures &mdash; no analytics pipeline is configured for this office yet. Real, working analytics exist today in the Founder Dashboard (institution-wide) and the Registrar/Finance offices (their own real data).</div>';
+    el.innerHTML = grid + '<div class="portal-empty">No indicators are configured for this office. Institution-wide figures are in the Founder Dashboard; the Registrar and Finance offices report their own.</div>';
   }
 
   // Module 8 — Workflow Centre
@@ -776,7 +776,7 @@
           }).join('')
         : '<div class="portal-empty">No items awaiting approval right now.</div>');
     } else {
-      sections.push('<div class="portal-empty">No approval workflow is configured for this office yet. The generic Approval Workflow engine already exists site-wide (see the Registrar’s certificate queue) and can be wired to this office once a real approval process is defined.</div>');
+      sections.push('<div class="portal-empty">No approval workflow is configured for this office.</div>');
     }
 
     if (data.graduationQueue && data.graduationQueue.length) {
@@ -795,7 +795,7 @@
   function renderNotifications(data) {
     var el = document.getElementById('notifications-panel-body');
     if (!el) return;
-    el.innerHTML = '<div class="portal-empty">Staff notifications are not yet built as a per-office feed. Guardian-facing notifications already exist on the Parent Portal.</div>';
+    el.innerHTML = '<div class="portal-empty">Office notifications are not available. Guardian notifications are delivered through the Parent Portal.</div>';
   }
 
   // Module 10 — Meetings
