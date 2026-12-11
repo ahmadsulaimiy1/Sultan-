@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      43ad59f43b5d6a49eef99aa2fcdcf554a890d2a4
-short       43ad59f4
+commit      ef80c6040ba97c3ed563c4453d871095615834f6
+short       ef80c604
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-11T04:49:38Z
+subject     Assistant panel: white plate with gilt rim, crest head, enamel bubbles, rounded composer
+built (UTC) 2026-12-11T04:50:25Z
 assets      shrs-pwa-5a6ea360ff
 pages       151
 
