@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      dadcf039cd3655e43230332b2640b98cf86ab490
-short       dadcf039
+commit      9e2b82bdf1707f1cd8284758341a3658dcd6451d
+short       9e2b82bd
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-11T09:28:58Z
+subject     Header ribbon: deeper cut-glass slabs with a ten-step edge, bevelled face, lift and key press
+built (UTC) 2026-12-11T09:30:32Z
 assets      shrs-pwa-d1b09c5e5e
 pages       151
 
