@@ -217,7 +217,7 @@
     var rim = document.createElement('i');
     rim.className = 'mnr-dia';
     rim.setAttribute('aria-hidden', 'true');
-    rim.style.setProperty('--d', (-i * 0.55).toFixed(2) + 's');
+    rim.style.setProperty('--d', (-i * 1.4).toFixed(2) + 's');
     rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-star s1"></i><i class="mnr-star s2"></i><i class="mnr-flash"></i>';
     t.appendChild(rim);
   });
@@ -229,7 +229,7 @@
 
   // --- 1. The tour ---------------------------------------------------
   var rtl = (getComputedStyle(ribbon).direction === 'rtl');
-  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
   function tour(row, items, done) {
     var max = row.scrollWidth - row.clientWidth;
@@ -273,12 +273,16 @@
                     : (cur.getBoundingClientRect().left - row.getBoundingClientRect().left);
       back = Math.max(0, Math.min(max, Math.abs(row.scrollLeft) + off - 16));
     }
-    row.classList.add('is-touring');
+    // Land where the row's own snapping would settle, so nothing jumps
+    // when snapping returns at the end.
     var start = Math.abs(row.scrollLeft);
-    glide(start, max, Math.max(1300, Math.min(2200, max * 2.6)), function () {
+    row.scrollLeft = sign * back; back = Math.abs(row.scrollLeft);
+    row.scrollLeft = sign * start;
+    row.classList.add('is-touring');
+    glide(start, max, Math.max(3000, Math.min(4600, max * 6.5)), function () {
       timer = setTimeout(function () {
-        glide(max, back, 1300, stop);
-      }, 650);
+        glide(max, back, 3000, stop);
+      }, 1200);
     });
   }
 
@@ -288,7 +292,7 @@
     tiles.forEach(function (t) { t.__lit = false; });
     tour(ribbon, tiles, null);
     var quick = document.querySelector('.mobile-quick-row');
-    if (quick) setTimeout(function () { tour(quick, null, null); }, 500);
+    if (quick) setTimeout(function () { tour(quick, null, null); }, 1400);
   }
 
   function whenReady(fn) {
