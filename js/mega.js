@@ -217,7 +217,7 @@
     var rim = document.createElement('i');
     rim.className = 'mnr-dia';
     rim.setAttribute('aria-hidden', 'true');
-    rim.style.setProperty('--d', (-i * 1.4).toFixed(2) + 's');
+    rim.style.setProperty('--d', (-i * 2.1).toFixed(2) + 's');
     rim.innerHTML = '<i class="mnr-dia-rim"></i><i class="mnr-star s1"></i><i class="mnr-star s2"></i><i class="mnr-flash"></i>';
     t.appendChild(rim);
   });
@@ -228,61 +228,112 @@
   } else { ribbon.classList.add('is-dia-live'); }
 
   // --- 1. The tour ---------------------------------------------------
+  // A showroom turntable, not a swipe: the plates drift at a walking
+  // pace for the eye (about 30px a second), easing in and out over
+  // several seconds, so one notices that the row is moving rather than
+  // watches it move. The plates are carried by a sub-pixel transform
+  // while they travel, and the row's own scroll position is set only
+  // when they come to rest, so there is no pixel-stepping on the way.
   var rtl = (getComputedStyle(ribbon).direction === 'rtl');
-  function ease(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
+  var SPEED = 30;      // px per second at cruising pace
+  var RAMP = 3.2;      // seconds to come up to pace, and to come to rest
+  var REST = 2600;     // ms held at the far end
 
-  function tour(row, items, done) {
+  // Position along a run of distance d (0..1 of time) with a trapezoid of
+  // speed whose ends are smooth: sine in, steady, sine out.
+  function profile(total, ramp) {
+    var r = Math.min(ramp, total / 2), cruise = total - 2 * r;
+    var dr = r / 2; // distance covered while speed rises as (1-cos)/2 over r
+    var D = 2 * dr + cruise;
+    return function (t) { // t in seconds, returns 0..1
+      var s;
+      if (t <= 0) return 0;
+      if (t >= total) return 1;
+      if (t < r) s = (t / 2) - (r / (2 * Math.PI)) * Math.sin(Math.PI * t / r);
+      else if (t < r + cruise) s = dr + (t - r);
+      else { var u = t - r - cruise; s = dr + cruise + (u / 2) + (r / (2 * Math.PI)) * Math.sin(Math.PI * u / r); }
+      return s / D;
+    };
+  }
+  function duration(dist) {
+    // cruise time plus two ramps that each cover half their length's worth
+    return Math.max(2 * RAMP, dist / SPEED + RAMP);
+  }
+
+  function tour(row, light, onTurn, done) {
     var max = row.scrollWidth - row.clientWidth;
     if (max < 24) { if (done) done(); return; }
     var sign = rtl ? -1 : 1;
-    var stopped = false, raf = 0, timer = 0;
+    var kids = Array.prototype.filter.call(row.children, function (k) { return k.nodeType === 1; });
+    var stopped = false, raf = 0, timer = 0, x = Math.abs(row.scrollLeft);
+
+    function place(v) {
+      x = v;
+      var tx = 'translate3d(' + (-sign * v).toFixed(2) + 'px,0,0)';
+      for (var i = 0; i < kids.length; i++) kids[i].style.setProperty('transform', tx, 'important');
+    }
+    function settle(v) {
+      for (var i = 0; i < kids.length; i++) kids[i].style.removeProperty('transform');
+      row.scrollLeft = sign * v;
+    }
     function stop() {
       if (stopped) return;
       stopped = true; cancelAnimationFrame(raf); clearTimeout(timer);
+      settle(x);
+      void row.offsetWidth; // apply the rest position before the plates' own transitions return
       row.classList.remove('is-touring');
+      // Snapping would carry the row on to a neighbouring plate if it
+      // returned now, so it stays off until the visitor next takes hold.
+      row.classList.add('is-free');
+      row.addEventListener('touchstart', function free() {
+        row.classList.remove('is-free'); row.removeEventListener('touchstart', free);
+      }, { passive: true });
       ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { row.removeEventListener(ev, stop); });
       if (done) done();
     }
     ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { row.addEventListener(ev, stop, { passive: true }); });
+
     function lightPass() {
-      if (!items) return;
+      if (!light) return;
       var rb = row.getBoundingClientRect(), mid = rb.left + rb.width / 2;
-      items.forEach(function (it) {
-        if (it.__lit) return;
+      kids.forEach(function (it) {
+        if (it.__lit || !it.classList.contains('mnr-item')) return;
         var r = it.getBoundingClientRect();
-        if (r.left < mid && r.right > mid - 10) {
+        if (r.left < mid && r.right > mid) {
           it.__lit = true;
           it.classList.remove('is-caught'); void it.offsetWidth; it.classList.add('is-caught');
         }
       });
     }
-    function glide(from, to, ms, next) {
-      var t0 = performance.now();
+    function glide(from, to, next) {
+      var dist = Math.abs(to - from), T = duration(dist), f = profile(T, RAMP), t0 = performance.now();
       (function step(now) {
         if (stopped) return;
-        var k = Math.min(1, (now - t0) / ms);
-        row.scrollLeft = sign * (from + (to - from) * ease(k));
+        var t = (now - t0) / 1000;
+        place(from + (to - from) * f(t));
         lightPass();
-        if (k < 1) raf = requestAnimationFrame(step); else next();
+        if (t < T) raf = requestAnimationFrame(step); else next();
       })(t0);
     }
+
+    // Where the row's own snapping would settle on the current page's
+    // plate, so nothing moves when snapping returns at the end.
+    var start = x, back = 0;
     var cur = row.querySelector('[aria-current="page"]');
-    var back = 0;
     if (cur) {
       var off = rtl ? (row.getBoundingClientRect().right - cur.getBoundingClientRect().right)
                     : (cur.getBoundingClientRect().left - row.getBoundingClientRect().left);
-      back = Math.max(0, Math.min(max, Math.abs(row.scrollLeft) + off - 16));
+      back = Math.max(0, Math.min(max, start + off - 16));
+      row.scrollLeft = sign * back; back = Math.abs(row.scrollLeft);
     }
-    // Land where the row's own snapping would settle, so nothing jumps
-    // when snapping returns at the end.
-    var start = Math.abs(row.scrollLeft);
-    row.scrollLeft = sign * back; back = Math.abs(row.scrollLeft);
-    row.scrollLeft = sign * start;
     row.classList.add('is-touring');
-    glide(start, max, Math.max(3000, Math.min(4600, max * 6.5)), function () {
+    row.scrollLeft = 0;
+    place(start);
+    glide(start, max, function () {
       timer = setTimeout(function () {
-        glide(max, back, 3000, stop);
-      }, 1200);
+        if (onTurn) onTurn();
+        glide(max, back, stop);
+      }, REST);
     });
   }
 
@@ -290,17 +341,17 @@
     if (reduced()) return;
     if (ribbon.scrollWidth - ribbon.clientWidth < 24) return; // desktop: the row fits
     tiles.forEach(function (t) { t.__lit = false; });
-    tour(ribbon, tiles, null);
     var quick = document.querySelector('.mobile-quick-row');
-    if (quick) setTimeout(function () { tour(quick, null, null); }, 1400);
+    // One movement at a time: the crimson row begins its own drift only
+    // as the plates turn for home.
+    tour(ribbon, true, function () { if (quick) tour(quick, false, null, null); }, null);
   }
 
   function whenReady(fn) {
-    // Let the gold curtain lift first.
-    var wait = 1150;
+    // Let the gold curtain lift, and the page settle, first.
+    var wait = 1600;
     if (document.readyState === 'complete') setTimeout(fn, wait);
     else window.addEventListener('load', function () { setTimeout(fn, wait); }, { once: true });
   }
-  // Coming back through the history cache replays nothing.
   whenReady(begin);
 })();

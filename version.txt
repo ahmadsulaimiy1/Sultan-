@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      63889224562f33531bca36dd7c95b94b11c388a2
-short       63889224
+commit      e340b49fadfa536979d269c515a6f0c5b1cc9d57
+short       e340b49f
 branch      ccr-1f67b7a5-n4ggdy
-subject     Header ribbon: slower, calmer tour and diamond light
-built (UTC) 2026-12-11T08:49:57Z
-assets      shrs-pwa-de149a53a0
+subject     Header ribbon: showroom drift in place of the swipe
+built (UTC) 2026-12-11T09:04:40Z
+assets      shrs-pwa-246d4d7f86
 pages       151
 
 If the commit above is not the one you expect, the deploy has not run
