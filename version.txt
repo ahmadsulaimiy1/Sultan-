@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      6b4f07ba40db8ebb891ec5bd0ee97b8647956195
-short       6b4f07ba
+commit      67aa26a3a1b8a9d50e8ca38cad65607a948ca375
+short       67aa26a3
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-11T04:36:20Z
+subject     Restore the gold page curtain and the 2016 medallion's flip
+built (UTC) 2026-12-11T04:36:24Z
 assets      shrs-pwa-3b8e29a27a
 pages       151
 
