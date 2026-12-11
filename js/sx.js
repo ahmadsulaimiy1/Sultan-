@@ -147,7 +147,7 @@
   });
 
   /* lists whose members arrive one after another */
-  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four'].forEach(function (sel) {
+  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four', '.sx-quick', '.sx-offices', '.sx-cards'].forEach(function (sel) {
     root.querySelectorAll(sel).forEach(function (list) {
       list.classList.add('sx-stagger');
       Array.prototype.slice.call(list.children).forEach(function (c, i) { c.style.setProperty('--k', i); });
@@ -217,5 +217,31 @@
     if (r.top < innerHeight && r.bottom > 0) return; // already on screen: leave it be
     fr.classList.add('sx-settle');
     io.observe(fr);
+  });
+})();
+
+/* A band of light crosses each card once as it arrives, so the arrival
+   reads on a phone as well as under a pointer. The light lives in its own
+   clipped layer, so the card's layout and overflow are left alone. */
+(function () {
+  var root = document.querySelector('.sx');
+  if (!root || !('IntersectionObserver' in window)) return;
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+      document.documentElement.getAttribute('data-pc-motion') === 'reduced') return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var g = e.target.querySelector(':scope > .sx-gleam');
+      if (g) g.classList.add('is-on');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.35 });
+  root.querySelectorAll('a.sx-card, .sx-tile, .sx-office, .sx-quick a, .sx-facts li, .sx-act, .sx-place, .sx-enquire').forEach(function (card) {
+    if (getComputedStyle(card).position === 'static') card.style.position = 'relative';
+    var g = document.createElement('i');
+    g.className = 'sx-gleam';
+    g.setAttribute('aria-hidden', 'true');
+    card.appendChild(g);
+    io.observe(card);
   });
 })();
