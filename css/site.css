@@ -2216,10 +2216,9 @@ html[data-pc-motion="reduced"] .sx .sx-btn::after{display:none;}
 .sx .sx-quick a{background:#FFFFFF;border:1.5px solid transparent;
   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#EADCB8,#C9A24A 40%,#F1DE9C 60%,#D8BE7A) border-box;}
 .sx .sx-quick{perspective:900px;}
-.sx .sx-quick.is-on > * span{animation:sx-coin 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 90ms + .25s) backwards;}
-@keyframes sx-coin{from{transform:rotateY(-100deg) scale(.7);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.sx .sx-quick.is-on > * span{animation:sx-qturn 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 90ms + .25s) backwards;}
+@keyframes sx-qturn{from{transform:rotateY(-100deg) scale(.7);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
 .sx .sx-rose-star{animation:sx-spin 60s linear infinite;}
-@keyframes sx-spin{to{transform:rotate(360deg)}}
 .sx .sx-offices.is-on .sx-rose-core{animation:sx-pop .9s cubic-bezier(.3,1.5,.5,1) calc(var(--k) * 120ms + .35s) backwards;}
 @keyframes sx-pop{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
 
