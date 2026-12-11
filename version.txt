@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      32e6d7eb4ccd930368ed2045e9088793ce23b8a1
-short       32e6d7eb
+commit      975ca584a46915d4159db227d5623300b557cb04
+short       975ca584
 branch      ccr-1f67b7a5-n4ggdy
-subject     Merge remote-tracking branch 'origin/main' into ccr-1f67b7a5-n4ggdy
-built (UTC) 2026-12-11T10:13:46Z
+subject     Portal: remove the Pilot badge
+built (UTC) 2026-12-11T10:13:52Z
 assets      shrs-pwa-3bc78be18c
 pages       151
 
