@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bcfd6d1812e506e8c476d543df4997afd1aed6b3
-short       bcfd6d18
+commit      9e2b82bdf1707f1cd8284758341a3658dcd6451d
+short       9e2b82bd
 branch      ccr-1f67b7a5-n4ggdy
-subject     Quick row: drop the links the plates already carry; add application, calendar, notices and verification
-built (UTC) 2026-12-11T09:26:36Z
-assets      shrs-pwa-31f9b5c983
+subject     Header ribbon: deeper cut-glass slabs with a ten-step edge, bevelled face, lift and key press
+built (UTC) 2026-12-11T09:30:32Z
+assets      shrs-pwa-d1b09c5e5e
 pages       151
 
 If the commit above is not the one you expect, the deploy has not run
