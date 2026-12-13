@@ -147,6 +147,16 @@ function versionAssets(html) {
       const v = assetVersion(url);
       return v ? `${pre}${url}?v=${v}${post}` : `${pre}${url}${post}`;
     }
+  ).replace(
+    /* Photographs are served with a year-long immutable cache too, so a
+       re-graded photo kept its old URL and returning visitors kept the old
+       picture. Every photo URL, in src, srcset and data-full alike, now
+       carries the hash of its bytes. */
+    /(\/assets\/images\/(?:graded|leadership)\/[^"?#\s,]+\.(?:webp|jpe?g|png))(?:\?v=[0-9a-f]+)?/g,
+    (match, url) => {
+      const v = assetVersion(url);
+      return v ? `${url}?v=${v}` : url;
+    }
   );
 }
 

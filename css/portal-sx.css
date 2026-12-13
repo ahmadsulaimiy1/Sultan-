@@ -203,7 +203,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .portal-aside::before{
   /* the photograph, in an arched gilt frame */
   content:"" !important;position:relative !important;inset:auto !important;z-index:0 !important;display:block !important;
   order:-1;width:100%;max-width:520px;aspect-ratio:16/10;margin:0 0 34px;border-radius:30px;
-  background:url("/assets/images/gallery/campus-gate.jpg") center 42%/cover no-repeat padding-box,var(--px-metal) border-box !important;
+  background:url("/assets/images/graded/campus-gate-lg.webp?v=95e46d1558") center 42%/cover no-repeat padding-box,var(--px-metal) border-box !important;
   border:3px solid transparent;box-shadow:0 0 0 6px #fff,0 0 0 7.5px rgba(184,146,58,.4),var(--px-lift-hi) !important;
   pointer-events:none;}
 html:not([data-pc-theme="dark"]) body.portal-body .portal-aside::after{display:none !important;}

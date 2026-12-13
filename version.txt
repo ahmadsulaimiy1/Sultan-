@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      24049b2fffd94461bdae00177d83ef261780b510
-short       24049b2f
+commit      d7163b97e2191d3cada435a570999af20bdb2930
+short       d7163b97e
 branch      ccr-7543b8da-c7japh
-subject     Photos: replace the harsh grade with a gentle, natural one
-built (UTC) 2026-12-13T14:17:24Z
-assets      shrs-pwa-3bc78be18c
+subject     Photos: request a file that matches the size each photo is drawn at
+built (UTC) 2026-12-13T14:54:42Z
+assets      shrs-pwa-51a87b153b
 pages       151
 
 If the commit above is not the one you expect, the deploy has not run

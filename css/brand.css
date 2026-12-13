@@ -1163,7 +1163,7 @@
   .nav-drop.is-active > .nav-drop-trigger::after{width:100%;}
 
   /* hero */
-  .hero{position:relative;background-image:url("/assets/images/gallery/campus-hero.jpg");background-size:cover;background-position:center 65%;color:var(--ivory);padding:120px 0 100px;overflow:hidden;}
+  .hero{position:relative;background-image:url("/assets/images/graded/campus-hero-lg.webp?v=59c78b11b8");background-size:cover;background-position:center 65%;color:var(--ivory);padding:120px 0 100px;overflow:hidden;}
   .hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(var(--lv-gs,198,161,91),0.14),transparent 45%),radial-gradient(circle at 85% 80%,rgba(var(--lv-gs,198,161,91),0.10),transparent 40%),linear-gradient(180deg,rgba(var(--lv-cfs,59,42,29),0.88) 0%,rgba(var(--lv-cfd5,34,23,9),0.93) 100%);}
   .hero .frame{position:absolute;inset:26px;border:1px solid var(--line);pointer-events:none;z-index:1;}
   .hero .corner{position:absolute;width:44px;height:44px;z-index:1;}

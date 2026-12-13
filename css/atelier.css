@@ -340,7 +340,7 @@ html[data-pc-ornament="none"] header.nav::after{display:none;}
    deleted silently, so it is plain what was removed and why. */
 .hero-plate{
   position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("/assets/images/gallery/campus-aerial-facade.jpg");
+  background-image:url("/assets/images/graded/campus-aerial-lg.webp?v=1bb73cb74b");
   background-size:cover;
   background-position:center 28%;
   transform:scale(1.03);
