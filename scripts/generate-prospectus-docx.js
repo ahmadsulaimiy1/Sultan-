@@ -219,7 +219,7 @@ B.push(body('SHRS holds that faith and academic rigour are not in tension — ou
 B.push(new Paragraph({ spacing: { before: 200 }, children: [img('gallery/campus-building.jpg', 460)] }));
 B.push(pageBreak());
 
-// ============ FOUR INSTITUTIONS ============
+// ============ THE FIVE SCHOOLS ============
 function institutionSpread(title, imgPath, widthPx, panelRows, narrative, pending) {
   B.push(eyebrow('One of Five Institutions'), h1(title));
   if (!pending) {
@@ -311,7 +311,7 @@ B.push(pageBreak());
 // ============ FUTURE VISION ============
 B.push(eyebrow('Looking Ahead'), h1('Our Vision Forward'));
 B.push(lede('"To be recognised as a leading institution excelling in knowledge dissemination and character building — creating a positive impact wherever our presence is felt."'));
-B.push(body('We build toward this Vision with real evidence, not a fixed roadmap: a Digital Campus already live, a governance architecture already published, and five institutions — four already serving one community with one shared standard, and a newly established Sultan Hanafi Online & Distance Learning School taking shape as the fifth.'));
+B.push(body('We build toward this Vision with real evidence, not a fixed roadmap: a Digital Campus already live, a governance architecture already published, and five schools serving one community to one shared standard.'));
 B.push(pageBreak());
 
 // ============ CONTACT ============

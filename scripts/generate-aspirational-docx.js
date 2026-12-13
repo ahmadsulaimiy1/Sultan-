@@ -325,11 +325,11 @@ sections[0].children.push(pageBreak());
   const B = [];
   B.push(eyebrow('Portraits of Distinction'));
   B.push(h1('Success, Documented'));
-  B.push(statQuad([['2026', 'Ministry Registered'], ['1st', 'BECE Cohort Sat'], ['2025', 'Governor Commission'], ['7', 'Academic Departments']]));
+  B.push(statQuad([['2026', 'Ministry Registered'], ['1st', 'BECE Cohort Sat'], ['2024', 'Commissioning Ceremony'], ['7', 'Academic Departments']]));
   B.push(body('By 2026, the Royal College had achieved Ministry Registration with the Lagos State Ministry of Education and seen its first cohort sit the Basic Education Certificate Examination — a milestone every student in that cohort now carries with them.'));
   pullquote('Sultan Hanafi Royal Schools stands as a blueprint for how education can be a vehicle for transformative social change within marginalised communities.', 'Punch Newspaper · November 2025').forEach(p => B.push(p));
   B.push(rosette());
-  B.push(body('In 2025, Sultan Hanafi Royal Schools was commissioned by Engr. Seyi Makinde, Executive Governor of Oyo State — a distinguished endorsement of an institution rooted equally in Qur’anic scholarship and secular excellence.'));
+  B.push(body('On 10 November 2024, Sultan Hanafi Royal College was commissioned; His Excellency Engr. Seyi Makinde, Executive Governor of Oyo State, honoured the ceremony as Special Guest of Honour — a distinguished endorsement of an institution rooted equally in Qur’anic scholarship and secular excellence.'));
   const gridRow = new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } },
     rows: [new TableRow({ children: [
       new TableCell({ width: { size: 50, type: WidthType.PERCENTAGE }, margins: { right: 100 }, children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [img('gallery/commissioning-day-1.jpg', 180)] })] }),

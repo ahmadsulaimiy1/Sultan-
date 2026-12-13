@@ -352,7 +352,7 @@ B.push(h2('A Living Timeline'));
  ['2021', 'Sultan Hanafi Royal College established. Junior and Senior Secondary programmes (JSS 1–3 and SSS 1–3) launched for students from age ten.'],
  ['2022', "School of Islamic and Arabic Studies and the Qur'an College formalised, delivering Saudi Arabian curriculum programmes with internationally recognised Ijazah certification."],
  ['2024', 'Inaugural Annual Ramadan Qur\'an Competition held at the Royal College Auditorium. The ALA Endowment Prize established by Mr Lukman Anofi.'],
- ['2025', 'Distinguished commissioning ceremony attended by Engr. Seyi Makinde, Executive Governor of Oyo State.'],
+ ['2024', 'Commissioning ceremony, honoured by Engr. Seyi Makinde, Executive Governor of Oyo State, as Special Guest of Honour.'],
  ['2026', 'Royal College passes Registration Stage with the Lagos State Ministry of Education. Inaugural BECE cohort sits national examinations. Governance constitutional amendment establishes the Board of Governors and formally recognises the Sultan Hanafi Online & Distance Learning School as the institution\'s fifth school.']]
   .forEach(([year, text]) => {
     B.push(new Paragraph({ spacing: { before: 100 }, children: [new TextRun({ text: year, font: HEAD_FONT, size: 24, color: GOLD, bold: true })] }));
@@ -569,7 +569,7 @@ B.push(eyebrow('An Historic Milestone'), h1('A Governor Bears Witness.'));
 B.push(body('In a moment of profound institutional significance, Sultan Hanafi Royal Schools received one of the most distinguished endorsements in its history — the attendance and formal address of Engr. Seyi Makinde, Executive Governor of Oyo State, at the commissioning ceremony of the institution.'));
 B.push(new Paragraph({ children: [img('gallery/commissioning-day-2.jpg', 320), new TextRun({ text: '  ' }), img('gallery/commissioning-day-1.jpg', 320)] }));
 B.push(supportRow([
-  ['2025', 'Year of commissioning'],
+  ['2024', 'Year of commissioning'],
   ['Guest of Honour', 'Engr. Seyi Makinde, Executive Governor of Oyo State'],
   ['The Commissioner', 'Executive Governor, Oyo State, Nigeria'],
 ]));
@@ -666,7 +666,7 @@ B.push(h2('Ten Reasons to Choose SULTAN'));
   'The CLEVER values framework — character-led education at every stage.',
   'Entrepreneurship and financial literacy embedded from Primary 1.',
   'Lagos State Ministry of Education registration achieved May 2026.',
-  'Commissioning endorsed by the Executive Governor of Oyo State, 2025.',
+  'Commissioning ceremony honoured by the Executive Governor of Oyo State as Special Guest of Honour, 2024.',
   'A community of extraordinary families united by genuine ambition.',
 ].forEach((t, i) => B.push(new Paragraph({ spacing: { after: 100 }, children: [new TextRun({ text: `${String(i + 1).padStart(2, '0')}  `, font: HEAD_FONT, size: 20, color: GOLD, bold: true }), new TextRun({ text: t, font: BODY_FONT, size: 19 })] })));
 B.push(new Paragraph({ spacing: { before: 160 } }));

@@ -1194,7 +1194,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-compare tbody tr{transition:background .2s ease;}
 .sx .sx-compare tbody tr:hover{background:rgba(243,222,154,.12);}
 .sx .sx-compare td:nth-child(2){white-space:nowrap;font-weight:600;}
-@media (max-width:900px){
+@media (max-width:1100px){
   .sx .sx-compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
   .sx .sx-compare table,.sx .sx-compare tbody,.sx .sx-compare tr,.sx .sx-compare th,.sx .sx-compare td{display:block;}
   .sx .sx-compare tbody tr{padding:18px 20px;border-bottom:1px solid rgba(184,146,58,.25);}
@@ -1225,7 +1225,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-steps.is-timeline[style*="--n:8"] .sx-step-note{font-size:14px;}
 }
 /* Compare table on phones: one gilt porcelain card per school */
-@media (max-width:900px){
+@media (max-width:1100px){
   .sx .sx-compare{padding:0;background:none;box-shadow:none;border-radius:0;}
   .sx .sx-compare table{background:none;border-radius:0;overflow:visible;}
   .sx .sx-compare tbody{display:grid !important;gap:18px;}
@@ -1258,7 +1258,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-cmp-photo{display:inline-block;vertical-align:middle;margin-inline-end:14px;flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;border:2px solid transparent;
   background:var(--sx-metal-v) border-box;box-shadow:0 0 0 2px #fff,0 8px 16px -8px rgba(60,40,10,.55);}
 .sx .sx-cmp-photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px;}
-@media (max-width:900px){
+@media (max-width:1100px){
   .sx .sx-compare tbody tr{position:relative;}
   .sx .sx-compare tbody th{display:block !important;position:relative;padding:0 !important;background:none !important;border-bottom:0 !important;min-width:0;}
   .sx .sx-compare tbody th::before{content:none !important;}
@@ -2230,3 +2230,58 @@ html[data-pc-motion="reduced"] .sx .sx-btn::after{display:none;}
 html[data-pc-motion="reduced"] .sx .sx-gleam{display:none;}
 html[data-pc-motion="reduced"] .sx .sx-quick a span::after,html[data-pc-motion="reduced"] .sx .sx-rose-core::after,html[data-pc-motion="reduced"] .sx .sx-medal::after{display:none;}
 html[data-pc-motion="reduced"] .sx .sx-rose-star,html[data-pc-motion="reduced"] .sx .sx-quick.is-on > * span,html[data-pc-motion="reduced"] .sx .sx-offices.is-on .sx-rose-core{animation:none;}
+
+/* Crest quadrant emblems: the global img{max-width:100%} resolved against the
+   medallion's auto grid track and shrank the emblems to a speck on wider
+   screens. The emblem has a fixed size, so it opts out. */
+.sx .sx-facts.is-crest .sx-emblem{grid-template-columns:100%;grid-template-rows:100%;}
+.sx .sx-facts.is-crest .sx-emblem img{max-width:none;min-width:0;justify-self:center;align-self:center;}
+/* Compare table: the full table needs about 1020px, so from 761 to 1100px the
+   schools are shown as cards, two to a row. */
+@media (min-width:761px) and (max-width:1100px){
+  .sx .sx-compare tbody{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* Focal points: where a frame crops a people photograph, keep the faces (and the
+   name cards the pupils hold) in the frame rather than the geometric centre. */
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/islamiyyah-pupils-"]{object-position:50% 55%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/hifz-prize-presentation-"]{object-position:50% 42%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/quran-recitation-1-"]{object-position:58% 50%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/quran-recitation-2-"]{object-position:68% 50%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/graduation-cohort-"]{object-position:50% 50%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/graduation-with-founder-"]{object-position:55% 45%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/classroom-in-session-"]{object-position:50% 60%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/scholarly-visit-1-"]{object-position:50% 60%;}
+.sx :is(.sx-arch,.sx-frame,.sx-card-img,.sx-mosaic,.sx-day,.sx-img,.sx-gal) img[src*="/commissioning-day-"]{object-position:50% 55%;}
+
+/* ── Cinematic photography ───────────────────────────────────────────────
+   1. Develop: a photograph arrives slightly enlarged, soft and pale, and
+      settles into focus and full colour as its frame scrolls into view.
+   2. Light sweep: once revealed, a single soft band of light crosses framed
+      photographs, like light passing over a print.
+   3. Breath: framed photographs then drift very slowly, as a film camera would.
+   All of it stops for visitors who ask for reduced motion. */
+.sx .sx-rv :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo) img,
+.sx .sx-mosaic.sx-rv img{
+  transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1.5s ease,opacity 1.2s ease;}
+.sx .sx-rv:not(.is-in) :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo) img,
+.sx .sx-mosaic.sx-rv:not(.is-in) img,
+.sx .sx-card.sx-rv:not(.is-in) .sx-card-img img{
+  transform:scale(1.09);filter:blur(4px) saturate(.55) brightness(1.08);opacity:.6;}
+
+.sx .sx-frame .sx-img{position:relative;}
+.sx .sx-frame .sx-img::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,248,226,.38) 46%,rgba(255,255,255,.55) 50%,rgba(255,248,226,.38) 54%,rgba(255,255,255,0) 70%) -160% 0/60% 100% no-repeat;
+  mix-blend-mode:soft-light;opacity:0;}
+.sx .sx-rv.is-in .sx-frame .sx-img::after{animation:sx-sweep 2.2s cubic-bezier(.4,.1,.2,1) 1.1s 1 both;}
+@keyframes sx-sweep{0%{opacity:1;background-position:-160% 0}85%{opacity:1}100%{opacity:0;background-position:260% 0}}
+
+@keyframes sx-breath{from{transform:scale(1)}to{transform:scale(1.045)}}
+.sx .sx-rv.is-in .sx-frame img{animation:sx-breath 22s ease-in-out 2.4s infinite alternate;}
+
+@media (prefers-reduced-motion:reduce){
+  .sx .sx-rv :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo) img,.sx .sx-mosaic.sx-rv img{transform:none !important;filter:none !important;opacity:1 !important;animation:none !important;transition:none !important;}
+  .sx .sx-frame .sx-img::after{animation:none !important;opacity:0 !important;}
+}
+html[data-pc-motion="reduced"] .sx :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo,.sx-mosaic) img{transform:none !important;filter:none !important;opacity:1 !important;animation:none !important;}
+html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !important;opacity:0 !important;}
