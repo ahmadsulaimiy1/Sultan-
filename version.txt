@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      f8301c9eca78d4a152bec5f5cc4c42120b69652c
-short       f8301c9ec
+commit      bc565b06f04413a937c221b0165630bc90bcc409
+short       bc565b06f
 branch      ccr-7543b8da-c7japh
-subject     Merge remote-tracking branch 'origin/main' into ccr-7543b8da-c7japh
-built (UTC) 2026-12-13T23:00:13Z
+subject     Fix crest emblems on laptop, comparison table names, photo framing; five schools and Special Guest of Honour wording; cinematic photo reveals
+built (UTC) 2026-12-13T23:02:59Z
 assets      shrs-pwa-777d9fd854
 pages       151
 
