@@ -134,8 +134,12 @@ names.
 - **Royal College opened:** 2021.
 - **Qur'an College opened:** 2023. Any seal or card for Qur'an College says 2023;
   the Islamic & Arabic Studies seal stays at 2016.
-- **Commissioning:** the school was commissioned and honoured by **Seyi Makinde,
-  Governor of Oyo State, on 10 November 2024**.
+- **Commissioning:** the commissioning ceremony on **10 November 2024** was honoured by
+  **Seyi Makinde, Governor of Oyo State, as Special Guest of Honour**. Never write that
+  he "commissioned" the school (owner's correction, December 2026). Arabic: شرّف حفل
+  التدشين ... ضيفَ شرفٍ خاصًّا. The year is 2024, never 2025.
+- **Five schools:** always five. Never "four schools", "four institutions", or "four
+  plus a fifth".
 - **Lagos approval:** provisional approval from the **Lagos State Ministry of Basic
   and Secondary Education**, presented on 15 October 2026.
 
