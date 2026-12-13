@@ -785,7 +785,7 @@ body.portal-body .exec-welcome {
   border: 1px solid rgba(198,161,91,.42);
   background:
     linear-gradient(168deg, rgba(34,23,9,.90) 0%, rgba(34,23,9,.70) 44%, rgba(20,13,4,.94) 100%),
-    url('/assets/images/campus/campus-frontage.jpg') center 34% / cover no-repeat;
+    url('/assets/images/graded/campus-building-lg.webp?v=10ba76196c') center 34% / cover no-repeat;
   box-shadow: 0 30px 66px -28px rgba(40,26,8,.55);
 }
 body.portal-body .exec-welcome::before,
@@ -908,7 +908,7 @@ body.portal-body .exec-welcome-stat .label {
 body.portal-body .exec-welcome {
   background:
     linear-gradient(168deg, rgba(34,23,9,.90) 0%, rgba(34,23,9,.70) 44%, rgba(20,13,4,.94) 100%),
-    var(--cmd-office-photo, url('/assets/images/campus/campus-frontage.jpg'))
+    var(--cmd-office-photo, url('/assets/images/graded/campus-building-lg.webp?v=10ba76196c'))
       center 34% / cover no-repeat !important;
 }
 /* the hero's own engraved field, very faint, under the type */

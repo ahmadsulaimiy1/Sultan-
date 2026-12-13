@@ -249,15 +249,21 @@ names.
 
 - **Colour grading:** graded copies live in `assets/images/graded/<name>-800.webp`
   and `<name>-lg.webp`. Use `srcset` with both.
-- **Grading a new photo:** run `scripts/regrade-photos.py` (it reads the largest
-  original, from `assets/images/campus|gallery/` or the photo repository).
-  - The owner rejected the earlier heavy grade (strong grey-world balance,
-    auto-contrast, clarity): it made faces gritty, cold and aged. Never return to it.
-  - The grade must stay gentle: light denoise of WhatsApp compression, partial cast
-    correction only when the cast is strong, a soft shadow lift, vibrance that
-    spares skin, light sharpening after resizing, WEBP quality 90.
-  - Faces must look fresh and natural, never sharpened, ashy or over-contrasted.
-    Compare each result with the original upload before shipping.
+- **Restoring and grading photos:** use `scripts/photo-restore/` (see its README).
+  - Most photos reached the site as WhatsApp copies (at most 2248 px). Ask the owner
+    for the iPhone originals (sent as files, not WhatsApp photos) and re-run the
+    pipeline on them whenever they arrive.
+  - Restoration is Real-ESRGAN detail recovery only; never a generative face
+    model, so every face stays the real person.
+  - The owner rejected both a heavy grade (gritty, cold faces) and a dark one.
+    The grade must look fresh, light and natural: clean whites, luminous skin,
+    soft highlight roll-off, no grit.
+  - Every photo has `-800`, `-lg` (1600) and `-xl` (2400) files with honest `w`
+    descriptors; the gallery lightbox opens `-xl`.
+  - `js/sx.js` resizes each photo's `sizes` to what the frame really draws, so
+    cropped arches no longer stretch a small file.
+  - The build stamps every photo URL with `?v=<hash>`; `/assets/*` is cached for
+    a year, so never ship a changed photo without rebuilding.
 - **Image attributes:** set real `width` and `height` on every image. Use
   `loading="lazy"`, except for the hero, which uses `fetchpriority="high"`.
 

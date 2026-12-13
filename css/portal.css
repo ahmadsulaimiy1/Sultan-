@@ -206,7 +206,7 @@ body.portal-body > *{position:relative;z-index:1;}
 }
 .portal-aside::after{
   content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background-image:url("/assets/images/gallery/campus-gate.jpg");
+  background-image:url("/assets/images/graded/campus-gate-lg.webp?v=95e46d1558");
   background-size:cover;background-position:center 42%;
   transform:scale(1.05);
   animation:portal-aside-drift 46s ease-in-out infinite alternate;
