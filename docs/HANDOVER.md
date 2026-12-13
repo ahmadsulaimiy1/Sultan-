@@ -198,6 +198,10 @@ names.
   - **Never edit generated `index.html` files by hand.**
 - **Translations** live in `i18n/{en,ar,fr,yo}.json`. Partials use `{{t:key}}`
   tokens. The menu names of the schools are the `nav.*` keys.
+- **Links on translated pages:** write links as plain paths (`/academics/`). The build
+  moves each one to the reader's edition (`/ar/academics/`) when that page exists in
+  the manifest for that language; portal pages and the application form keep their
+  address. The portal gateway has an Arabic edition at `/ar/portal/select/`.
 - **Breadcrumbs** come from each manifest entry's `title`, taking the part before " — ".
 - **Moving a page onto the new system:** its manifest entry needs
   `"extraCss": ["/css/site.css"]` and `"extraScripts": ["/js/sx.js"]`, and must have
