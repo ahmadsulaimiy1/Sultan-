@@ -1215,6 +1215,28 @@
       "/js/portal-gateway.js",
       "/js/sx.js"
     ],
-    "prestige": true
+    "prestige": true,
+    "altHref": "/ar/portal/select/"
+  },
+  {
+    "slug": "portal-gateway-ar",
+    "output": "ar/portal/select/index.html",
+    "title": "بوابة الحرم الرقمي — مدارس السلطان حنفي الملكية",
+    "description": "بوابات المدرسة: الإدارة العليا، والمكاتب الإدارية، والهيئة التعليمية، والطلاب، وأولياء الأمور، والمتقدّمون، والخرّيجون، والتحقق العام من الوثائق، مع بيان لمن كلّ بوابة وما يلزم للدخول.",
+    "contentFile": "pages/portal-gateway.ar.html",
+    "noindex": true,
+    "bodyClass": "portal-body",
+    "extraCss": [
+      "/css/portal.css",
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/portal-gateway.js",
+      "/js/sx.js"
+    ],
+    "prestige": true,
+    "altHref": "/portal/select/",
+    "lang": "ar",
+    "dir": "rtl"
   }
 ]

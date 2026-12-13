@@ -396,6 +396,11 @@ function buildBreadcrumbs(page, manifest, lang) {
       ? match.title.split(/\s+[—|]\s+/)[0]
       : seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     if (last) label = page.title.split(/\s+[—|]\s+/)[0];
+    // A folder with no page of its own (/portal/ has none) would be a crumb
+    // that 404s, and on a translated page an English word besides. Leave it
+    // out; a hand-made page there still gets its crumb in the default edition.
+    if (!last && !match && (lang !== I18N.defaultCode()
+        || !fs.existsSync(path.join(ROOT, acc, 'index.html')))) return;
     crumbs.push({ href: last ? null : acc, label });
   });
 
@@ -485,6 +490,29 @@ function renderTemplate(tpl, lang) {
     const value = I18N.translate(DICTS, lang, key);
     if (value.charAt(0) === '⟦') { missingKeys.add(`${lang}:${key}`); return whole; }
     return escapeAttr(value);
+  });
+}
+
+/* Points a non-default edition's internal links at its own pages.
+ *
+ * The chrome (header, mega menus, footer) is one template for every language,
+ * and its links are written as neutral paths: /academics/, /portal/select/.
+ * Left alone, every menu link on an Arabic page led to the ENGLISH page, so a
+ * reader who chose Arabic fell back into English on their first click. Here a
+ * link is moved to /ar/... only when that edition was really built (it is in
+ * the manifest for this language); anything else (the portal, the application
+ * form, files, the API) keeps its address. The language switcher lives in the
+ * topbar and personalisation partials, which are never passed through this. */
+let EDITION_PATHS = null;
+function localizeLinks(html, lang) {
+  if (lang === I18N.defaultCode() || !EDITION_PATHS) return html;
+  const have = EDITION_PATHS.get(lang);
+  const prefix = I18N.get(lang).pathPrefix;
+  if (!have || !prefix) return html;
+  return html.replace(/(\shref=")(\/[^"#?]*)([^"]*)"/g, (m, pre, p, tail) => {
+    if (p === prefix + '/' || p.startsWith(prefix + '/')) return m;
+    const n = I18N.neutralPath(p);
+    return have.has(n) ? `${pre}${I18N.pathFor(n, lang)}${tail}"` : m;
   });
 }
 
@@ -721,12 +749,12 @@ ${extraCss}${elevateHead}${prestigeHead}${idcardHead}${mastheadHead}${armorialHe
 <body${bodyAttr}>
 
 ${topbar}
-${headerTop}
-${announcementRibbonTop}
-${breadcrumbs}${renderPartialNotice(page, lang)}${wrapUntranslatedBody(page, contentWithBands)}
-${footer}
-${assistant}
-${search}
+${localizeLinks(headerTop, lang)}
+${localizeLinks(announcementRibbonTop, lang)}
+${localizeLinks(breadcrumbs + renderPartialNotice(page, lang) + wrapUntranslatedBody(page, contentWithBands), lang)}
+${localizeLinks(footer, lang)}
+${localizeLinks(assistant, lang)}
+${localizeLinks(search, lang)}
 ${personalisation}
 
 <script src="/js/locale-registry.js"></script>
@@ -1164,6 +1192,12 @@ function main() {
   // the shared core, which buildPage() then consults for altHref and hreflang.
   recordUntranslatedBodies(manifest);
   buildLocaleRuntime(manifest);
+  EDITION_PATHS = new Map();
+  manifest.forEach((pg) => {
+    const code = pg.lang || I18N.defaultCode();
+    if (!EDITION_PATHS.has(code)) EDITION_PATHS.set(code, new Set());
+    EDITION_PATHS.get(code).add(I18N.neutralPath('/' + pg.output.replace(/index\.html$/, '')));
+  });
   manifest.forEach((page) => buildPage(page, manifest));
   buildSearchIndex(manifest);
   injectPortalChrome(manifest);
