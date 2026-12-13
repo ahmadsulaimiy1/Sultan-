@@ -245,3 +245,28 @@
     io.observe(card);
   });
 })();
+
+/* Photographs: ask the browser for a file that matches the size the photo is really
+   drawn at. Many frames crop a landscape photo into a tall arch (object-fit: cover),
+   so the static `sizes` hint underestimates and a too-small file gets stretched.
+   Sizes only ever grow, so nothing is downloaded twice on a shrink. */
+(function () {
+  var imgs = [].slice.call(document.querySelectorAll('img[srcset*="/graded/"]'));
+  if (!imgs.length) return;
+  function fit(img) {
+    var w = img.offsetWidth, h = img.offsetHeight;
+    if (!w || !h) return;
+    var aw = +img.getAttribute('width'), ah = +img.getAttribute('height');
+    var ar = aw && ah ? aw / ah : (img.naturalWidth / img.naturalHeight) || w / h;
+    var need = w;
+    if (getComputedStyle(img).objectFit === 'cover') need = Math.max(w, h * ar);
+    if (img.closest('.sx-hero-media')) need *= 1.08; /* the slow hero drift scales by 7% */
+    need = Math.ceil(need);
+    if (!img._sxSz || need > img._sxSz) { img._sxSz = need; img.sizes = need + 'px'; }
+  }
+  function all() { imgs.forEach(fit); }
+  all();
+  window.addEventListener('load', all);
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 200); });
+})();
