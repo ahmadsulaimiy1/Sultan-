@@ -249,12 +249,15 @@ names.
 
 - **Colour grading:** graded copies live in `assets/images/graded/<name>-800.webp`
   and `<name>-lg.webp`. Use `srcset` with both.
-- **Grading a new photo with Pillow:**
-  - neutralise the colour cast (grey-world balance, about 60%);
-  - apply a mild auto-contrast and some clarity;
-  - lift saturation by about 1.15;
-  - save as WEBP at 800px and up to 1600px wide, quality 86.
-  - Reduce yellow and brown casts; never leave a muddy brown or yellow photo.
+- **Grading a new photo:** run `scripts/regrade-photos.py` (it reads the largest
+  original, from `assets/images/campus|gallery/` or the photo repository).
+  - The owner rejected the earlier heavy grade (strong grey-world balance,
+    auto-contrast, clarity): it made faces gritty, cold and aged. Never return to it.
+  - The grade must stay gentle: light denoise of WhatsApp compression, partial cast
+    correction only when the cast is strong, a soft shadow lift, vibrance that
+    spares skin, light sharpening after resizing, WEBP quality 90.
+  - Faces must look fresh and natural, never sharpened, ashy or over-contrasted.
+    Compare each result with the original upload before shipping.
 - **Image attributes:** set real `width` and `height` on every image. Use
   `loading="lazy"`, except for the hero, which uses `fetchpriority="high"`.
 
