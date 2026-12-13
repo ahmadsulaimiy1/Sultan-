@@ -369,6 +369,18 @@
     t.setAttribute('aria-expanded','false'); t.setAttribute('role','button');
     var hub=t.getAttribute('href');
     var hrefs=[].filter.call(p.querySelectorAll('a[href]'),function(a){var c=getComputedStyle(a);return c.display!=='none'&&c.visibility!=='hidden'&&(!a.parentElement||getComputedStyle(a.parentElement).display!=='none');}).map(function(a){return a.getAttribute('href').split('#')[0];});
+    // The division's own page, already in its list under the division's
+    // name ("Student Life" inside Student Life), reads as a repeat; in the
+    // Full Menu it is called Overview like the others. The laptop panel is a
+    // copy of this list and keeps the full name (see css/chrome.css).
+    var title=(t.textContent||'').trim().toLowerCase();
+    [].forEach.call(p.querySelectorAll('a[href]'),function(a){
+      var tt=a.querySelector('.t'); if(!tt||a.getAttribute('href').split('#')[0]!==hub) return;
+      var name=(tt.textContent||'').trim().toLowerCase();
+      if(!title||name.indexOf(title)!==0||a.querySelector('.fm-ov')) return;
+      var ov=document.createElement('span'); ov.className='fm-ov'; ov.textContent=OV;
+      tt.parentNode.insertBefore(ov,tt); a.classList.add('fm-hub');
+    });
     if(hub && hrefs.indexOf(hub)<0){
       var a=document.createElement('a'); a.href=hub; a.className='nav-mega-item fm-overview';
       a.innerHTML='<span class="t">'+OV+'</span>';

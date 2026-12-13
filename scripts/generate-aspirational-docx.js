@@ -355,7 +355,7 @@ sections[0].children.push(pageBreak());
   const B = [];
   B.push(eyebrow('The Five Pathways'));
   B.push(h1('One Vision, Five Ways to Reach It'));
-  feature('Basic School', 'From age two, the foundation of faith and academic discipline, laid before a child ever sits a formal exam.').forEach(p => B.push(p));
+  feature('Nursery & Primary School', 'From age two, the foundation of faith and academic discipline, laid before a child ever sits a formal exam.').forEach(p => B.push(p));
   feature('Royal College', 'Seven academic departments, JSS 1–3 and SSS 1–3, for students aged ten and above.').forEach(p => B.push(p));
   feature("Qur'an College", 'A parallel track for full Hifz immersion, open to students aged nine to sixteen.').forEach(p => B.push(p));
   feature('School of Islamic and Arabic Studies', 'Weekday and weekend programmes running alongside every other stage of the journey.').forEach(p => B.push(p));

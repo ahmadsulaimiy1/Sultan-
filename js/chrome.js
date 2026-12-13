@@ -103,4 +103,17 @@
   }).observe(nl, { attributes:true, attributeFilter:['class'] });
   window.addEventListener('resize', lay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  /* A division opening or closing changes its card's height. The row spans
+     above are measured, so they must be measured again, every frame of the
+     fold; otherwise an opened card keeps its closed slot and the card below
+     is drawn over its links. */
+  if ('ResizeObserver' in window){
+    var queued = false;
+    var ro = new ResizeObserver(function(){
+      if (queued || !nl.classList.contains('ch-masonry')) return;
+      queued = true;
+      requestAnimationFrame(function(){ queued = false; lay(); });
+    });
+    nl.querySelectorAll(':scope > .nav-drop, :scope > .nav-drawer-actions').forEach(function(c){ ro.observe(c); });
+  }
 })();

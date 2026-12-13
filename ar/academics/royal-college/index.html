@@ -92,16 +92,16 @@
 <link rel="stylesheet" href="/css/site.css?v=4d2b00ccef">
 <link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
 <link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
-<link rel="stylesheet" href="/css/masthead.css?v=27003ad13d">
+<link rel="stylesheet" href="/css/masthead.css?v=d9750649a2">
 <link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
 <link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/chrome.css?v=edbf0ffe95">
+<link rel="stylesheet" href="/css/chrome.css?v=331955d40b">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/academics/royal-college/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/academics/royal-college/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/academics/royal-college/" />
-<meta name="shrs-build" content="shrs-pwa-dfafc47b2c">
+<meta name="shrs-build" content="shrs-pwa-964e313ce5">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -375,6 +375,9 @@
           </div>
         </div>
       </div>
+      <div class="nav-drop nav-drop--home nav-drop--contact">
+        <a href="/ar/contact/" class="nav-drop-trigger">التواصل</a>
+      </div>
       <div class="nav-drop nav-mega nav-drop--portal" id="portal-login-drop">
         <a href="/ar/portal/select/" class="nav-drop-trigger nav-mark nav-cta"><span data-i18n="quick.login">الدخول إلى البوابة</span> <span class="arrow" aria-hidden="true">→</span></a>
         <button type="button" class="nav-drop-toggle" aria-label="إظهار/إخفاء القائمة الفرعية" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -544,9 +547,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
       <span>الحرم الرقمي</span>
     </a>
-    <a href="/ar/contact/" class="mnr-item">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-      <span>التواصل</span>
+    <a href="/ar/gallery/" class="mnr-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="10" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span>المعرض</span>
     </a>
   </div>
   <div class="mobile-quick-row">
@@ -577,6 +580,10 @@
     <a href="/ar/adhkar/" class="mqr-item">
       <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5c-3.5 2.5-5 5.5-5 8.5a5 5 0 0010 0c0-1-.3-2-1-3 .1 1.3-.4 2-1 2.4.4-2-.5-4.5-3-7.9z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       مركز الأذكار
+    </a>
+    <a href="/ar/contact/" class="mqr-item">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 006.5 6.5l1.5-2 4 1.5V19a1.5 1.5 0 01-1.5 1.5A16 16 0 013.5 5.5 1.5 1.5 0 015 4z"/></svg>
+      التواصل
     </a>
   </div>
 </header>
@@ -1569,7 +1576,7 @@
             <button type="button" data-value="portal" role="radio">بوابة أولياء الأمور</button>
             <button type="button" data-value="student" role="radio">بوابة الطلاب</button>
             <button type="button" data-value="admissions" role="radio">القبول</button>
-            <button type="button" data-value="quran" role="radio">كلية القرآن</button>
+            <button type="button" data-value="quran" role="radio">كلية السلطان حنفي للقرآن الكريم</button>
           </div>
         </div>
 
@@ -1599,11 +1606,11 @@
         <div class="pc-option">
           <div class="pc-option-label"><span class="pc-option-title">المدرسة المفضّلة</span></div>
           <div class="pc-segmented pc-segmented-wrap" data-pc-set="favouriteSchool" role="radiogroup" aria-label="المدرسة المفضّلة">
-            <button type="button" data-value="nursery-primary" role="radio">المدرسة الأساسية</button>
-            <button type="button" data-value="royal-college" role="radio">الكلية الملكية</button>
-            <button type="button" data-value="quran-college" role="radio">كلية القرآن</button>
-            <button type="button" data-value="arabic-islamic-studies" role="radio">مدرسة الدراسات الإسلامية والعربية</button>
-            <button type="button" data-value="online-distance-learning" role="radio">التعليم عن بُعد</button>
+            <button type="button" data-value="nursery-primary" role="radio">مدرسة السلطان حنفي للحضانة والابتدائية</button>
+            <button type="button" data-value="royal-college" role="radio">كلية السلطان حنفي الملكية</button>
+            <button type="button" data-value="quran-college" role="radio">كلية السلطان حنفي للقرآن الكريم</button>
+            <button type="button" data-value="arabic-islamic-studies" role="radio">مدرسة السلطان حنفي للدراسات الإسلامية والعربية</button>
+            <button type="button" data-value="online-distance-learning" role="radio">مدرسة السلطان حنفي للتعليم عن بُعد</button>
           </div>
           <a class="pc-text-btn" data-pc-favourite-link href="#" hidden>اذهب إلى صفحة مدرستك المفضّلة ←</a>
         </div>
@@ -1632,7 +1639,7 @@
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=e191b0dd6c" defer></script>
 <script src="/js/regalia.js?v=dcbc4f952c" defer></script>
-<script src="/js/site.js?v=5e42c3da33" defer></script>
+<script src="/js/site.js?v=9a27ff2b3f" defer></script>
 <script src="/js/adhkar-app.js?v=4f342859f6" defer></script>
 <script src="/js/announcements.js?v=692ee2d4bd" defer></script>
 <script src="/js/assistant-data.ar.js?v=500cb5ac3b" defer></script>
@@ -1657,7 +1664,7 @@
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
-<script src="/js/chrome.js?v=a3c687b516" defer></script>
+<script src="/js/chrome.js?v=6cf05ed216" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/sx.js?v=94f1e97d59" defer></script>

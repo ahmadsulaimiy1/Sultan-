@@ -62,8 +62,16 @@ html[data-pc-ornament="none"] .mh-progress{display:none;}
   .mnr-item{width:auto;min-width:0;padding:15px 8px 13px;gap:9px;border-radius:14px;}
 
   .mobile-quick-row{
-    display:grid;grid-auto-flow:column;grid-auto-columns:1fr;}
-  .mqr-item{padding:12px 10px;}
+    display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;}
+  .mqr-item{padding:12px 10px;justify-content:center;min-width:max-content;}
+}
+/* Eight links in the band: each keeps the width of its label (equal columns
+   squeezed "Login to Portal" to a stub), and below a wide laptop the band
+   scrolls sideways rather than cutting a label. */
+@media (min-width:861px) and (max-width:1279px){
+  .mobile-quick-row{overflow-x:auto;scrollbar-width:none;padding-inline:16px;}
+  .mobile-quick-row::-webkit-scrollbar{display:none;}
+  .mqr-item{padding:12px 8px;}
 }
 
 /* -------------------------------------------------------------------
