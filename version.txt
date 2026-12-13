@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      975ca584a46915d4159db227d5623300b557cb04
-short       975ca584
-branch      ccr-1f67b7a5-n4ggdy
-subject     Portal: remove the Pilot badge
-built (UTC) 2026-12-11T10:13:52Z
+commit      24049b2fffd94461bdae00177d83ef261780b510
+short       24049b2f
+branch      ccr-7543b8da-c7japh
+subject     Photos: replace the harsh grade with a gentle, natural one
+built (UTC) 2026-12-13T14:17:24Z
 assets      shrs-pwa-3bc78be18c
 pages       151
 
