@@ -383,3 +383,9 @@ names.
 - Owner's instruction: never present the school as running the national curriculum only. It runs the Nigerian national curriculum **blended with international content and standards**, and every pupil studies the sciences, the arts and humanities, financial intelligence, artificial intelligence, British and American English, Islamic and Arabic studies and Qur'an memorisation.
 - Homepage: lead paragraph, the "Curriculum: National and international, blended" fact, and a new `#learning` section ("One school day, a complete education.") with eight subject tiles (`.sx-people.is-learn`, four columns on laptops). Home meta title and description, the Royal College page and the chat assistant say the same.
 - Do not name a specific international examination board (Cambridge, IGCSE, SAT and so on) until the owner confirms one.
+
+## Display switch: full design or phone layout, in place (December 2026)
+- The owner's rule: the full design is the default on phones and must hold on **every** page, portal, admission form and prospectus included.
+- The boot script (`<script id="shrs-view-boot">` in partials/head.html) is copied into the hand-made pages by `scripts/view-boot-sync.mjs`, which runs first in `npm run build`, with `/css/view-mode.css` and `/js/view-mode.js`. New hand-made pages under portal/ or prospectus/ get it automatically on the next build.
+- `js/view-mode.js` adds a slim Display strip at the top of the page (Full design | Phone) on phones and tablets, keeps the footer switch, and shows the one-time sheet. Switching changes the viewport in place, with no reload, and keeps the reader's position.
+- Styles for the strip, sheet and footer switch are in `css/view-mode.css` (moved out of chrome.css). The footer has bottom padding so the floating WhatsApp, chat and back-to-top buttons never sit on its last lines.

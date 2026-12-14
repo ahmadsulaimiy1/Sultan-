@@ -6,6 +6,39 @@
 <meta name="darkreader-lock">
 <style>@media (prefers-color-scheme:dark){html{color-scheme:only light}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script id="shrs-view-boot">
+/* Full design on phones. On a touch screen up to tablet size the page is
+   laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
+   the screen, as "Desktop site" does, unless the visitor has chosen the
+   phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
+   never disabled. js/view-mode.js offers the choice, keeps it, and switches
+   between the two in place, without a reload. The same script is copied into
+   the hand-made portal, admission and prospectus pages by
+   scripts/view-boot-sync.mjs, so the choice holds on every page. */
+(function(){
+  try{
+    var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
+    var q=/[?&]view=(phone|full)\b/.exec(location.search);
+    if(q) ls.setItem('shrsView', q[1]);
+    var pref=ls.getItem('shrsView');
+    var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    var small=Math.min(screen.width, screen.height) <= 900;
+    if(!(touch && small)) return;
+    d.setAttribute('data-view-able','');
+    if(pref==='phone'){ d.setAttribute('data-view','phone'); return; }
+    var m=document.querySelector('meta[name="viewport"]');
+    if(m) m.setAttribute('content','width='+DESKTOP_W);
+    d.setAttribute('data-view','full');
+    var vz=function(){
+      var land=window.matchMedia && matchMedia('(orientation: landscape)').matches;
+      var dev=land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      d.style.setProperty('--vz', Math.max(1, DESKTOP_W/dev).toFixed(3));
+    };
+    vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/css/view-mode.css?v=11f96dc2bb" />
 <meta name="robots" content="noindex" />
 <title>Audit Committee — Sultan Hanafi Royal Schools</title>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -50,11 +83,11 @@
 <link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
 <link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
-<link rel="stylesheet" href="/css/chrome.css?v=381a29197c">
+<link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
 <link rel="stylesheet" href="/css/portal-masthead.css?v=b8fa02697e">
 <!--/SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/portal-sx.css?v=44af39419d">
-<meta name="shrs-build" content="shrs-pwa-a8ad5c7550">
+<meta name="shrs-build" content="shrs-pwa-349776b6cc">
 </head>
 <body class="portal-body" data-office-slug="committee-audit">
 <!--SHRS:PCH-TOP-->
@@ -1621,7 +1654,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <script src="/js/mega.js?v=ba35fe741c" defer></script>
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=97d2a873f5" defer></script>
+<script src="/js/view-mode.js?v=d08de5ae9c" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <!--/SHRS:PCH-JS-->
 </body>

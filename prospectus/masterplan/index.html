@@ -6,6 +6,39 @@
 <meta name="darkreader-lock">
 <style>@media (prefers-color-scheme:dark){html{color-scheme:only light}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script id="shrs-view-boot">
+/* Full design on phones. On a touch screen up to tablet size the page is
+   laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
+   the screen, as "Desktop site" does, unless the visitor has chosen the
+   phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
+   never disabled. js/view-mode.js offers the choice, keeps it, and switches
+   between the two in place, without a reload. The same script is copied into
+   the hand-made portal, admission and prospectus pages by
+   scripts/view-boot-sync.mjs, so the choice holds on every page. */
+(function(){
+  try{
+    var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
+    var q=/[?&]view=(phone|full)\b/.exec(location.search);
+    if(q) ls.setItem('shrsView', q[1]);
+    var pref=ls.getItem('shrsView');
+    var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    var small=Math.min(screen.width, screen.height) <= 900;
+    if(!(touch && small)) return;
+    d.setAttribute('data-view-able','');
+    if(pref==='phone'){ d.setAttribute('data-view','phone'); return; }
+    var m=document.querySelector('meta[name="viewport"]');
+    if(m) m.setAttribute('content','width='+DESKTOP_W);
+    d.setAttribute('data-view','full');
+    var vz=function(){
+      var land=window.matchMedia && matchMedia('(orientation: landscape)').matches;
+      var dev=land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      d.style.setProperty('--vz', Math.max(1, DESKTOP_W/dev).toFixed(3));
+    };
+    vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="/css/view-mode.css?v=11f96dc2bb" />
 <meta name="robots" content="noindex" />
 <title>The Institutional Masterplan — Sultan Hanafi Royal Schools</title>
 <link rel="stylesheet" href="/css/fonts.css?v=9c04a7b6b7">
@@ -20,7 +53,7 @@
 <meta property="og:image" content="https://shroyalschools.com/assets/images/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="/js/measure.js?v=1c428831fe"></script>
-<meta name="shrs-build" content="shrs-pwa-a8ad5c7550">
+<meta name="shrs-build" content="shrs-pwa-349776b6cc">
 </head>
 <body class="pros-body">
 
@@ -399,5 +432,6 @@
   <div class="im-folio"><span>Institutional Masterplan Edition 2026</span><span>17</span></div>
 </section>
 
+<script src="/js/view-mode.js?v=d08de5ae9c" defer></script>
 </body>
 </html>

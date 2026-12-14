@@ -1,11 +1,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>
+<script id="shrs-view-boot">
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
    phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
-   never disabled. js/view-mode.js offers the choice and keeps it. */
+   never disabled. js/view-mode.js offers the choice, keeps it, and switches
+   between the two in place, without a reload. The same script is copied into
+   the hand-made portal, admission and prospectus pages by
+   scripts/view-boot-sync.mjs, so the choice holds on every page. */
 (function(){
   try{
     var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
@@ -29,6 +32,7 @@
   }catch(e){}
 })();
 </script>
+<link rel="stylesheet" href="/css/view-mode.css?v=11f96dc2bb" />
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}" />
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
