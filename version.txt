@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      3a586fedf57d3122ceb4c94eae5c90013df9621e
-short       3a586fedf
+commit      488c5335fb2376ef674a877ca23db693d9cc152b
+short       488c5335f
 branch      ccr-7543b8da-c7japh
-subject     Boarding fees and the boarder's list (#176)
-built (UTC) 2026-12-14T02:55:03Z
+subject     Class of 2026 graduands, primary subjects, Primary 5, partial-boarding hijabs
+built (UTC) 2026-12-14T03:01:38Z
 assets      shrs-pwa-0203cbd491
 pages       168
 
