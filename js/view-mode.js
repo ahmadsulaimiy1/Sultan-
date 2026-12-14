@@ -1,73 +1,136 @@
-/* The choice between the full design and the phone layout, on phones.
-   The head script has already laid the page out (data-view="full" or
-   "phone"); this offers the choice once, as a small sheet, and keeps a
-   lasting switch in the footer. A choice is remembered on this device.
-   Changing it reloads the page in place, at the same scroll position. */
+/* The choice between the full design and the phone layout, on phones and
+   small tablets. The head script (id="shrs-view-boot", on every page, the
+   portal, admission and prospectus pages included) has already laid the page
+   out as data-view="full" or "phone". This file:
+     - puts a slim Display strip at the top of the page with a two-way switch;
+     - keeps a switch at the foot of the site's pages;
+     - shows a short sheet once, on a first visit in the full design;
+   and changes between the two layouts in place, without reloading the page,
+   keeping the reader at the same point. The choice is remembered on this
+   device and holds on every page. Styles: css/view-mode.css. */
 (function () {
   'use strict';
   var d = document.documentElement;
   if (!d.hasAttribute('data-view-able')) return;
-  var ar = (d.getAttribute('lang') || '').slice(0, 2) === 'ar';
+  if (window.__shrsViewMode) return;
+  window.__shrsViewMode = true;
+
+  var DESKTOP_W = 1100;
+  var ar = (d.getAttribute('lang') || '').slice(0, 2) === 'ar' || d.getAttribute('dir') === 'rtl';
   var T = ar ? {
-    title: 'التصميم الكامل',
-    body: 'تتصفّح الموقع بتصميمه الكامل كما يظهر على الحاسوب. يمكنك التكبير بإصبعين، أو التحويل إلى عرض الهاتف لنصٍّ أكبر.',
-    keep: 'الإبقاء على التصميم الكامل',
+    label: 'طريقة العرض',
+    full: 'التصميم الكامل',
     phone: 'عرض الهاتف',
+    title: 'التصميم الكامل',
+    body: 'تتصفّح الموقع بتصميمه الكامل كما يظهر على الحاسوب. يمكنك التكبير بإصبعين، أو التحويل إلى عرض الهاتف من المفتاح أعلى الصفحة في أي وقت.',
+    keep: 'الإبقاء على التصميم الكامل',
     toPhone: 'التحويل إلى عرض الهاتف',
     toFull: 'عرض التصميم الكامل',
     close: 'إغلاق'
   } : {
+    label: 'Display',
+    full: 'Full design',
+    phone: 'Phone',
     title: 'The full design',
-    body: 'You are viewing the website in its full design, as it appears on a computer. Pinch to zoom, or switch to the phone layout for larger text.',
+    body: 'You are viewing the website in its full design, as it appears on a computer. Pinch to zoom, or switch to the phone layout at any time from the switch at the top of the page.',
     keep: 'Keep the full design',
-    phone: 'Phone layout',
     toPhone: 'Switch to the phone layout',
     toFull: 'View the full design',
     close: 'Close'
   };
-  var view = d.getAttribute('data-view');
+  var ICON_FULL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 17v3"/></svg>';
+  var ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>';
   var store = window.localStorage;
 
-  function choose(v) {
-    try { store.setItem('shrsView', v); } catch (e) {}
-    if ((v === 'phone') === (view === 'phone')) return;
-    try { sessionStorage.setItem('shrsViewY', String(window.scrollY / Math.max(1, document.body.scrollHeight))); } catch (e) {}
-    // Drop a ?view= left in the address, so it cannot undo this choice.
-    var u = location.pathname + location.search.replace(/([?&])view=(phone|full)&?/, '$1').replace(/[?&]$/, '') + location.hash;
-    location.replace(u);
-  }
+  function current() { return d.getAttribute('data-view') === 'phone' ? 'phone' : 'full'; }
 
-  // Back where the reader was, after a switch.
-  try {
-    var y = sessionStorage.getItem('shrsViewY');
-    if (y) {
-      sessionStorage.removeItem('shrsViewY');
-      window.addEventListener('load', function () {
-        setTimeout(function () { window.scrollTo(0, parseFloat(y) * document.body.scrollHeight); }, 120);
-      }, { once: true });
+  function setZoom() {
+    if (current() !== 'full') { d.style.removeProperty('--vz'); return; }
+    var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
+    var dev = land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    d.style.setProperty('--vz', Math.max(1, DESKTOP_W / dev).toFixed(3));
+  }
+  window.addEventListener('orientationchange', function () { setTimeout(setZoom, 300); });
+
+  // Change the layout in place: the viewport, the marker the styles read and
+  // the scale of the controls; then return the reader to the same point.
+  function apply(v, remember) {
+    if (remember !== false) { try { store.setItem('shrsView', v); } catch (e) {} }
+    if (v === current()) { sync(); return; }
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var ratio = window.scrollY / max;
+    var m = document.querySelector('meta[name="viewport"]');
+    if (m) m.setAttribute('content', v === 'phone' ? 'width=device-width, initial-scale=1.0' : 'width=' + DESKTOP_W);
+    d.setAttribute('data-view', v);
+    setZoom();
+    sync();
+    // Drop a ?view= left in the address, so a reload keeps this choice.
+    if (/[?&]view=(phone|full)\b/.test(location.search) && window.history && history.replaceState) {
+      var q = location.search.replace(/([?&])view=(phone|full)&?/, '$1').replace(/[?&]$/, '');
+      try { history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {}
     }
-  } catch (e) {}
-
-  // The lasting switch, at the foot of every page.
-  var seal = document.querySelector('.foot-seal');
-  if (seal) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fs-view';
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
-      (view === 'phone'
-        ? '<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 17v3"/>'
-        : '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>') +
-      '</svg><span>' + (view === 'phone' ? T.toFull : T.toPhone) + '</span>';
-    b.addEventListener('click', function () { choose(view === 'phone' ? 'full' : 'phone'); });
-    seal.appendChild(b);
+    var settle = function () {
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+      // A row of tiles scrolled sideways for the narrow layout returns to its
+      // start once it fits the wider one.
+      [].forEach.call(document.querySelectorAll('.mobile-nav-ribbon'), function (r) {
+        if (r.scrollWidth - r.clientWidth < 24) r.scrollLeft = 0;
+      });
+      var mx = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo(0, Math.round(ratio * mx));
+    };
+    requestAnimationFrame(function () { requestAnimationFrame(settle); });
+    setTimeout(settle, 350);
   }
 
-  // The sheet: once, on a first visit in the full design.
-  var asked = null;
-  try { asked = store.getItem('shrsView'); } catch (e) {}
-  if (view !== 'full' || asked) return;
+  // ---- the Display strip, at the top of the page
+  var toggle;
+  function strip() {
+    var s = document.createElement('div');
+    s.className = 'vm-strip';
+    s.innerHTML =
+      '<div class="vm-strip-in">' +
+        '<span class="vm-label">' + ICON_FULL + T.label + '</span>' +
+        '<div class="vm-toggle" role="group" aria-label="' + T.label + '">' +
+          '<span class="vm-thumb" aria-hidden="true"></span>' +
+          '<button type="button" data-v="full">' + ICON_FULL + '<span>' + T.full + '</span></button>' +
+          '<button type="button" data-v="phone">' + ICON_PHONE + '<span>' + T.phone + '</span></button>' +
+        '</div>' +
+      '</div>';
+    toggle = s.querySelector('.vm-toggle');
+    toggle.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-v]');
+      if (b) apply(b.getAttribute('data-v'));
+    });
+    var skip = document.querySelector('body > .skip-link, body > a[href="#main"], body > a[href="#main-content"]');
+    if (skip && skip.nextSibling) document.body.insertBefore(s, skip.nextSibling);
+    else document.body.insertBefore(s, document.body.firstChild);
+  }
 
+  // ---- the switch at the foot of the site's pages
+  var footBtn;
+  function foot() {
+    var seal = document.querySelector('.foot-seal');
+    if (!seal) return;
+    footBtn = document.createElement('button');
+    footBtn.type = 'button';
+    footBtn.className = 'fs-view';
+    footBtn.addEventListener('click', function () { apply(current() === 'phone' ? 'full' : 'phone'); });
+    seal.appendChild(footBtn);
+  }
+
+  function sync() {
+    var v = current();
+    if (toggle) {
+      toggle.setAttribute('data-on', v);
+      [].forEach.call(toggle.querySelectorAll('button[data-v]'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false');
+      });
+    }
+    if (footBtn) footBtn.innerHTML = (v === 'phone' ? ICON_FULL : ICON_PHONE) + '<span>' + (v === 'phone' ? T.toFull : T.toPhone) + '</span>';
+  }
+
+  // ---- the sheet: once, on a first visit in the full design
   function sheet() {
     var s = document.createElement('div');
     s.className = 'view-sheet';
@@ -87,16 +150,25 @@
       '</div>';
     document.body.appendChild(s);
     function close(v) {
-      try { store.setItem('shrsView', v); } catch (e) {}
+      apply(v);
       s.classList.remove('is-in');
       setTimeout(function () { s.remove(); }, 600);
     }
     s.querySelector('.vs-keep').addEventListener('click', function () { close('full'); });
     s.querySelector('.vs-x').addEventListener('click', function () { close('full'); });
-    s.querySelector('.vs-phone').addEventListener('click', function () { choose('phone'); });
+    s.querySelector('.vs-phone').addEventListener('click', function () { close('phone'); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('is-in'); }); });
   }
-  // After the opening has played and the reader has seen the design.
-  var go = function () { setTimeout(sheet, 3200); };
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+
+  function init() {
+    strip();
+    foot();
+    sync();
+    var asked = null;
+    try { asked = store.getItem('shrsView'); } catch (e) {}
+    if (current() !== 'full' || asked) return;
+    var go = function () { setTimeout(sheet, 3200); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+  }
+  if (document.body) init(); else document.addEventListener('DOMContentLoaded', init, { once: true });
 })();

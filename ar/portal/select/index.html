@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>
+<script id="shrs-view-boot">
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
    phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
-   never disabled. js/view-mode.js offers the choice and keeps it. */
+   never disabled. js/view-mode.js offers the choice, keeps it, and switches
+   between the two in place, without a reload. The same script is copied into
+   the hand-made portal, admission and prospectus pages by
+   scripts/view-boot-sync.mjs, so the choice holds on every page. */
 (function(){
   try{
     var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
@@ -32,6 +35,7 @@
   }catch(e){}
 })();
 </script>
+<link rel="stylesheet" href="/css/view-mode.css?v=11f96dc2bb" />
 <title>بوابة الحرم الرقمي — مدارس السلطان حنفي الملكية</title>
 <meta name="description" content="بوابات المدرسة: الإدارة العليا، والمكاتب الإدارية، والهيئة التعليمية، والطلاب، وأولياء الأمور، والمتقدّمون، والخرّيجون، والتحقق العام من الوثائق، مع بيان لمن كلّ بوابة وما يلزم للدخول." />
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -126,11 +130,11 @@
 <link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/chrome.css?v=381a29197c">
+<link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/portal/select/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/portal/select/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/portal/select/" />
-<meta name="shrs-build" content="shrs-pwa-a8ad5c7550">
+<meta name="shrs-build" content="shrs-pwa-349776b6cc">
 </head>
 <body class="portal-body">
 
@@ -1617,7 +1621,7 @@
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=97d2a873f5" defer></script>
+<script src="/js/view-mode.js?v=d08de5ae9c" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/portal-gateway.js?v=37ff46070c" defer></script>
