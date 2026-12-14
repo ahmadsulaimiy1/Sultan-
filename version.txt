@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      5a78f40e0772962218ece408860d7e86e67b775e
-short       5a78f40e0
+commit      81a7d87d20dba77bd2070af9d4a89ad4c93bb4c3
+short       81a7d87d2
 branch      ccr-7543b8da-c7japh
-subject     Search descriptions: leading premium school (#218)
-built (UTC) 2026-12-14T17:59:20Z
+subject     School motto: Learning Today, Leading Tomorrow
+built (UTC) 2026-12-14T17:59:52Z
 assets      shrs-pwa-58859d60f7
 pages       176
 
