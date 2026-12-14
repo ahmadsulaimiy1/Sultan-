@@ -39,7 +39,7 @@ export function siteOriginFromRequest(request) {
   }
 }
 
-export async function sendEmail(env, { to, subject, html, text }) {
+export async function sendEmail(env, { to, subject, html, text, attachments, replyTo }) {
   const apiKey = env.RESEND_API_KEY;
   const from = env.EMAIL_FROM_ADDRESS;
   if (!apiKey || !from) {
@@ -49,7 +49,10 @@ export async function sendEmail(env, { to, subject, html, text }) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from, to, subject, html, text }),
+      // attachments: [{ filename, content (base64) }], as Resend expects.
+      body: JSON.stringify(Object.assign({ from, to, subject, html, text },
+        attachments && attachments.length ? { attachments } : {},
+        replyTo ? { reply_to: replyTo } : {})),
     });
     if (!res.ok) {
       console.error('resend send failed', res.status, await res.text().catch(() => ''));

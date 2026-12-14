@@ -358,3 +358,9 @@ names.
 - Dr. Ismail Seriki represents the parents on the Board.
 
 - Header tile row: Home is the first tile (owner, Dec 2026). Eight tiles: Home, About the School, Academics, Admissions, Student Life, Media, Governance, Digital Campus.
+
+## Careers page and the header procession (Dec 2026)
+- /careers/ (en, ar): roles, how to apply, and a CV form (pages/careers(.ar).html, generator scratchpad gen/careers.py; js/careers.js; styles "Careers" in css/site.css). Linked from About the School in the menu and from the footer.
+- Submission: js/careers.js posts multipart to /api/careers (functions/api/careers.js). The function checks the file's real type (PDF/DOC/DOCX, 4 MB max), rate-limits (careers: 4/hour, 10/day), has a honeypot, stores the application in Postgres table career_applications (CV as base64) and emails it with the CV attached to CAREERS_EMAIL or info@shroyalschools.com (Resend; needs RESEND_API_KEY and EMAIL_FROM_ADDRESS). If the function did not email it, the page also sends the application with the files through FormSubmit (as js/apply.js does), so the office always gets an email. The applicant sees success only when one delivery worked.
+- The form opts out of site.js's generic .contact-form handler with data-own-submit. Any new form with its own submit code must do the same.
+- Header procession (laptop only, js/mega.js last block, css/chrome.css "THE PROCESSION"): where the eight tiles fit, a band of lamplight travels the row once per page load, warming and lifting each tile, rests, returns, and leaves a gold rail under the current tile; the rail follows the pointer afterwards. Phones keep their own drift. Reduced motion: rail only.
