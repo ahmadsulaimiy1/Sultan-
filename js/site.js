@@ -413,3 +413,5 @@
     if(open) setTimeout(function(){ var r=d.getBoundingClientRect(); if(r.top<70) d.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); },480);
   }
 })();
+
+/* rev 2026-12-14b */
