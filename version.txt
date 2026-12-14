@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      1de839b3998c8614b3888751a0edefc167ee13d9
-short       1de839b39
+commit      2e58f952b817edfb127d95c09f0d1406d0afdddc
+short       2e58f952b
 branch      ccr-7543b8da-c7japh
-subject     Four facts: travelling light around the gold frame, glinting stars, card sheen
-built (UTC) 2026-12-14T17:00:27Z
-assets      shrs-pwa-87b66bb253
+subject     Four facts: living gold frame (#210)
+built (UTC) 2026-12-14T17:05:02Z
+assets      shrs-pwa-bf26a6de02
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
