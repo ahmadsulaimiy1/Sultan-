@@ -124,6 +124,17 @@
     <image:image><image:loc>https://shroyalschools.com/assets/images/og-share.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://shroyalschools.com/admission/fees/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shroyalschools.com/admission/fees/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/admission/fees/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/admission/fees/"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/admission/fees/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/admission/fees/"/>
+    <image:image><image:loc>https://shroyalschools.com/assets/images/og-share.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://shroyalschools.com/admission/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.9</priority>

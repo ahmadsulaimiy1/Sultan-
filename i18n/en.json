@@ -343,5 +343,10 @@
   "footer.gallery": "Gallery",
   "footer.onlineCourses": "Online Courses",
   "nav.tasbih": "Tasbīḥ",
-  "nav.tasbih.desc": "A counter for the tasbīḥ and other adhkār"
+  "nav.tasbih.desc": "A counter for the tasbīḥ and other adhkār",
+  "nav.howToApply": "How to Apply",
+  "nav.howToApply.desc": "The steps, the documents and which school by age",
+  "nav.fees": "School Fees",
+  "nav.fees.desc": "Fees for new entrants, 2026/2027 session",
+  "nav.applyOnline.desc": "The application form, through the Parent Portal"
 }

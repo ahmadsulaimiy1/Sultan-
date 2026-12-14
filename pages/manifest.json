@@ -683,6 +683,38 @@
     ]
   },
   {
+    "slug": "admission-fees",
+    "output": "admission/fees/index.html",
+    "title": "School Fees 2026/2027 — Sultan Hanafi Royal Schools",
+    "description": "School fees at Sultan Hanafi Royal Schools, Ikorodu, for the 2026/2027 session: registration, first-term tuition, uniforms and textbooks for each class, from creche to SSS 2.",
+    "contentFile": "pages/admission-fees.html",
+    "altHref": "/ar/admission/fees/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "admission-fees-ar",
+    "output": "ar/admission/fees/index.html",
+    "title": "الرسوم الدراسية 2026/2027 — مدارس السلطان حنفي الملكية",
+    "description": "الرسوم الدراسية في مدارس السلطان حنفي الملكية للعام 2026/2027: التسجيل ورسوم الفصل الأول والزي المدرسي والكتب لكل صف، من الحضانة إلى الثانوي 2.",
+    "contentFile": "pages/admission-fees.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/admission/fees/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
     "slug": "facilities-ar",
     "output": "ar/facilities/index.html",
     "title": "المرافق — مدارس السلطان حنفي الملكية",
