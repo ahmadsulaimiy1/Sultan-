@@ -124,7 +124,7 @@ function entity() {
     logo: ORIGIN + '/assets/images/brand-mark.png',
     image: ORIGIN + '/assets/images/og-share.jpg',
     description:
-      'Sultan Hanafi Royal Schools is an Islamic and national-curriculum school in ' +
+      'Sultan Hanafi Royal Schools is a leading premium school, blending national and international education with Islamic values, in ' +
       'Ikorodu, Lagos State, Nigeria, comprising a Nursery and Primary School, ' +
       'Royal College, School of Islamic and Arabic Studies, Qur’an College, ' +
       'and an Online & Distance Learning School.',

@@ -69,10 +69,10 @@ const PAGES = [
 
   /* Over-length only — the page describes itself well, at the wrong length. */
   ['/', 'Sultan Hanafi Royal Schools — Ikorodu, Lagos State',
-   'An Islamic and national-curriculum school in Ikorodu, Lagos: Nursery and Primary, Royal College, Islamic and Arabic Studies, Qur’an College and online learning.'],
+   'A leading premium school in Ikorodu, Lagos: a modern education of international standard with Islamic values, from the creche to senior secondary.'],
 
   ['/about/', null,
-   'The founding, governance and standard of Sultan Hanafi Royal Schools — an Islamic and national-curriculum school in Ikorodu, Lagos State, established July 2016.'],
+   'The founding, governance and standard of Sultan Hanafi Royal Schools — a leading premium school in Ikorodu, Lagos State, blending national and international education with Islamic values. Est. 2016.'],
 
   ['/academics/', null,
    'The five institutions of Sultan Hanafi Royal Schools: Nursery and Primary, Royal College, Islamic and Arabic Studies, Qur’an College, and Online Learning.'],

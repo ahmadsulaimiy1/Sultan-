@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      d1c19e3f849fa9efcaaebc904298678b0228e7e6
-short       d1c19e3f8
+commit      97f349a3a3af46f1441598a52c9a66e26ff83c46
+short       97f349a3a
 branch      ccr-7543b8da-c7japh
-subject     Homepage: position the school as a leading premium school in Ikorodu, Lagos
-built (UTC) 2026-12-14T17:54:56Z
+subject     Build
+built (UTC) 2026-12-14T17:56:46Z
 assets      shrs-pwa-cdd5455c48
 pages       176
 
