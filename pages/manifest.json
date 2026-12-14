@@ -1070,7 +1070,7 @@
   {
     "slug": "gallery",
     "output": "gallery/index.html",
-    "title": "Gallery — Sultan Hanafi Royal Schools",
+    "title": "Photo Gallery — Sultan Hanafi Royal Schools",
     "description": "Photographs from the Imowonla and AP Bus Stop campuses of Sultan Hanafi Royal Schools: rooms, worship, classes, competitions and occasions.",
     "contentFile": "pages/gallery.html",
     "altHref": "/ar/gallery/",
@@ -1086,7 +1086,7 @@
   {
     "slug": "gallery-ar",
     "output": "ar/gallery/index.html",
-    "title": "المعرض — مدارس السلطان حنفي الملكية",
+    "title": "معرض الصور — مدارس السلطان حنفي الملكية",
     "description": "صور حقيقية من الحرم الجامعي والأكاديميا والحياة الإسلامية بمدارس السلطان حنفي الملكية.",
     "contentFile": "pages/gallery.ar.html",
     "lang": "ar",
@@ -1238,5 +1238,69 @@
     "altHref": "/portal/select/",
     "lang": "ar",
     "dir": "rtl"
+  },
+  {
+    "slug": "news",
+    "output": "news/index.html",
+    "title": "News & Events — Sultan Hanafi Royal Schools",
+    "description": "News and events at Sultan Hanafi Royal Schools: the provisional approval of October 2026, the Class of 2026 graduation, the BECE, the ALA Endowment Prize and the school’s other milestones.",
+    "contentFile": "pages/news.html",
+    "altHref": "/ar/news/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "news-ar",
+    "output": "ar/news/index.html",
+    "title": "الأخبار والفعاليات — مدارس السلطان حنفي الملكية",
+    "description": "أخبار مدارس السلطان حنفي الملكية وفعالياتها: الموافقة المبدئية في أكتوبر ٢٠٢٦، وتخرّج دفعة ٢٠٢٦، وامتحان BECE، وجائزة وقف ALA، وسائر محطّات المدرسة.",
+    "contentFile": "pages/news.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/news/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "videos",
+    "output": "videos/index.html",
+    "title": "Video Gallery — Sultan Hanafi Royal Schools",
+    "description": "Films of school life and occasions at Sultan Hanafi Royal Schools, Ikorodu.",
+    "contentFile": "pages/videos.html",
+    "altHref": "/ar/videos/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "videos-ar",
+    "output": "ar/videos/index.html",
+    "title": "معرض الفيديو — مدارس السلطان حنفي الملكية",
+    "description": "مقاطع من الحياة المدرسية ومناسباتها في مدارس السلطان حنفي الملكية بإيكورودو.",
+    "contentFile": "pages/videos.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/videos/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]

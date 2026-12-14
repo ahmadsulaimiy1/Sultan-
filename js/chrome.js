@@ -10,7 +10,11 @@
   var best = null, bestLen = 0;
   document.querySelectorAll('.mnr-item[href]').forEach(function (a) {
     var href = a.getAttribute('href').replace(/^\/(ar|fr|yo)(?=\/)/, '');
-    if (href.length > 1 && path.indexOf(href) === 0 && href.length > bestLen) { best = a; bestLen = href.length; }
+    // A box also stands for the pages listed in data-also (Media: the
+    // gallery, the videos and the press pages).
+    [href].concat((a.getAttribute('data-also') || '').split(/\s+/).filter(Boolean)).forEach(function (h) {
+      if (h.length > 1 && path.indexOf(h) === 0 && h.length > bestLen) { best = a; bestLen = h.length; }
+    });
   });
   if (best) best.setAttribute('aria-current', 'page');
 })();

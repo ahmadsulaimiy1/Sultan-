@@ -1,12 +1,12 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      37eb72e1ad388a9ca831ec968610bd83df2c8c5e
-short       37eb72e1a
+commit      b18078745fac6a97adf7ecf87305abae710a3005
+short       b18078745
 branch      ccr-7543b8da-c7japh
-subject     Rebuild after merge
-built (UTC) 2026-12-13T23:33:34Z
-assets      shrs-pwa-964e313ce5
-pages       152
+subject     Full menu: no overlapping sections, Contact entry, Overview labels; Gallery tile and Contact in the red band; Chairman title; full school names; heads' titles; 2017 campus name
+built (UTC) 2026-12-14T01:55:14Z
+assets      shrs-pwa-e47df15e24
+pages       160
 
 If the commit above is not the one you expect, the deploy has not run
 or has not finished. If it IS the one you expect but a page still looks
