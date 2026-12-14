@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      df57b511a23ae83356708e2293293ca44706f04b
-short       df57b511a
+commit      ce6e4075ceaa7a4b4715ffa28ef34acace7ddc71
+short       ce6e4075c
 branch      ccr-7543b8da-c7japh
-subject     Header: restore the Home tile (#181)
-built (UTC) 2026-12-14T03:36:30Z
+subject     Careers page with CV submission; header procession animation on laptops
+built (UTC) 2026-12-14T03:37:35Z
 assets      shrs-pwa-7c562555a5
 pages       176
 
