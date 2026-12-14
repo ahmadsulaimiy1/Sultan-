@@ -1304,6 +1304,38 @@
     ]
   },
   {
+    "slug": "news-approval",
+    "output": "news/provisional-approval/index.html",
+    "title": "Provisional Approval from Lagos State — Sultan Hanafi Royal Schools",
+    "description": "On 15 October 2026 the Lagos State Ministry of Basic and Secondary Education presented Sultan Hanafi Royal Schools with its provisional approval: the ceremony, what the State asked, and the school's response.",
+    "contentFile": "pages/news-approval.html",
+    "altHref": "/ar/news/provisional-approval/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "news-approval-ar",
+    "output": "ar/news/provisional-approval/index.html",
+    "title": "الموافقة المبدئية من ولاية لاغوس — مدارس السلطان حنفي الملكية",
+    "description": "في 15 أكتوبر 2026 سلّمت وزارة التعليم الأساسي والثانوي في ولاية لاغوس مدارس السلطان حنفي الملكية موافقتها المبدئية: الحفل، وما طلبته الولاية، وموقف المدرسة.",
+    "contentFile": "pages/news-approval.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/news/provisional-approval/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
     "slug": "class-of-2026",
     "output": "news/class-of-2026/index.html",
     "title": "The Class of 2026 — Sultan Hanafi Royal Schools",
