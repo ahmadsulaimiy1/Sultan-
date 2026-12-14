@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8d8f625818aad3efd9d2a52628ec2f04f56ab568
-short       8d8f62581
+commit      a83936fcaa51cd19d9161afd13a332d1686e92e5
+short       a83936fca
 branch      ccr-7543b8da-c7japh
-subject     Events notice board and upcoming events diary (#203)
-built (UTC) 2026-12-14T13:28:27Z
+subject     House numerals: Jost digits site-wide, matched to each typeface
+built (UTC) 2026-12-14T13:29:29Z
 assets      shrs-pwa-6501ea5182
 pages       176
 
