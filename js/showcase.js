@@ -321,3 +321,5 @@
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting&&es[0].intersectionRatio>.3;if(inView){restartRing();arm();}else{clearTimeout(timer);root.classList.remove('is-run');}},{threshold:[0,.3,.6]}).observe(root);}else{inView=true;}
   go(0);
 })();
+
+/* rev 2026-12-14b */
