@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      5e0119a78398c53cd238ab3e803d736e55ac9e6c
-short       5e0119a78
+commit      1bdd49df0d6eb723d72385835c2387bb851ecff6
+short       1bdd49df0
 branch      ccr-7543b8da-c7japh
-subject     Provisional approval article; staff title updates (#179)
-built (UTC) 2026-12-14T03:18:07Z
+subject     Homepage News section; Governance profiles of the Board and senior officers
+built (UTC) 2026-12-14T03:19:10Z
 assets      shrs-pwa-3d9f4fb068
 pages       172
 
