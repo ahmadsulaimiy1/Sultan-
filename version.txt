@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      41f778eec3650eaf36241d2e316cf2a0a2aa8b5f
-short       41f778eec
+commit      f3d0ed25e165ea0dae1436b046865df518c39036
+short       f3d0ed25e
 branch      ccr-7543b8da-c7japh
-subject     Learning areas: swiping picture carousel (#206)
-built (UTC) 2026-12-14T16:02:42Z
+subject     Bright images: remove dark washes; captions on ivory frosted panels
+built (UTC) 2026-12-14T16:03:49Z
 assets      shrs-pwa-1eba9da52d
 pages       176
 
