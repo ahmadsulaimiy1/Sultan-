@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b1d9f4bdbfe1be662c759ef6551c7f276e46cf12
-short       b1d9f4bdb
+commit      63001b9c4f459b9818cbd210292be5d9d8fcbaab
+short       63001b9c4
 branch      ccr-7543b8da-c7japh
-subject     French and Yoruba editions: Governance (#229)
-built (UTC) 2026-12-14T20:50:26Z
+subject     French and Yoruba: menus, settings, Mursil, adhkār, tasbīḥ, notices and all script text
+built (UTC) 2026-12-14T20:50:45Z
 assets      shrs-pwa-fb90c68f50
 pages       176
 
