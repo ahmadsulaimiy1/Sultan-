@@ -22,8 +22,19 @@ html[data-view-able] .vm-toggle{display:inline-grid;}
 .vm-toggle[data-on="phone"] .vm-thumb{transform:translateX(100%);}
 [dir="rtl"] .vm-thumb{left:auto;right:2px;}
 [dir="rtl"] .vm-toggle[data-on="phone"] .vm-thumb{transform:translateX(-100%);}
-.topbar .vm-toggle{margin-inline:2px;}
-html[data-view="full"] .vm-toggle{zoom:calc(var(--vz,1) * .72);}
+/* In the date and prayer strip: pinned to its right-hand end, the strip's
+   own lines keep their centre. Slim, but as tall as the strip, so a thumb
+   finds it easily on a phone. */
+html[data-view-able] .pc-islamic-strip-inner{position:relative;}
+html[data-view-able].vm-has-strip .pc-islamic-strip-inner{padding-inline-end:84px !important;padding-inline-start:84px !important;}
+.vm-in-strip{position:absolute;inset-inline-end:clamp(8px,2.4vw,20px);top:50%;transform:translateY(-50%);}
+.vm-in-strip button{width:30px;height:26px;}
+.vm-in-strip button::after{content:"";position:absolute;inset:-8px -2px;}
+html[data-view="full"] .vm-in-strip{inset-inline-end:16px;}
+html[data-view="full"].vm-has-strip .pc-islamic-strip-inner{min-height:50px;padding-inline:150px !important;}
+html[data-view="full"] .vm-in-strip button{width:54px;height:40px;}
+html[data-view="full"] .vm-in-strip button svg{width:20px;height:20px;}
+html[data-view="full"] .vm-float .vm-toggle{zoom:calc(var(--vz,1) * .72);}
 .vm-float{position:fixed;left:14px;bottom:14px;z-index:60;border-radius:999px;box-shadow:0 6px 18px rgba(42,32,22,.25);}
 [dir="rtl"] .vm-float{left:auto;right:14px;}
 @media (prefers-reduced-motion:reduce){.vm-thumb,.vm-toggle button{transition:none;}}
@@ -67,3 +78,46 @@ html[data-view="full"] body > footer{padding-bottom:calc(140px * var(--vz,1) * .
 .fs-view svg{width:16px;height:16px;}
 html[data-view="full"] .fs-view{zoom:calc(var(--vz,1) * .8);}
 [dir="rtl"] .fs-view{letter-spacing:0;font-family:'Cairo',system-ui,sans-serif;}
+
+/* ================================================================ SULTAN, THE SITE'S HELPER (js/concierge.js)
+   A small card at the lower left, opposite WhatsApp and the chat button. It
+   rises, types its line, and leaves. Scaled like the floating buttons when a
+   phone shows the full design. */
+.cg-card{position:fixed;left:18px;bottom:96px;z-index:70;width:min(340px,calc(100vw - 110px));padding:14px 16px 12px;border-radius:18px;
+  background:linear-gradient(165deg,#FFFEFA,#F8F0DD);border:1px solid rgba(198,161,91,.55);
+  box-shadow:0 22px 44px -18px rgba(42,32,22,.45),0 0 0 4px rgba(233,206,138,.12);
+  font:400 14.5px/1.55 'Inter',system-ui,sans-serif;color:#2B2117;
+  opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);transform-origin:left bottom;
+  transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s linear .6s;}
+[dir="rtl"] .cg-card{left:auto;right:18px;transform-origin:right bottom;font-family:'Cairo','Inter',sans-serif;}
+.cg-card.is-up{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s;}
+.cg-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 48%,transparent 66%) -150% 0/250% 100% no-repeat;}
+.cg-card.is-up::before{animation:cgGlint 1.6s ease .2s both;}
+@keyframes cgGlint{to{background-position:250% 0;}}
+.cg-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.cg-av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%,#B32437,#7E1222);box-shadow:0 0 0 2px #E9CE8A,0 4px 10px -4px rgba(126,18,34,.6);}
+.cg-av img{width:26px;height:auto;filter:brightness(1.15);}
+.cg-who{flex:1;display:flex;align-items:center;gap:7px;font:600 11px/1.2 'Cinzel','Amiri',serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5A28;}
+[dir="rtl"] .cg-who{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:12.5px;}
+.cg-dot{width:7px;height:7px;border-radius:50%;background:#3BAA6E;box-shadow:0 0 0 3px rgba(59,170,110,.18);animation:cgPulse 1.8s ease-in-out infinite;}
+@keyframes cgPulse{50%{box-shadow:0 0 0 6px rgba(59,170,110,0);}}
+.cg-x{flex:0 0 auto;width:30px;height:30px;margin:-4px -6px 0 0;border:0;border-radius:50%;background:transparent;color:#7A6232;font-size:22px;line-height:1;cursor:pointer;}
+[dir="rtl"] .cg-x{margin:-4px 0 0 -6px;}
+.cg-x:hover,.cg-x:focus-visible{background:rgba(198,161,91,.16);}
+.cg-msg{margin:0;min-height:3.1em;}
+.cg-card:not(.is-done) .cg-msg::after{content:"";display:inline-block;width:2px;height:1em;margin-inline-start:2px;vertical-align:-2px;background:#9B1B2E;animation:cgCaret .8s steps(1) infinite;}
+@keyframes cgCaret{50%{opacity:0;}}
+.cg-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1);}
+.cg-card.is-done .cg-acts{opacity:1;transform:none;}
+.cg-act{display:inline-flex;align-items:center;min-height:32px;padding:6px 13px;border-radius:999px;cursor:pointer;text-decoration:none;
+  font:600 12.5px/1.2 'Inter',sans-serif;color:#8E1626;background:#fff;border:1px solid rgba(155,27,46,.35);transition:background .25s ease,color .25s ease;}
+[dir="rtl"] .cg-act{font-family:'Cairo',sans-serif;}
+.cg-act:first-child{color:#fff;background:linear-gradient(180deg,#B32437,#8E1626);border-color:#8E1626;}
+.cg-act:hover{background:#8E1626;color:#fff;}
+.cg-off{display:block;margin:10px 0 0 auto;padding:2px 0;border:0;background:none;cursor:pointer;font:500 11px/1.2 'Inter',sans-serif;color:rgba(43,33,23,.55);text-decoration:underline;text-underline-offset:2px;}
+[dir="rtl"] .cg-off{margin:10px auto 0 0;font-family:'Cairo',sans-serif;}
+html[data-view="full"] .cg-card{zoom:calc(var(--vz,1) * .8);width:300px;bottom:110px;}
+@media (prefers-reduced-motion:reduce){.cg-card,.cg-acts{transition:none;}.cg-card::before,.cg-dot{animation:none;}}
+@media print{.cg-card{display:none !important;}}

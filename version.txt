@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      dd4c60fd1727f219404c1f78a252c84fb88065e5
-short       dd4c60fd1
+commit      9ad1f68579f3241b7d08b728de6707dfa3476f04
+short       9ad1f6857
 branch      ccr-7543b8da-c7japh
-subject     Portal admission form: session label, next steps, firmer wording
-built (UTC) 2026-12-14T10:31:54Z
-assets      shrs-pwa-6fc5c961ba
+subject     Portal admission form: session label, next steps, firmer wording (#191)
+built (UTC) 2026-12-14T10:58:30Z
+assets      shrs-pwa-9f0cb7c170
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

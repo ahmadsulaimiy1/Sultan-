@@ -57,7 +57,7 @@
     if(!headSubEl) return;
     var office = currentOffice();
     var labels = OFFICE_LABELS[config.lang] || OFFICE_LABELS.en;
-    headSubEl.textContent = (office && labels[office]) ? labels[office] : 'Sultan Hanafi Royal Schools';
+    headSubEl.textContent = (office && labels[office]) ? labels[office] : (strings.subtitle || 'Sultan Hanafi Royal Schools');
   }
   updateOfficeBadge();
   document.addEventListener('sultan:personalisation-changed', updateOfficeBadge);
@@ -76,6 +76,8 @@
   }
 
   function open(){
+    ensureAudio();
+    if(audioCtx && audioCtx.state === 'suspended'){ try{ audioCtx.resume(); }catch(e){} }
     panel.hidden = false;
     panel.classList.remove('is-minimized');
     toggleBtn.setAttribute('aria-expanded', 'true');
@@ -93,6 +95,13 @@
     broadcastCovering();
   }
   toggleBtn.addEventListener('click', function(){ panel.hidden ? open() : close(); });
+  // Other parts of the site (the helper prompts in js/concierge.js) can open
+  // the assistant with a question already asked.
+  document.addEventListener('sultan:ask', function(e){
+    open();
+    var q = e && e.detail && e.detail.text;
+    if(q) sendMessage(q);
+  });
   closeBtn.addEventListener('click', close);
 
   minimizeBtn.addEventListener('click', function(){
@@ -131,6 +140,65 @@
   function scrollToBottom(){
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
+
+  // --- Typing: Al-Mursil writes its words out, with a soft key sound ---
+  // Replies arrive from the server in bursts; the typist evens them out into
+  // a steady hand, speeding up only when it falls far behind. Each key gets a
+  // slightly different click, so it sounds like typing rather than a metronome.
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var soundOn = true;
+  try{ soundOn = localStorage.getItem('shrsTypeSound') !== 'off'; }catch(e){}
+  var audioCtx = null, noiseBuf = null, lastTick = 0;
+  function ensureAudio(){
+    if(audioCtx) return audioCtx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{
+      audioCtx = new AC();
+      noiseBuf = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.03), audioCtx.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for(var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    }catch(e){ audioCtx = null; }
+    return audioCtx;
+  }
+  function keyTick(ch){
+    if(!soundOn || !audioCtx || document.hidden) return;
+    var now = audioCtx.currentTime;
+    if(now - lastTick < 0.045) return;
+    lastTick = now;
+    try{
+      var src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
+      var bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass';
+      bp.frequency.value = (ch === ' ' ? 900 : 1700) + Math.random() * 1500; bp.Q.value = 2.5 + Math.random() * 2;
+      var g = audioCtx.createGain();
+      var v = (ch === ' ' ? 0.07 : 0.05) * (0.7 + Math.random() * 0.6);
+      g.gain.setValueAtTime(v, now); g.gain.exponentialRampToValueAtTime(0.0008, now + 0.028);
+      src.connect(bp); bp.connect(g); g.connect(audioCtx.destination);
+      src.start(now); src.stop(now + 0.032);
+    }catch(e){}
+  }
+  var typists = [];
+  function typist(el){
+    var t = { el: el, target: '', shown: 0, timer: null, onDone: null };
+    t.to = function(text){ t.target = text; if(reduceMotion){ t.shown = text.length; el.textContent = text; return; } if(!t.timer) t.step(); };
+    t.step = function(){
+      var back = t.target.length - t.shown;
+      if(back <= 0){ t.timer = null; el.classList.remove('is-typing'); if(t.onDone){ var f = t.onDone; t.onDone = null; f(); } return; }
+      el.classList.add('is-typing');
+      var n = back > 160 ? 4 : back > 60 ? 2 : 1;
+      t.shown += n;
+      el.textContent = t.target.slice(0, t.shown);
+      keyTick(t.target.charAt(t.shown - 1));
+      scrollToBottom();
+      var ch = t.target.charAt(t.shown - 1);
+      var delay = /[.!?؟،,;:]/.test(ch) ? 70 : 16 + Math.random() * 18;
+      t.timer = setTimeout(t.step, delay);
+    };
+    t.finish = function(){ clearTimeout(t.timer); t.timer = null; t.shown = t.target.length; el.textContent = t.target; el.classList.remove('is-typing'); };
+    typists.push(t);
+    return t;
+  }
+  function stopTypists(){ typists.forEach(function(t){ t.finish(); }); typists = []; }
 
   function addMessage(text, who){
     var div = document.createElement('div');
@@ -180,7 +248,7 @@
   function renderStarters(){
     startersEl.innerHTML = '';
     if(!config.starters || !config.starters.length) return;
-    addMessage(strings.greeting, 'bot');
+    typist(addMessage('', 'bot')).to(strings.greeting);
     config.starters.forEach(function(s){
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -254,6 +322,7 @@
     var botEl = addMessage(strings.thinking + '…', 'bot');
     botEl.classList.add('assistant-msg-pending');
     var full = '';
+    var botTyper = null;
 
     try{
       var res = await fetch('/api/chat', {
@@ -282,10 +351,10 @@
           startedStreaming = true;
           botEl.classList.remove('assistant-msg-pending');
           botEl.textContent = '';
+          botTyper = typist(botEl);
         }
         full += piece;
-        botEl.textContent = full;
-        scrollToBottom();
+        botTyper.to(full);
       }
 
       if(full.trim()){
@@ -302,6 +371,7 @@
           botEl.remove();
         }
       } else {
+        if(botTyper) botTyper.finish();
         botEl.classList.remove('assistant-msg-pending');
         botEl.classList.add('assistant-msg-error');
         botEl.textContent = (err && err.message) || strings.errorGeneric;
@@ -340,6 +410,7 @@
     if(window.speechSynthesis) window.speechSynthesis.cancel();
     history = [];
     clearAttachment();
+    stopTypists();
     messagesEl.innerHTML = '';
     input.value = '';
     autosize();
@@ -357,6 +428,22 @@
     if(!speakEnabled && window.speechSynthesis) window.speechSynthesis.cancel();
     updateSpeakToggleLabel();
   });
+
+  // --- Typing sound toggle, beside "Read replies aloud" ---
+  var soundBtn = document.createElement('button');
+  soundBtn.type = 'button';
+  soundBtn.className = speakToggleBtn.className;
+  function updateSoundLabel(){
+    soundBtn.textContent = soundOn ? (strings.soundOn || 'Typing sound: on') : (strings.soundOff || 'Typing sound: off');
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+  }
+  updateSoundLabel();
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    try{ localStorage.setItem('shrsTypeSound', soundOn ? 'on' : 'off'); }catch(e){}
+    updateSoundLabel();
+  });
+  speakToggleBtn.parentNode.insertBefore(soundBtn, speakToggleBtn.nextSibling);
 
   // --- Voice input ---
   var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
