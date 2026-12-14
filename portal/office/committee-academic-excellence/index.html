@@ -37,8 +37,27 @@
     vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
   }catch(e){}
 })();
+/* The gold curtain, on arrival. A click on a link (js/view-mode.js) leaves a
+   time-stamp; the page it opens starts covered in gold and draws the cover
+   away in half a second, so the change of page is seen. A prerendered page
+   does this when it is shown, not when it is quietly prepared. */
+(function(){
+  try{
+    var d=document.documentElement;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var go=function(){
+      var t=+sessionStorage.getItem('shrsSweep')||0;
+      if(!t || Date.now()-t>4000) return;
+      sessionStorage.removeItem('shrsSweep');
+      d.classList.add('at-arriving');
+      setTimeout(function(){ d.classList.remove('at-arriving'); }, 900);
+    };
+    if(document.prerendering) document.addEventListener('prerenderingchange', go, {once:true});
+    else go();
+  }catch(e){}
+})();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=bed3d96ca0" />
+<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
 <meta name="robots" content="noindex" />
 <title>Academic Excellence Committee — Sultan Hanafi Royal Schools</title>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -87,7 +106,7 @@
 <link rel="stylesheet" href="/css/portal-masthead.css?v=b8fa02697e">
 <!--/SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/portal-sx.css?v=44af39419d">
-<meta name="shrs-build" content="shrs-pwa-9f0cb7c170">
+<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
 </head>
 <body class="portal-body" data-office-slug="committee-academic-excellence">
 <!--SHRS:PCH-TOP-->
@@ -1654,10 +1673,10 @@ document.addEventListener('DOMContentLoaded', function(){
 <script src="/js/mega.js?v=ba35fe741c" defer></script>
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=44f955f111" defer></script>
+<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
-<script src="/js/concierge.js?v=3e6f5e0224" defer></script>
+<script src="/js/concierge.js?v=3ca5a66ffa" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <!--/SHRS:PCH-JS-->
 </body>

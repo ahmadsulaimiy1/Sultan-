@@ -141,7 +141,7 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  // --- Typing: Al-Mursil writes its words out, with a soft key sound ---
+  // --- Typing: Mursil writes its words out, with a soft key sound ---
   // Replies arrive from the server in bursts; the typist evens them out into
   // a steady hand, speeding up only when it falls far behind. Each key gets a
   // slightly different click, so it sounds like typing rather than a metronome.
@@ -245,10 +245,21 @@
     return a;
   }
 
+  // A different welcome each time: never the one this device saw last.
+  function pickGreeting(){
+    var list = (strings.greetings && strings.greetings.length) ? strings.greetings : [strings.greeting];
+    var last = -1;
+    try{ last = +localStorage.getItem('shrsGreet'); }catch(e){}
+    var i = Math.floor(Math.random() * list.length);
+    if(list.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+    try{ localStorage.setItem('shrsGreet', String(i)); }catch(e){}
+    return list[i];
+  }
+
   function renderStarters(){
     startersEl.innerHTML = '';
     if(!config.starters || !config.starters.length) return;
-    typist(addMessage('', 'bot')).to(strings.greeting);
+    typist(addMessage('', 'bot')).to(pickGreeting());
     config.starters.forEach(function(s){
       var btn = document.createElement('button');
       btn.type = 'button';

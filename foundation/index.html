@@ -34,8 +34,27 @@
     vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
   }catch(e){}
 })();
+/* The gold curtain, on arrival. A click on a link (js/view-mode.js) leaves a
+   time-stamp; the page it opens starts covered in gold and draws the cover
+   away in half a second, so the change of page is seen. A prerendered page
+   does this when it is shown, not when it is quietly prepared. */
+(function(){
+  try{
+    var d=document.documentElement;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var go=function(){
+      var t=+sessionStorage.getItem('shrsSweep')||0;
+      if(!t || Date.now()-t>4000) return;
+      sessionStorage.removeItem('shrsSweep');
+      d.classList.add('at-arriving');
+      setTimeout(function(){ d.classList.remove('at-arriving'); }, 900);
+    };
+    if(document.prerendering) document.addEventListener('prerenderingchange', go, {once:true});
+    else go();
+  }catch(e){}
+})();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=bed3d96ca0" />
+<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
 <!-- Instant pages: the browser prerenders a page the moment the reader shows
      intent (a finger or pointer on its link), so it opens at once. Portal
      pages are only prefetched, never prerendered, because they sign in. -->
@@ -143,7 +162,7 @@
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/foundation/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/foundation/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/foundation/" />
-<meta name="shrs-build" content="shrs-pwa-9f0cb7c170">
+<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
 <script type="application/ld+json" data-seo="entity">{"@context":"https://schema.org","@type":["School","EducationalOrganization"],"@id":"https://shroyalschools.com/#school","name":"Sultan Hanafi Royal Schools","alternateName":["SHRS","Sultan Hanafi Schools"],"url":"https://shroyalschools.com/","logo":"https://shroyalschools.com/assets/images/brand-mark.png","image":"https://shroyalschools.com/assets/images/og-share.jpg","description":"Sultan Hanafi Royal Schools is an Islamic and national-curriculum school in Ikorodu, Lagos State, Nigeria, comprising a Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur’an College, and an Online & Distance Learning School.","foundingDate":"2016-07","slogan":"Forming Scholars, Leaders and Guardians of Excellence.","email":"info@shroyalschools.com","telephone":["+2348073747650","+2348070586860"],"address":{"@type":"PostalAddress","streetAddress":"15 Imowonla Road, AP Bus Stop, Off Gberigbe–Agura Road","addressLocality":"Ikorodu","addressRegion":"Lagos State","addressCountry":"NG"},"areaServed":[{"@type":"AdministrativeArea","name":"Ikorodu"},{"@type":"AdministrativeArea","name":"Lagos State"},{"@type":"Country","name":"Nigeria"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Thursday","https://schema.org/Friday"],"opens":"07:30","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"15:00"}],"founder":{"@type":"Person","name":"Zakariya Olanrewaju Anofi","honorificSuffix":"MSc, FCA, FCCA","jobTitle":"Founder and Proprietor"},"availableLanguage":["en","ar","fr","yo"],"knowsLanguage":["en","ar","fr","yo"],"department":[{"@type":"EducationalOrganization","name":"Sultan Hanafi Nursery and Primary School","url":"https://shroyalschools.com/academics/nursery-primary/"},{"@type":"EducationalOrganization","name":"Royal College","url":"https://shroyalschools.com/academics/royal-college/"},{"@type":"EducationalOrganization","name":"School of Islamic and Arabic Studies","url":"https://shroyalschools.com/academics/arabic-islamic-studies/"},{"@type":"EducationalOrganization","name":"Qur'an College","url":"https://shroyalschools.com/academics/quran-college/"},{"@type":"EducationalOrganization","name":"Online & Distance Learning School","url":"https://shroyalschools.com/academics/online-distance-learning/"}],"sameAs":["https://www.facebook.com/share/1EnMRT3Lrq/","https://www.instagram.com/shroyal_schools","https://youtube.com/@shroyalschools"],"subjectOf":[{"@type":"NewsArticle","headline":"Sultan Hanafi Royal Schools: Illuminating Minds and Nurturing Communities","url":"https://punchng.com/sultan-hanafi-royal-schools-illuminating-minds-and-nurturing-communities-olawoyin-edris/","datePublished":"2023-08-29","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Education projects, seeds for future generations – Makinde","url":"https://punchng.com/education-projects-seeds-for-future-generations-makinde/","datePublished":"2024-11-14","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Winners emerge in N1.5m Quran competition","url":"https://punchng.com/winners-emerge-in-n1-5m-quran-competition/","datePublished":"2025-03-21","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Lagos school charges graduates to be problem-solvers","url":"https://punchng.com/lagos-school-charges-graduates-to-be-problem-solvers/","datePublished":"2026-08-15","publisher":{"@type":"Organization","name":"The Punch"}}]}</script>
 <script type="application/ld+json" data-seo="website">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shroyalschools.com/#website","url":"https://shroyalschools.com/","name":"Sultan Hanafi Royal Schools","publisher":{"@id":"https://shroyalschools.com/#school"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shroyalschools.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script defer src="/js/measure.js?v=1"></script>
@@ -916,7 +935,7 @@
 </footer>
 
 <div class="assistant-root" data-assistant>
-  <button class="assistant-launcher" data-assistant-toggle aria-label="Open Al-Mursil, the school's digital agent" aria-expanded="false">
+  <button class="assistant-launcher" data-assistant-toggle aria-label="Open Mursil, the school's digital agent" aria-expanded="false">
     <svg class="fl-ic" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M4 6h24v15H12l-6 6v-6H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <svg class="fl-x" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
   </button>
@@ -924,7 +943,7 @@
     <div class="assistant-head" data-assistant-head>
       <img class="assistant-crest" src="/assets/images/brand-mark.png" alt="" width="44" height="44" aria-hidden="true">
       <div class="assistant-head-t">
-        <span class="assistant-head-title">Al-Mursil</span>
+        <span class="assistant-head-title">Mursil</span>
         <span class="assistant-head-sub">The digital agent of Sultan Hanafi Royal Schools</span>
       </div>
       <div class="assistant-head-actions">
@@ -942,7 +961,7 @@
       </div>
     </div>
     <div class="assistant-body" data-assistant-body>
-      <p class="assistant-disclosure" data-assistant-disclosure>Al-Mursil is the school’s AI agent, developed by StromeX Technologies. It answers for the school on admissions, fees, the five schools, boarding and school life, and helps with schoolwork. Matters that need a decision about a particular child are passed to the right office.</p>
+      <p class="assistant-disclosure" data-assistant-disclosure>Mursil is the school’s AI agent, developed by StromeX Technologies. It answers for the school on admissions, fees, the five schools, boarding and school life, and helps with schoolwork. Matters that need a decision about a particular child are passed to the right office.</p>
       <div class="assistant-messages" data-assistant-messages></div>
       <div class="assistant-starters" data-assistant-starters></div>
       <div class="assistant-attachment" data-assistant-attachment hidden>
@@ -1627,8 +1646,8 @@
 <script src="/js/site.js?v=f2cbdab15c" defer></script>
 <script src="/js/adhkar-app.js?v=4f342859f6" defer></script>
 <script src="/js/announcements.js?v=692ee2d4bd" defer></script>
-<script src="/js/assistant-data.en.js?v=50af048a82" defer></script>
-<script src="/js/assistant.js?v=e687867bcd" defer></script>
+<script src="/js/assistant-data.en.js?v=746cd40aa3" defer></script>
+<script src="/js/assistant.js?v=d1b2b89ffe" defer></script>
 <script src="/js/whatsapp-float.js?v=3be83b7d80" defer></script>
 <script src="/js/institution-carousel.js?v=0bf8b2ac96" defer></script>
 <script src="/js/marketplace.js?v=78ff115916" defer></script>
@@ -1650,10 +1669,10 @@
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=44f955f111" defer></script>
+<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
-<script src="/js/concierge.js?v=3e6f5e0224" defer></script>
+<script src="/js/concierge.js?v=3ca5a66ffa" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/sx.js?v=94f1e97d59" defer></script>

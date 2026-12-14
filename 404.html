@@ -37,8 +37,27 @@
     vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
   }catch(e){}
 })();
+/* The gold curtain, on arrival. A click on a link (js/view-mode.js) leaves a
+   time-stamp; the page it opens starts covered in gold and draws the cover
+   away in half a second, so the change of page is seen. A prerendered page
+   does this when it is shown, not when it is quietly prepared. */
+(function(){
+  try{
+    var d=document.documentElement;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var go=function(){
+      var t=+sessionStorage.getItem('shrsSweep')||0;
+      if(!t || Date.now()-t>4000) return;
+      sessionStorage.removeItem('shrsSweep');
+      d.classList.add('at-arriving');
+      setTimeout(function(){ d.classList.remove('at-arriving'); }, 900);
+    };
+    if(document.prerendering) document.addEventListener('prerenderingchange', go, {once:true});
+    else go();
+  }catch(e){}
+})();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=bed3d96ca0" />
+<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
 <title>Page Not Found — Sultan Hanafi Royal Schools</title>
 <meta name="description" content="The page you were looking for is not here. The search, the sitemap, and the school’s main desks are.">
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -133,7 +152,7 @@
 <script type="application/ld+json" data-seo="website">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shroyalschools.com/#website","url":"https://shroyalschools.com/","name":"Sultan Hanafi Royal Schools","publisher":{"@id":"https://shroyalschools.com/#school"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shroyalschools.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script defer src="/js/measure.js?v=1c428831fe"></script>
 <meta name="robots" content="noindex">
-<meta name="shrs-build" content="shrs-pwa-9f0cb7c170">
+<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
 </head>
 <body>
 
@@ -1530,8 +1549,8 @@
 <script src="/js/site.js?v=f2cbdab15c" defer></script>
 <script src="/js/adhkar-app.js?v=4f342859f6" defer></script>
 <script src="/js/announcements.js?v=692ee2d4bd" defer></script>
-<script src="/js/assistant-data.en.js?v=50af048a82" defer></script>
-<script src="/js/assistant.js?v=e687867bcd" defer></script>
+<script src="/js/assistant-data.en.js?v=746cd40aa3" defer></script>
+<script src="/js/assistant.js?v=d1b2b89ffe" defer></script>
 <script src="/js/whatsapp-float.js?v=3be83b7d80" defer></script>
 <script src="/js/institution-carousel.js?v=0bf8b2ac96" defer></script>
 <script src="/js/marketplace.js?v=78ff115916" defer></script>
@@ -1558,6 +1577,6 @@
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 
-<script src="/js/view-mode.js?v=44f955f111" defer></script>
+<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
 </body>
 </html>
