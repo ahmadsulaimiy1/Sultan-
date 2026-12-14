@@ -3389,3 +3389,7 @@ html[data-pc-motion="reduced"] .whatsapp-float .whatsapp-menu,html[data-pc-motio
 [dir="rtl"] .whatsapp-float .wm-go svg{transform:scaleX(-1);}
 .whatsapp-float .whatsapp-menu-item:hover .wm-go{color:#128C4A;transform:translateX(3px);}
 [dir="rtl"] .whatsapp-float .whatsapp-menu-item:hover .wm-go{transform:translateX(-3px);}
+
+/* Al-Mursil writing: a slim crimson caret follows the words as they are typed */
+.assistant-msg-bot.is-typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-inline-start:2px;vertical-align:-3px;background:#9B1B2E;animation:asCaret .75s steps(1) infinite;}
+@keyframes asCaret{50%{opacity:0;}}

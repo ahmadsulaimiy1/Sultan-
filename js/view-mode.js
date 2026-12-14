@@ -99,10 +99,25 @@
       var b = e.target.closest('button[data-v]');
       if (b) apply(b.getAttribute('data-v'));
     });
-    var host = document.querySelector('.topbar .socials');
+    // It sits at the right-hand end of the date and prayer strip, the second
+    // band of the header, so the contact bar above keeps its own line.
+    var host = document.querySelector('.pc-islamic-strip-inner');
     if (host) {
-      var pc = host.querySelector('.pc-trigger');
-      if (pc) host.insertBefore(toggle, pc); else host.appendChild(toggle);
+      toggle.classList.add('vm-in-strip');
+      host.appendChild(toggle);
+      document.documentElement.classList.add('vm-has-strip');
+      // The strip can be switched off in Personalise; the switch must not
+      // vanish with it, so it falls back to the small corner pill.
+      setTimeout(function () {
+        var strip = host.closest('.pc-islamic-strip');
+        if (strip && strip.offsetHeight === 0) {
+          toggle.classList.remove('vm-in-strip');
+          var f2 = document.createElement('div');
+          f2.className = 'vm-float';
+          f2.appendChild(toggle);
+          document.body.appendChild(f2);
+        }
+      }, 1500);
     } else {
       var f = document.createElement('div');
       f.className = 'vm-float';
