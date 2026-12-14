@@ -2684,5 +2684,141 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "student-life-fr",
+    "output": "fr/student-life/index.html",
+    "title": "Vie scolaire — Sultan Hanafi Royal Schools",
+    "description": "Clubs, responsabilités d’élèves, sport, sorties, culte et bien-être à Sultan Hanafi Royal Schools, sur les campus d’Imowonla et d’AP Bus Stop.",
+    "contentFile": "pages/student-life.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/student-life/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "student-life-yo",
+    "output": "yo/student-life/index.html",
+    "title": "Ìgbé Ayé Akẹ́kọ̀ọ́ — Sultan Hanafi Royal Schools",
+    "description": "Ẹgbẹ́, ipò akẹ́kọ̀ọ́, eré ìdárayá, ìrìnàjò ẹ̀kọ́, ìjọsìn àti àlàáfíà ní Sultan Hanafi Royal Schools, ní ogba Imowonla àti AP Bus Stop.",
+    "contentFile": "pages/student-life.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/student-life/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "admission-fr",
+    "output": "fr/admission/index.html",
+    "title": "Admission — Sultan Hanafi Royal Schools",
+    "description": "Comment postuler à Sultan Hanafi Royal Schools à Ikorodu : la candidature sur le portail des parents, les documents, l’école selon l’âge, l’évaluation, la décision et l’inscription.",
+    "contentFile": "pages/admission.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/admission/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "admission-yo",
+    "output": "yo/admission/index.html",
+    "title": "Ìgbàwọlé — Sultan Hanafi Royal Schools",
+    "description": "Bí a ṣe ń bẹ̀wẹ̀ sí Sultan Hanafi Royal Schools ní Ìkọrọdú: ìbẹ̀wẹ̀ lórí Ojú-ọ̀nà Òbí, àwọn ìwé, ilé-ẹ̀kọ́ gẹ́gẹ́ bí ọjọ́ orí, ìdánwò, ìpinnu àti ìforúkọsílẹ̀.",
+    "contentFile": "pages/admission.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/admission/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "faculty-fr",
+    "output": "fr/faculty/index.html",
+    "title": "Corps enseignant — Sultan Hanafi Royal Schools",
+    "description": "Les directeurs, responsables et enseignants des cinq écoles Sultan Hanafi, avec leurs diplômes et leurs matières.",
+    "contentFile": "pages/faculty.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/faculty/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "faculty-yo",
+    "output": "yo/faculty/index.html",
+    "title": "Àwọn Olùkọ́ — Sultan Hanafi Royal Schools",
+    "description": "Àwọn ọ̀gá ilé-ẹ̀kọ́, olórí àti olùkọ́ ilé-ẹ̀kọ́ Sultan Hanafi márààrún, pẹ̀lú ìwé-ẹ̀rí àti ẹ̀kọ́ tí wọ́n ń kọ́.",
+    "contentFile": "pages/faculty.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/faculty/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "contact-fr",
+    "output": "fr/contact/index.html",
+    "title": "Contact — Sultan Hanafi Royal Schools",
+    "description": "Adresse, téléphone, e-mail et réseaux sociaux de Sultan Hanafi Royal Schools à Ikorodu, État de Lagos.",
+    "contentFile": "pages/contact.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/contact/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "contact-yo",
+    "output": "yo/contact/index.html",
+    "title": "Kàn sí Wa — Sultan Hanafi Royal Schools",
+    "description": "Àdírẹ́sì, fóònù, í-meèlì àti ojú-òpó àjọlò Sultan Hanafi Royal Schools ní Ìkọrọdú, Ìpínlẹ̀ Èkó.",
+    "contentFile": "pages/contact.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/contact/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]
