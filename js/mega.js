@@ -423,7 +423,8 @@
     x = c;
     lamp.style.transform = 'translate3d(' + (c - parseFloat(lamp.style.width || 0) / 2).toFixed(2) + 'px,0,0)';
   }
-  function current() { return ribbon.querySelector('.mnr-item[aria-current="page"]') || tiles[0]; }
+  // The plate of the page being read; none on pages outside the eight.
+  function current() { return ribbon.querySelector('.mnr-item[aria-current="page"]'); }
 
   function catchUnder(c) {
     tiles.forEach(function (t) {
@@ -460,7 +461,15 @@
     lamp.classList.add('is-rest');
     lamp.classList.remove('is-moving');
     home = current();
-    place(centre(target || home));
+    var at = target || home;
+    // With no plate of its own the light goes out rather than settle
+    // under one, and comes back only to follow the pointer.
+    if (at) place(centre(at));
+    lamp.classList.toggle('is-on', !!at);
+  }
+  function settleHome() {
+    if (home) { lamp.classList.add('is-on'); place(centre(home)); }
+    else lamp.classList.remove('is-on');
   }
   function interrupt() { if (running) rest(current()); }
 
@@ -468,7 +477,7 @@
     if (done || running || !fits()) return;
     if (reduced()) { size(); lamp.classList.add('is-on'); rest(current()); return; }
     size();
-    var first = centre(tiles[0]), last = centre(tiles[tiles.length - 1]), back = centre(current());
+    var first = centre(tiles[0]), last = centre(tiles[tiles.length - 1]), back = current() ? centre(current()) : last;
     running = true;
     tiles.forEach(function (t) { t.__proc = false; });
     place(first);
@@ -478,6 +487,7 @@
     timer = setTimeout(function () {
       glide(first, last, true, function () {
         timer = setTimeout(function () {
+          if (!current()) { rest(null); return; }
           glide(last, back, false, function () { rest(current()); });
         }, REST);
       });
@@ -496,20 +506,20 @@
   ribbon.addEventListener('focusin', function (e) {
     interrupt();
     var t = e.target.closest && e.target.closest('.mnr-item');
-    if (t && done && fits()) place(centre(t));
+    if (t && done && fits()) { lamp.classList.add('is-on'); place(centre(t)); }
   });
   tiles.forEach(function (t) {
     t.addEventListener('pointerenter', function (e) {
       if (e.pointerType === 'touch' || !fits()) return;
       if (running) rest(t);
-      if (done) place(centre(t));
+      if (done) { lamp.classList.add('is-on'); place(centre(t)); }
     });
   });
   ribbon.addEventListener('pointerleave', function () {
-    if (done && fits()) place(centre(home || current()));
+    if (done && fits()) settleHome();
   });
   ribbon.addEventListener('focusout', function (e) {
-    if (done && fits() && !ribbon.contains(e.relatedTarget)) place(centre(home || current()));
+    if (done && fits() && !ribbon.contains(e.relatedTarget)) settleHome();
   });
 
   var rz = 0;
@@ -519,7 +529,7 @@
       mount();
       if (!fits()) { if (running) rest(current()); return; }
       size();
-      if (done) { lamp.classList.add('is-on'); place(centre(home || current())); }
+      if (done) settleHome();
     }, 150);
   });
 
