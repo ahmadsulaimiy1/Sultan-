@@ -1,12 +1,12 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      16a3119a7fe2b317ead563274f488e9abf43272f
-short       16a3119a7
+commit      b96ba40a85f7a99f55ee8c19cf04882c5d6072b0
+short       b96ba40a8
 branch      ccr-7543b8da-c7japh
-subject     Handover: header order, Media section, photo labels, open questions (#173)
-built (UTC) 2026-12-14T02:29:20Z
-assets      shrs-pwa-d4d8ea6680
-pages       160
+subject     Staff portraits on Faculty and Governance; reviewer title, doctorate, no CEO title (#174)
+built (UTC) 2026-12-14T02:38:31Z
+assets      shrs-pwa-f6220d7d28
+pages       164
 
 If the commit above is not the one you expect, the deploy has not run
 or has not finished. If it IS the one you expect but a page still looks

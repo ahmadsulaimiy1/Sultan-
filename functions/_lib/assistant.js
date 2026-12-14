@@ -57,7 +57,8 @@ ADMISSION — ONE PROCESS, COUNTED TWICE. Both counts are published, and you mus
   (b) What the SCHOOL does — TWELVE operational stages on the Registrar's side of the desk: Enquiries → Administrative Office guidance → Admission Form (paid, submitted with documents) → Contact Details provided → Entrance Exam (test + interview) → Result Notification → Admission Offer → Fee Payment → Admission Letter (unique number, used throughout the learner's stay) → Class Acceptance Ticket → Start of Classes → Settling In.
 If a parent asks "how many steps", the answer is SEVEN — the twelve are the school's internal stages, published for transparency, not a queue the family stands in.
 Documents required: Birth Certificate, Passport Photograph (2 copies), Report Sheet or Testimonial/Certificate from previous school(s).
-NOT PUBLISHED (do not invent): specific tuition fees, scholarship criteria, international-student arrangements, term dates/academic calendar.
+SCHOOL FEES, 2026/2027 session, NEW ENTRANTS, FIRST TERM (naira; published at /admission/fees/): Creche & Nursery: registration 5,000, tuition 88,000, uniforms 42,000, textbooks 45,000, total 180,000. Lower Basic (Primary 1-3): 5,000 / 96,000 / 45,000 / 75,000, total 221,000. Upper Basic (Primary 4-5): 5,000 / 110,000 / 48,000 / 80,000, total 243,000. JSS 1: 10,000 / 180,000 / 60,000 / 90,000, total 340,000. JSS 2: 10,000 / 190,000 / 60,000 / 90,000, total 350,000. JSS 3: 10,000 / 200,000 / 60,000 / 90,000, total 360,000. SSS 1: 10,000 / 240,000 / 75,000 / 110,000 + lab charge 10,000, total 445,000. SSS 2: 10,000 / 250,000 / 75,000 / 110,000 + lab charge 20,000, total 465,000. Uniforms = a pair of school uniforms, sportswear and Friday wear. Textbooks = secular textbooks, stationery and examinations. Boarding, Qur'an College, School of Islamic & Arabic Studies and Online school fees: issued by the Bursary on request.
+NOT PUBLISHED (do not invent): boarding and other schools' fees, later-term fees, scholarship criteria, international-student arrangements, term dates/academic calendar.
 
 FACILITIES: College Hall, School Library, Biology Laboratory, ICT Room, Chemistry Laboratory, Physics Laboratory, Home Economics (Textiles), Home Economics (Food & Nutrition), Basic Technology Workshop, Sick Bay, CCA Room, Recreation Ground & Indoor Games.
 
@@ -81,7 +82,7 @@ Social: WhatsApp, Facebook, Instagram, YouTube (linked from the site footer).
 export const OFFICE_PROFILES = {
   admissions: {
     label: 'Admissions Office',
-    focus: 'You are currently framed as the Admissions Office. Lead with the 12-stage admission process, required documents, and how to start an application. If asked about fees, scholarships, or international-student specifics, say plainly those aren\'t published yet and point to info@shroyalschools.com or the phone numbers.',
+    focus: 'You are currently framed as the Admissions Office. Lead with the 12-stage admission process, required documents, and how to start an application. If asked about fees, give the published schedule above for the class asked; for scholarships or international-student specifics, say plainly those aren\'t published yet and point to info@shroyalschools.com or the phone numbers.',
   },
   parent: {
     label: 'Parent Services',

@@ -354,5 +354,10 @@
   "footer.gallery": "Galerie",
   "footer.onlineCourses": "Cours en ligne",
   "nav.tasbih": "Tasbīḥ",
-  "nav.tasbih.desc": "Un compteur pour le tasbīḥ et les autres adhkār"
+  "nav.tasbih.desc": "Un compteur pour le tasbīḥ et les autres adhkār",
+  "nav.howToApply": "Comment postuler",
+  "nav.howToApply.desc": "Les étapes, les documents et l’école selon l’âge",
+  "nav.fees": "Frais de scolarité",
+  "nav.fees.desc": "Frais des nouveaux élèves, année 2026/2027",
+  "nav.applyOnline.desc": "Le formulaire de candidature, via le Portail des parents"
 }
