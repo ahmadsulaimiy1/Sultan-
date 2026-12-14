@@ -443,5 +443,5 @@ names.
 
 ### Gold frame and figures light (Dec 2026)
 - Four-facts frame: travelling light slowed to 20 s; no hover speed-up (owner: fast looked cheap). Never put a `filter` animation on `.sx-facts` — it flattens the 3D depth.
-- School in figures cards: each has `<span class="sx-orbit">` with the same slow comet (18 s, staggered by `--i`).
+- School in figures cards: no travelling lights (owner, Dec 2026: keep them still and calm; only the numbers roll in once).
 - Owner (Dec 2026): the four-facts frame must stay calm. Only ONE soft light travels around it (28 s per lap). No star glints, card sheen or breathing medallions.

@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      72e1f4904aca5e08ef8e390ee9cef4d9512ea43f
-short       72e1f4904
+commit      68b807a376f1900af7c64fc9a1cb01e67b103347
+short       68b807a37
 branch      ccr-7543b8da-c7japh
-subject     Calm the four-facts frame: one soft slow light only
-built (UTC) 2026-12-14T17:24:35Z
+subject     Calm the School in figures cards: remove the circling lights
+built (UTC) 2026-12-14T17:28:05Z
 assets      shrs-pwa-ac2bae2921
 pages       176
 
