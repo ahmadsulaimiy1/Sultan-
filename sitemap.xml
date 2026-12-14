@@ -311,6 +311,17 @@
     <image:image><image:loc>https://shroyalschools.com/assets/images/og-share.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://shroyalschools.com/news/provisional-approval/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shroyalschools.com/news/provisional-approval/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/news/provisional-approval/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/news/provisional-approval/"/>
+    <xhtml:link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/news/provisional-approval/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/news/provisional-approval/"/>
+    <image:image><image:loc>https://shroyalschools.com/assets/images/og-share.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://shroyalschools.com/online-courses/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
