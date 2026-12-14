@@ -2126,5 +2126,185 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "portal-gateway-fr",
+    "output": "fr/portal/select/index.html",
+    "title": "Passerelle du campus numérique SHRS — Sultan Hanafi Royal Schools",
+    "description": "Les portails de l’école : direction, administration, personnel enseignant, élèves, parents et tuteurs, candidats, anciens élèves et vérification publique, avec le public visé et ce qu’il faut pour se connecter.",
+    "contentFile": "pages/portal-gateway.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/portal/select/",
+    "noindex": true,
+    "bodyClass": "portal-body",
+    "extraCss": [
+      "/css/portal.css",
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/portal-gateway.js",
+      "/js/sx.js"
+    ],
+    "prestige": true
+  },
+  {
+    "slug": "portal-gateway-yo",
+    "output": "yo/portal/select/index.html",
+    "title": "Ẹnu-ọ̀nà Ogba Díjítà SHRS — Sultan Hanafi Royal Schools",
+    "description": "Àwọn ojú-ọ̀nà ìwọlé ilé-ẹ̀kọ́: àwọn aláṣẹ, ọ́fíìsì, olùkọ́, akẹ́kọ̀ọ́, òbí àti alágbàtọ́, olùbẹ̀wẹ̀, akẹ́kọ̀ọ́ àtijọ́ àti ìṣàyẹ̀wò gbangba, pẹ̀lú àwọn tí ọ̀kọ̀ọ̀kan wà fún àti ohun tí a nílò láti wọlé.",
+    "contentFile": "pages/portal-gateway.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/portal/select/",
+    "noindex": true,
+    "bodyClass": "portal-body",
+    "extraCss": [
+      "/css/portal.css",
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/portal-gateway.js",
+      "/js/sx.js"
+    ],
+    "prestige": true
+  },
+  {
+    "slug": "news-fr",
+    "output": "fr/news/index.html",
+    "title": "Actualités et événements — Sultan Hanafi Royal Schools",
+    "description": "Actualités et événements de Sultan Hanafi Royal Schools : l’agrément provisoire d’octobre 2026, la remise des diplômes de la promotion 2026, le BECE, le prix ALA Endowment et les autres étapes de l’école.",
+    "contentFile": "pages/news.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/news/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "news-yo",
+    "output": "yo/news/index.html",
+    "title": "Ìròyìn àti Ìṣẹ̀lẹ̀ — Sultan Hanafi Royal Schools",
+    "description": "Ìròyìn àti ìṣẹ̀lẹ̀ ní Sultan Hanafi Royal Schools: ìfọwọ́sí onígbà-díẹ̀ ti Oṣù Kẹwàá 2026, ayẹyẹ ìkẹ́kọ̀ọ́jáde Ẹgbẹ́ 2026, BECE, Ẹ̀bùn ALA Endowment àti àwọn àṣeyọrí míì ilé-ẹ̀kọ́.",
+    "contentFile": "pages/news.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/news/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "news-approval-fr",
+    "output": "fr/news/provisional-approval/index.html",
+    "title": "Agrément provisoire de l’État de Lagos — Sultan Hanafi Royal Schools",
+    "description": "Le 15 octobre 2026, le ministère de l’Éducation de base et secondaire de l’État de Lagos a remis à Sultan Hanafi Royal Schools son agrément provisoire : la cérémonie, les attentes de l’État et la réponse de l’école.",
+    "contentFile": "pages/news-approval.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/news/provisional-approval/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "news-approval-yo",
+    "output": "yo/news/provisional-approval/index.html",
+    "title": "Ìfọwọ́sí Onígbà-díẹ̀ láti Ìpínlẹ̀ Èkó — Sultan Hanafi Royal Schools",
+    "description": "Ní 15 Oṣù Kẹwàá 2026, Ilé-iṣẹ́ Ẹ̀kọ́ Alákọ̀ọ́bẹ̀rẹ̀ àti Girama Ìpínlẹ̀ Èkó fi ìfọwọ́sí onígbà-díẹ̀ fún Sultan Hanafi Royal Schools: ayẹyẹ náà, ohun tí Ìpínlẹ̀ béèrè, àti ìdáhùn ilé-ẹ̀kọ́.",
+    "contentFile": "pages/news-approval.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/news/provisional-approval/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "boarding-fr",
+    "output": "fr/boarding/index.html",
+    "title": "Internat — Sultan Hanafi Royal Schools",
+    "description": "Internat complet et demi-internat pour les élèves de Sultan Hanafi Royal College et de Sultan Hanafi Qur'an College âgés de neuf à seize ans : la journée type, l’encadrement et le Règlement de l’internat.",
+    "contentFile": "pages/boarding.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/boarding/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "boarding-yo",
+    "output": "yo/boarding/index.html",
+    "title": "Ibùgbé — Sultan Hanafi Royal Schools",
+    "description": "Ibùgbé kíkún àti ìdajì ibùgbé fún akẹ́kọ̀ọ́ Sultan Hanafi Royal College àti Sultan Hanafi Qur'an College tí ọjọ́ orí wọn wà láàrin mẹ́sàn-án sí mẹ́rìndínlógún: ètò ojoojúmọ́, àbójútó, àti Òfin Ibùgbé.",
+    "contentFile": "pages/boarding.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/boarding/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "careers-fr",
+    "output": "fr/careers/index.html",
+    "title": "Carrières — Sultan Hanafi Royal Schools",
+    "description": "Postes d’enseignants et de personnel à Sultan Hanafi Royal Schools, Ikorodu, Lagos. Envoyez votre CV pour des postes au Royal College, à la Nursery & Primary School, en études coraniques et islamiques, à l’internat et à l’administration.",
+    "contentFile": "pages/careers.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/careers/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/careers.js"
+    ]
+  },
+  {
+    "slug": "careers-yo",
+    "output": "yo/careers/index.html",
+    "title": "Iṣẹ́ — Sultan Hanafi Royal Schools",
+    "description": "Ipò olùkọ́ àti òṣìṣẹ́ ní Sultan Hanafi Royal Schools, Ìkọrọdú, Èkó. Fi CV rẹ ránṣẹ́ fún ipò ní Royal College, Nursery & Primary School, ẹ̀kọ́ Al-Qur'ān àti Ìsìláàmù, ibùgbé àti ìṣàkóso.",
+    "contentFile": "pages/careers.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/careers/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/careers.js"
+    ]
   }
 ]
