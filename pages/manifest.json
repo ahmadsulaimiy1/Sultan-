@@ -2378,5 +2378,141 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "digital-campus-fr",
+    "output": "fr/digital-campus/index.html",
+    "title": "Le campus numérique — Sultan Hanafi Royal Schools",
+    "description": "Portail des parents, portail des élèves, identité du personnel, tableau de bord du Fondateur et plus encore : un ensemble commun de systèmes numériques au service des cinq établissements.",
+    "contentFile": "pages/digital-campus.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/digital-campus/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "digital-campus-yo",
+    "output": "yo/digital-campus/index.html",
+    "title": "Ogba Díjítà — Sultan Hanafi Royal Schools",
+    "description": "Ojú-ọ̀nà Òbí, Ojú-ọ̀nà Akẹ́kọ̀ọ́, Ìdánimọ̀ Òṣìṣẹ́, Pátákó Olùdásílẹ̀, àti púpọ̀ sí i — àkójọ ètò díjítà kan tí ń sin ilé-ẹ̀kọ́ márààrún.",
+    "contentFile": "pages/digital-campus.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/digital-campus/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "facilities-fr",
+    "output": "fr/facilities/index.html",
+    "title": "Installations — Sultan Hanafi Royal Schools",
+    "description": "Laboratoires, ateliers, salle informatique, studio, bibliothèque, infirmerie, espaces de loisirs et mosquée d’Imowonla à Sultan Hanafi Royal Schools.",
+    "contentFile": "pages/facilities.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/facilities/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "facilities-yo",
+    "output": "yo/facilities/index.html",
+    "title": "Ohun Èlò — Sultan Hanafi Royal Schools",
+    "description": "Yàrá ìwádìí, ilé iṣẹ́ ọwọ́, yàrá ICT, sítúdíò, ilé-ìkàwé, yàrá ìtọ́jú, ibi ìṣeré àti mọ́sálásí Imowonla ní Sultan Hanafi Royal Schools.",
+    "contentFile": "pages/facilities.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/facilities/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "curriculum-architecture-fr",
+    "output": "fr/curriculum/index.html",
+    "title": "L’architecture du programme — Sultan Hanafi Royal Schools",
+    "description": "Comment nos deux programmes adoptés, une même norme CLEVER et un parcours d’apprentissage en sept étapes s’articulent dans les cinq établissements : progression scolaire, formation du caractère, développement du leadership, entrepreneuriat, éducation financière et formation islamique.",
+    "contentFile": "pages/curriculum-architecture.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/curriculum/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "curriculum-architecture-yo",
+    "output": "yo/curriculum/index.html",
+    "title": "Ìgbékalẹ̀ Ètò Ẹ̀kọ́ — Sultan Hanafi Royal Schools",
+    "description": "Bí ètò ẹ̀kọ́ méjì tí a gbà, ìlànà CLEVER kan àti ọ̀nà ẹ̀kọ́ onípele méje ṣe so pọ̀ jákèjádò ilé-ẹ̀kọ́ márààrún — ìlọsíwájú ẹ̀kọ́, ìdàgbàsókè ìwà, ìdàgbàsókè aṣáájú, iṣẹ́ òwò, ìmọ̀ owó, àti ìdàgbàsókè Ìsìláàmù.",
+    "contentFile": "pages/curriculum-architecture.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/curriculum/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "admission-fees-fr",
+    "output": "fr/admission/fees/index.html",
+    "title": "Frais de scolarité 2026/2027 — Sultan Hanafi Royal Schools",
+    "description": "Frais de scolarité à Sultan Hanafi Royal Schools, Ikorodu, pour l’année 2026/2027 : inscription, scolarité du premier trimestre, uniformes et manuels pour chaque classe, de la crèche à la SSS 2.",
+    "contentFile": "pages/admission-fees.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/admission/fees/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "admission-fees-yo",
+    "output": "yo/admission/fees/index.html",
+    "title": "Owó Ilé-ẹ̀kọ́ 2026/2027 — Sultan Hanafi Royal Schools",
+    "description": "Owó ilé-ẹ̀kọ́ ní Sultan Hanafi Royal Schools, Ìkọrọdú, fún sáà 2026/2027: ìforúkọsílẹ̀, owó ẹ̀kọ́ sáà àkọ́kọ́, aṣọ ilé-ẹ̀kọ́ àti ìwé fún kíláàsì kọ̀ọ̀kan, láti creche dé SSS 2.",
+    "contentFile": "pages/admission-fees.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/admission/fees/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]
