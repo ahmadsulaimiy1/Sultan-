@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      1bdd49df0d6eb723d72385835c2387bb851ecff6
-short       1bdd49df0
+commit      4dfee322b6d0b44c24c1a99cde6aa7de37855d8c
+short       4dfee322b
 branch      ccr-7543b8da-c7japh
-subject     Homepage News section; Governance profiles of the Board and senior officers
-built (UTC) 2026-12-14T03:19:10Z
+subject     Header: restore the Home tile
+built (UTC) 2026-12-14T03:22:55Z
 assets      shrs-pwa-3d9f4fb068
 pages       172
 

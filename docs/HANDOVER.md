@@ -356,3 +356,5 @@ names.
 - Homepage `#latest-news` (after the opening) repeats the first five cards of /news/ (generator: scratchpad gen/home_news.py copies them from pages/news(.ar).html). Keep it in step when the news page changes.
 - Governance `#profiles`: expandable biographies of the Board and senior officers, drawn from the profile pages on shroyalschools.ng and rewritten. Owner-confirmed facts override .ng: founder holds a doctorate (not "pursuing"); no "CEO"; Oladele is Head, R&D (not Principal); Qur'an College principal is Imam Ahmad Sulaimiy; Head Teacher is Mrs. Mariam Anofi-AbdulKareem (never Kareemat Abdurazaq); email info@shroyalschools.com. No Shaykh Abubakr profile yet (the .ng site gives only credentials).
 - Dr. Ismail Seriki represents the parents on the Board.
+
+- Header tile row: Home is the first tile (owner, Dec 2026). Eight tiles: Home, About the School, Academics, Admissions, Student Life, Media, Governance, Digital Campus.
