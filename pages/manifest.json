@@ -63,7 +63,7 @@
     "slug": "academics-nursery-primary",
     "output": "academics/nursery-primary/index.html",
     "title": "Sultan Hanafi Nursery & Primary School — Sultan Hanafi Royal Schools",
-    "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 6, ages two to ten, the Nigerian curriculum with daily Islamic formation.",
+    "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 5, ages two to ten, the Nigerian curriculum with daily Islamic formation.",
     "contentFile": "pages/academics-nursery-primary.html",
     "altHref": "/ar/academics/nursery-primary/",
     "prestige": true,
@@ -433,7 +433,7 @@
     "slug": "academics-nursery-primary-ar",
     "output": "ar/academics/nursery-primary/index.html",
     "title": "مدرسة السلطان حنفي للحضانة والابتدائية — مدارس السلطان حنفي الملكية",
-    "description": "للأطفال من سنتين إلى عشر سنوات، من الحضانة إلى السادس الابتدائي: المنهج النيجيري مع دراسات إسلامية يومية.",
+    "description": "للأطفال من سنتين إلى عشر سنوات، من الحضانة إلى الخامس الابتدائي: المنهج النيجيري مع دراسات إسلامية يومية.",
     "contentFile": "pages/academics-nursery-primary.ar.html",
     "lang": "ar",
     "dir": "rtl",
@@ -1295,6 +1295,38 @@
     "lang": "ar",
     "dir": "rtl",
     "altHref": "/news/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "class-of-2026",
+    "output": "news/class-of-2026/index.html",
+    "title": "The Class of 2026 — Sultan Hanafi Royal Schools",
+    "description": "The graduands of the Class of 2026 at Sultan Hanafi Royal Schools, Ikorodu: the combined graduation of the five schools in August 2026, school by school.",
+    "contentFile": "pages/class-of-2026.html",
+    "altHref": "/ar/news/class-of-2026/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "class-of-2026-ar",
+    "output": "ar/news/class-of-2026/index.html",
+    "title": "دفعة 2026 — مدارس السلطان حنفي الملكية",
+    "description": "خرّيجو دفعة 2026 في مدارس السلطان حنفي الملكية: حفل التخرج المشترك للمدارس الخمس في أغسطس 2026، مدرسةً مدرسة.",
+    "contentFile": "pages/class-of-2026.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/news/class-of-2026/",
     "prestige": true,
     "extraCss": [
       "/css/site.css"
