@@ -2663,3 +2663,5 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 .sx .sx-fig[hidden],.sx .sx-cd[hidden]{display:none !important;}
 .sx .sx-reel-s figcaption b{color:#FFF6DF;}
 .sx .sx-reel-n{direction:ltr;unicode-bidi:isolate;align-self:flex-start;}
+.sx .sx-fig-num{direction:ltr;unicode-bidi:isolate;}
+.sx .sx-fig-num.is-long{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.01em;}
