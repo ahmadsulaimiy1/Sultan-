@@ -61,11 +61,12 @@
   });
 
   /* ---------------- the figures ---------------- */
+  function fmtLen(n){return new Intl.NumberFormat('en-GB').format(n).length;}
   function countUp(el,to,ms){
-    var t0=null,fmt=new Intl.NumberFormat('en-GB');
+    var sfx=el.dataset.suffix||'',t0=null;if((fmtLen(to)+sfx.length)>=4)el.classList.add('is-long');var fmt=new Intl.NumberFormat('en-GB');
     function step(t){
       if(t0===null)t0=t;var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,4);
-      el.textContent=fmt.format(Math.round(to*e));
+      el.textContent=fmt.format(Math.round(to*e))+(p>=1?sfx:'');
       if(p<1)requestAnimationFrame(step);
     }
     requestAnimationFrame(step);

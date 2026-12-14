@@ -418,3 +418,4 @@ names.
 - Figures only show real numbers. Students and staff cards carry `hidden` and an empty `data-to`; fill `data-to` with the owner-confirmed figure and the card appears. Years is computed from `data-since`.
 - Website visits: `functions/api/visits.js` (table `site_visits`, one row per Lagos day). Each browser counts once a day (localStorage `shrsVisitDay`). If the API answers 503 (no DATABASE_URL), the card stays hidden.
 - Countdown: set `data-date="YYYY-MM-DD"` (08:00 Lagos) on `[data-countdown]`; it shows only for a future date and hides itself at zero. Admission is "open all year" (owner, Dec 2026).
+- Owner figures (Dec 2026): 150+ students, 30+ staff (`data-suffix="+"`). Countdown set to Monday 11 January 2027 (Lagos State second-term resumption; the owner follows the government date). Admission card: "Admission is open now". Update these each term.
