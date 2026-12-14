@@ -129,7 +129,7 @@ function entity() {
       'Royal College, School of Islamic and Arabic Studies, Qur’an College, ' +
       'and an Online & Distance Learning School.',
     foundingDate: '2016-07',
-    slogan: 'Forming Scholars, Leaders and Guardians of Excellence.',
+    slogan: 'Learning Today, Leading Tomorrow.',
     email: 'info@shroyalschools.com',
     telephone: ['+2348073747650', '+2348070586860'],
     address: {
