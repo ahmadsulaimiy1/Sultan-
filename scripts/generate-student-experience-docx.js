@@ -292,7 +292,7 @@ sections[0].children.push(pageBreak());
   B.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: [img('gallery/basic-school-classroom.jpg', 460)] }));
   B.push(body("Morning begins the same way for every child on campus, whichever of the five schools they belong to — with the day's first prayer, before the first lesson of any kind. From there, the paths diverge."));
   B.push(chapter(1, 'The Nursery Child', 'Play-based learning woven with numeracy, literacy, and Islamic values.'));
-  B.push(chapter(2, 'The Basic School Pupil', 'National curriculum lessons enriched with entrepreneurship and digital fluency.'));
+  B.push(chapter(2, 'The Nursery & Primary School Pupil', 'National curriculum lessons enriched with entrepreneurship and digital fluency.'));
   B.push(chapter(3, 'The Royal College Student', 'A full academic timetable across seven departments.'));
   B.push(chapter(4, "The Qur'an College Student", "Hours of memorisation and Tajwid practice with a Muhaffiz."));
   sections.push({ properties: { page: { size: PAGE, margin: { top: 900, bottom: 900, left: 1200, right: 1200 } } }, children: B });
@@ -363,7 +363,7 @@ sections[0].children.push(pageBreak());
   B.push(new Paragraph({ spacing: { before: 160 } }));
   B.push(body('Spelling competitions, recreation periods, and hands-on technology workshops give students room to compete, build, and simply be children.'));
   B.push(chapter(1, 'Spelling Competitions', 'Inter-class contests that turn vocabulary into a spectator sport.'));
-  B.push(chapter(2, 'Basic Technology Workshops', "Hands-on building and problem-solving in the Basic School's curriculum."));
+  B.push(chapter(2, 'Basic Technology Workshops', "Hands-on building and problem-solving in the Nursery & Primary School's curriculum."));
   sections.push({ properties: { page: { size: PAGE, margin: { top: 900, bottom: 900, left: 1200, right: 1200 } } }, children: B });
 }
 
@@ -417,7 +417,7 @@ sections[0].children.push(pageBreak());
   B.push(eyebrow('One Family, Five Schools'));
   B.push(h1("Every Child's Whole Story"));
   [
-    ['Basic School', 'From age two, the foundation of faith and academic discipline is laid.'],
+    ['Nursery & Primary School', 'From age two, the foundation of faith and academic discipline is laid.'],
     ['Royal College', 'Seven academic departments, JSS 1–3 and SSS 1–3, for students aged ten and above.'],
     ["Qur'an College", 'A parallel track for full Hifz immersion, open to students aged nine to sixteen.'],
     ['School of Islamic and Arabic Studies', 'Weekday and weekend programmes running alongside every other stage.'],

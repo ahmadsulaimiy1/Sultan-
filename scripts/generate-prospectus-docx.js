@@ -231,7 +231,7 @@ function institutionSpread(title, imgPath, widthPx, panelRows, narrative, pendin
   B.push(pageBreak());
 }
 
-institutionSpread('Basic School', null, null,
+institutionSpread('Nursery & Primary School', null, null,
   [['Ages', '2–10'], ['Format', 'Day'], ['Pathway', 'Primary 1–6']],
   "Our earliest years lay the foundation the rest of a child's SHRS journey builds on — a nurturing, structured introduction to both academic learning and Islamic values, preparing every child for a confident transition into Royal College's secondary pathway.",
   true);

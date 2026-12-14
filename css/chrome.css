@@ -2263,3 +2263,9 @@ html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="roy
 html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] [data-pc-adhkar-continue]{
   display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-family:'Cinzel',serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#9B1B2E !important;text-decoration:none !important;}
 html[lang]:not(#_a):not(#_b):not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-adhkar-period{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;font-weight:600;color:#141414;}
+
+/* Full Menu: a division's own page is listed as "Overview" (js/site.js); the
+   laptop panel, a copy of the same list, keeps the full name. */
+.fm-ov{display:none;}
+.navlinks.open .fm-hub .fm-ov{display:inline;}
+html[lang] .navlinks.open a.fm-hub .fm-ov + .t, html[lang] .navlinks.open a.fm-hub .d{display:none !important;}

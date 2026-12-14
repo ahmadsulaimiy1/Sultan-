@@ -74,7 +74,7 @@
         "Building the Future Ummah Through Holistic Education",
         "Be a problem solver and not add to the problems we already have at hand"
       ],
-      "notes": "Class of 2026 combined graduation: Basic School, JSS, SSS, Qur'an College and Islamiyah School. Renders the founder's name as 'Hanafi Olanrewaju' — see name_renderings."
+      "notes": "Class of 2026 combined graduation: Nursery & Primary School, JSS, SSS, Qur'an College and School of Islamic & Arabic Studies. Renders the founder's name as 'Hanafi Olanrewaju' — see name_renderings."
     },
     {
       "id": "registry-islamic-arabic",
@@ -123,7 +123,7 @@
 
   "milestones": [
     { "date": "2016-07", "title": "Founded", "account": "Sultan Hanafi Royal Schools is founded in Ikorodu, named in honour of the founder's late father, Anofi Aliu Akano — a Nigerian Ports Authority clerk whose own education was limited, and who was determined his children's would not be.", "source_ids": ["punch-2023-illuminating"], "basis": "self-published, corroborated by press-snippet" },
-    { "date": "2017", "title": "The Imowonla campus", "account": "The school takes root at its present home: 15 Imowonla Road, AP Bus Stop, off the Gberigbe–Agura Road.", "source_ids": [], "basis": "self-published" },
+    { "date": "2017", "title": "The AP Bus Stop campus", "account": "The school takes root at its present home: 15 Imowonla Road, AP Bus Stop, off the Gberigbe–Agura Road.", "source_ids": [], "basis": "self-published" },
     { "date": "2017-10-13", "title": "The Foundation is registered", "account": "The Sultan Zakariya Hanafi Foundation is registered as an Incorporated Trustee (RC/IT 101703) — the institution's philanthropic arm.", "source_ids": ["registry-foundation"], "basis": "registry-snippet" },
     { "date": "2017-12-19", "title": "The Islamic & Arabic School is registered", "account": "Sultan Hanafi School of Islamic & Arabic Studies is registered with the CAC (RC 2564261), seated at Sultan House, 21 H Road, Olaife Estate, Imowonla.", "source_ids": ["registry-islamic-arabic"], "basis": "registry-snippet" },
     { "date": "2020", "title": "Community first", "account": "Humanitarian relief through the COVID-19 lockdown.", "source_ids": [], "basis": "self-published" },
@@ -132,7 +132,7 @@
     { "date": "2024-11-14", "title": "The unveiling of Royal College", "account": "Sultan Hanafi Royal College is unveiled. Governor Seyi Makinde of Oyo State honours the commissioning ceremony as Special Guest of Honour and announces a ₦10 million gift toward educating less-privileged students.", "source_ids": ["punch-2024-makinde"], "basis": "press-snippet", "school_confirmation_needed": "exact event date; identities in the commissioning-day photographs" },
     { "date": "2025-03-21", "title": "The Second Sultan Annual Qur'an Competition", "account": "Winners emerge in the second Ramadan Qur'an competition, with ₦1.5m committed to prizes.", "source_ids": ["punch-2025-quran"], "basis": "press-snippet" },
     { "date": "2026-03", "title": "The Third Qur'an Competition advertised", "account": "The 2026 Ramadan Annual Qur'an Competition — the third edition — is announced.", "source_ids": [], "basis": "self-published" },
-    { "date": "2026-08", "title": "Class of 2026", "account": "A combined graduation for the Basic School, Junior and Senior Secondary, Qur'an College and Islamiyah School, themed 'Building the Future Ummah Through Holistic Education'.", "source_ids": ["punch-2026-graduation"], "basis": "press-snippet" }
+    { "date": "2026-08", "title": "Class of 2026", "account": "A combined graduation for the Nursery & Primary School, Junior and Senior Secondary, Qur'an College and School of Islamic & Arabic Studies, themed 'Building the Future Ummah Through Holistic Education'.", "source_ids": ["punch-2026-graduation"], "basis": "press-snippet" }
   ],
 
   "visitors": [

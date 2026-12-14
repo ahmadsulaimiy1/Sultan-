@@ -2285,3 +2285,16 @@ html[data-pc-motion="reduced"] .sx .sx-rose-star,html[data-pc-motion="reduced"] 
 }
 html[data-pc-motion="reduced"] .sx :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo,.sx-mosaic) img{transform:none !important;filter:none !important;opacity:1 !important;animation:none !important;}
 html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !important;opacity:0 !important;}
+
+/* ---- News & Events / Video Gallery ----------------------------------- */
+.sx .sx-news .sx-card-tag{letter-spacing:.12em;}
+.sx .sx-news-p{margin:14px 0 0;font:400 15.5px/1.7 var(--sx-sans);color:var(--sx-mute,#4a4f5a);}
+.sx .sx-film{margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:center;max-width:960px;}
+.sx .sx-film-frame{border-radius:26px;padding:6px;border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--sx-metal) border-box;box-shadow:var(--sx-lift);}
+.sx .sx-film-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#0f0f12;object-fit:cover;}
+.sx .sx-film figcaption h3{font:500 clamp(28px,2.6vw,36px)/1.15 var(--sx-serif);color:var(--sx-ink);margin:0 0 12px;}
+.sx .sx-film figcaption p{font:400 16px/1.7 var(--sx-sans);color:var(--sx-mute,#4a4f5a);margin:0;}
+@media (max-width:760px){
+  .sx .sx-film{grid-template-columns:1fr;gap:24px;max-width:380px;}
+  .sx .sx-news-p{font-size:15px;}
+}

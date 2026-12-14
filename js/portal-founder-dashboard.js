@@ -890,7 +890,7 @@
     overlay.appendChild(crest);
     var lines = document.createElement('div');
     lines.className = 'exec-arrival-lines';
-    var l1 = el('div', 'exec-arrival-line l1', 'Office of the Founder, Head of Schools & Chairman');
+    var l1 = el('div', 'exec-arrival-line l1', 'Office of the Chairman, Board of Governors');
     var l2 = el('div', 'exec-arrival-line l2', data.viewedBy ? 'Welcome Back, ' + data.viewedBy : 'Welcome to the Command Centre');
     var l3 = el('div', 'exec-arrival-line l3', 'Sultan Hanafi Royal Schools Command Centre');
     lines.appendChild(l1); lines.appendChild(l2); lines.appendChild(l3);

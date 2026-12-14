@@ -393,7 +393,7 @@ B.push(pageBreak());
 // ============ FIVE SCHOOLS ============
 B.push(eyebrow('An Integrated Institution'), h1('Five Schools. One Vision.'));
 B.push(dataPanel([
-  ['School 01 — Basic School', 'Ages 2–10, day format, Est. 2016'],
+  ['School 01 — Nursery & Primary School', 'Ages 2–10, day format, Est. 2016'],
   ['School 02 — Royal College', 'Ages 10+, JSS 1–3 & SSS 1–3, Est. 2021'],
   ['School 03 — School of Islamic and Arabic Studies', 'Saudi Arabian Curriculum, weekday & weekend'],
   ["School 04 — Qur'an College", 'Hifz Programme, 24–36 months, day & boarding, Ijazah'],
@@ -404,7 +404,7 @@ B.push(statQuad([['5', 'Schools'], ['2016', 'Founded'], ['7', 'Departments'], ['
 B.push(pageBreak());
 
 // ============ BASIC SCHOOL ============
-B.push(eyebrow('School 01 — Ages 2–10'), h1('Basic School'));
+B.push(eyebrow('School 01 — Ages 2–10'), h1('Nursery & Primary School'));
 B.push(new Paragraph({ children: [img('gallery/basic-school-classroom.jpg', 460)] }));
 B.push(lede("Where every child's journey begins — with wonder, warmth, and the foundation of a lifetime's love of learning."));
 B.push(body('Sultan Hanafi Nursery and Primary School is not merely where children begin their academic careers — it is where they discover who they are. Our play-based curriculum honours the developmental science of early childhood.'));
@@ -513,7 +513,7 @@ B.push(new Paragraph({ children: [img('leadership/imam-ahmad-sulaimiy.jpg', 100)
 rosterRow('Imam Ahmad Sulaimiy', "Principal (Mudeer), Sultan Hanafi Qur'an College", 'BSc Qur\'anic Sciences · BA Islamic and Arabic Studies').forEach(p => B.push(p));
 B.push(new Paragraph({ children: [img('leadership/shaykh-abubakr-solah.jpg', 100)] }));
 rosterRow('Shaykh Abubakr Solah', "Principal (Ra'ees), School of Islamic and Arabic Studies", 'BA Arabic Language · Diploma in Islamic Studies').forEach(p => B.push(p));
-rosterRow('Mrs. Mariam Tope Anofi-AbdulKareem', 'Head Teacher, Basic School — and Registrar, Royal College', 'BSc Microbiology · BEd · PGDE · NCE').forEach(p => B.push(p));
+rosterRow('Mrs. Mariam Tope Anofi-AbdulKareem', 'Head Teacher, Nursery & Primary School — and Registrar, Royal College', 'BSc Microbiology · BEd · PGDE · NCE').forEach(p => B.push(p));
 rosterRow('Vacant', 'Head, Sultan Hanafi Online & Distance Learning School', 'Newly established 2026 — headship not yet appointed; no students or curriculum yet.').forEach(p => B.push(p));
 B.push(h2('Heads of Departments'));
 rosterRow('Mrs. Anofi-Badmus Fatimat Omolola', 'VP Administration, Royal College', 'HND Accounting · PGDE').forEach(p => B.push(p));
@@ -532,7 +532,7 @@ B.push(diagramRow(['Level C — Management Team (Executive Authority)\nHead of S
 B.push(caption('Held jointly with the Chairman of the Board of Governors — no executive authority exists outside these two offices.'));
 B.push(new Paragraph({ spacing: { before: 80, after: 80 } }));
 B.push(caption("Level C, continued — the five schools' Heads, each reporting to the Head of Schools/Administrator"));
-B.push(diagramRow(['Head Teacher, Basic School\nMrs. Mariam Tope Anofi-AbdulKareem', 'Principal, Royal College\nAdegoke Musa Olatunji', "Principal (Ra'ees), School of Islamic and Arabic Studies\nShaykh Abubakr Solah", "Principal (Mudeer), Qur'an College\nImam Ahmad Sulaimiy", 'Head, Online & Distance Learning\nVacant (newly established)'], PARCHMENT, NAVY));
+B.push(diagramRow(['Head Teacher, Nursery & Primary School\nMrs. Mariam Tope Anofi-AbdulKareem', 'Principal, Royal College\nAdegoke Musa Olatunji', "Principal (Ra'ees), School of Islamic and Arabic Studies\nShaykh Abubakr Solah", "Principal (Mudeer), Qur'an College\nImam Ahmad Sulaimiy", 'Head, Online & Distance Learning\nVacant (newly established)'], PARCHMENT, NAVY));
 B.push(caption('The Management Team comprises the Head of Schools/Administrator and the five schools\' Heads. VP Administration (Royal College) and other departmental heads sit at Level E, Heads of Departments.'));
 B.push(caption("Founding Organisation: Sultan Zakariya Hanafi Foundation (Non-Profit) — Lagos State Ministry of Education Registered 2026"));
 B.push(supportRow([

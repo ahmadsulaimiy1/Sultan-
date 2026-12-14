@@ -116,6 +116,16 @@ names.
 | Sultan Hanafi School of Islamic & Arabic Studies | مدرسة السلطان حنفي للدراسات الإسلامية والعربية |
 | Sultan Hanafi Online & Distance Learning School | مدرسة السلطان حنفي للتعليم عن بُعد |
 
+### The Founder's title
+
+- Under his name, always **Chairman, Board of Governors** (Arabic: رئيس مجلس الحوكمة),
+  never "Head of Schools / Administrator" alone and never "Founder; …".
+- He also holds the office of Head of Schools / Administrator. Mention it only where
+  offices are described (the Governance page's list of his two offices, the Management
+  Team card after the Chairman title, policy text about who decides what).
+- Qualifications, in this order: B.Sc. Applied Accounting · M.Sc. Financial Management ·
+  FCCA · FCA.
+
 ### Two campuses (never "one campus")
 
 - **Imowonla campus:** 22, H Road, Olaife Estate, Imowonla Town, Ikorodu, Lagos State.

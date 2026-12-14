@@ -10,7 +10,11 @@
   var best = null, bestLen = 0;
   document.querySelectorAll('.mnr-item[href]').forEach(function (a) {
     var href = a.getAttribute('href').replace(/^\/(ar|fr|yo)(?=\/)/, '');
-    if (href.length > 1 && path.indexOf(href) === 0 && href.length > bestLen) { best = a; bestLen = href.length; }
+    // A box also stands for the pages listed in data-also (Media: the
+    // gallery, the videos and the press pages).
+    [href].concat((a.getAttribute('data-also') || '').split(/\s+/).filter(Boolean)).forEach(function (h) {
+      if (h.length > 1 && path.indexOf(h) === 0 && h.length > bestLen) { best = a; bestLen = h.length; }
+    });
   });
   if (best) best.setAttribute('aria-current', 'page');
 })();
@@ -103,4 +107,17 @@
   }).observe(nl, { attributes:true, attributeFilter:['class'] });
   window.addEventListener('resize', lay);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  /* A division opening or closing changes its card's height. The row spans
+     above are measured, so they must be measured again, every frame of the
+     fold; otherwise an opened card keeps its closed slot and the card below
+     is drawn over its links. */
+  if ('ResizeObserver' in window){
+    var queued = false;
+    var ro = new ResizeObserver(function(){
+      if (queued || !nl.classList.contains('ch-masonry')) return;
+      queued = true;
+      requestAnimationFrame(function(){ queued = false; lay(); });
+    });
+    nl.querySelectorAll(':scope > .nav-drop, :scope > .nav-drawer-actions').forEach(function(c){ ro.observe(c); });
+  }
 })();

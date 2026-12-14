@@ -272,7 +272,7 @@ sections[0].children.push(pageBreak());
   B.push(h1('Institutional Overview'));
   B.push(lede('Sultan Hanafi Royal Schools in structural summary — five institutions, one governance architecture, one crest.'));
   B.push(statQuad([['2016', 'Founded'], ['5', 'Schools, One Foundation'], ['23', 'Governance Documents'], ['7', 'Royal College Departments']]));
-  B.push(body("Basic School, Royal College, the Qur'an College, School of Islamic and Arabic Studies, and the newly established Online & Distance Learning School operate under one foundation, one crest, and one governance architecture. The fifth institution, recognised under the 2026 governance amendment, does not yet have students, a curriculum, or an appointed head."));
+  B.push(body("Nursery & Primary School, Royal College, the Qur'an College, School of Islamic and Arabic Studies, and the newly established Online & Distance Learning School operate under one foundation, one crest, and one governance architecture. The fifth institution, recognised under the 2026 governance amendment, does not yet have students, a curriculum, or an appointed head."));
   B.push(pillar('1', 'Founded on Filial Honour', "Named for the founder's late father, Anofi Aliu Akano — grown from the Imowonla community outward."));
   B.push(pillar('2', 'Hybrid by Design', 'Islamic and secular education held as equally rigorous, not one subordinate to the other.'));
   B.push(pillar('3', 'Open to All', 'Open to Muslims and non-Muslims, males and females — a stated welcome, not a marketing gesture.'));
