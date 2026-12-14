@@ -433,3 +433,4 @@ names.
 
 ### Owner rule: photos are never darkened
 - No dark gradient washes, dimming or desaturation over photographs. Images stay bright and vibrant (a light brightness/saturation lift is fine). Where text sits on a photo, put it on an ivory frosted panel with dark ink (see "BRIGHT IMAGES" at the end of css/site.css: photo reel captions, learning carousel captions, card images, the phone comparison table).
+- Superseded: the learning carousel is now a 3D card deck (`.sx-deck`, "LEARNING DECK" in css/site.css, "Learning deck" in js/showcase.js). The owner found the plain scroll-snap swiper too basic. JS writes --x/--r/--s/--z/--o per card from its offset to the front card; turns itself every 5.6 s with a soft overshoot, follows drag, tilts toward the pointer on laptops, side cards are tappable, progress ring counter.
