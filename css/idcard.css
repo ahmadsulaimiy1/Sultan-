@@ -106,7 +106,7 @@
 .idc-v{display:block;font-family:var(--font-label);font-size:clamp(.72rem,1.9vw,.96rem);
   color:#fff;letter-spacing:.02em;line-height:1.25;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.idc-v.is-mono{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.06em;}
+.idc-v.is-mono{font-family:'Jost','Inter',sans-serif;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.08em;}
 
 /* gilt contact chip */
 .idc-chip{position:absolute;right:clamp(15px,3.4vw,24px);top:clamp(52px,11vw,74px);
@@ -123,7 +123,7 @@
    3.3:1 there. A real MRZ is printed on its own band, so it gets one. */
 .idc-mrz{margin-top:11px;padding:9px 10px 7px;border-radius:6px;
   background:rgba(var(--lv-w31s,8,5,1),.55);border-top:1px solid rgba(var(--lv-gbs,233,206,138),.26);
-  font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;
+  font-family:'Jost','Inter',sans-serif;font-weight:500;font-variant-numeric:tabular-nums;
   font-size:clamp(.42rem,1.05vw,.55rem);letter-spacing:.14em;color:rgba(var(--lv-w139,243,226,178),.96);
   white-space:nowrap;overflow:hidden;}
 

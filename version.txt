@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b0ab1846c5b3d06e4144ea9ea113cfeb6d423e53
-short       b0ab1846c
+commit      a83936fcaa51cd19d9161afd13a332d1686e92e5
+short       a83936fca
 branch      ccr-7543b8da-c7japh
-subject     Events: notice board on the homepage and upcoming events on News & Events, fed by data/events.json
-built (UTC) 2026-12-14T13:10:46Z
-assets      shrs-pwa-a7b528dfdf
+subject     House numerals: Jost digits site-wide, matched to each typeface
+built (UTC) 2026-12-14T13:29:29Z
+assets      shrs-pwa-6501ea5182
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
