@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      cb2f0169d1a927079c48f296de3c3325e3083c97
-short       cb2f0169d
+commit      451beaa5b3e863c07efcc52ffbe3bb20c610f019
+short       451beaa5b
 branch      ccr-7543b8da-c7japh
-subject     Mursil, varied greetings and lines, and the gold curtain without the wait (#193)
-built (UTC) 2026-12-14T11:10:39Z
+subject     Curtain on every page change; phone layout switch always takes effect
+built (UTC) 2026-12-14T11:11:29Z
 assets      shrs-pwa-6dbf9a6168
 pages       176
 
