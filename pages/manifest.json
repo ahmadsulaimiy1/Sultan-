@@ -2820,5 +2820,73 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "about-fr",
+    "output": "fr/about/index.html",
+    "title": "À propos de l’école — Sultan Hanafi Royal Schools",
+    "description": "La fondation de Sultan Hanafi Royal Schools à Ikorodu en 2016, la lettre du fondateur, l’écusson, le standard CLEVER, les directeurs des cinq écoles, le campus et les questions que posent les familles.",
+    "contentFile": "pages/about.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/about/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "about-yo",
+    "output": "yo/about/index.html",
+    "title": "Nípa Ilé-ẹ̀kọ́ — Sultan Hanafi Royal Schools",
+    "description": "Ìdásílẹ̀ Sultan Hanafi Royal Schools ní Ìkọrọdú ní 2016, lẹ́tà olùdásílẹ̀, àmì-ẹ̀yẹ ilé-ẹ̀kọ́, ìlànà CLEVER, àwọn olórí ilé-ẹ̀kọ́ márààrún, ogba, àti àwọn ìbéèrè tí àwọn ẹbí ń béèrè.",
+    "contentFile": "pages/about.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/about/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "home-fr",
+    "output": "fr/index.html",
+    "title": "Sultan Hanafi Royal Schools — Programme national et international avec le Coran, Ikorodu",
+    "description": "Sultan Hanafi Royal Schools est une école de premier plan à Ikorodu, Lagos : une éducation moderne de niveau international, fondée sur les valeurs islamiques, de la crèche à la fin du secondaire, incluant les sciences, les arts, la technologie, l’arabe et la mémorisation du Coran. Cinq écoles sur deux campus.",
+    "contentFile": "pages/home.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "home-yo",
+    "output": "yo/index.html",
+    "title": "Sultan Hanafi Royal Schools — Ètò Ẹ̀kọ́ Orílẹ̀-èdè àti Àgbáyé pẹ̀lú Al-Qur'ān, Ìkọrọdú",
+    "description": "Sultan Hanafi Royal Schools jẹ́ ilé-ẹ̀kọ́ aṣáájú tí ó lọ́lá ní Ìkọrọdú, Èkó: ẹ̀kọ́ ìgbàlódé tí ó dé ìlànà àgbáyé pẹ̀lú ìlànà Ìsìláàmù, láti ilé ìtọ́jú ọmọdé dé girama àgbà, títí kan sáyẹ́ǹsì, iṣẹ́ ọnà, ìmọ̀-ẹ̀rọ, Lárúbáwá àti àkọ́sórí Al-Qur'ān. Ilé-ẹ̀kọ́ márùn-ún ní ogba méjì.",
+    "contentFile": "pages/home.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]
