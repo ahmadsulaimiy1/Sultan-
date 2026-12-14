@@ -10,7 +10,7 @@
 // and as a speed boost for static assets (css/js/images), which are
 // safe to serve stale-while-revalidate since a page reload always
 // re-fetches its own HTML fresh.
-const CACHE_VERSION = 'shrs-pwa-f3dccb7031';
+const CACHE_VERSION = 'shrs-pwa-b817adb84a';
 const APP_SHELL = [
   '/css/brand.css',
   '/css/personalisation.css',
@@ -30,11 +30,29 @@ self.addEventListener('install', (event) => {
   );
 });
 
+// The main pages are kept for reading without a connection. They are only
+// ever served from here when the network cannot be reached: online, every
+// page still comes fresh from the network (see the fetch handler below).
+const OFFLINE_PAGES = [
+  '/', '/about/', '/about/governance/', '/academics/', '/academics/nursery-primary/',
+  '/academics/royal-college/', '/academics/quran-college/', '/academics/arabic-islamic-studies/',
+  '/admission/', '/admission/fees/', '/boarding/', '/student-life/', '/faculty/', '/gallery/',
+  '/news/', '/contact/', '/policies/', '/academic-calendar/', '/adhkar/', '/careers/',
+  '/ar/', '/ar/about/', '/ar/academics/', '/ar/admission/', '/ar/admission/fees/', '/ar/contact/',
+  '/ar/news/', '/ar/policies/', '/ar/adhkar/',
+];
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
+      .then(() => caches.open(CACHE_VERSION))
+      .then((cache) => Promise.all(OFFLINE_PAGES.map((u) =>
+        fetch(u, { credentials: 'same-origin' })
+          .then((res) => (res && res.ok ? cache.put(u, res) : null))
+          .catch(() => null)
+      )))
   );
 });
 
@@ -96,7 +114,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('/offline/')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('/offline/')))
     );
     return;
   }

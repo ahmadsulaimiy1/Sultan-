@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      508253de1a1192d084efb35b71027faa4cd407df
-short       508253de1
+commit      8509ae93bc4c1579a03b2c757c22a35ec4dd8b53
+short       8509ae93b
 branch      ccr-7543b8da-c7japh
-subject     Islamic dress code, stronger wording, twelve learning areas, compact display switch
-built (UTC) 2026-12-14T10:22:55Z
-assets      shrs-pwa-f3dccb7031
+subject     Islamic dress code, stronger wording, twelve learning areas, compact display switch (#189)
+built (UTC) 2026-12-14T10:26:44Z
+assets      shrs-pwa-b817adb84a
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

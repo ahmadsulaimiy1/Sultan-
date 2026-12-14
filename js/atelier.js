@@ -79,6 +79,12 @@
      links: anything else — a new tab, a download, a hash, a modifier
      key — is left entirely alone. */
   function mountCurtain() {
+    // Retired. The curtain held every navigation back by about 0.4s and
+    // covered the arriving page for another half-second. Pages now open at
+    // once: links are prerendered (speculation rules, partials/head.html),
+    // prefetched elsewhere (js/instant.js), and the change of page is a
+    // native cross-document view transition (css/view-mode.css).
+    return;
     if (!motionOK() || !on('pagewipe', true)) return;
     var curtain = document.createElement('div');
     curtain.className = 'at-curtain';

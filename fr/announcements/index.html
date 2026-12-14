@@ -36,6 +36,13 @@
 })();
 </script>
 <link rel="stylesheet" href="/css/view-mode.css?v=f20a531dad" />
+<!-- Instant pages: the browser prerenders a page the moment the reader shows
+     intent (a finger or pointer on its link), so it opens at once. Portal
+     pages are only prefetched, never prerendered, because they sign in. -->
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/portal/*"}},{"not":{"selector_matches":"[download],[target=_blank],[rel~=nofollow],[data-no-prerender]"}}]},"eagerness":"moderate"}],
+ "prefetch":[{"where":{"and":[{"href_matches":"/portal/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}
+</script>
 <title>Announcements — Sultan Hanafi Royal Schools</title>
 <meta name="description" content="Admissions notices, events, academic notices and letters to parents from Sultan Hanafi Royal Schools, by category." />
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -137,7 +144,7 @@
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/announcements/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/announcements/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/announcements/" />
-<meta name="shrs-build" content="shrs-pwa-f3dccb7031">
+<meta name="shrs-build" content="shrs-pwa-b817adb84a">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1608,7 +1615,7 @@
 <script src="/js/personalisation.js?v=da655b7022" defer></script>
 <script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
-<script src="/js/atelier.js?v=e191b0dd6c" defer></script>
+<script src="/js/atelier.js?v=a46389f1a0" defer></script>
 <script src="/js/regalia.js?v=dcbc4f952c" defer></script>
 <script src="/js/site.js?v=f2cbdab15c" defer></script>
 <script src="/js/adhkar-app.js?v=4f342859f6" defer></script>
@@ -1637,6 +1644,7 @@
 <script src="/js/motion.js?v=5b8669b440" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
 <script src="/js/view-mode.js?v=9f3c95d581" defer></script>
+<script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/sx.js?v=94f1e97d59" defer></script>
