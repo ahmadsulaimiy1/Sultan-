@@ -2939,30 +2939,12 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 @property --sxfa{syntax:'<angle>';inherits:false;initial-value:0deg;}
 .sx .sx-facts:not(.is-crest)::before{content:"";position:absolute;inset:-1.5px;z-index:4;pointer-events:none;border-radius:inherit;padding:calc(var(--sx-groove) + 1.5px);
   background:conic-gradient(from var(--sxfa),
-    transparent 0deg,transparent 110deg,rgba(255,248,225,0) 118deg,rgba(255,248,225,.55) 146deg,rgba(255,255,255,.95) 156deg,rgba(255,248,225,0) 162deg,
-    transparent 175deg,transparent 280deg,rgba(255,250,232,0) 288deg,rgba(255,250,232,.5) 318deg,rgba(255,253,244,.95) 340deg,#FFFFFF 350deg,rgba(255,255,255,0) 354deg);
+    transparent 0deg,transparent 280deg,rgba(255,250,232,0) 288deg,rgba(255,250,232,.5) 318deg,rgba(255,253,244,.95) 340deg,#FFFFFF 350deg,rgba(255,255,255,0) 354deg);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  filter:drop-shadow(0 0 4px rgba(255,255,255,1)) drop-shadow(0 0 10px rgba(255,214,110,.95)) drop-shadow(0 0 22px rgba(232,180,60,.6));
-  animation:sxFactsOrbit 20s linear infinite;}
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 9px rgba(255,214,110,.6));
+  animation:sxFactsOrbit 28s linear infinite;}
 @keyframes sxFactsOrbit{to{--sxfa:360deg;}}
-/* khatam stars glint */
-.sx .sx-facts:not(.is-crest) li:nth-child(n+2)::after{animation:sxStarGlint 20s ease-in-out infinite;}
-.sx .sx-facts:not(.is-crest) li:nth-child(3)::after{animation-delay:-6.6s;}
-.sx .sx-facts:not(.is-crest) li:nth-child(4)::after{animation-delay:-13.3s;}
-@keyframes sxStarGlint{0%,70%,100%{transform:rotate(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,230,160,0));}
-  80%{transform:rotate(45deg) scale(1.35);filter:drop-shadow(0 0 6px rgba(255,236,170,1)) drop-shadow(0 0 14px rgba(255,210,110,.8));}
-  90%{transform:rotate(90deg) scale(1);filter:drop-shadow(0 0 2px rgba(255,236,170,.6));}}
-/* a warm sheen crosses each card in turn */
-.sx .sx-facts:not(.is-crest) li{background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(246,222,160,.45) 47%,rgba(255,255,255,.95) 50%,rgba(246,222,160,.45) 53%,rgba(255,255,255,0) 62%) no-repeat,radial-gradient(130% 100% at 28% 0%,#FFFFFF 0%,#FFFFFF 55%,#F5F6F8 100%) !important;
-  background-size:300% 100%,auto !important;background-position:150% 0,0 0 !important;}
-.sx .sx-facts:not(.is-crest).is-on li{animation:sx-rise .9s var(--sx-ease) calc(var(--k,0) * .12s) backwards,sxFactSheen 14s cubic-bezier(.45,0,.2,1) calc(1.6s + var(--k,0) * 1.6s) infinite;}
-@keyframes sxFactSheen{0%{background-position:150% 0,0 0;}16%,100%{background-position:-50% 0,0 0;}}
-[dir="rtl"] .sx .sx-facts:not(.is-crest).is-on li{animation-name:sx-rise,sxFactSheenR;}
-@keyframes sxFactSheenR{0%{background-position:-50% 0,0 0;}16%,100%{background-position:150% 0,0 0;}}
-.sx .sx-facts:not(.is-crest) li:nth-child(1){--k:0}.sx .sx-facts:not(.is-crest) li:nth-child(2){--k:1}.sx .sx-facts:not(.is-crest) li:nth-child(3){--k:2}.sx .sx-facts:not(.is-crest) li:nth-child(4){--k:3}
-/* the jewelled medallions breathe and catch the light */
-.sx .sx-facts:not(.is-crest).is-on svg{animation:sxMedal 4.8s ease-in-out calc(var(--k,0) * .6s) infinite;}
-@keyframes sxMedal{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(255,220,140,0);}50%{transform:translateY(-3px);box-shadow:0 8px 16px -8px rgba(110,80,21,.45),0 0 0 4px rgba(255,236,180,.35);}}
+/* Calm by design: only one slow light moves; the stars, cards and medallions stay still. */
 @media (prefers-reduced-motion:reduce){.sx .sx-facts:not(.is-crest)::before,.sx .sx-facts:not(.is-crest),.sx .sx-facts:not(.is-crest) li,.sx .sx-facts:not(.is-crest) li::after,.sx .sx-facts:not(.is-crest) svg{animation:none !important;}}
 
 /* ==== THE SCHOOL IN FIGURES: the same travelling light ====
