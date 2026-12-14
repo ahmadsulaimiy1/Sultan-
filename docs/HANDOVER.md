@@ -457,3 +457,15 @@ names.
 
 ### Stale assets after a deploy (December 2026)
 Right after a deploy, a Cloudflare edge can briefly fetch a changed file from a node that still holds the previous deployment and cache those old bytes under the *new* `?v=` address, for a year (`immutable`). Symptom: a fix shows on some loads and not others. After every deploy, fetch each changed `/js` and `/css` file several times and compare it with the build (md5). If any copy is stale, append a harmless comment to that file and deploy again so it gets a new address.
+
+## Night edition (Midnight)
+There are only two editions: the white design (default) and Night. The old brown
+"dark" and "Royal" editions are retired; `data-pc-theme` is always `light`, and
+Night sets `html[data-night="on"]` on top of the white design.
+- `css/midnight.css` is GENERATED: `python3 scripts/midnight/gen.py` (needs pip
+  `tinycss2`). It re-reads every stylesheet and writes a night twin of each
+  light rule: white surfaces become midnight navy, inks become ivory, crimson
+  text becomes rose, gold and metal stay gold, photos are never dimmed.
+- Hand adjustments live in `scripts/midnight/hand.css` (appended to the output).
+- After changing any CSS, rerun the generator before `npm run build`.
+- The printed prospectus stays on paper at night (it does not load midnight.css).

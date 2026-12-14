@@ -1,0 +1,68 @@
+/* Hand-tuned Midnight rules: colours that arrive through variables or
+   per-item styles, which the generator cannot see. */
+
+/* crimson text and links: a rose-crimson that reads on navy */
+html[data-night] .sx .sx-link,
+html[data-night] .sx .sx-cap-k,
+html[data-night] .sx span[style*="crimson"],
+html[data-night] .sx :is(.sx-k, .sx-eyebrow-k) { color:#EC7A8A; }
+html[data-night] .sx .sx-panel .sx-link { color:var(--sx-gold-on-crimson); }
+
+/* the topbar: soft ivory */
+html[data-night] .topbar a,
+html[data-night] .topbar .lang-switch-label,
+html[data-night] .topbar .pc-trigger-label,
+html[data-night] :is(.lang-switch-label, .pc-trigger-label) { color:#CFC8B8; }
+
+/* the ribbon's call to action keeps its gold plate, with crimson-black text */
+html[data-night][lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) .mobile-quick-row a.mqr-cta.mqr-item,
+html[data-night] .mqr-item.mqr-cta {
+  background:linear-gradient(135deg,#C9A24A,#F1DE9C 45%,#B8923A) !important; color:#2A0B12 !important;
+}
+html[data-night] .mqr-item.mqr-cta svg { color:#2A0B12 !important; }
+
+/* buttons that were white pills become night pills with a gold edge */
+html[data-night] .sx-btn-ghost,
+html[data-night] .navlinks .btn-ghost,
+html[data-night] .navlinks a.ghost,
+html[data-night] .nav-drawer-ctas a:not(:first-child) {
+  background:linear-gradient(#111A2E,#111A2E) padding-box, linear-gradient(160deg,#EBD38A,#B8923A 40%,#86671F 70%,#E2C46F) border-box !important;
+  color:#F1DE9C !important;
+}
+
+/* the footer's marble panels: deep navy with only the gold veins showing */
+html[data-night] footer .foot-seal,
+html[data-night] footer [class*="foot-col"],
+html[data-night] footer .ch-col { background-color:#0C1324; }
+
+/* tables and form fields */
+html[data-night] .sx table th { color:#E2C377; }
+html[data-night] .sx table td { color:#E4DED0; border-color:rgba(216,178,92,.16); }
+html[data-night] :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background-color:#0F172A; color:#EEE8DA; border-color:rgba(216,178,92,.28);
+}
+html[data-night] :is(input, textarea)::placeholder { color:#8E8878; }
+
+/* a soft night glow behind the hero */
+html[data-night] .sx-hero::before { opacity:.6; }
+
+/* the night switch itself: a gold crescent */
+html[data-night] .edition-toggle { color:#E2C377; }
+
+/* admission form: its own colour set (--ax-*) at night */
+html[data-night] .ap-shell{
+  --ax-rim:linear-gradient(160deg,#121A2E,#0D1424) padding-box,var(--ax-metal) border-box;
+  --ax-soft-rim:linear-gradient(160deg,#141C31,#0F1628) padding-box,linear-gradient(90deg,rgba(216,178,92,.35),#C9A24A 30%,#EBD38A 55%,rgba(216,178,92,.45)) border-box;
+  --ax-foil-rim:linear-gradient(160deg,#141C31,#0F1628) padding-box,linear-gradient(135deg,#7A5A16,#C9A24A 28%,#F3E1A0 46%,#B8923A 60%,#6E5012) border-box;
+  --ax-ink:#EEE8DA; --ax-ink-2:#C9C2B2; --ax-ink-3:#9C9583; --ax-hair:rgba(216,178,92,.20);
+  --ax-lift:0 1px 1px rgba(0,0,0,.3),0 8px 18px -8px rgba(0,0,0,.6);
+}
+html[data-night] .ap-shell .ap-card{box-shadow:0 2px 4px rgba(0,0,0,.3),0 40px 80px -46px rgba(0,0,0,.8),0 0 0 8px rgba(13,19,34,.9),0 0 0 9px rgba(216,178,92,.35)!important}
+
+/* the white sheen used on cream cards: a faint moonlit glint at night */
+html[data-night]{--sx-gloss:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.06) 27%,rgba(255,255,255,0) 40%)}
+html[data-night] .ap-f > label .req{color:#EC7A8A}
+html[data-night] .sx{--sx-gloss:linear-gradient(118deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.06) 27%,rgba(255,255,255,0) 40%)}
+
+/* the tile of the page being read: its name in bright gold at night */
+html[data-night][lang]:not(#_a):not(#_b) .mnr-item[aria-current="page"] span{color:#F1DE9C!important}

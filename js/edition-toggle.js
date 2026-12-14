@@ -28,7 +28,7 @@
   'use strict';
 
   var PREFS_KEY = 'shrsPersonalisation_v2';
-  var ORDER = ['royal', 'light', 'dark'];
+  var ORDER = ['light', 'dark'];  /* two editions: Clear (the house design) and Midnight. Royal is retired. */
   /* The three editions are named here exactly as the Personalisation Centre
      names them in partials/personalisation.html — Clear, Royal, Midnight —
      because that panel states them as literals too and a control that called
@@ -56,9 +56,8 @@
   }
 
   var html = document.documentElement;
-  var theme = html.getAttribute('data-pc-theme');
-  if (ORDER.indexOf(theme) < 0) theme = loadPrefs().theme;
-  if (ORDER.indexOf(theme) < 0) theme = 'royal';
+  var theme = loadPrefs().theme;
+  if (ORDER.indexOf(theme) < 0) theme = 'light';
 
   var buttons = [];
 
@@ -77,7 +76,8 @@
 
   function cycle() {
     theme = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
-    html.setAttribute('data-pc-theme', theme);
+    html.setAttribute('data-pc-theme', 'light');
+    if (theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     var p = loadPrefs();
     p.theme = theme;
     savePrefs(p);

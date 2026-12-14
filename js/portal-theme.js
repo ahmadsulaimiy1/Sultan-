@@ -22,7 +22,7 @@
 (function(){
   var PREFS_KEY = 'shrsPersonalisation_v2';
   var LOCALE_KEY = 'shrsLocale';
-  var ORDER = ['royal', 'light', 'dark'];
+  var ORDER = ['light', 'dark'];
 
   function loadPrefs(){
     try{
@@ -36,8 +36,9 @@
   }
 
   var prefs = loadPrefs();
-  var theme = ORDER.indexOf(prefs.theme) > -1 ? prefs.theme : 'royal';
-  document.documentElement.setAttribute('data-pc-theme', theme);
+  var theme = ORDER.indexOf(prefs.theme) > -1 ? prefs.theme : 'light';
+  document.documentElement.setAttribute('data-pc-theme', 'light');
+  if (theme === 'dark') document.documentElement.setAttribute('data-night', 'on'); else document.documentElement.removeAttribute('data-night');
 
   /* Synchronous locale bootstrap. js/i18n.js is deferred (it fetches a
      dictionary and builds a control, neither of which should block paint),

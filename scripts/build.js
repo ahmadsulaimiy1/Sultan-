@@ -652,7 +652,7 @@ function buildPage(page, manifest) {
   // see the rules at the head of css/armorial.css.
   const armorialHead = '<link rel="stylesheet" href="/css/armorial.css">\n'
     + '<link rel="stylesheet" href="/css/kinetic.css">\n';
-  const chromeHead = '<link rel="stylesheet" href="/css/chrome.css">\n';
+  const chromeHead = '<link rel="stylesheet" href="/css/chrome.css">\n<link rel="stylesheet" href="/css/midnight.css">\n';
   const listenHead = '<link rel="stylesheet" href="/css/listen.css">\n'
     + '<link rel="stylesheet" href="/css/clock.css">\n';
 
@@ -1083,7 +1083,7 @@ const PCH_CSS_BASE = ['/css/liveries.css', '/css/islamic-pattern.css', '/css/run
   '/css/announcements.css', '/css/atelier.css', '/css/menu.css', '/css/regalia.css',
   '/css/i18n.css', '/css/site.css', '/css/prestige.css', '/css/motion.css', '/css/clock.css'];
 const PCH_CSS_CHROME = ['/css/masthead.css', '/css/armorial.css', '/css/kinetic.css',
-  '/css/listen.css', '/css/chrome.css', '/css/portal-masthead.css'];
+  '/css/listen.css', '/css/chrome.css', '/css/portal-masthead.css', '/css/midnight.css'];
 const PCH_JS = ['/js/locale-registry.js', '/js/i18n-core.js', '/js/i18n.js', '/js/hijri.js',
   '/js/edition-toggle.js', '/js/footer-live.js', '/js/adhkar-data.js', '/js/reflections-data.js', '/js/prayer-times.js',
   '/js/personalisation.js', '/js/livery-prompt.js', '/js/atelier.js', '/js/regalia.js',
