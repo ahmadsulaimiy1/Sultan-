@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      f395c565c5f388261495439131ad83720b3e2213
-short       f395c565c
+commit      1de839b3998c8614b3888751a0edefc167ee13d9
+short       1de839b39
 branch      ccr-7543b8da-c7japh
-subject     Mursil: graceful answers without live AI (#209)
-built (UTC) 2026-12-14T16:59:52Z
+subject     Four facts: travelling light around the gold frame, glinting stars, card sheen
+built (UTC) 2026-12-14T17:00:27Z
 assets      shrs-pwa-87b66bb253
 pages       176
 
