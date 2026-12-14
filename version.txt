@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      fb2e5a23c9851e1e8af067325af230c73bd26bb5
-short       fb2e5a23c
+commit      1c751ffa438b9e08bce9873ac1abf7c43947380a
+short       1c751ffa4
 branch      ccr-7543b8da-c7japh
-subject     Header: About tile covers Careers and Foundation; light fades on pages without a tile
-built (UTC) 2026-12-14T03:44:13Z
-assets      shrs-pwa-f0632fc4d0
+subject     Phones open the full design with a choice of phone layout; colour fidelity across browsers
+built (UTC) 2026-12-14T09:47:20Z
+assets      shrs-pwa-01f6933e56
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

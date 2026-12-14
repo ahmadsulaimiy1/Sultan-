@@ -3,14 +3,45 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+/* Full design on phones. On a touch screen up to tablet size the page is
+   laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
+   the screen, as "Desktop site" does, unless the visitor has chosen the
+   phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
+   never disabled. js/view-mode.js offers the choice and keeps it. */
+(function(){
+  try{
+    var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
+    var q=/[?&]view=(phone|full)\b/.exec(location.search);
+    if(q) ls.setItem('shrsView', q[1]);
+    var pref=ls.getItem('shrsView');
+    var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    var small=Math.min(screen.width, screen.height) <= 900;
+    if(!(touch && small)) return;
+    d.setAttribute('data-view-able','');
+    if(pref==='phone'){ d.setAttribute('data-view','phone'); return; }
+    var m=document.querySelector('meta[name="viewport"]');
+    if(m) m.setAttribute('content','width='+DESKTOP_W);
+    d.setAttribute('data-view','full');
+    var vz=function(){
+      var land=window.matchMedia && matchMedia('(orientation: landscape)').matches;
+      var dev=land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      d.style.setProperty('--vz', Math.max(1, DESKTOP_W/dev).toFixed(3));
+    };
+    vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
+  }catch(e){}
+})();
+</script>
 <title>Photo Gallery — Sultan Hanafi Royal Schools</title>
 <meta name="description" content="Photographs from the Imowonla and AP Bus Stop campuses of Sultan Hanafi Royal Schools: rooms, worship, classes, competitions and occasions." />
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="only light">
+<meta name="darkreader-lock">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
 <link rel="canonical" href="https://shroyalschools.com/yo/gallery/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sultan Hanafi Royal Schools">
@@ -98,11 +129,11 @@
 <link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/chrome.css?v=3814740a04">
+<link rel="stylesheet" href="/css/chrome.css?v=19bb0459c0">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/gallery/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/gallery/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/gallery/" />
-<meta name="shrs-build" content="shrs-pwa-f0632fc4d0">
+<meta name="shrs-build" content="shrs-pwa-01f6933e56">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1661,6 +1692,7 @@
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
+<script src="/js/view-mode.js?v=97d2a873f5" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/sx.js?v=94f1e97d59" defer></script>

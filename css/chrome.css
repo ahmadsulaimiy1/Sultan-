@@ -2298,3 +2298,57 @@ html[lang] .navlinks.open a.fm-hub .fm-ov + .t, html[lang] .navlinks.open a.fm-h
 html[data-pc-motion="reduced"] .mnr-lantern{transition:none !important;}
 html[data-pc-motion="reduced"] .mnr-lantern *{animation:none !important;}
 html[data-pc-theme="dark"] .mnr-lantern-glow{mix-blend-mode:screen;opacity:.7;}
+
+/* ================================================================ COLOUR FIDELITY
+   The site is designed in light; it has its own dark theme (Personalise).
+   - color-scheme "only light" asks Chrome-based browsers not to darken it.
+   - Samsung Internet darkens any site it believes has no dark support, so
+     the site declares a prefers-color-scheme rule (it keeps the light
+     design: the dark theme is the reader's choice, not the phone's).
+   - text-size-adjust stops phones enlarging some text and not other text,
+     which bends the typography, especially in the full-design view. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+@media (prefers-color-scheme:dark){
+  html:not([data-pc-theme="dark"]){color-scheme:only light;background-color:#FFFFFF;}
+}
+@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+
+/* ================================================================ FULL DESIGN ON PHONES
+   With the page laid out at desktop width (data-view="full"), the floating
+   controls and the choice sheet are scaled back up by --vz so they keep
+   their phone size and stay easy to touch. */
+html[data-view="full"] .whatsapp-float,
+html[data-view="full"] .to-top,
+html[data-view="full"] .assistant-root{zoom:var(--vz,1);}
+.view-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;
+  zoom:var(--vz,1);padding:0 12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));}
+.view-sheet .vs-card{pointer-events:auto;position:relative;width:100%;max-width:420px;padding:22px 20px 18px;border-radius:22px;
+  background:linear-gradient(180deg,#FFFEFA,#FBF5E6);border:1px solid #E3CF9C;
+  box-shadow:0 18px 50px rgba(42,32,22,.28),0 2px 0 #fff inset,0 0 0 4px rgba(201,162,74,.10);
+  transform:translateY(130%);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease;
+  font-family:'Inter',system-ui,sans-serif;color:#2A2016;text-align:center;}
+.view-sheet.is-in .vs-card{transform:none;opacity:1;}
+.vs-card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(201,162,74,0),#C9A24A 30%,#F3E2A6 50%,#C9A24A 70%,rgba(201,162,74,0));}
+.vs-ic{width:46px;height:46px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;color:#9C7A2A;
+  background:radial-gradient(circle at 50% 35%,#FFFFFF,#F4E7C4);border:1px solid #E1C985;}
+.vs-ic svg{width:24px;height:24px;}
+.vs-t{margin:0 0 6px;font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;}
+.vs-b{margin:0 0 16px;font-size:14px;line-height:1.55;color:#5A4A33;}
+.vs-a{display:grid;gap:8px;}
+.vs-a button{display:block;width:100%;min-height:46px;border-radius:999px;font:600 13px/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;}
+.vs-keep{border:0;color:#fff;background:linear-gradient(180deg,#B32437,#8E1626);box-shadow:0 6px 16px rgba(142,22,38,.3),inset 0 1px 0 rgba(255,255,255,.25);}
+.vs-phone{border:1px solid #D9C08A;color:#5A4316;background:#FFFDF7;}
+.vs-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#8A7A60;cursor:pointer;display:grid;place-items:center;}
+.vs-x svg{width:16px;height:16px;}
+[dir="rtl"] .vs-x{right:auto;left:10px;}
+[dir="rtl"] .view-sheet .vs-card{font-family:'Cairo',system-ui,sans-serif;}
+[dir="rtl"] .vs-t{font-family:'Amiri','Cairo',serif;font-size:21px;}
+[dir="rtl"] .vs-a button{letter-spacing:0;font-family:'Cairo',system-ui,sans-serif;font-size:14px;}
+@media (prefers-reduced-motion:reduce){.view-sheet .vs-card{transition:opacity .3s ease;transform:none;}}
+.fs-view{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:999px;border:1px solid rgba(201,162,74,.55);
+  background:rgba(255,253,246,.9);color:#5A4316;font:600 12.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;}
+.fs-view svg{width:16px;height:16px;}
+html[data-view="full"] .fs-view{zoom:calc(var(--vz,1) * .8);}
+[dir="rtl"] .fs-view{letter-spacing:0;font-family:'Cairo',system-ui,sans-serif;}
+html[data-view="full"] .assistant-root .assistant-panel{width:calc(100vw / var(--vz,1) - 36px) !important;max-width:calc(100vw / var(--vz,1) - 36px) !important;}

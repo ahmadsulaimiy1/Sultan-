@@ -1,13 +1,44 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+/* Full design on phones. On a touch screen up to tablet size the page is
+   laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
+   the screen, as "Desktop site" does, unless the visitor has chosen the
+   phone layout. ?view=phone or ?view=full sets the choice. Pinch-zoom is
+   never disabled. js/view-mode.js offers the choice and keeps it. */
+(function(){
+  try{
+    var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
+    var q=/[?&]view=(phone|full)\b/.exec(location.search);
+    if(q) ls.setItem('shrsView', q[1]);
+    var pref=ls.getItem('shrsView');
+    var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
+    var small=Math.min(screen.width, screen.height) <= 900;
+    if(!(touch && small)) return;
+    d.setAttribute('data-view-able','');
+    if(pref==='phone'){ d.setAttribute('data-view','phone'); return; }
+    var m=document.querySelector('meta[name="viewport"]');
+    if(m) m.setAttribute('content','width='+DESKTOP_W);
+    d.setAttribute('data-view','full');
+    var vz=function(){
+      var land=window.matchMedia && matchMedia('(orientation: landscape)').matches;
+      var dev=land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      d.style.setProperty('--vz', Math.max(1, DESKTOP_W/dev).toFixed(3));
+    };
+    vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
+  }catch(e){}
+})();
+</script>
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}" />
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="only light">
+<meta name="darkreader-lock">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
 <link rel="canonical" href="{{OG_URL}}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sultan Hanafi Royal Schools">
