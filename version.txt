@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ceddad78056dbe52241f240ba85e580ce06d3fb6
-short       ceddad780
+commit      92a8c09d68a0e3f9efbc0d7041e7a83c72392f33
+short       92a8c09d6
 branch      ccr-7543b8da-c7japh
-subject     Present the blended national and international curriculum (#186)
-built (UTC) 2026-12-14T10:12:22Z
+subject     Full design holds on every page, with an instant display switch
+built (UTC) 2026-12-14T10:13:17Z
 assets      shrs-pwa-349776b6cc
 pages       176
 
