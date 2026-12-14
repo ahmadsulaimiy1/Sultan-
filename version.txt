@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      edc02dc6f49ff54de7d1881ff6b28bfb6d7b43e6
-short       edc02dc6f
+commit      1c7f1354e6b5e91396f3a6e89bb1b4bbe6ba3f05
+short       1c7f1354e
 branch      ccr-7543b8da-c7japh
-subject     Homepage figures: 150+ students, 30+ staff, countdown to 11 January 2027, admission open now
-built (UTC) 2026-12-14T12:28:39Z
-assets      shrs-pwa-bdc348f225
+subject     Homepage figures, term countdown and admission status (#197)
+built (UTC) 2026-12-14T12:33:24Z
+assets      shrs-pwa-9deee834ac
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
