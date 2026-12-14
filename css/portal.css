@@ -2862,3 +2862,20 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
   background:linear-gradient(135deg,#E9CE8A,#8C6834);box-shadow:0 0 9px rgba(233,206,138,.6);}
 .office-group-head::after{content:'';flex:1 1 auto;height:1px;
   background:linear-gradient(90deg,rgba(233,206,138,.55),rgba(233,206,138,.05));opacity:1;}
+
+/* Portal application: what-happens-next strip, note box, fees link */
+.pa-next{list-style:none;margin:20px 0 0;padding:6px 8px;display:grid;grid-template-columns:repeat(4,1fr);border-radius:14px;
+  background:rgba(var(--lv-gs,198,161,91),.08);border:1px solid rgba(var(--lv-gs,198,161,91),.35);}
+.pa-next li{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;}
+.pa-next li + li{border-inline-start:1px solid rgba(var(--lv-gs,198,161,91),.3);}
+.pa-card .pa-next b{flex:0 0 auto;color:#fff !important;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#8E1B2A;font:700 11.5px/1 'Inter',sans-serif;}
+.pa-next span{font-size:.78rem;line-height:1.45;color:var(--ink);}
+.pa-next strong{display:block;font-family:'Cormorant Garamond','Amiri',serif;font-size:1rem;font-weight:600;color:var(--portal-heading);}
+@media (max-width:620px){.pa-next{grid-template-columns:1fr 1fr;}.pa-next li:nth-child(3){border-inline-start:0;}.pa-next li:nth-child(n+3){border-top:1px solid rgba(var(--lv-gs,198,161,91),.3);}}
+.pa-note{margin:12px 0 0;padding:10px 14px 10px 40px;position:relative;font-size:.82rem;line-height:1.55;color:var(--ink);border-radius:10px;
+  background:#fffdf8;border:1px solid rgba(var(--lv-gs,198,161,91),.4);border-inline-start:3px solid #C6A15B;}
+.pa-note::before{content:"i";position:absolute;left:12px;top:10px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  font:italic 700 11px/1 Georgia,serif;color:#7A5A28;border:1px solid #C6A15B;}
+[dir="rtl"] .pa-note{padding:10px 40px 10px 14px;}
+[dir="rtl"] .pa-note::before{left:auto;right:12px;}
+.pa-fees-link{display:inline-block;margin-inline-start:6px;color:#7A5A28;font-weight:600;text-decoration:underline;text-underline-offset:3px;}

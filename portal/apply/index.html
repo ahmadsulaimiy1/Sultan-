@@ -57,7 +57,7 @@
 <link rel="stylesheet" href="/css/regalia.css?v=17fec9ed91">
 <link rel="stylesheet" href="/css/site.css?v=2ebc201de9">
 <!--/SHRS:PCH-CSS-->
-<link rel="stylesheet" href="/css/portal.css?v=52fee98076">
+<link rel="stylesheet" href="/css/portal.css?v=09b77f6597">
 <link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
 <link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
 <link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
@@ -77,7 +77,7 @@
 <link rel="stylesheet" href="/css/portal-masthead.css?v=b8fa02697e">
 <!--/SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/portal-sx.css?v=44af39419d">
-<meta name="shrs-build" content="shrs-pwa-b817adb84a">
+<meta name="shrs-build" content="shrs-pwa-6fc5c961ba">
 </head>
 <body class="portal-body">
 <!--SHRS:PCH-TOP-->
@@ -626,9 +626,15 @@
   <div class="portal-card pa-card" data-portal-form-card>
 
     <div class="pa-head">
-      <p class="pa-eyebrow">Admission &middot; Stage III</p>
+      <p class="pa-eyebrow">Admissions &middot; 2026/2027 session</p>
       <h1>Application for Admission</h1>
-      <p class="sub">This opens an application on your account, and everything you enter here reaches the Registrar with it. Nothing is decided by this form &mdash; it begins a conversation, and the office writes to you next.</p>
+      <p class="sub">This application is filed on your Parent Portal account and goes directly to the Registrar's office. It takes about five minutes; the documents follow on the full application or at the campus office.</p>
+      <ol class="pa-next" aria-label="What happens next">
+        <li><b>1</b><span><strong>Apply</strong>This form, on your account</span></li>
+        <li><b>2</b><span><strong>Acknowledgement</strong>The Registrar's office contacts you</span></li>
+        <li><b>3</b><span><strong>Entrance assessment</strong>A written paper and an interview</span></li>
+        <li><b>4</b><span><strong>Decision</strong>Written into your Parent Portal</span></li>
+      </ol>
     </div>
 
     <div class="portal-error" data-portal-error></div>
@@ -680,17 +686,18 @@
           <label for="apply-institution">Which school <b class="pa-req">required</b></label>
           <select id="apply-institution" name="institutionName" required>
             <option value="">Choose one&hellip;</option>
-            <option value="Nursery and Primary">Sultan Hanafi Nursery and Primary School &mdash; ages 2 to 10</option>
-            <option value="Royal College">Sultan Hanafi Royal College &mdash; JSS 1 to SSS 3</option>
+            <option value="Nursery and Primary">Sultan Hanafi Nursery and Primary School &mdash; Creche to Primary 5, day</option>
+            <option value="Royal College">Sultan Hanafi Royal College &mdash; JSS 1 to SSS 3, day or boarding</option>
             <option value="Islamic and Arabic Studies">Sultan Hanafi School of Islamic and Arabic Studies &mdash; all ages</option>
             <option value="Qur'an College" data-i18n="nav.quranCollege">Sultan Hanafi Qur'an College &mdash; Hifz, day and boarding</option>
           </select>
-          <span class="pa-hint">If you are not certain, choose the one closest to your child's age. No application is ever refused for choosing the wrong door. The fifth institution, our Online &amp; Distance Learning School, is newly constituted and its programme is not yet published &mdash; ask the admissions office and they will tell you the day it is.</span>
+          <span class="pa-hint">If you are unsure which school is right, choose the one closest to your child's age. The Registrar confirms the placement at the entrance assessment.</span>
+          <p class="pa-note">The Online &amp; Distance Learning School is not yet taking applications. The admissions office can tell you when it opens.</p>
         </div>
 
         <div class="pa-row">
           <div class="portal-field">
-            <label for="apply-class">Class or year sought</label>
+            <label for="apply-class">Class applied for</label>
             <input id="apply-class" name="desiredClass" type="text" placeholder="e.g. JSS 1, Primary 3, Hifz Year 1" />
           </div>
           <div class="portal-field">
@@ -733,7 +740,7 @@
 
         <div class="portal-field">
           <label for="apply-area">Where you live</label>
-          <input id="apply-area" name="area" type="text" placeholder="Area and town &mdash; it tells us about the journey to school" />
+          <input id="apply-area" name="area" type="text" placeholder="Area and town, e.g. Igbogbo, Ikorodu" />
         </div>
       </section>
 
@@ -782,17 +789,17 @@
 
         <div class="portal-field">
           <label for="apply-health">Anything about your child's health or learning we should know now</label>
-          <textarea id="apply-health" name="health" rows="2" placeholder="A condition, an allergy, a support need. The full health record is taken later &mdash; this is only so nothing urgent waits."></textarea>
+          <textarea id="apply-health" name="health" rows="2" placeholder="A medical condition, an allergy or a learning support need. The full health record is taken on admission."></textarea>
         </div>
 
         <div class="portal-field">
           <label for="apply-notes">Anything else</label>
-          <textarea id="apply-notes" name="notes" rows="3" placeholder="Tell us about your child in your own words, if you would like to." data-i18n-attr="placeholder:form.optional"></textarea>
+          <textarea id="apply-notes" name="notes" rows="3" placeholder="Anything you would like the Registrar to know about your child." data-i18n-attr="placeholder:form.optional"></textarea>
         </div>
       </section>
 
       <button type="submit" class="portal-submit pa-submit" data-portal-submit>Submit application</button>
-      <p class="pa-foot-note">You may return and add to this from your dashboard at any time before the Registrar takes it up.</p>
+      <p class="pa-foot-note">You can add to the application from your dashboard until the Registrar's office begins its review. <a class="pa-fees-link" href="/admission/fees/">School fees for 2026/2027 &rarr;</a></p>
     </form>
 
     <!-- The apology this replaces read "Document upload isn't available yet",
@@ -801,9 +808,9 @@
          A dead end has become the route. -->
     <aside class="pa-onward">
       <h3>Sending the documents</h3>
-      <p>Birth certificate, passport photographs and the last school report are wanted before a place is confirmed &mdash; and you can attach them now, on the full application, which also asks after health, Qur'an and Arabic, and the permissions the school needs from you.</p>
+      <p>A place is confirmed only once the school holds the child's birth certificate, a passport photograph and the last school report. A clear photograph of each, taken on your phone, can be attached on the full application, which also records health, Qur'an and Arabic, and the permissions the school needs.</p>
       <a class="pa-onward-btn" href="/admission/apply/">Open the full application <span aria-hidden="true">&#8594;</span></a>
-      <p class="pa-onward-alt">Or bring them to the campus office at 15 Imowonla Road, AP Bus Stop, Off Gberigbe Agura Road, Ikorodu &mdash; or send them on WhatsApp to <a href="https://wa.me/2348073747650">+234 807 374 7650</a>.</p>
+      <p class="pa-onward-alt">The documents may also be brought to the campus office at 15 Imowonla Road, AP Bus Stop, Off Gberigbe Agura Road, Ikorodu, or sent on WhatsApp to <a href="https://wa.me/2348073747650">+234 807 374 7650</a>.</p>
     </aside>
 
     <a class="portal-back-link" href="/portal/dashboard/" data-i18n="portal.backToDashboard">&#8592; Back to your dashboard</a>
@@ -814,9 +821,9 @@
       <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </span>
     <h1 style="text-align:center;">Your application is with the Registrar</h1>
-    <p class="sub" style="text-align:center;">It is on your account from this moment, and you can follow it from your dashboard. The Admissions office writes to every family &mdash; if you have not heard within five working days, telephone us and we will find it.</p>
+    <p class="sub" style="text-align:center;">The application is now on your account, and you can follow its progress from your dashboard. The Registrar's office contacts every family within five working days; if you have not heard from us by then, please call +234 807 374 7650.</p>
     <a class="portal-submit pa-submit" style="display:block;text-align:center;text-decoration:none;" href="/portal/dashboard/">Back to your dashboard &#8594;</a>
-    <p class="pa-onward-alt" style="text-align:center;margin-top:18px">The documents can be attached now on the <a href="/admission/apply/">full application</a>.</p>
+    <p class="pa-onward-alt" style="text-align:center;margin-top:18px">The documents can be attached on the <a href="/admission/apply/">full application</a>.</p>
   </div>
 </main>
 
