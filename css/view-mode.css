@@ -4,33 +4,30 @@
    it. In the full design the page is laid out 1100px wide and fitted to the
    screen, so these controls are scaled back up by --vz to a phone's size. */
 
-/* The display strip: a slim band at the very top of the page holding the
-   switch. It is part of the page, not fixed, so it never covers content. */
-.vm-strip{display:none;}
-html[data-view-able] .vm-strip{display:block;position:relative;z-index:5;
-  background:linear-gradient(180deg,#FFFDF7,#F8F0DC);border-bottom:1px solid rgba(201,162,74,.45);
-  font-family:'Inter',system-ui,sans-serif;color:#5A4316;}
-html[data-view="full"] .vm-strip{zoom:calc(var(--vz,1) * .72);}
-.vm-strip-in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:640px;margin:0 auto;padding:5px 14px;}
-.vm-label{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8C6B22;}
-.vm-label svg{width:15px;height:15px;}
-.vm-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:999px;
-  background:#F1E6C8;border:1px solid rgba(201,162,74,.6);box-shadow:inset 0 1px 3px rgba(90,67,22,.18);}
-.vm-toggle button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-width:92px;min-height:30px;padding:0 12px;border:0;border-radius:999px;background:transparent;cursor:pointer;
-  font:600 12px/1 'Inter',system-ui,sans-serif;letter-spacing:.03em;color:#6B5426;transition:color .35s ease;-webkit-tap-highlight-color:transparent;}
-.vm-toggle button svg{width:15px;height:15px;flex:none;}
+/* The display switch: a small two-way pill (full design | phone) in the top
+   bar, beside the language and Personalise controls. Pages without the top
+   bar (the prospectus) carry it in a small pill at the lower corner instead. */
+.vm-toggle{position:relative;display:none;grid-template-columns:1fr 1fr;padding:2px;border-radius:999px;vertical-align:middle;
+  background:#F4EBD3;border:1px solid rgba(201,162,74,.65);box-shadow:inset 0 1px 2px rgba(90,67,22,.16);}
+html[data-view-able] .vm-toggle{display:inline-grid;}
+.vm-toggle button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:24px;padding:0;border:0;border-radius:999px;background:transparent;cursor:pointer;
+  color:#7A6232;transition:color .35s ease;-webkit-tap-highlight-color:transparent;}
+.vm-toggle button svg{width:14px;height:14px;}
 .vm-toggle button[aria-pressed="true"]{color:#fff;}
-.vm-thumb{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;
-  background:linear-gradient(180deg,#B32437,#8E1626);box-shadow:0 3px 8px rgba(142,22,38,.35),inset 0 1px 0 rgba(255,255,255,.25);
+.vm-toggle button:focus-visible{outline:2px solid #9B1B2E;outline-offset:1px;}
+.vm-thumb{position:absolute;z-index:0;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;
+  background:linear-gradient(180deg,#B32437,#8E1626);box-shadow:0 2px 6px rgba(142,22,38,.35),inset 0 1px 0 rgba(255,255,255,.25);
   transition:transform .45s cubic-bezier(.2,.8,.2,1);}
 .vm-toggle[data-on="phone"] .vm-thumb{transform:translateX(100%);}
-[dir="rtl"] .vm-thumb{left:auto;right:3px;}
+[dir="rtl"] .vm-thumb{left:auto;right:2px;}
 [dir="rtl"] .vm-toggle[data-on="phone"] .vm-thumb{transform:translateX(-100%);}
-[dir="rtl"] .vm-strip,[dir="rtl"] .vm-toggle button{font-family:'Cairo',system-ui,sans-serif;letter-spacing:0;}
-[dir="rtl"] .vm-label{letter-spacing:0;text-transform:none;font-size:12px;}
+.topbar .vm-toggle{margin-inline:2px;}
+html[data-view="full"] .vm-toggle{zoom:calc(var(--vz,1) * .72);}
+.vm-float{position:fixed;left:14px;bottom:14px;z-index:60;border-radius:999px;box-shadow:0 6px 18px rgba(42,32,22,.25);}
+[dir="rtl"] .vm-float{left:auto;right:14px;}
 @media (prefers-reduced-motion:reduce){.vm-thumb,.vm-toggle button{transition:none;}}
-@media print{.vm-strip,.view-sheet,.fs-view{display:none !important;}}
+@media print{.vm-toggle,.vm-float,.view-sheet,.fs-view{display:none !important;}}
 
 /* The page ends clear of the floating WhatsApp, chat and back-to-top
    buttons, so they never sit on the footer's last lines. */

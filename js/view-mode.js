@@ -2,7 +2,8 @@
    small tablets. The head script (id="shrs-view-boot", on every page, the
    portal, admission and prospectus pages included) has already laid the page
    out as data-view="full" or "phone". This file:
-     - puts a slim Display strip at the top of the page with a two-way switch;
+     - puts a small two-way switch in the top bar, beside language and
+       Personalise (or in a corner pill on pages without the top bar);
      - keeps a switch at the foot of the site's pages;
      - shows a short sheet once, on a first visit in the full design;
    and changes between the two layouts in place, without reloading the page,
@@ -22,7 +23,7 @@
     full: 'التصميم الكامل',
     phone: 'عرض الهاتف',
     title: 'التصميم الكامل',
-    body: 'تتصفّح الموقع بتصميمه الكامل كما يظهر على الحاسوب. يمكنك التكبير بإصبعين، أو التحويل إلى عرض الهاتف من المفتاح أعلى الصفحة في أي وقت.',
+    body: 'تتصفّح الموقع بتصميمه الكامل كما يظهر على الحاسوب. يمكنك التكبير بإصبعين، أو التحويل إلى عرض الهاتف في أي وقت من المفتاح الصغير أعلى الصفحة.',
     keep: 'الإبقاء على التصميم الكامل',
     toPhone: 'التحويل إلى عرض الهاتف',
     toFull: 'عرض التصميم الكامل',
@@ -30,9 +31,9 @@
   } : {
     label: 'Display',
     full: 'Full design',
-    phone: 'Phone',
+    phone: 'Phone layout',
     title: 'The full design',
-    body: 'You are viewing the website in its full design, as it appears on a computer. Pinch to zoom, or switch to the phone layout at any time from the switch at the top of the page.',
+    body: 'You are viewing the website in its full design, as it appears on a computer. Pinch to zoom, or switch to the phone layout at any time with the small switch at the top of the page.',
     keep: 'Keep the full design',
     toPhone: 'Switch to the phone layout',
     toFull: 'View the full design',
@@ -83,28 +84,31 @@
     setTimeout(settle, 350);
   }
 
-  // ---- the Display strip, at the top of the page
+  // ---- the display switch, in the top bar beside language and Personalise
   var toggle;
-  function strip() {
-    var s = document.createElement('div');
-    s.className = 'vm-strip';
-    s.innerHTML =
-      '<div class="vm-strip-in">' +
-        '<span class="vm-label">' + ICON_FULL + T.label + '</span>' +
-        '<div class="vm-toggle" role="group" aria-label="' + T.label + '">' +
-          '<span class="vm-thumb" aria-hidden="true"></span>' +
-          '<button type="button" data-v="full">' + ICON_FULL + '<span>' + T.full + '</span></button>' +
-          '<button type="button" data-v="phone">' + ICON_PHONE + '<span>' + T.phone + '</span></button>' +
-        '</div>' +
-      '</div>';
-    toggle = s.querySelector('.vm-toggle');
+  function mountToggle() {
+    toggle = document.createElement('div');
+    toggle.className = 'vm-toggle';
+    toggle.setAttribute('role', 'group');
+    toggle.setAttribute('aria-label', T.label);
+    toggle.innerHTML =
+      '<span class="vm-thumb" aria-hidden="true"></span>' +
+      '<button type="button" data-v="full" aria-label="' + T.full + '" title="' + T.full + '">' + ICON_FULL + '</button>' +
+      '<button type="button" data-v="phone" aria-label="' + T.phone + '" title="' + T.phone + '">' + ICON_PHONE + '</button>';
     toggle.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]');
       if (b) apply(b.getAttribute('data-v'));
     });
-    var skip = document.querySelector('body > .skip-link, body > a[href="#main"], body > a[href="#main-content"]');
-    if (skip && skip.nextSibling) document.body.insertBefore(s, skip.nextSibling);
-    else document.body.insertBefore(s, document.body.firstChild);
+    var host = document.querySelector('.topbar .socials');
+    if (host) {
+      var pc = host.querySelector('.pc-trigger');
+      if (pc) host.insertBefore(toggle, pc); else host.appendChild(toggle);
+    } else {
+      var f = document.createElement('div');
+      f.className = 'vm-float';
+      f.appendChild(toggle);
+      document.body.appendChild(f);
+    }
   }
 
   // ---- the switch at the foot of the site's pages
@@ -161,7 +165,7 @@
   }
 
   function init() {
-    strip();
+    mountToggle();
     foot();
     sync();
     var asked = null;

@@ -2440,7 +2440,7 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 @media (max-width:760px){.sx .cr-grid,.sx .cr-files{grid-template-columns:1fr;}}
 
 /* homepage: what every pupil learns, eight subjects in a four-by-two grid */
-.sx .sx-people.is-learn{grid-template-columns:repeat(4,minmax(0,1fr));}
+.sx .sx-people.is-learn{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
 .sx .sx-people.is-learn > *{grid-column:auto !important;}
 @media (max-width:1080px){.sx .sx-people.is-learn{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:760px){.sx .sx-people.is-learn{grid-template-columns:1fr;}}
