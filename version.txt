@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0341442f70eff25e78cfca9b899a5510c2604ba1
-short       0341442f7
+commit      b0ab1846c5b3d06e4144ea9ea113cfeb6d423e53
+short       b0ab1846c
 branch      ccr-7543b8da-c7japh
-subject     Values strip removed, photo depth, incident-reporting wording (#202)
-built (UTC) 2026-12-14T13:10:43Z
+subject     Events: notice board on the homepage and upcoming events on News & Events, fed by data/events.json
+built (UTC) 2026-12-14T13:10:46Z
 assets      shrs-pwa-a7b528dfdf
 pages       176
 
