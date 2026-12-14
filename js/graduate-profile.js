@@ -18,7 +18,7 @@
     award: { en: 'Award Certificate', ar: 'شهادة تقدير' },
     special_distinction: { en: 'Special Distinction Certificate', ar: 'شهادة تميز خاصة' },
     board_award: { en: 'Board Award', ar: 'جائزة مجلس الأمناء' },
-    founder_ceo_award: { en: 'Founder & CEO Award', ar: 'جائزة المؤسس والرئيس التنفيذي' },
+    founder_ceo_award: { en: 'Founder\'s Award', ar: 'جائزة المؤسس' },
     hifz_completion: { en: 'Hifz Completion Certificate', ar: 'شهادة إتمام التحفيظ' },
     islamiyyah_completion: { en: 'Islamiyyah Completion Certificate', ar: 'شهادة إتمام الدراسات الإسلامية' },
   };
