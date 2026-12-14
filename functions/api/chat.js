@@ -30,7 +30,7 @@ export async function onRequestPost(context) {
 
   const apiKey = env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    return jsonError('The assistant is not configured yet — an administrator needs to add ANTHROPIC_API_KEY to this deployment.', 500);
+    return jsonError('offline', 503); // live answers not switched on: the page answers common questions itself
   }
 
   let body;
@@ -103,7 +103,7 @@ export async function onRequestPost(context) {
     let detail = '';
     try { detail = await upstream.text(); } catch {}
     console.error('Anthropic API error', upstream.status, detail);
-    return jsonError('The assistant is temporarily unavailable. Please try again shortly.', 502);
+    return jsonError('offline', 502);
   }
 
   const decoder = new TextDecoder();

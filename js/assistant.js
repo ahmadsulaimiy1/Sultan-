@@ -233,6 +233,58 @@
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text.slice(0, 700));
   }
 
+
+  /* When live answers are not available (not switched on, or the network
+     fails), Mursil still answers the common questions itself from the
+     school's published facts, and offers the office directly: WhatsApp,
+     a call, or email. Nothing technical is ever shown to a visitor. */
+  var LOCAL = {
+    en: {
+      base: '/',
+      rules: [
+        [/fee|cost|tuition|price|pay|how much|bill/i, 'Our fees for the 2026/2027 session are published in full for every class, day and boarding. As an example, a new entrant to Creche & Nursery pays ₦180,000 for the first term, and JSS 1 is ₦340,000. Fees are paid each term.', [['School fees','admission/fees/']]],
+        [/admi|apply|enrol|enroll|register|form|place|entrance/i, 'Admission for the 2026/2027 session is open now. You can apply online in about five minutes; the Registrar’s office then contacts you to arrange the entrance assessment.', [['Apply now','admission/apply/'],['School fees','admission/fees/']]],
+        [/board|hostel|dorm|live in|stay/i, 'Boarding is available for the Royal College and the Qur’an College, for pupils from nine to sixteen, with resident Hostel Guardians and full or partial boarding.', [['Boarding','boarding/'],['Boarding fees','admission/fees/#boarding']]],
+        [/where|address|locat|campus|direction|map|visit/i, 'Our two campuses are in Ikorodu, Lagos State. The Royal College is at 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road. You are welcome to arrange a visit.', [['Contact and directions','contact/']]],
+        [/resum|term|calendar|holiday|vacation|when.*(start|begin)/i, 'The second term resumes on Monday, 11 January 2027, in line with the Lagos State school calendar.', [['Academic calendar','academic-calendar/']]],
+        [/qur|hifz|memori|tahfiz|ijazah/i, 'The Qur’an College offers memorisation (hifz) with tajwid, through to the Ijazah, for day pupils and boarders.', [['The Qur’an College','academics/quran-college/']]]
+      ],
+      fallback: 'Thank you for your question. Our admissions office will answer you personally; the quickest way is WhatsApp, and we usually reply the same working day.',
+      wa: 'WhatsApp the office', call: 'Call the office', mail: 'Email us'
+    },
+    ar: {
+      base: '/ar/',
+      rules: [
+        [/رسوم|تكلف|سعر|مصاريف|كم/i, 'رسوم العام الدراسي 2026/2027 منشورة كاملةً لكل صف، للطلاب النهاريين والداخليين. فمثلًا يدفع الطالب الجديد في الحضانة 180,000 نيرة للفصل الأول، وفي الصف الأول المتوسط 340,000 نيرة. وتُدفع الرسوم كل فصل.', [['الرسوم الدراسية','admission/fees/']]],
+        [/قبول|تسجيل|التحاق|استمارة|مقعد/i, 'القبول للعام الدراسي 2026/2027 مفتوح الآن. يمكنكم التقديم عبر الإنترنت في نحو خمس دقائق، ثم يتواصل معكم مكتب المسجّل لترتيب اختبار القبول.', [['قدّم الآن','/admission/apply/'],['الرسوم الدراسية','admission/fees/']]],
+        [/داخلي|سكن|إقامة|مبيت/i, 'السكن الداخلي متاح في الكلية الملكية وكلية القرآن الكريم للطلاب من سن التاسعة إلى السادسة عشرة، بإشراف مشرفي سكن مقيمين، بنظام كامل أو جزئي.', [['السكن الداخلي','boarding/']]],
+        [/أين|عنوان|موقع|حرم|زيارة|خريطة/i, 'يقع حرما المدارس في إيكورودو بولاية لاغوس، والكلية الملكية في 15 طريق إيموونلا، موقف AP، قبالة طريق غبيريغبي–أغورا. ونرحّب بترتيب زيارة.', [['التواصل والعنوان','contact/']]],
+        [/استئناف|الفصل|التقويم|إجازة|عطلة|متى/i, 'يُستأنف الفصل الدراسي الثاني يوم الاثنين 11 يناير 2027، وفق التقويم المدرسي لولاية لاغوس.', [['التقويم الأكاديمي','academic-calendar/']]],
+        [/قرآن|حفظ|تحفيظ|إجازة/i, 'تقدّم كلية القرآن الكريم برنامج الحفظ مع التجويد حتى الإجازة، للطلاب النهاريين والداخليين.', [['كلية القرآن الكريم','academics/quran-college/']]]
+      ],
+      fallback: 'شكرًا على سؤالكم. سيجيبكم مكتب القبول شخصيًا، وأسرع وسيلة هي واتساب، وعادةً نردّ في يوم العمل نفسه.',
+      wa: 'راسل المكتب على واتساب', call: 'اتصل بالمكتب', mail: 'راسلنا بالبريد'
+    }
+  };
+  function localPack(){ return LOCAL[config.lang] || LOCAL.en; }
+  function localAnswer(q){
+    var pk = localPack(), r = pk.rules;
+    for(var i=0;i<r.length;i++){ if(r[i][0].test(q || '')) return { text: r[i][1], links: r[i][2] }; }
+    return { text: pk.fallback, links: [] };
+  }
+  function addOfficeActions(links){
+    var pk = localPack(), box = document.createElement('div');
+    box.className = 'assistant-actions';
+    (links || []).forEach(function(l){
+      var a = document.createElement('a'); a.className = 'assistant-act is-page';
+      a.href = l[1].charAt(0) === '/' ? l[1] : pk.base + l[1]; a.textContent = l[0]; box.appendChild(a);
+    });
+    var wa = document.createElement('a'); wa.className = 'assistant-act is-wa'; wa.href = whatsappHref(); wa.target = '_blank'; wa.rel = 'noopener'; wa.textContent = pk.wa; box.appendChild(wa);
+    var tel = document.createElement('a'); tel.className = 'assistant-act'; tel.href = 'tel:+2348073747650'; tel.textContent = pk.call; box.appendChild(tel);
+    var em = document.createElement('a'); em.className = 'assistant-act'; em.href = 'mailto:info@shroyalschools.com'; em.textContent = pk.mail; box.appendChild(em);
+    messagesEl.appendChild(box); scrollToBottom();
+  }
+
   function addEscalationLink(){
     var a = document.createElement('a');
     a.className = 'assistant-escalate';
@@ -385,8 +437,12 @@
         if(botTyper) botTyper.finish();
         botEl.classList.remove('assistant-msg-pending');
         botEl.classList.add('assistant-msg-error');
-        botEl.textContent = (err && err.message) || strings.errorGeneric;
-        addEscalationLink();
+        botEl.classList.remove('assistant-msg-error');
+        var local = localAnswer(lastUserText());
+        botEl.textContent = '';
+        var t = typist(botEl); t.to(local.text);
+        history.push({ role: 'assistant', content: local.text });
+        addOfficeActions(local.links);
       }
     } finally {
       setBusy(false);
