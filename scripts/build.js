@@ -988,8 +988,8 @@ function expandManifestForLocales(manifest) {
 
   I18N.locales().forEach((locale) => {
     if (locale.code === defaultCode) return;
-    const hasOwn = manifest.some((p) => (p.lang || defaultCode) === locale.code);
-    if (hasOwn) return;
+    /* Pages that have their own translated edition are skipped one by one
+       (authored.has below), so an edition can be completed page by page. */
 
     base.forEach((page) => {
       const neutral = '/' + page.output.replace(/index\.html$/, '');
@@ -1016,7 +1016,7 @@ function expandManifestForLocales(manifest) {
         noindex: true,
       }));
     });
-    console.log(`derived ${base.length} page(s) for locale "${locale.code}" (chrome translated, body pending)`);
+    console.log(`derived ${derived.filter((d) => d.lang === locale.code).length} page(s) for locale "${locale.code}" (chrome translated, body pending)`);
   });
 
   return manifest.concat(derived);
