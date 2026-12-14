@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      92a8c09d68a0e3f9efbc0d7041e7a83c72392f33
-short       92a8c09d6
+commit      5e79d0b6b7d017b61ef13d3d6415ef364be4d3a5
+short       5e79d0b6b
 branch      ccr-7543b8da-c7japh
-subject     Full design holds on every page, with an instant display switch
-built (UTC) 2026-12-14T10:13:17Z
+subject     Full design holds on every page, with an instant display switch (#187)
+built (UTC) 2026-12-14T10:15:44Z
 assets      shrs-pwa-349776b6cc
 pages       176
 
