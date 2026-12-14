@@ -3393,3 +3393,11 @@ html[data-pc-motion="reduced"] .whatsapp-float .whatsapp-menu,html[data-pc-motio
 /* Al-Mursil writing: a slim crimson caret follows the words as they are typed */
 .assistant-msg-bot.is-typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-inline-start:2px;vertical-align:-3px;background:#9B1B2E;animation:asCaret .75s steps(1) infinite;}
 @keyframes asCaret{50%{opacity:0;}}
+
+/* Mursil: office actions under a local answer */
+.assistant-actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px;}
+.assistant-act{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font:600 13px/1.2 Inter,system-ui,sans-serif;text-decoration:none;color:#7A1222;background:#FFF8EA;border:1px solid rgba(184,146,74,.55);transition:background .25s ease,color .25s ease,transform .25s ease;}
+.assistant-act:hover{background:#8E1626;color:#FFE7B0;transform:translateY(-1px);}
+.assistant-act.is-page{background:linear-gradient(180deg,#A01E33,#7A1222);color:#FFF3D6;border-color:#7A1222;}
+.assistant-act.is-wa{color:#136B33;border-color:rgba(37,150,63,.45);background:#F0FBF3;}
+.assistant-act.is-wa:hover{background:#25963f;color:#fff;}

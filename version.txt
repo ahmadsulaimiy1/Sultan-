@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      392a24d5b0ca0f03e66b87097247a436f5f38900
-short       392a24d5b
+commit      ee97e917bab423fc7e416627dd0cde814baa1947
+short       ee97e917b
 branch      ccr-7543b8da-c7japh
-subject     Learning areas: animated 3D card deck with drag, tilt and auto-turn
-built (UTC) 2026-12-14T16:41:51Z
-assets      shrs-pwa-fb9cbe54cd
+subject     Mursil answers common questions itself when live answers are off; no technical errors shown
+built (UTC) 2026-12-14T16:49:27Z
+assets      shrs-pwa-a46c373b73
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
