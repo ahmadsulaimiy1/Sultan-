@@ -191,3 +191,46 @@
   }
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init, { once: true });
 })();
+
+/* THE GOLD CURTAIN, ON DEPARTURE. A click on a link to another page of the
+   site sweeps a band of gold across the screen at once. Nothing is held back:
+   the browser starts loading the next page on the same click, and the page
+   that opens draws the gold away (partials/head.html, "on arrival"). */
+(function () {
+  var d = document.documentElement;
+  function motionOK() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (d.getAttribute('data-pc-motion') === 'reduced') return false;
+    if (d.getAttribute('data-pc-pagewipe') === 'off') return false;
+    return true;
+  }
+  var band = null;
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    if (a.closest('[data-personalisation],[data-livery-prompt],[data-adk-app],form,[data-assistant]')) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:|sms:|whatsapp:)/i.test(href)) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin || /^\/api\//.test(url.pathname) || /\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(url.pathname)) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    if (!motionOK()) return;
+    // This listener runs after the link's own handlers (bubbling, at the
+    // document), so a click they cancelled has already returned above.
+    (function () {
+      try { sessionStorage.setItem('shrsSweep', String(Date.now())); } catch (err) {}
+      if (!band) {
+        band = document.createElement('div');
+        band.className = 'at-sweep';
+        band.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(band);
+      }
+      band.classList.remove('is-on'); void band.offsetWidth; band.classList.add('is-on');
+      setTimeout(function () { band && band.classList.remove('is-on'); }, 2500);
+    })();
+  }, false);
+  // Coming back with the Back button shows the page as it was left.
+  window.addEventListener('pageshow', function (e) { if (e.persisted && band) band.classList.remove('is-on'); });
+})();

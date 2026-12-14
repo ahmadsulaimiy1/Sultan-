@@ -31,8 +31,27 @@
     vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
   }catch(e){}
 })();
+/* The gold curtain, on arrival. A click on a link (js/view-mode.js) leaves a
+   time-stamp; the page it opens starts covered in gold and draws the cover
+   away in half a second, so the change of page is seen. A prerendered page
+   does this when it is shown, not when it is quietly prepared. */
+(function(){
+  try{
+    var d=document.documentElement;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var go=function(){
+      var t=+sessionStorage.getItem('shrsSweep')||0;
+      if(!t || Date.now()-t>4000) return;
+      sessionStorage.removeItem('shrsSweep');
+      d.classList.add('at-arriving');
+      setTimeout(function(){ d.classList.remove('at-arriving'); }, 900);
+    };
+    if(document.prerendering) document.addEventListener('prerenderingchange', go, {once:true});
+    else go();
+  }catch(e){}
+})();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=bed3d96ca0" />
+<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
 <!-- Instant pages: the browser prerenders a page the moment the reader shows
      intent (a finger or pointer on its link), so it opens at once. Portal
      pages are only prefetched, never prerendered, because they sign in. -->

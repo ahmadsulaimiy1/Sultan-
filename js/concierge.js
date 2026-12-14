@@ -26,69 +26,84 @@
   var T = AR ? {
     who: 'المرسل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل المرسل'
   } : {
-    who: 'Al-Mursil · Digital agent', close: 'Close', off: 'Stop these tips', ask: 'Ask Al-Mursil'
+    who: 'Mursil · Digital agent', close: 'Close', off: 'Stop these tips', ask: 'Ask Mursil'
   };
 
   // [message, [[label, href | {ask:question}], ...]]
   function L(en, ar, href) { return [AR ? ar : en, href]; }
   function ASK(en, ar, q) { return [AR ? ar : en, { ask: q }]; }
+  // Each line has several wordings; one is chosen at random each time, so
+  // two visits, or two devices, seldom read the same thing. AR/EN pairs.
+  function V(pairs) { return pairs.map(function (p) { return AR ? p[1] : p[0]; }); }
   var CTX = [
-    [/\/admission\/fees\//, AR
-      ? 'هل تريد معرفة الرسوم الإجمالية لصفٍّ معيّن؟ أخبرني بالصف وسأوضّحها لك.'
-      : 'Working out the fees for a particular class? Tell me the class and I will set out the total for you.',
-      [ASK('Ask about fees', 'اسأل عن الرسوم', AR ? 'ما رسوم الفصل الأول للصف الذي أختاره؟' : 'What are the first-term fees, and what do they include?'), L('Start an application', 'ابدأ طلب الالتحاق', P + '/admission/apply/')]],
-    [/\/admission\//, AR
-      ? 'تفكّر في التقديم؟ أستطيع أن أشرح لك الصفوف والرسوم واختبار القبول خطوةً خطوة.'
-      : 'Thinking of applying? I can take you through the classes, the fees and the entrance assessment, step by step.',
+    [/\/admission\/fees\//, V([
+      ['Working out the fees for a particular class? Tell me the class and I will set out the total for you.', 'هل تريد معرفة رسوم صفٍّ معيّن؟ أخبرني بالصف وسأوضّح لك الإجمالي.'],
+      ['Every class has its own first-term total. Ask me, and I will explain exactly what it covers.', 'لكل صفٍّ إجماليّ خاص للفصل الأول. اسألني وسأوضّح لك ما يشمله بالتحديد.'],
+      ['Comparing day and boarding fees? I can put the two side by side for your child’s class.', 'تقارن بين رسوم الدراسة النهارية والسكن الداخلي؟ أستطيع أن أضعهما جنباً إلى جنب لصفّ طفلك.']]),
+      [ASK('Ask about fees', 'اسأل عن الرسوم', AR ? 'ما رسوم الفصل الأول، وماذا تشمل؟' : 'What are the first-term fees, and what do they include?'), L('Start an application', 'ابدأ طلب الالتحاق', P + '/admission/apply/')]],
+    [/\/admission\//, V([
+      ['Thinking of applying? I can take you through the classes, the fees and the entrance assessment, step by step.', 'تفكّر في التقديم؟ أستطيع أن أشرح لك الصفوف والرسوم واختبار القبول خطوةً خطوة.'],
+      ['Applying takes about ten minutes online. If anything is unclear, I am right here.', 'التقديم عبر الإنترنت يستغرق نحو عشر دقائق. وإن احتجت إلى توضيح فأنا هنا.'],
+      ['Not sure which class to apply for? Tell me your child’s age and last class, and I will advise you.', 'لست متأكداً من الصف المناسب؟ أخبرني بعمر طفلك وآخر صفٍّ درس فيه، وسأنصحك.']]),
       [L('School fees', 'الرسوم الدراسية', P + '/admission/fees/'), L('Apply online', 'قدّم الآن', P + '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', AR ? 'كيف أقدّم لطفلي؟' : 'How do I apply for my child?')]],
-    [/\/academics\/|\/curriculum/, AR
-      ? 'لست متأكداً أيّ مدرسة تناسب طفلك؟ أخبرني بعمره وسأقترح لك الأنسب.'
-      : 'Not sure which school suits your child? Tell me their age and I will suggest the right one.',
+    [/\/academics\/|\/curriculum/, V([
+      ['Not sure which school suits your child? Tell me their age and I will suggest the right one.', 'لست متأكداً أيّ مدرسة تناسب طفلك؟ أخبرني بعمره وسأقترح لك الأنسب.'],
+      ['Five schools, one standard. I can explain how they fit together, from the creche to the Ijazah.', 'خمس مدارس ومعيار واحد. أستطيع أن أشرح كيف تتكامل، من الحضانة إلى الإجازة.'],
+      ['Curious how the national and international curriculum is blended? Ask me for an example.', 'تريد أن تعرف كيف يُمزج المنهج الوطني بالدولي؟ اسألني عن مثال.']]),
       [ASK('Help me choose', 'ساعدني في الاختيار', AR ? 'أيّ مدرسة تناسب طفلي؟' : 'Which school is right for my child?'), L('School fees', 'الرسوم الدراسية', P + '/admission/fees/')]],
-    [/\/verify\//, AR
-      ? 'تريد التحقّق من شهادة أو نتيجة؟ أدخل الرقم التسلسلي هنا، أو اسألني إن احتجت مساعدة.'
-      : 'Verifying a certificate or a result? Enter its serial number on this page, or ask me if you need help.',
+    [/\/verify\//, V([
+      ['Verifying a certificate or a result? Enter its serial number on this page, or ask me if you need help.', 'تريد التحقّق من شهادة أو نتيجة؟ أدخل الرقم التسلسلي في هذه الصفحة، أو اسألني إن احتجت مساعدة.'],
+      ['Employers and universities can confirm our certificates here in seconds. I can guide you through it.', 'يمكن لأصحاب العمل والجامعات التأكّد من شهاداتنا هنا في ثوانٍ. وأستطيع أن أرشدك خطوةً خطوة.']]),
       [ASK('Ask about verification', 'اسأل عن التحقّق', AR ? 'كيف أتحقّق من شهادة صادرة عن المدرسة؟' : 'How do I verify a certificate issued by the school?')]],
-    [/\/boarding\//, AR
-      ? 'لديك سؤال عن السكن الداخلي؟ أستطيع إخبارك بالأعمار والرسوم وما يحضره الطالب.'
-      : 'A question about boarding? I can tell you about ages, fees and what each boarder brings.',
+    [/\/boarding\//, V([
+      ['A question about boarding? I can tell you about ages, fees and what each boarder brings.', 'لديك سؤال عن السكن الداخلي؟ أستطيع إخبارك بالأعمار والرسوم وما يحضره الطالب.'],
+      ['Boys and girls board in separate houses, each with wardens of the same sex. Ask me anything about daily life there.', 'يسكن البنون والبنات في دورٍ منفصلة، يشرف على كلٍّ منها مشرفون من الجنس نفسه. اسألني عن الحياة اليومية فيها.']]),
       [L('Boarding fees', 'رسوم السكن', P + '/admission/fees/#boarding'), ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
-    [/\/careers\//, AR
-      ? 'تودّ العمل معنا؟ أرسل سيرتك الذاتية من هذه الصفحة، وسيتواصل معك المكتب.'
-      : 'Interested in joining the staff? Send your CV from this page and the office will be in touch.',
+    [/\/careers\//, V([
+      ['Interested in joining the staff? Send your CV from this page and the office will be in touch.', 'تودّ العمل معنا؟ أرسل سيرتك الذاتية من هذه الصفحة، وسيتواصل معك المكتب.'],
+      ['The school looks for teachers who combine subject knowledge with good character. Ask me what roles it recruits for.', 'تبحث المدرسة عن معلّمين يجمعون بين التمكّن من المادة وحسن الخلق. اسألني عن الوظائف المطلوبة.']]),
       [ASK('Ask about vacancies', 'اسأل عن الوظائف', AR ? 'ما الوظائف التي تبحث عنها المدرسة؟' : 'What roles does the school recruit for?')]],
-    [/\/(gallery|media|news|student-life)/, AR
-      ? 'أعجبك ما رأيت؟ يسعدنا أن نستقبلك في زيارةٍ للحرم المدرسي.'
-      : 'Like what you see? The school would be glad to welcome you on a campus visit.',
+    [/\/(gallery|media|news|student-life)/, V([
+      ['Like what you see? The school would be glad to welcome you on a campus visit.', 'أعجبك ما رأيت؟ يسعد المدرسة أن تستقبلك في زيارةٍ للحرم.'],
+      ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيبها؟']]),
       [L('Arrange a visit', 'رتّب زيارة', P + '/contact/'), L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
-    [/\/qur/, AR
-      ? 'تسأل عن حفظ القرآن أو الإجازة؟ أستطيع أن أشرح لك البرنامج.'
-      : 'Asking about Qur’an memorisation or the Ijazah? I can explain the programme.',
+    [/\/qur/, V([
+      ['Asking about Qur’an memorisation or the Ijazah? I can explain the programme.', 'تسأل عن حفظ القرآن أو الإجازة؟ أستطيع أن أشرح لك البرنامج.'],
+      ['From the first surahs to the full Ijazah: ask me how the Qur’an College guides each student.', 'من أوائل السور إلى الإجازة الكاملة: اسألني كيف ترافق كلية القرآن كل طالب.']]),
       [ASK('Ask about hifz', 'اسأل عن الحفظ', AR ? 'كيف يسير برنامج الحفظ في كلية القرآن؟' : 'How does the hifz programme at the Qur’an College work?')]]
   ];
   var GENERAL = [
-    [AR ? 'السلام عليكم. أنا المرسل، الوكيل الرقمي لمدارس السلطان حنفي الملكية. كيف أستطيع مساعدتك؟'
-        : 'Assalamu alaikum. I am Al-Mursil, the digital agent of Sultan Hanafi Royal Schools. How may I help you?',
-      [ASK('Ask me anything', 'اسألني', ''), L('Admissions', 'القبول', P + '/admission/')]],
-    [AR ? 'لا تزال تقارن بين المدارس؟ يستطيع مكتب القبول أن يجيبك مباشرةً.'
-        : 'Still deciding? The admissions office can answer you directly.',
+    [V([
+      ['Assalamu alaikum. I am Mursil, the digital agent of Sultan Hanafi Royal Schools. How may I help you?', 'السلام عليكم. أنا المرسل، الوكيل الرقمي لمدارس السلطان حنفي الملكية. كيف أستطيع مساعدتك؟'],
+      ['Welcome. I am Mursil, and I answer for the school online. Ask me anything about admissions or school life.', 'أهلاً بك. أنا المرسل، وأجيب باسم المدرسة عبر الإنترنت. اسألني عن القبول أو الحياة المدرسية.'],
+      ['Mursil here. If you have a question about the school, I can answer it now.', 'معك المرسل. إن كان لديك سؤال عن المدرسة فأستطيع أن أجيبك الآن.']]),
+      [ASK('Ask Mursil', 'اسأل المرسل', ''), L('Admissions', 'القبول', P + '/admission/')]],
+    [V([
+      ['Still deciding? The admissions office can answer you directly.', 'لا تزال تقارن بين المدارس؟ يستطيع مكتب القبول أن يجيبك مباشرةً.'],
+      ['Choosing a school is a big decision. I can help you compare, or put you in touch with the admissions office.', 'اختيار المدرسة قرارٌ مهم. أستطيع أن أساعدك في المقارنة، أو أن أصلك بمكتب القبول.']]),
       [L('WhatsApp the office', 'راسل المكتب على واتساب', 'https://wa.me/2348073747650'), L('Contact', 'اتصل بنا', P + '/contact/')]],
-    [AR ? 'تحتاج إلى التحقّق من شهادة أو نتيجة؟ يمكنك ذلك في ثوانٍ.'
-        : 'Need to verify a certificate or a result? It takes a few seconds.',
+    [V([
+      ['Need to verify a certificate or a result? It takes a few seconds.', 'تحتاج إلى التحقّق من شهادة أو نتيجة؟ يستغرق ذلك ثوانيَ معدودة.'],
+      ['Holding one of our certificates? Anyone can confirm it online, at any hour.', 'تحمل إحدى شهاداتنا؟ يمكن لأيّ أحد أن يتحقّق منها عبر الإنترنت في أيّ وقت.']]),
       [L('Verify a credential', 'تحقّق من وثيقة', P + '/verify/')]],
-    [AR ? 'تبحث عن أمرٍ محدّد؟ اكتب سؤالك وسأدلّك على الصفحة المناسبة.'
-        : 'Looking for something in particular? Type your question and I will take you to the right page.',
-      [ASK('Ask Al-Mursil', 'اسأل المرسل', '')]]
+    [V([
+      ['Looking for something in particular? Type your question and I will take you to the right page.', 'تبحث عن أمرٍ محدّد؟ اكتب سؤالك وسأدلّك على الصفحة المناسبة.'],
+      ['Short of time? Ask me in one line, and I will answer in one.', 'وقتك ضيّق؟ اسألني في سطر، وسأجيبك في سطر.']]),
+      [ASK('Ask Mursil', 'اسأل المرسل', '')]]
   ];
-  var READ = [AR ? 'هل النص صغيرٌ على شاشتك؟ يمكنك التبديل إلى تخطيط الهاتف من المفتاح أعلى الصفحة.'
-                 : 'Is the text small on your screen? Switch to the phone layout with the switch at the top of the page.',
+  var READ = [V([
+      ['Is the text small on your screen? Switch to the phone layout with the switch at the top of the page.', 'هل النص صغيرٌ على شاشتك؟ يمكنك التبديل إلى تخطيط الهاتف من المفتاح أعلى الصفحة.'],
+      ['Reading on a phone? The phone layout makes the text larger; the switch is at the top.', 'تقرأ على الهاتف؟ تخطيط الهاتف يكبّر النص، والمفتاح في أعلى الصفحة.']]),
     [[AR ? 'تخطيط الهاتف' : 'Phone layout', { view: 'phone' }]]];
-  var DWELLMSG = [AR ? 'هل وجدت ما تبحث عنه؟ أستطيع مساعدتك في الاختيار، أو أن أصلك بمكتب القبول.'
-                     : 'Have you found what you were looking for? I can help you choose, or put you in touch with the admissions office.',
+  var DWELLMSG = [V([
+      ['Have you found what you were looking for? I can help you choose, or put you in touch with the admissions office.', 'هل وجدت ما تبحث عنه؟ أستطيع مساعدتك في الاختيار، أو أن أصلك بمكتب القبول.'],
+      ['You have been reading for a while. Is there a question I can answer for you?', 'تقرأ منذ مدّة. هل من سؤالٍ أستطيع أن أجيبك عنه؟'],
+      ['Still with us? If something is unclear, ask me; that is what I am here for.', 'ما زلت معنا؟ إن كان شيءٌ غير واضح فاسألني، فهذا ما أنا هنا من أجله.']]),
     [ASK('Help me', 'ساعدني', ''), L('Contact the office', 'تواصل مع المكتب', P + '/contact/')]];
+  function one(list) { return list[Math.floor(Math.random() * list.length)]; }
 
   function ctxMsg() {
-    for (var i = 0; i < CTX.length; i++) if (CTX[i][0].test(path)) return [CTX[i][1], CTX[i][2]];
+    for (var i = 0; i < CTX.length; i++) if (CTX[i][0].test(path)) return [one(CTX[i][1]), CTX[i][2]];
     return null;
   }
 
@@ -98,13 +113,14 @@
   function lastAt() { return +get(SS, 'shrsTipsAt') || 0; }
 
   function pick(kind) {
-    if (kind === 'dwell') return DWELLMSG;
+    if (kind === 'dwell') return [one(DWELLMSG[0]), DWELLMSG[1]];
     var c = ctxMsg();
     if (c && used.indexOf(path) < 0) { used.push(path); return c; }
     var html = document.documentElement;
     var pool = GENERAL.slice();
-    if (html.getAttribute('data-view') === 'full' && used.indexOf('read') < 0) return (used.push('read'), READ);
-    for (var i = 0; i < pool.length; i++) if (used.indexOf('g' + i) < 0) { used.push('g' + i); return pool[i]; }
+    if (html.getAttribute('data-view') === 'full' && used.indexOf('read') < 0) return (used.push('read'), [one(READ[0]), READ[1]]);
+    var order = pool.map(function (_, k) { return k; }).sort(function () { return Math.random() - 0.5; });
+    for (var n = 0; n < order.length; n++) { var k = order[n]; if (used.indexOf('g' + k) < 0) { used.push('g' + k); return [one(pool[k][0]), pool[k][1]]; } }
     return null;
   }
 
