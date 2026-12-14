@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c90563315174297a4607071442598512660d99ee
-short       c90563315
+commit      5f9a2c3f371236f89ad993fb4b5370facc3192db
+short       5f9a2c3f3
 branch      ccr-7543b8da-c7japh
-subject     Figures: refined Jost numerals; dial restored for the days beside the countdown tiles
-built (UTC) 2026-12-14T12:56:06Z
-assets      shrs-pwa-fd4243dff8
+subject     Handover: figures v4 notes (#201)
+built (UTC) 2026-12-14T13:07:12Z
+assets      shrs-pwa-6ea1fa59fa
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
