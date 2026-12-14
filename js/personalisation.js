@@ -357,7 +357,14 @@
 
   function gregorianLabel(){
     var now = new Date();
-    return now.toLocaleDateString(STRIP_LANG === 'ar' ? 'ar' : 'en', { day: 'numeric', month: 'short', year: 'numeric' });
+    var hl = (document.documentElement.lang || '').slice(0, 2);
+    if (hl === 'yo') {
+      var YM = ['Ṣẹ́rẹ́', 'Èrèlè', 'Ẹrẹ̀nà', 'Ìgbé', 'Ẹ̀bibi', 'Òkúdu', 'Agẹmọ', 'Ògún', 'Owewe', 'Ọ̀wàrà', 'Bélú', 'Ọ̀pẹ'];
+      return now.getDate() + ' ' + YM[now.getMonth()] + ' ' + now.getFullYear();
+    }
+    var loc = STRIP_LANG === 'ar' ? 'ar' : hl === 'fr' ? 'fr-FR' : 'en';
+    try { return now.toLocaleDateString(loc, { day: 'numeric', month: 'short', year: 'numeric' }); }
+    catch(e){ return now.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }); }
   }
 
   function renderHijriDate(){

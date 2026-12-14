@@ -42,6 +42,14 @@
       admissions: 'مكتب القبول', parent: 'خدمات أولياء الأمور', student: 'شؤون الطلاب',
       academic: 'المكتب الأكاديمي', quran: 'مكتب كلية القرآن',
     },
+    fr: {
+      admissions: 'Bureau des admissions', parent: 'Services aux parents', student: 'Vie scolaire',
+      academic: 'Bureau pédagogique', quran: "Bureau du Qur'an College",
+    },
+    yo: {
+      admissions: 'Ọ́fíìsì Ìgbàwọlé', parent: 'Iṣẹ́ fún Òbí', student: 'Ọ̀rọ̀ Akẹ́kọ̀ọ́',
+      academic: 'Ọ́fíìsì Ẹ̀kọ́', quran: "Ọ́fíìsì Qur'an College",
+    },
   };
 
   function currentPrefs(){
@@ -264,6 +272,32 @@
       ],
       fallback: 'شكرًا على سؤالكم. سيجيبكم مكتب القبول شخصيًا، وأسرع وسيلة هي واتساب، وعادةً نردّ في يوم العمل نفسه.',
       wa: 'راسل المكتب على واتساب', call: 'اتصل بالمكتب', mail: 'راسلنا بالبريد'
+    },
+    fr: {
+      base: '/fr/',
+      rules: [
+        [/frais|co[uû]t|scolarit|prix|payer|combien|facture|fee/i, 'Les frais de l’année 2026/2027 sont publiés en détail pour chaque classe, externat et internat. Par exemple, un nouvel élève en crèche et maternelle paie 180 000 ₦ pour le premier trimestre, et la JSS 1 coûte 340 000 ₦. Les frais se paient chaque trimestre.', [['Frais de scolarité','admission/fees/']]],
+        [/admis|inscri|candidat|postuler|place|entr[ée]e|test/i, 'Les admissions pour l’année 2026/2027 sont ouvertes. Vous pouvez postuler en ligne en cinq minutes environ ; le bureau du registraire vous contacte ensuite pour organiser le test d’entrée.', [['Postuler','admission/apply/'],['Frais de scolarité','admission/fees/']]],
+        [/internat|pension|dortoir|loger|h[ée]berg/i, 'L’internat est proposé au Royal College et au Qur’an College, pour les élèves de neuf à seize ans, avec des surveillants d’internat résidents, en internat complet ou partiel.', [['L’internat','boarding/'],['Frais d’internat','admission/fees/#boarding']]],
+        [/o[uù]|adresse|situ|campus|itin[ée]raire|carte|visite/i, 'Nos deux campus se trouvent à Ikorodu, dans l’État de Lagos. Le Royal College est au 15, Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road. Vous êtes les bienvenus pour une visite.', [['Contact et itinéraire','contact/']]],
+        [/rentr[ée]e|reprise|trimestre|calendrier|vacances|cong[ée]|quand/i, 'Le deuxième trimestre reprend le lundi 11 janvier 2027, conformément au calendrier scolaire de l’État de Lagos.', [['Calendrier scolaire','academic-calendar/']]],
+        [/coran|qur|hifz|m[ée]moris|tahfiz|ijaza/i, 'Le Qur’an College propose la mémorisation (hifz) avec le tajwid, jusqu’à l’Ijazah, pour les externes et les internes.', [['Le Qur’an College','academics/quran-college/']]]
+      ],
+      fallback: 'Merci pour votre question. Notre bureau des admissions vous répondra personnellement ; le plus rapide est WhatsApp, et nous répondons généralement le jour ouvrable même.',
+      wa: 'Écrire au bureau sur WhatsApp', call: 'Appeler le bureau', mail: 'Nous écrire'
+    },
+    yo: {
+      base: '/yo/',
+      rules: [
+        [/owó|elo|iye|sanwó|ìsanwó|fee/i, 'Owó ilé-ẹ̀kọ́ fún sáà 2026/2027 wà ní kíkún fún gbogbo kíláàsì, fún akẹ́kọ̀ọ́ ọ̀sán àti ilé-ìgbé. Fún àpẹẹrẹ, akẹ́kọ̀ọ́ tuntun ní Creche & Nursery ń san ₦180,000 fún tẹ́ẹ̀mù àkọ́kọ́, JSS 1 sì jẹ́ ₦340,000. A máa ń san owó ní tẹ́ẹ̀mù kọ̀ọ̀kan.', [['Owó ilé-ẹ̀kọ́','admission/fees/']]],
+        [/ìgbàwọlé|igbawole|forúkọ|bẹ̀wẹ̀|bewe|àyè|ìdánwò|admi/i, 'Ìgbàwọlé fún sáà 2026/2027 ti ṣí sílẹ̀ báyìí. O lè bẹ̀wẹ̀ lórí ayélujára láàrin ìṣẹ́jú márùn-ún; ọ́fíìsì Akọ̀wé Àkọsílẹ̀ yóò sì kàn sí ọ láti ṣètò ìdánwò àbáwọlé.', [['Bẹ̀wẹ̀ báyìí','admission/apply/'],['Owó ilé-ẹ̀kọ́','admission/fees/']]],
+        [/ilé-ìgbé|ile-igbe|hostel|gbé|board/i, 'Ilé-ìgbé wà fún Royal College àti Qur’an College, fún akẹ́kọ̀ọ́ láti ọmọ ọdún mẹ́sàn-án sí mẹ́rìndínlógún, pẹ̀lú Olùtọ́jú Ilé-ìgbé tí ń gbé níbẹ̀, ní kíkún tàbí ní apá kan.', [['Ilé-ìgbé','boarding/'],['Owó ilé-ìgbé','admission/fees/#boarding']]],
+        [/níbo|nibo|àdírẹ́sì|adiresi|ibo|ogba|máàpù|ìbẹ̀wò/i, 'Ogba wa méjèèjì wà ní Ìkọrọdú, Ìpínlẹ̀ Èkó. Royal College wà ní 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road. Ẹ kú àbọ̀ láti wá ṣe ìbẹ̀wò.', [['Ìkànsí àti ìtọ́sọ́nà','contact/']]],
+        [/padà|wọlé|tẹ́ẹ̀mù|teemu|kàlẹ́ńdà|isinmi|ìsinmi|nígbà wo/i, 'Tẹ́ẹ̀mù kejì yóò bẹ̀rẹ̀ ní Ọjọ́ Ajé, 11 Oṣù Kínní 2027, gẹ́gẹ́ bí kàlẹ́ńdà ilé-ẹ̀kọ́ Ìpínlẹ̀ Èkó.', [['Kàlẹ́ńdà ẹ̀kọ́','academic-calendar/']]],
+        [/kùránì|qur|hifz|àkọ́sórí|akosori|tahfiz|ijaza/i, 'Qur’an College ń kọ́ni ní àkọ́sórí Al-Qur’an (hifz) pẹ̀lú tajwid, títí dé Ijazah, fún akẹ́kọ̀ọ́ ọ̀sán àti ti ilé-ìgbé.', [['Qur’an College','academics/quran-college/']]]
+      ],
+      fallback: 'Ẹ ṣé fún ìbéèrè yín. Ọ́fíìsì ìgbàwọlé wa yóò dá yín lóhùn fúnra wọn; ọ̀nà tí ó yára jù ni WhatsApp, a sì máa ń dáhùn ní ọjọ́ iṣẹ́ kan náà.',
+      wa: 'Kọ sí ọ́fíìsì lórí WhatsApp', call: 'Pe ọ́fíìsì', mail: 'Fi ímeèlì ránṣẹ́ sí wa'
     }
   };
   function localPack(){ return LOCAL[config.lang] || LOCAL.en; }

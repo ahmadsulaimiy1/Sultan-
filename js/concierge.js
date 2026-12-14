@@ -11,10 +11,12 @@
    is shown in the portal or on the application form. */
 (function () {
   var path = location.pathname;
-  if (/^\/(ar\/)?(portal|api)\//.test(path) || /\/admission\/apply\//.test(path)) return;
+  if (/^\/((ar|fr|yo)\/)?(portal|api)\//.test(path) || /\/admission\/apply\//.test(path)) return;
   if (!document.querySelector('[data-assistant]')) return;
   var AR = (document.documentElement.lang || '').indexOf('ar') === 0;
-  var P = AR ? '/ar' : '';
+  var LG = (document.documentElement.lang || 'en').slice(0, 2);
+  var P = /^(ar|fr|yo)$/.test(LG) ? '/' + LG : '';
+  var TR = window.__uiT || function (x) { return x; };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var LS = window.localStorage, SS = window.sessionStorage;
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -26,15 +28,15 @@
   var T = AR ? {
     who: 'المرسل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل المرسل'
   } : {
-    who: 'Mursil · Digital agent', close: 'Close', off: 'Stop these tips', ask: 'Ask Mursil'
+    who: TR('Mursil · Digital agent'), close: TR('Close'), off: TR('Stop these tips'), ask: TR('Ask Mursil')
   };
 
   // [message, [[label, href | {ask:question}], ...]]
-  function L(en, ar, href) { return [AR ? ar : en, href]; }
-  function ASK(en, ar, q) { return [AR ? ar : en, { ask: q }]; }
+  function L(en, ar, href) { return [AR ? ar : TR(en), href]; }
+  function ASK(en, ar, q) { return [AR ? ar : TR(en), { ask: AR ? q : TR(q) }]; }
   // Each line has several wordings; one is chosen at random each time, so
   // two visits, or two devices, seldom read the same thing. AR/EN pairs.
-  function V(pairs) { return pairs.map(function (p) { return AR ? p[1] : p[0]; }); }
+  function V(pairs) { return pairs.map(function (p) { return AR ? p[1] : TR(p[0]); }); }
   var CTX = [
     [/\/admission\/fees\//, V([
       ['Working out the fees for a particular class? Tell me the class and I will set out the total for you.', 'هل تريد معرفة رسوم صفٍّ معيّن؟ أخبرني بالصف وسأوضّح لك الإجمالي.'],
@@ -57,7 +59,7 @@
       [ASK('Ask about verification', 'اسأل عن التحقّق', AR ? 'كيف أتحقّق من شهادة صادرة عن المدرسة؟' : 'How do I verify a certificate issued by the school?')]],
     [/\/boarding\//, V([
       ['A question about boarding? I can tell you about ages, fees and what each boarder brings.', 'لديك سؤال عن السكن الداخلي؟ أستطيع إخبارك بالأعمار والرسوم وما يحضره الطالب.'],
-      ['Boys and girls board in separate houses, each with wardens of the same sex. Ask me anything about daily life there.', 'يسكن البنون والبنات في دورٍ منفصلة، يشرف على كلٍّ منها مشرفون من الجنس نفسه. اسألني عن الحياة اليومية فيها.']]),
+      ['Boys and girls board in separate houses, each with Hostel Guardians of the same sex. Ask me anything about daily life there.', 'يسكن البنون والبنات في دورٍ منفصلة، يشرف على كلٍّ منها مشرفون من الجنس نفسه. اسألني عن الحياة اليومية فيها.']]),
       [L('Boarding fees', 'رسوم السكن', P + '/admission/fees/#boarding'), ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
     [/\/careers\//, V([
       ['Interested in joining the staff? Send your CV from this page and the office will be in touch.', 'تودّ العمل معنا؟ أرسل سيرتك الذاتية من هذه الصفحة، وسيتواصل معك المكتب.'],

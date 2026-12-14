@@ -203,7 +203,7 @@
     transliteration: 'Allahumma inni asbahtu ush-hiduka wa ush-hidu hamalata ‘arshik, wa mala’ikataka, wa jami‘a khalqik, annaka Antallahu la ilaha illa Ant, wahdaka la sharika lak, wa anna Muhammadan ‘abduka wa rasuluk.',
     translation: { en: 'O Allah, I have entered the morning and call upon You and the bearers of Your Throne, Your angels, and all of Your creation to bear witness that You are Allah, none has the right to be worshipped except You alone, without partner, and that Muhammad is Your servant and Messenger.', ar: 'تُقال أربع مرات في الصباح.' },
     reference: { en: 'Al-Bukhari (Al-Adab al-Mufrad); Sunan an-Nasa’i (‘Amal al-Yawm wal-Laylah); Ibn as-Sunni', ar: 'البخاري في الأدب المفرد، والنسائي في عمل اليوم والليلة، وابن السني' },
-    virtue: { en: 'Whoever says this four times when he enters the morning, Allah frees a quarter of him from the Fire; whoever says it four times, all of him.', ar: 'من قالها أربع مرات حين يصبح أعتق الله ربعه من النار، ومن قالها أربعاً أعتق الله كله من النار.' },
+    virtue: { en: 'Whoever says this once when he enters the morning, Allah frees a quarter of him from the Fire; whoever says it four times, all of him.', ar: 'من قالها أربع مرات حين يصبح أعتق الله ربعه من النار، ومن قالها أربعاً أعتق الله كله من النار.' },
     repeat: 4, seconds: 48,
   });
 
@@ -689,6 +689,700 @@
   function categoryTotalSeconds(catId) {
     return itemsByCategory(catId).reduce(function (sum, i) { return sum + i.seconds; }, 0);
   }
+
+  // French and Yoruba renderings of the titles, meanings, virtues and
+  // category labels. The Arabic text, transliteration and sources are not
+  // translated. A title left null keeps the transliterated name.
+  var LOCALISED = {
+ "fr": {
+  "items": {
+   "ayat-al-kursi": {
+    "title": null,
+    "translation": "Allah ! Point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il connaît leur passé et leur futur, et de Sa science ils n’embrassent que ce qu’Il veut. Son Kursi déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très-Haut, le Très-Grand.",
+    "virtue": "Le plus grand verset du Coran ; récité pour la protection, selon la Sunna."
+   },
+   "al-ikhlas": {
+    "title": "Sourate Al-Ikhlas",
+    "translation": "Dis : « Il est Allah, Unique, Allah, le Seul à être imploré pour ce que nous désirons. Il n’a jamais engendré, n’a pas été engendré non plus, et nul n’est égal à Lui. »",
+    "virtue": "Récitée trois fois, matin et soir."
+   },
+   "al-falaq": {
+    "title": "Sourate Al-Falaq",
+    "translation": "Dis : « Je cherche protection auprès du Seigneur de l’aube naissante, contre le mal des êtres qu’Il a créés, contre le mal de l’obscurité quand elle s’approfondit, contre le mal de celles qui soufflent sur les nœuds, et contre le mal de l’envieux quand il envie. »",
+    "virtue": "L’une des deux Mu’awwidhatayn — récitée trois fois pour se protéger de tout mal."
+   },
+   "an-nas": {
+    "title": "Sourate An-Nas",
+    "translation": "Dis : « Je cherche protection auprès du Seigneur des hommes, le Souverain des hommes, Dieu des hommes, contre le mal du mauvais conseiller, furtif, qui souffle le mal dans les poitrines des hommes, qu’il soit un djinn ou un être humain. »",
+    "virtue": "La seconde des Mu’awwidhatayn — protection contre les murmures de Shayṭān, qu’ils viennent des djinns ou des hommes."
+   },
+   "sayyid-al-istighfar": {
+    "title": "Sayyid al-Istighfar (la meilleure demande de pardon)",
+    "translation": "Ô Allah, Tu es mon Seigneur ; point de divinité en dehors de Toi. Tu m’as créé et je suis Ton serviteur, et je respecte Ton pacte et Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j’ai commis. Je reconnais Ton bienfait envers moi et je reconnais mon péché : pardonne-moi donc, car nul ne pardonne les péchés en dehors de Toi.",
+    "virtue": "Quiconque la dit le jour avec certitude et meurt ce jour-là avant le soir fait partie des gens du Paradis (et de même pour la nuit)."
+   },
+   "hasbiya-allah": {
+    "title": null,
+    "translation": "Allah me suffit ; point de divinité en dehors de Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.",
+    "virtue": "Quiconque la dit sept fois, matin et soir, Allah lui suffira contre tout ce qui le préoccupe."
+   },
+   "bismillahil-ladhi": {
+    "title": "Bismillah — formule de protection",
+    "translation": "Au nom d’Allah, avec le nom duquel rien sur la terre ni dans le ciel ne peut nuire, et Il est Celui qui entend tout, Celui qui sait tout.",
+    "virtue": "Quiconque la dit trois fois ne sera atteint par aucun malheur soudain jusqu’à la période suivante."
+   },
+   "afiyah": {
+    "title": "Invocation pour le bien-être",
+    "translation": "Ô Allah, je Te demande le pardon et le bien-être dans ce monde et dans l’autre. Ô Allah, je Te demande le pardon et le bien-être dans ma religion, ma vie d’ici-bas, ma famille et mes biens.",
+    "virtue": "Une invocation complète pour le bien-être dans cette vie et dans l’autre."
+   },
+   "radhitu-billah": {
+    "title": null,
+    "translation": "Je suis satisfait d’Allah comme Seigneur, de l’islam comme religion et de Muhammad ﷺ comme Prophète.",
+    "virtue": "Quiconque la dit trois fois matin et soir, Allah S’engage à le satisfaire le Jour de la Résurrection."
+   },
+   "tasbih-100": {
+    "title": "SubhanAllahi wa bihamdihi (100 fois)",
+    "translation": "Gloire et louange à Allah.",
+    "virtue": "Quiconque la dit cent fois dans la journée voit ses péchés effacés, fussent-ils aussi nombreux que l’écume de la mer."
+   },
+   "la-ilaha-10x": {
+    "title": "La ilaha illallah (×10)",
+    "translation": "Point de divinité en dehors d’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
+    "virtue": "Dite dix fois matin et soir, elle équivaut en récompense à l’affranchissement de quatre descendants d’Isma‘il, et protège de Shayṭān ce jour-là."
+   },
+   "asbahtu-ushhiduka": {
+    "title": "Le témoignage du matin devant quatre témoins",
+    "translation": "Ô Allah, me voici au matin ; je Te prends à témoin, ainsi que les porteurs de Ton Trône, Tes anges et toutes Tes créatures, que Tu es Allah, que nul ne mérite d’être adoré en dehors de Toi, Seul, sans associé, et que Muhammad est Ton serviteur et Ton Messager.",
+    "virtue": "Quiconque la dit au matin, Allah affranchit du Feu un quart de lui ; quiconque la dit quatre fois, Allah l’affranchit entièrement."
+   },
+   "amsaytu-ushhiduka": {
+    "title": "Le témoignage du soir devant quatre témoins",
+    "translation": "Ô Allah, me voici au soir ; je Te prends à témoin, ainsi que les porteurs de Ton Trône, Tes anges et toutes Tes créatures, que Tu es Allah, que nul ne mérite d’être adoré en dehors de Toi, Seul, sans associé, et que Muhammad est Ton serviteur et Ton Messager.",
+    "virtue": "Son pendant du soir, dit quatre fois à l’entrée du soir, pour le même mérite d’affranchissement du Feu."
+   },
+   "asbahna": {
+    "title": null,
+    "translation": "Nous voici au matin, et le royaume appartient à Allah ; louange à Allah. Nul ne mérite d’être adoré en dehors d’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de ce jour et le bien de ce qui le suit, et je cherche refuge auprès de Toi contre le mal de ce jour et le mal de ce qui le suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre le châtiment du Feu et le châtiment de la tombe.",
+    "virtue": "La proclamation matinale de la royauté exclusive d’Allah, avec une prière pour la journée à venir."
+   },
+   "allahumma-bika-asbahna": {
+    "title": null,
+    "translation": "Ô Allah, c’est par Toi que nous atteignons le matin et par Toi que nous atteignons le soir, par Toi que nous vivons et par Toi que nous mourons, et vers Toi est la résurrection.",
+    "virtue": "Une déclaration brève et complète de dépendance envers Allah seul, dite chaque matin."
+   },
+   "amsayna": {
+    "title": null,
+    "translation": "Nous voici au soir, et le royaume appartient à Allah ; louange à Allah. Nul ne mérite d’être adoré en dehors d’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de cette nuit et le bien de ce qui la suit, et je cherche refuge auprès de Toi contre le mal de cette nuit et le mal de ce qui la suit. Seigneur, je cherche refuge auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je cherche refuge auprès de Toi contre le châtiment du Feu et le châtiment de la tombe.",
+    "virtue": "La proclamation du soir de la royauté exclusive d’Allah, avec une prière pour la nuit à venir."
+   },
+   "allahumma-bika-amsayna": {
+    "title": null,
+    "translation": "Ô Allah, c’est par Toi que nous atteignons le soir et par Toi que nous atteignons le matin, par Toi que nous vivons et par Toi que nous mourons, et vers Toi est le retour.",
+    "virtue": "Le pendant du soir de la déclaration matinale de dépendance envers Allah seul."
+   },
+   "hasbunallah-nimal-mawla": {
+    "title": "Ḥasbunallāh — la formule complète de confiance",
+    "translation": "Allah nous suffit, et Il est le meilleur Garant ; le meilleur Protecteur et le meilleur Soutien.",
+    "virtue": "Réunit deux expressions coraniques de la confiance totale en Allah — la première prononcée par Ibrahim ‘alayhis-salam, la seconde décrivant Allah comme le Protecteur des croyants."
+   },
+   "astaghfirullah-3x": {
+    "title": null,
+    "translation": "Je demande pardon à Allah.",
+    "virtue": "Les premiers mots prononcés après le salam de chaque prière obligatoire."
+   },
+   "antas-salam": {
+    "title": null,
+    "translation": "Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, ô Détenteur de la majesté et de la générosité.",
+    "virtue": "Dite juste après les trois Astaghfirullah."
+   },
+   "la-ilaha-mulk": {
+    "title": "La ilaha illallah (la royauté)",
+    "translation": "Point de divinité en dehors d’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose. Ô Allah, nul ne peut retenir ce que Tu donnes, ni donner ce que Tu retiens, et la fortune du fortuné ne lui sert à rien auprès de Toi.",
+    "virtue": "Une déclaration de la royauté exclusive d’Allah, dite après chaque prière."
+   },
+   "tasbih-subhanallah": {
+    "title": null,
+    "translation": "Gloire à Allah.",
+    "virtue": "Partie du tasbih que le Prophète ﷺ enseigna à Fatimah — 33 SubhanAllah, 33 Alhamdulillah, 34 Allahu Akbar."
+   },
+   "tasbih-alhamdulillah": {
+    "title": null,
+    "translation": "Toute louange est à Allah.",
+    "virtue": "Le deuxième tiers du tasbih de Fatimah."
+   },
+   "tasbih-allahu-akbar": {
+    "title": null,
+    "translation": "Allah est le plus Grand.",
+    "virtue": "Complète les cent du tasbih de Fatimah."
+   },
+   "bismika-amutu": {
+    "title": null,
+    "translation": "C’est en Ton nom, ô Allah, que je meurs et que je vis.",
+    "virtue": "Les propres paroles du Prophète ﷺ en se couchant pour dormir."
+   },
+   "qini-adhabaka": {
+    "title": null,
+    "translation": "Ô Allah, préserve-moi de Ton châtiment le Jour où Tu ressusciteras Tes serviteurs.",
+    "virtue": "Dite trois fois avant de dormir."
+   },
+   "alhamdu-ahyana": {
+    "title": null,
+    "translation": "Louange à Allah qui nous a rendu la vie après nous l’avoir reprise, et vers Lui est la résurrection.",
+    "virtue": "Les premiers mots dits au réveil."
+   },
+   "leaving-home": {
+    "title": "En sortant de la maison",
+    "translation": "Au nom d’Allah, je place ma confiance en Allah, et il n’y a de force ni de puissance qu’en Allah.",
+    "virtue": "Dite à la porte en sortant ; selon un hadith, celui qui la dit est guidé, protégé, et Shayṭān s’écarte de lui."
+   },
+   "entering-home": {
+    "title": "En entrant dans la maison",
+    "translation": "Au nom d’Allah nous entrons, au nom d’Allah nous sortons, et en Allah notre Seigneur nous plaçons notre confiance.",
+    "virtue": "Dite en entrant, puis on salue ceux qui sont à l’intérieur par le salam."
+   },
+   "entering-mosque": {
+    "title": "En entrant dans la mosquée",
+    "translation": "Ô Allah, ouvre-moi les portes de Ta miséricorde.",
+    "virtue": "Dite en entrant du pied droit."
+   },
+   "leaving-mosque": {
+    "title": "En sortant de la mosquée",
+    "translation": "Ô Allah, je Te demande de Ta grâce.",
+    "virtue": "Dite en sortant du pied gauche."
+   },
+   "travel-dua": {
+    "title": "Au départ d’un voyage",
+    "translation": "Gloire à Celui qui a mis ceci à notre service, alors que nous n’étions pas capables de le faire. C’est vers notre Seigneur que nous retournerons.",
+    "virtue": "Dite en montant dans tout moyen de transport."
+   },
+   "ayibuna-taibun": {
+    "title": "Au retour d’un voyage",
+    "translation": "Nous revenons, repentants, adorant et louant notre Seigneur.",
+    "virtue": "Dite par le Prophète ﷺ précisément sur le chemin du retour, distincte de l’invocation du départ."
+   },
+   "audhu-kalimatillah": {
+    "title": null,
+    "translation": "Je cherche refuge dans les paroles parfaites d’Allah contre le mal de ce qu’Il a créé.",
+    "virtue": "Une formule générale de protection, particulièrement recommandée le soir."
+   },
+   "dhun-nun": {
+    "title": "L’invocation de Dhun-Nun (le prophète Yunus ‘alayhis-salam)",
+    "translation": "Point de divinité en dehors de Toi ; gloire à Toi. J’ai été parmi les injustes.",
+    "virtue": "Aucun musulman n’invoque par elle pour une chose sans qu’Allah ne l’exauce — comme le rapporte le hadith sur ce verset."
+   },
+   "hasbunallah": {
+    "title": null,
+    "translation": "Allah nous suffit, et Il est le meilleur Garant.",
+    "virtue": "Prononcée par Ibrahim ‘alayhis-salam lorsqu’il fut jeté dans le feu, et par les Compagnons face à l’ennemi rassemblé."
+   },
+   "la-hawla": {
+    "title": null,
+    "translation": "Il n’y a de force ni de puissance qu’en Allah.",
+    "virtue": "Décrite par le Prophète ﷺ comme un trésor parmi les trésors du Paradis."
+   },
+   "hamm-wal-hazan": {
+    "title": "Invocation contre l’angoisse et la tristesse",
+    "translation": "Ô Allah, je cherche refuge auprès de Toi contre l’angoisse et la tristesse, contre l’incapacité et la paresse, contre la lâcheté et l’avarice, contre le poids des dettes et la domination des hommes.",
+    "virtue": "Une invocation que le Prophète ﷺ disait souvent contre ces huit épreuves précisément."
+   },
+   "rahmataka-arju": {
+    "title": null,
+    "translation": "Ô Allah, c’est Ta miséricorde que j’espère ; ne m’abandonne donc pas à moi-même, ne serait-ce qu’un clin d’œil, et rends bonnes toutes mes affaires. Point de divinité en dehors de Toi.",
+    "virtue": "Une invocation complète pour s’en remettre à Allah seul dans chaque difficulté."
+   },
+   "rabbighfirli": {
+    "title": null,
+    "translation": "Seigneur, pardonne-moi et accepte mon repentir ; Tu es Celui qui accepte le repentir, le Miséricordieux.",
+    "virtue": "Le Prophète ﷺ la disait cent fois au cours d’une même assemblée."
+   },
+   "astaghfirullah-adhim": {
+    "title": null,
+    "translation": "Je demande pardon à Allah l’Immense, en dehors de qui il n’y a pas de divinité, le Vivant, Celui qui subsiste par Lui-même, et je me repens à Lui.",
+    "virtue": "Une formule plus complète d’istighfar, dite librement au cours de la journée."
+   },
+   "salawat-ibrahimiyyah": {
+    "title": null,
+    "translation": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad, comme Tu as prié sur Ibrahim et sur la famille d’Ibrahim ; Tu es certes Digne de louange et Glorieux. Ô Allah, bénis Muhammad et la famille de Muhammad, comme Tu as béni Ibrahim et la famille d’Ibrahim ; Tu es certes Digne de louange et Glorieux.",
+    "virtue": "La formule enseignée aux Compagnons pour prier sur le Prophète ﷺ dans le tashahhud — particulièrement recommandée en abondance le vendredi."
+   },
+   "hamd-bad-akl": {
+    "title": "Louange après le repas",
+    "translation": "Louange à Allah qui m’a nourri de ceci et me l’a accordé sans force ni puissance de ma part.",
+    "virtue": "Quiconque la dit après avoir mangé, ses péchés passés lui sont pardonnés."
+   },
+   "ahabb-kalam": {
+    "title": "Les paroles les plus aimées d’Allah",
+    "translation": "Gloire à Allah, louange à Allah, point de divinité en dehors d’Allah, et Allah est le plus Grand.",
+    "virtue": "Désignées par le Prophète ﷺ comme les paroles les plus aimées d’Allah."
+   },
+   "rabbi-irhamhuma": {
+    "title": "Invocation pour les parents",
+    "translation": "Seigneur, fais-leur miséricorde comme ils m’ont élevé quand j’étais petit.",
+    "virtue": "L’instruction même du Coran pour l’invocation d’un enfant en faveur de ses parents."
+   },
+   "qurrata-ayun": {
+    "title": "Invocation pour une famille vertueuse",
+    "translation": "Seigneur, accorde-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un modèle pour les pieux.",
+    "virtue": "La description coranique de l’invocation des vertueux pour leur famille."
+   },
+   "shahada-after-wudu": {
+    "title": "Le témoignage après les ablutions",
+    "translation": "J’atteste qu’il n’y a de divinité qu’Allah, Seul, sans associé, et j’atteste que Muhammad est Son serviteur et Son Messager.",
+    "virtue": "Quiconque accomplit bien ses ablutions puis dit ceci, les huit portes du Paradis lui sont ouvertes, et il entre par celle qu’il veut."
+   },
+   "rabbi-zidni-ilma": {
+    "title": "Seigneur, accroît ma science",
+    "translation": "Seigneur, accroît ma science.",
+    "virtue": "La seule invocation que le Coran ordonne directement au Prophète ﷺ de faire pour demander un accroissement — celui de la science."
+   },
+   "barik-lana-rizq": {
+    "title": "Bénédiction dans la subsistance",
+    "translation": "Ô Allah, bénis pour nous ce que Tu nous as accordé, et préserve-nous du châtiment du Feu.",
+    "virtue": "Une demande brève et complète de bénédiction dans ce qui a été accordé."
+   },
+   "allahumma-innaka-afuwwun": {
+    "title": "L’invocation de Laylat al-Qadr",
+    "translation": "Ô Allah, Tu es Celui qui pardonne et Tu aimes pardonner, alors pardonne-moi.",
+    "virtue": "Enseignée par le Prophète ﷺ à ‘A’ishah comme ce qu’il fallait dire si elle trouvait Laylat al-Qadr."
+   },
+   "adhhib-al-bas": {
+    "title": "Ruqyah pour le malade",
+    "translation": "Fais disparaître le mal, Seigneur des hommes, et guéris — Tu es Celui qui guérit. Il n’y a de guérison que la Tienne, une guérison qui ne laisse aucune maladie.",
+    "virtue": "La propre ruqyah du Prophète ﷺ lorsqu’il visitait un malade, dite en passant la main droite."
+   }
+  },
+  "cats": {
+   "morning": {
+    "label": "Adhkār du matin",
+    "description": "Récités après Fajr jusqu’au milieu de la matinée."
+   },
+   "evening": {
+    "label": "Adhkār du soir",
+    "description": "Récités après Asr jusqu’à Maghrib."
+   },
+   "after-salah": {
+    "label": "Après chaque prière",
+    "description": "Le rappel dit juste après les cinq prières quotidiennes."
+   },
+   "sleep": {
+    "label": "Avant de dormir",
+    "description": "Dits chaque soir avant de dormir."
+   },
+   "waking": {
+    "label": "Au réveil",
+    "description": "Dits au réveil, avant de se lever."
+   },
+   "home": {
+    "label": "En entrant et en sortant de la maison",
+    "description": "Dits à la porte, à chaque fois."
+   },
+   "mosque": {
+    "label": "En entrant et en sortant de la mosquée",
+    "description": "Dits en entrant et en sortant."
+   },
+   "travel": {
+    "label": "Voyage",
+    "description": "Dits en partant en voyage."
+   },
+   "protection": {
+    "label": "Protection et bien-être",
+    "description": "Les textes du Coran et de la Sunna pour la protection — contre le mal, le mauvais œil et les murmures de Shayṭān."
+   },
+   "distress": {
+    "label": "Détresse et anxiété",
+    "description": "Dits dans l’épreuve ou l’inquiétude."
+   },
+   "forgiveness": {
+    "label": "Demander pardon",
+    "description": "L’istighfar — revenir à Allah par le repentir."
+   },
+   "salawat": {
+    "label": "Recueil de Salawāt",
+    "description": "Prier sur le Prophète ﷺ."
+   },
+   "gratitude": {
+    "label": "Gratitude",
+    "description": "Louange et remerciement avec les propres mots du Prophète ﷺ."
+   },
+   "family": {
+    "label": "Famille",
+    "description": "Invocations coraniques pour les parents et les enfants."
+   },
+   "wudu": {
+    "label": "Wuḍūʾ",
+    "description": "Dits à la fin des ablutions."
+   },
+   "knowledge": {
+    "label": "Rechercher la science",
+    "description": "Pour les élèves et ceux qui recherchent la science utile."
+   },
+   "rizq": {
+    "label": "Subsistance et barakah",
+    "description": "Demander la subsistance et la bénédiction dans ce qui est donné."
+   },
+   "ramadan": {
+    "label": "Ramaḍān",
+    "description": "Propres au mois béni."
+   },
+   "ruqyah": {
+    "label": "Ruqyah (guérison)",
+    "description": "Les propres mots du Prophète ﷺ récités sur le malade."
+   }
+  }
+ },
+ "yo": {
+  "items": {
+   "ayat-al-kursi": {
+    "title": null,
+    "translation": "Allah, kò sí ọlọ́run kan tí ó tọ́ láti jọ́sìn fún àfi Òun, Alààyè, Olùdúró-tìkára-Rẹ̀. Òògbé kì í ṣe É, oorun kì í kùn Ún. Tirẹ̀ ni ohunkóhun tí ó wà nínú sánmà àti ohunkóhun tí ó wà lórí ilẹ̀. Ta ni ẹni tí ó lè ṣìpẹ̀ lọ́dọ̀ Rẹ̀ àfi pẹ̀lú àṣẹ Rẹ̀? Ó mọ ohun tí ó wà níwájú wọn àti ohun tí ó wà lẹ́yìn wọn, wọn kò sì lè ká ohunkóhun nínú ìmọ̀ Rẹ̀ àfi ohun tí Ó bá fẹ́. Àga Rẹ̀ (Kursi) gbòòrò ju sánmà àti ilẹ̀ lọ, ṣíṣọ́ àwọn méjèèjì kò sì dá A lágara. Òun ni Ẹni gíga jùlọ, Ẹni tí ó tóbi jùlọ.",
+    "virtue": "Ẹsẹ tí ó tóbi jùlọ nínú Al-Qur’an; a máa ń kà á fún ààbò, gẹ́gẹ́ bí Sunnah."
+   },
+   "al-ikhlas": {
+    "title": "Suratul Ikhlas",
+    "translation": "Sọ pé: “Òun ni Allah, Ọ̀kan ṣoṣo. Allah ni Ẹni tí gbogbo ẹ̀dá ń wá sí fún bùkátà wọn. Kò bímọ, a kò sì bí I, kò sì sí ẹnikẹ́ni tí ó jọ Ọ́.”",
+    "virtue": "A máa ń kà á ní ẹ̀ẹ̀mẹta, àárọ̀ àti ìrọ̀lẹ́."
+   },
+   "al-falaq": {
+    "title": "Suratul Falaq",
+    "translation": "Sọ pé: “Mo wá ààbò lọ́dọ̀ Olúwa òwúrọ̀, kúrò nínú aburú ohun tí Ó dá, àti kúrò nínú aburú òkùnkùn nígbà tí ó bá ṣú bolẹ̀, àti kúrò nínú aburú àwọn tí ń fẹ́ atẹ́gùn sí okùn tí a so, àti kúrò nínú aburú onílara nígbà tí ó bá ń ṣe ìlara.”",
+    "virtue": "Ọ̀kan nínú Mu’awwidhatayn — a máa ń kà á ní ẹ̀ẹ̀mẹta fún ààbò kúrò nínú gbogbo aburú."
+   },
+   "an-nas": {
+    "title": "Suratun Nas",
+    "translation": "Sọ pé: “Mo wá ààbò lọ́dọ̀ Olúwa àwọn ènìyàn, Ọba àwọn ènìyàn, Ọlọ́run àwọn ènìyàn, kúrò nínú aburú olùkọ̀lọ̀kọ̀lọ̀ tí ń sá sẹ́yìn, ẹni tí ń kọ ọ̀rọ̀ aburú sí ọkàn àwọn ènìyàn, láti inú àlùjànnú àti ènìyàn.”",
+    "virtue": "Èkejì nínú Mu’awwidhatayn — ààbò kúrò nínú ọ̀rọ̀ kẹ́lẹ́kẹ́lẹ́ Shayṭān, láti ọ̀dọ̀ àlùjànnú àti ènìyàn."
+   },
+   "sayyid-al-istighfar": {
+    "title": "Sayyidul Istighfar (Ọ̀gá ìtọrọ àforíjìn)",
+    "translation": "Allah, Ìwọ ni Olúwa mi; kò sí ọlọ́run kan àfi Ìwọ. O dá mi, ẹrú Rẹ sì ni mí, mo sì ń pa àdéhùn àti ìlérí Rẹ mọ́ bí agbára mi ti mọ. Mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú aburú ohun tí mo ṣe. Mo jẹ́wọ́ oore Rẹ lórí mi, mo sì jẹ́wọ́ ẹ̀ṣẹ̀ mi — nítorí náà forí jì mí, nítorí kò sí ẹni tí ó ń forí ẹ̀ṣẹ̀ jini àfi Ìwọ.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ ní ọ̀sán pẹ̀lú ìdánilójú, tí ó sì kú lọ́jọ́ náà ṣáájú ìrọ̀lẹ́, yóò wà lára àwọn ará Àlùjánnà (bákan náà fún òru)."
+   },
+   "hasbiya-allah": {
+    "title": null,
+    "translation": "Allah tó fún mi; kò sí ọlọ́run kan àfi Òun. Òun ni mo gbẹ́kẹ̀lé, Òun sì ni Olúwa Àga ọlá ńlá.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀meje, àárọ̀ àti ìrọ̀lẹ́, Allah yóò tó o lórí ohun gbogbo tí ó ń kó o lọ́kàn sókè."
+   },
+   "bismillahil-ladhi": {
+    "title": "Bismillah — gbólóhùn ààbò",
+    "translation": "Ní orúkọ Allah, ẹni tí kò sí ohun kan lórí ilẹ̀ tàbí ní sánmà tí ó lè ṣe ìpalára pẹ̀lú orúkọ Rẹ̀, Òun sì ni Olùgbọ́, Olùmọ̀.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹta, kò sí ohun òjijì kan tí yóò pa á lára títí di àsìkò tí ó kàn."
+   },
+   "afiyah": {
+    "title": "Àdúà fún àlàáfíà",
+    "translation": "Allah, mo tọrọ àforíjìn àti àlàáfíà lọ́dọ̀ Rẹ ní ayé àti ní ọ̀run. Allah, mo tọrọ àforíjìn àti àlàáfíà lọ́dọ̀ Rẹ nínú ẹ̀sìn mi, ọ̀rọ̀ ayé mi, ẹbí mi àti dúkìá mi.",
+    "virtue": "Àdúà tí ó kún fún àlàáfíà ní ayé yìí àti ní ọ̀run."
+   },
+   "radhitu-billah": {
+    "title": null,
+    "translation": "Mo yọ́nú sí Allah gẹ́gẹ́ bí Olúwa, sí Islam gẹ́gẹ́ bí ẹ̀sìn, àti sí Muhammad ﷺ gẹ́gẹ́ bí Ànábì.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹta àárọ̀ àti ìrọ̀lẹ́, ó di dandan lọ́dọ̀ Allah láti yọ́nú rẹ̀ ní Ọjọ́ Àjíǹde."
+   },
+   "tasbih-100": {
+    "title": "SubhanAllahi wa bihamdihi (ní ìgbà 100)",
+    "translation": "Ògo ni fún Allah, ọpẹ́ sì ni fún Un.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ ní ìgbà ọgọ́rùn-ún lọ́jọ́ kan, a ó pa ẹ̀ṣẹ̀ rẹ̀ rẹ́ bí ó tilẹ̀ pọ̀ tó ìfòfó òkun."
+   },
+   "la-ilaha-10x": {
+    "title": "La ilaha illallah (×10)",
+    "translation": "Kò sí ọlọ́run kan àfi Allah nìkan, kò ní akẹgbẹ́. Tirẹ̀ ni ìjọba, tirẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí ohun gbogbo.",
+    "virtue": "Tí a bá sọ ọ́ ní ẹ̀ẹ̀mẹwàá àárọ̀ àti ìrọ̀lẹ́, ẹ̀san rẹ̀ dọ́gba pẹ̀lú títú ẹrú mẹ́rin sílẹ̀ nínú àrọmọdọ́mọ Isma‘il, ó sì jẹ́ ààbò kúrò lọ́wọ́ Shayṭān ní ọjọ́ náà."
+   },
+   "asbahtu-ushhiduka": {
+    "title": "Ìjẹ́rìí Àárọ̀ pẹ̀lú Ẹlẹ́rìí Mẹ́rin",
+    "translation": "Allah, mo ti jí sí àárọ̀, mo sì pe Ìwọ àti àwọn tí ń ru Àga Rẹ, àwọn mọ̀láíkà Rẹ àti gbogbo ẹ̀dá Rẹ láti jẹ́rìí pé Ìwọ ni Allah, kò sí ẹni tí ó yẹ fún ìjọ́sìn àfi Ìwọ nìkan, Ìwọ kò ní akẹgbẹ́, àti pé Muhammad ni ẹrú Rẹ àti Òjíṣẹ́ Rẹ.",
+    "virtue": "Ẹni tí ó bá sọ ọ́ lẹ́ẹ̀kan ní àárọ̀, Allah yóò tú ìdá mẹ́rin rẹ̀ sílẹ̀ kúrò nínú Iná; ẹni tí ó bá sọ ọ́ ní ẹ̀ẹ̀mẹrin, gbogbo rẹ̀ ni."
+   },
+   "amsaytu-ushhiduka": {
+    "title": "Ìjẹ́rìí Ìrọ̀lẹ́ pẹ̀lú Ẹlẹ́rìí Mẹ́rin",
+    "translation": "Allah, mo ti wọ ìrọ̀lẹ́, mo sì pe Ìwọ àti àwọn tí ń ru Àga Rẹ, àwọn mọ̀láíkà Rẹ àti gbogbo ẹ̀dá Rẹ láti jẹ́rìí pé Ìwọ ni Allah, kò sí ẹni tí ó yẹ fún ìjọ́sìn àfi Ìwọ nìkan, Ìwọ kò ní akẹgbẹ́, àti pé Muhammad ni ẹrú Rẹ àti Òjíṣẹ́ Rẹ.",
+    "virtue": "Èyí ti ìrọ̀lẹ́, tí a ń sọ ní ẹ̀ẹ̀mẹrin nígbà tí ìrọ̀lẹ́ bá wọlé, fún ọlá kan náà ti ìtúsílẹ̀ kúrò nínú Iná."
+   },
+   "asbahna": {
+    "title": null,
+    "translation": "A ti jí sí àárọ̀ tuntun, ìjọba sì jẹ́ ti Allah, ọpẹ́ sì ni fún Allah. Kò sí ẹni tí ó yẹ fún ìjọ́sìn àfi Allah nìkan, kò ní akẹgbẹ́. Tirẹ̀ ni ìjọba, tirẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí ohun gbogbo. Olúwa mi, mo tọrọ oore ọjọ́ yìí àti oore ohun tí ó tẹ̀lé e lọ́dọ̀ Rẹ, mo sì wá ààbò lọ́dọ̀ Rẹ kúrò nínú aburú ọjọ́ yìí àti aburú ohun tí ó tẹ̀lé e. Olúwa mi, mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú ìmẹ́lẹ́ àti aburú ọjọ́ ogbó. Olúwa mi, mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú ìyà Iná àti ìyà inú sàréè.",
+    "virtue": "Ìkéde àárọ̀ pé ìjọba jẹ́ ti Allah nìkan, pẹ̀lú àdúà fún ọjọ́ tí ó wà níwájú."
+   },
+   "allahumma-bika-asbahna": {
+    "title": null,
+    "translation": "Allah, nípasẹ̀ Rẹ ni a fi jí sí àárọ̀, nípasẹ̀ Rẹ ni a fi wọ ìrọ̀lẹ́, nípasẹ̀ Rẹ ni a fi ń wà láàyè, nípasẹ̀ Rẹ ni a ó kú, ọ̀dọ̀ Rẹ sì ni àjíǹde wà.",
+    "virtue": "Ìkéde kúkúrú tí ó kún nípa gbígbára lé Allah nìkan, tí a ń sọ lójoojúmọ́ ní àárọ̀."
+   },
+   "amsayna": {
+    "title": null,
+    "translation": "A ti wọ ìrọ̀lẹ́ tuntun, ìjọba sì jẹ́ ti Allah, ọpẹ́ sì ni fún Allah. Kò sí ẹni tí ó yẹ fún ìjọ́sìn àfi Allah nìkan, kò ní akẹgbẹ́. Tirẹ̀ ni ìjọba, tirẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí ohun gbogbo. Olúwa mi, mo tọrọ oore òru yìí àti oore ohun tí ó tẹ̀lé e lọ́dọ̀ Rẹ, mo sì wá ààbò lọ́dọ̀ Rẹ kúrò nínú aburú òru yìí àti aburú ohun tí ó tẹ̀lé e. Olúwa mi, mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú ìmẹ́lẹ́ àti aburú ọjọ́ ogbó. Olúwa mi, mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú ìyà Iná àti ìyà inú sàréè.",
+    "virtue": "Ìkéde ìrọ̀lẹ́ pé ìjọba jẹ́ ti Allah nìkan, pẹ̀lú àdúà fún òru tí ó wà níwájú."
+   },
+   "allahumma-bika-amsayna": {
+    "title": null,
+    "translation": "Allah, nípasẹ̀ Rẹ ni a fi wọ ìrọ̀lẹ́, nípasẹ̀ Rẹ ni a fi jí sí àárọ̀, nípasẹ̀ Rẹ ni a fi ń wà láàyè, nípasẹ̀ Rẹ ni a ó kú, ọ̀dọ̀ Rẹ sì ni ìpadàsí wà.",
+    "virtue": "Èyí ti ìrọ̀lẹ́ fún ìkéde àárọ̀ nípa gbígbára lé Allah nìkan."
+   },
+   "hasbunallah-nimal-mawla": {
+    "title": "Ḥasbunallāh — gbólóhùn ìgbẹ́kẹ̀lé kíkún",
+    "translation": "Allah tó fún wa, Òun sì ni Alábòójútó tí ó dára jùlọ; Aláàbò tí ó dára jùlọ àti Olùrànlọ́wọ́ tí ó dára jùlọ.",
+    "virtue": "Ó da gbólóhùn méjì láti inú Al-Qur’an pọ̀ nípa ìgbẹ́kẹ̀lé kíkún lé Allah — èkínní ni Ibrahim ‘alayhis-salam sọ, èkejì sì ṣàpèjúwe Allah gẹ́gẹ́ bí Aláàbò àwọn onígbàgbọ́."
+   },
+   "astaghfirullah-3x": {
+    "title": null,
+    "translation": "Mo tọrọ àforíjìn lọ́dọ̀ Allah.",
+    "virtue": "Ọ̀rọ̀ àkọ́kọ́ tí a ń sọ lẹ́yìn sálámà gbogbo ìrun ọ̀ranyàn."
+   },
+   "antas-salam": {
+    "title": null,
+    "translation": "Allah, Ìwọ ni Àlàáfíà, ọ̀dọ̀ Rẹ sì ni àlàáfíà ti ń wá. Ìbùkún ni fún Ọ, Ìwọ Onílá àti Àpọ́nlé.",
+    "virtue": "A máa ń sọ ọ́ lẹ́sẹ̀kẹsẹ̀ lẹ́yìn Astaghfirullah ẹ̀ẹ̀mẹta."
+   },
+   "la-ilaha-mulk": {
+    "title": "La ilaha illallah (Ìjọba)",
+    "translation": "Kò sí ọlọ́run kan àfi Allah nìkan, kò ní akẹgbẹ́. Tirẹ̀ ni ìjọba, tirẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí ohun gbogbo. Allah, kò sí ẹni tí ó lè dí ohun tí O fúnni lọ́wọ́, kò sì sí ẹni tí ó lè fúnni ní ohun tí O dí lọ́wọ́, ọlá ẹni tí ó ní ọlá kò sì lè ṣe é ní àǹfààní níwájú Rẹ.",
+    "virtue": "Ìkéde pé ìjọba jẹ́ ti Allah nìkan, tí a ń sọ lẹ́yìn ìrun kọ̀ọ̀kan."
+   },
+   "tasbih-subhanallah": {
+    "title": null,
+    "translation": "Ògo ni fún Allah.",
+    "virtue": "Apá kan tasbih tí Ànábì ﷺ kọ́ Fatimah — SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 34."
+   },
+   "tasbih-alhamdulillah": {
+    "title": null,
+    "translation": "Gbogbo ọpẹ́ ni fún Allah.",
+    "virtue": "Ìdá kejì tasbih Fatimah."
+   },
+   "tasbih-allahu-akbar": {
+    "title": null,
+    "translation": "Allah ló tóbi jùlọ.",
+    "virtue": "Ó parí ọgọ́rùn-ún tasbih Fatimah."
+   },
+   "bismika-amutu": {
+    "title": null,
+    "translation": "Ní orúkọ Rẹ, Allah, ni mo fi ń kú, tí mo sì ń wà láàyè.",
+    "virtue": "Ọ̀rọ̀ Ànábì ﷺ fúnra rẹ̀ nígbà tí ó bá dùbúlẹ̀ láti sùn."
+   },
+   "qini-adhabaka": {
+    "title": null,
+    "translation": "Allah, dáàbò bò mí kúrò nínú ìyà Rẹ ní Ọjọ́ tí O máa jí àwọn ẹrú Rẹ dìde.",
+    "virtue": "A máa ń sọ ọ́ ní ẹ̀ẹ̀mẹta ṣáájú oorun."
+   },
+   "alhamdu-ahyana": {
+    "title": null,
+    "translation": "Gbogbo ọpẹ́ ni fún Allah, ẹni tí ó jí wa dìde lẹ́yìn tí Ó ti gbà á lọ́wọ́ wa, ọ̀dọ̀ Rẹ̀ sì ni àjíǹde wà.",
+    "virtue": "Ọ̀rọ̀ àkọ́kọ́ tí a ń sọ nígbà tí a bá jí."
+   },
+   "leaving-home": {
+    "title": "Nígbà Tí A Bá Ń Jáde Kúrò Nílé",
+    "translation": "Ní orúkọ Allah, mo gbẹ́kẹ̀lé Allah, kò sí ọgbọ́n kan tàbí agbára kan àfi pẹ̀lú Allah.",
+    "virtue": "A máa ń sọ ọ́ ní ẹnu ọ̀nà nígbà tí a bá ń jáde; hadith kan sọ pé ẹni tí ó bá sọ ọ́, a tọ́ ọ sọ́nà, a dáàbò bò ó, Shayṭān sì jìnnà sí i."
+   },
+   "entering-home": {
+    "title": "Nígbà Tí A Bá Ń Wọ Ilé",
+    "translation": "Ní orúkọ Allah ni a fi wọlé, ní orúkọ Allah ni a fi jáde, Allah Olúwa wa sì ni a gbẹ́kẹ̀lé.",
+    "virtue": "A máa ń sọ ọ́ nígbà tí a bá ń wọlé, lẹ́yìn náà a kí àwọn tí ó wà nínú ilé ní sálámà."
+   },
+   "entering-mosque": {
+    "title": "Nígbà Tí A Bá Ń Wọ Mọ́sálásí",
+    "translation": "Allah, ṣí àwọn ìlẹ̀kùn àánú Rẹ sílẹ̀ fún mi.",
+    "virtue": "A máa ń sọ ọ́ nígbà tí a bá ń fi ẹsẹ̀ ọ̀tún wọlé."
+   },
+   "leaving-mosque": {
+    "title": "Nígbà Tí A Bá Ń Jáde Kúrò Ní Mọ́sálásí",
+    "translation": "Allah, mo tọrọ nínú ọlá Rẹ.",
+    "virtue": "A máa ń sọ ọ́ nígbà tí a bá ń fi ẹsẹ̀ òsì jáde."
+   },
+   "travel-dua": {
+    "title": "Nígbà Tí A Bá Ń Bẹ̀rẹ̀ Ìrìn-àjò",
+    "translation": "Ògo ni fún Ẹni tí ó tẹ èyí lórí ba fún wa, àwa kò bá tí lè ṣe é fúnra wa. Ọ̀dọ̀ Olúwa wa sì ni a ó padà sí.",
+    "virtue": "A máa ń sọ ọ́ nígbà tí a bá gun ọkọ̀ èyíkéyìí."
+   },
+   "ayibuna-taibun": {
+    "title": "Nígbà Tí A Bá Ń Padà Láti Ìrìn-àjò",
+    "translation": "A ń padà, a ń ronú pìwà dà, a ń jọ́sìn, a sì ń yin Olúwa wa.",
+    "virtue": "Ànábì ﷺ máa ń sọ ọ́ ní pàtó lójú ọ̀nà ìpadàbọ̀, ó yàtọ̀ sí àdúà ìbẹ̀rẹ̀ ìrìn-àjò."
+   },
+   "audhu-kalimatillah": {
+    "title": null,
+    "translation": "Mo wá ààbò nínú àwọn ọ̀rọ̀ pípé Allah kúrò nínú aburú ohun tí Ó dá.",
+    "virtue": "Gbólóhùn ààbò gbogbogbò, tí a gbà níyànjú ní pàtàkì ní ìrọ̀lẹ́."
+   },
+   "dhun-nun": {
+    "title": "Àdúà Dhun-Nun (Ànábì Yunus ‘alayhis-salam)",
+    "translation": "Kò sí ọlọ́run kan àfi Ìwọ; ògo ni fún Ọ. Dájúdájú, mo ti wà lára àwọn alábòsí.",
+    "virtue": "Kò sí Mùsùlùmí kan tí ó fi í ṣe àdúà fún ohunkóhun àfi kí Allah gbà á lọ́wọ́ rẹ̀ — gẹ́gẹ́ bí hadith lórí ẹsẹ yìí ṣe sọ."
+   },
+   "hasbunallah": {
+    "title": null,
+    "translation": "Allah tó fún wa, Òun sì ni Alábòójútó tí ó dára jùlọ.",
+    "virtue": "Ibrahim ‘alayhis-salam sọ ọ́ nígbà tí a jù ú sínú iná, àwọn Sàábé sì sọ ọ́ nígbà tí ọ̀tá kó ara jọ sí wọn."
+   },
+   "la-hawla": {
+    "title": null,
+    "translation": "Kò sí ọgbọ́n kan tàbí agbára kan àfi pẹ̀lú Allah.",
+    "virtue": "Ànábì ﷺ ṣàpèjúwe rẹ̀ gẹ́gẹ́ bí ìṣúra kan nínú àwọn ìṣúra Àlùjánnà."
+   },
+   "hamm-wal-hazan": {
+    "title": "Àdúà Lòdì sí Àníyàn àti Ìbànújẹ́",
+    "translation": "Allah, mo wá ààbò lọ́dọ̀ Rẹ kúrò nínú àníyàn àti ìbànújẹ́, kúrò nínú àìlágbára àti ìmẹ́lẹ́, kúrò nínú ìbẹ̀rù àti ahun, kúrò nínú ẹrù gbèsè àti ìbori àwọn ènìyàn.",
+    "virtue": "Àdúà tí Ànábì ﷺ máa ń sọ lọ́pọ̀ ìgbà lòdì sí àwọn ìpọ́njú mẹ́jọ wọ̀nyí gan-an."
+   },
+   "rahmataka-arju": {
+    "title": null,
+    "translation": "Allah, àánú Rẹ ni mo ń retí, nítorí náà má ṣe fi mí sílẹ̀ fún ara mi kódà fún ìṣẹ́jú ojú kan, kí O sì tún gbogbo ọ̀rọ̀ mi ṣe. Kò sí ọlọ́run kan àfi Ìwọ.",
+    "virtue": "Àdúà tí ó kún fún gbígbára lé Allah nìkan nínú gbogbo ìṣòro."
+   },
+   "rabbighfirli": {
+    "title": null,
+    "translation": "Olúwa mi, forí jì mí kí O sì gba ìronúpìwàdà mi; dájúdájú Ìwọ ni Olùgba-ìronúpìwàdà, Aláàánú.",
+    "virtue": "Ànábì ﷺ máa ń sọ ọ́ ní ìgbà ọgọ́rùn-ún nínú ìjókòó kan ṣoṣo."
+   },
+   "astaghfirullah-adhim": {
+    "title": null,
+    "translation": "Mo tọrọ àforíjìn lọ́dọ̀ Allah Ẹni ńlá, ẹni tí kò sí ọlọ́run kan àfi Òun, Alààyè, Olùdúró-tìkára-Rẹ̀, mo sì ronú pìwà dà sí ọ̀dọ̀ Rẹ̀.",
+    "virtue": "Gbólóhùn istighfar tí ó pé jù, tí a lè sọ ní òmìnira jálẹ̀ ọjọ́."
+   },
+   "salawat-ibrahimiyyah": {
+    "title": null,
+    "translation": "Allah, ṣe ìkẹ́ fún Muhammad àti ẹbí Muhammad, gẹ́gẹ́ bí O ti ṣe ìkẹ́ fún Ibrahim àti ẹbí Ibrahim; dájúdájú Ìwọ ni Ẹlẹ́yìn, Ọlọ́lá. Allah, ṣe ìbùkún fún Muhammad àti ẹbí Muhammad, gẹ́gẹ́ bí O ti ṣe ìbùkún fún Ibrahim àti ẹbí Ibrahim; dájúdájú Ìwọ ni Ẹlẹ́yìn, Ọlọ́lá.",
+    "virtue": "Ọ̀nà tí a kọ́ àwọn Sàábé láti ṣe salawat fún Ànábì ﷺ nínú tashahhud — a gbà á níyànjú ní pàtàkì láti ṣe é lọ́pọ̀lọpọ̀ ní Ọjọ́ Jímọ̀ọ́."
+   },
+   "hamd-bad-akl": {
+    "title": "Ọpẹ́ Lẹ́yìn Oúnjẹ",
+    "translation": "Gbogbo ọpẹ́ ni fún Allah, ẹni tí ó fún mi ní èyí jẹ, tí ó sì pèsè rẹ̀ fún mi láìsí ọgbọ́n tàbí agbára kankan láti ọ̀dọ̀ mi.",
+    "virtue": "Ẹni tí ó bá sọ èyí lẹ́yìn oúnjẹ, a ó forí àwọn ẹ̀ṣẹ̀ rẹ̀ tí ó ti kọjá jì í."
+   },
+   "ahabb-kalam": {
+    "title": "Ọ̀rọ̀ Tí Allah Fẹ́ràn Jùlọ",
+    "translation": "Ògo ni fún Allah, ọpẹ́ ni fún Allah, kò sí ọlọ́run kan àfi Allah, Allah ló sì tóbi jùlọ.",
+    "virtue": "Ànábì ﷺ pè wọ́n ní ọ̀rọ̀ tí Allah fẹ́ràn jùlọ."
+   },
+   "rabbi-irhamhuma": {
+    "title": "Àdúà fún Òbí",
+    "translation": "Olúwa mi, kẹ́ wọn gẹ́gẹ́ bí wọ́n ti tọ́ mi dàgbà nígbà tí mo wà ní kékeré.",
+    "virtue": "Ìtọ́ni Al-Qur’an fúnra rẹ̀ fún àdúà ọmọ fún àwọn òbí rẹ̀."
+   },
+   "qurrata-ayun": {
+    "title": "Àdúà fún Ẹbí Olódodo",
+    "translation": "Olúwa wa, fún wa ní ìtura ojú láti ara àwọn ìyàwó wa àti àrọmọdọ́mọ wa, kí O sì ṣe wá ní aṣíwájú fún àwọn olùbẹ̀rù Ọlọ́run.",
+    "virtue": "Àpèjúwe Al-Qur’an fún àdúà àwọn olódodo fún ẹbí wọn."
+   },
+   "shahada-after-wudu": {
+    "title": "Ìjẹ́rìí Lẹ́yìn Àlùwàlá",
+    "translation": "Mo jẹ́rìí pé kò sí ọlọ́run kan àfi Allah nìkan, kò ní akẹgbẹ́, mo sì jẹ́rìí pé Muhammad ni ẹrú Rẹ̀ àti Òjíṣẹ́ Rẹ̀.",
+    "virtue": "Ẹni tí ó bá ṣe àlùwàlá dáadáa, tí ó sì sọ èyí, a ó ṣí ìlẹ̀kùn mẹ́jọ Àlùjánnà sílẹ̀ fún un, láti wọlé láti èyíkéyìí tí ó bá fẹ́."
+   },
+   "rabbi-zidni-ilma": {
+    "title": "Olúwa Mi, Ṣe Àlékún Ìmọ̀ fún Mi",
+    "translation": "Olúwa mi, ṣe àlékún ìmọ̀ fún mi.",
+    "virtue": "Àdúà kan ṣoṣo tí Al-Qur’an pàṣẹ fún Ànábì ﷺ tààrà láti tọrọ àlékún — àlékún ìmọ̀."
+   },
+   "barik-lana-rizq": {
+    "title": "Ìbùkún nínú Ìpèsè",
+    "translation": "Allah, fi ìbùkún sí ohun tí O pèsè fún wa, kí O sì dáàbò bò wá kúrò nínú ìyà Iná.",
+    "virtue": "Ìtọrọ kúkúrú tí ó kún fún ìbùkún nínú ohun tí a ti pèsè."
+   },
+   "allahumma-innaka-afuwwun": {
+    "title": "Àdúà Laylatul Qadr",
+    "translation": "Allah, Ìwọ ni Aláforíjìn, O sì fẹ́ràn láti forí jini, nítorí náà forí jì mí.",
+    "virtue": "Ànábì ﷺ kọ́ ‘A’ishah ní èyí gẹ́gẹ́ bí ohun tí yóò sọ bí ó bá rí Laylatul Qadr."
+   },
+   "adhhib-al-bas": {
+    "title": "Ruqyah fún Aláìsàn",
+    "translation": "Mú àìsàn kúrò, Olúwa àwọn ènìyàn, kí O sì wòsàn — Ìwọ ni Olùwòsàn. Kò sí ìwòsàn àfi ìwòsàn Rẹ, ìwòsàn tí kì í fi àìsàn kankan sílẹ̀.",
+    "virtue": "Ruqyah Ànábì ﷺ fúnra rẹ̀ nígbà tí ó bá ń bẹ aláìsàn wò, tí ó ń fi ọwọ́ ọ̀tún pa á lára."
+   }
+  },
+  "cats": {
+   "morning": {
+    "label": "Adhkār Àárọ̀",
+    "description": "A máa ń kà wọ́n lẹ́yìn Fajr títí di àárọ̀ ọjọ́."
+   },
+   "evening": {
+    "label": "Adhkār Ìrọ̀lẹ́",
+    "description": "A máa ń kà wọ́n lẹ́yìn Asr títí di Maghrib."
+   },
+   "after-salah": {
+    "label": "Lẹ́yìn Ìrun Kọ̀ọ̀kan",
+    "description": "Ìrántí tí a ń sọ lẹ́sẹ̀kẹsẹ̀ lẹ́yìn ìrun márààrún ojoojúmọ́."
+   },
+   "sleep": {
+    "label": "Ṣáájú Oorun",
+    "description": "A máa ń sọ wọ́n ní alẹ́ kọ̀ọ̀kan ṣáájú oorun."
+   },
+   "waking": {
+    "label": "Nígbà Tí A Bá Jí",
+    "description": "A máa ń sọ wọ́n nígbà tí a bá jí, ṣáájú kí a tó dìde."
+   },
+   "home": {
+    "label": "Wíwọlé àti Jíjáde Nílé",
+    "description": "A máa ń sọ wọ́n ní ẹnu ọ̀nà, ní gbogbo ìgbà."
+   },
+   "mosque": {
+    "label": "Wíwọlé àti Jíjáde ní Mọ́sálásí",
+    "description": "A máa ń sọ wọ́n nígbà tí a bá ń wọlé àti nígbà tí a bá ń jáde."
+   },
+   "travel": {
+    "label": "Ìrìn-àjò",
+    "description": "A máa ń sọ wọ́n nígbà tí a bá ń bẹ̀rẹ̀ ìrìn-àjò."
+   },
+   "protection": {
+    "label": "Ààbò àti Àlàáfíà",
+    "description": "Ọ̀rọ̀ Al-Qur’an àti Sunnah fún ààbò — kúrò nínú aburú, ojú burúkú àti ọ̀rọ̀ kẹ́lẹ́kẹ́lẹ́ Shayṭān."
+   },
+   "distress": {
+    "label": "Ìpọ́njú àti Àníyàn",
+    "description": "A máa ń sọ wọ́n nígbà ìṣòro tàbí àníyàn."
+   },
+   "forgiveness": {
+    "label": "Títọrọ Àforíjìn",
+    "description": "Istighfar — pípadà sọ́dọ̀ Allah pẹ̀lú ìronúpìwàdà."
+   },
+   "salawat": {
+    "label": "Àkójọ Salawat",
+    "description": "Ṣíṣe salawat fún Ànábì ﷺ."
+   },
+   "gratitude": {
+    "label": "Ọpẹ́",
+    "description": "Ìyìn àti ọpẹ́ ní ọ̀rọ̀ Ànábì ﷺ fúnra rẹ̀."
+   },
+   "family": {
+    "label": "Ẹbí",
+    "description": "Àdúà Al-Qur’an fún òbí àti àrọmọdọ́mọ."
+   },
+   "wudu": {
+    "label": "Àlùwàlá",
+    "description": "A máa ń sọ wọ́n lẹ́yìn tí a bá parí àlùwàlá."
+   },
+   "knowledge": {
+    "label": "Wíwá Ìmọ̀",
+    "description": "Fún akẹ́kọ̀ọ́ àti àwọn tí ń wá ìmọ̀ tí ó ní àǹfààní."
+   },
+   "rizq": {
+    "label": "Ìpèsè àti Barakah",
+    "description": "Títọrọ ìpèsè àti ìbùkún nínú ohun tí a fúnni."
+   },
+   "ramadan": {
+    "label": "Ramaḍān",
+    "description": "Ti oṣù ìbùkún náà ní pàtó."
+   },
+   "ruqyah": {
+    "label": "Ruqyah (Ìwòsàn)",
+    "description": "Ọ̀rọ̀ Ànábì ﷺ fúnra rẹ̀ tí a ń kà sórí aláìsàn."
+   }
+  }
+ }
+};
+  ['fr', 'yo'].forEach(function (lang) {
+    var L = LOCALISED[lang];
+    ITEMS.forEach(function (item) {
+      var t = L.items[item.id]; if (!t) return;
+      if (t.title) item.title[lang] = t.title;
+      if (t.translation && item.translation) item.translation[lang] = t.translation;
+      if (t.virtue && item.virtue) item.virtue[lang] = t.virtue;
+    });
+    CATEGORIES.forEach(function (c) {
+      var t = L.cats[c.id]; if (!t) return;
+      c.label[lang] = t.label;
+      if (c.description) c.description[lang] = t.description;
+    });
+  });
 
   global.SHRS_ADHKAR = {
     categories: CATEGORIES,

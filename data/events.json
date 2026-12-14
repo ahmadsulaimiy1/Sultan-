@@ -5,14 +5,57 @@
       "id": "public-lecture-2026-12-20",
       "start": "2026-12-20T10:00:00+01:00",
       "end": "2026-12-20T13:00:00+01:00",
-      "kind": { "en": "Public lecture", "ar": "محاضرة عامة" },
-      "title": { "en": "Digital Society, Social Media and Public Ethics", "ar": "المجتمع الرقمي ووسائل التواصل الاجتماعي والأخلاق العامة" },
-      "subtitle": { "en": "Preserving personal dignity and social harmony online", "ar": "صون الكرامة الشخصية والوئام الاجتماعي على الإنترنت" },
-      "speaker": { "en": "Imam Abdulhakeem Abdulraheem Alkutubi", "ar": "الإمام عبد الحكيم عبد الرحيم الكتبي" },
-      "venue": { "en": "Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road, Ikorodu, Lagos", "ar": "كلية السلطان حنفي الملكية، 15 طريق إيموونلا، موقف AP، متفرّع من طريق غبيريغبي–أغورا، إيكورودو، لاغوس" },
-      "online": { "en": "Also online: meeting code 24e7-5159-86ac", "ar": "وعبر الإنترنت أيضاً: رمز الاجتماع 24e7-5159-86ac" },
-      "note": { "en": "Open to the public. All are warmly invited.", "ar": "مفتوحة للجميع، والدعوة عامة." },
-      "link": { "label": { "en": "Follow on Telegram", "ar": "تابعونا على تيليغرام" }, "href": "https://t.me/shroyalschools" }
+      "kind": {
+        "en": "Public lecture",
+        "ar": "محاضرة عامة",
+        "fr": "Conférence publique",
+        "yo": "Ìdánilẹ́kọ̀ọ́ fún gbogbo ènìyàn"
+      },
+      "title": {
+        "en": "Digital Society, Social Media and Public Ethics",
+        "ar": "المجتمع الرقمي ووسائل التواصل الاجتماعي والأخلاق العامة",
+        "fr": "Société numérique, réseaux sociaux et éthique publique",
+        "yo": "Àwùjọ Orí Ayélujára, Ìkànnì Àjọlò àti Ìwà Ọmọlúàbí ní Gbangba"
+      },
+      "subtitle": {
+        "en": "Preserving personal dignity and social harmony online",
+        "ar": "صون الكرامة الشخصية والوئام الاجتماعي على الإنترنت",
+        "fr": "Préserver la dignité personnelle et l’harmonie sociale en ligne",
+        "yo": "Dídáàbò bo iyì ara ẹni àti ìrẹ́pọ̀ àwùjọ lórí ayélujára"
+      },
+      "speaker": {
+        "en": "Imam Abdulhakeem Abdulraheem Alkutubi",
+        "ar": "الإمام عبد الحكيم عبد الرحيم الكتبي",
+        "fr": "Imam Abdulhakeem Abdulraheem Alkutubi",
+        "yo": "Imam Abdulhakeem Abdulraheem Alkutubi"
+      },
+      "venue": {
+        "en": "Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road, Ikorodu, Lagos",
+        "ar": "كلية السلطان حنفي الملكية، 15 طريق إيموونلا، موقف AP، متفرّع من طريق غبيريغبي–أغورا، إيكورودو، لاغوس",
+        "fr": "Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road, Ikorodu, Lagos",
+        "yo": "Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road, Ìkọrọdú, Èkó"
+      },
+      "online": {
+        "en": "Also online: meeting code 24e7-5159-86ac",
+        "ar": "وعبر الإنترنت أيضاً: رمز الاجتماع 24e7-5159-86ac",
+        "fr": "Également en ligne : code de réunion 24e7-5159-86ac",
+        "yo": "Ó tún wà lórí ayélujára: kóòdù ìpàdé 24e7-5159-86ac"
+      },
+      "note": {
+        "en": "Open to the public. All are warmly invited.",
+        "ar": "مفتوحة للجميع، والدعوة عامة.",
+        "fr": "Ouverte au public. Tous sont chaleureusement invités.",
+        "yo": "Ó ṣí sílẹ̀ fún gbogbo ènìyàn. A fi tayọ̀tayọ̀ pe gbogbo yín."
+      },
+      "link": {
+        "label": {
+          "en": "Follow on Telegram",
+          "ar": "تابعونا على تيليغرام",
+          "fr": "Suivre sur Telegram",
+          "yo": "Tẹ̀lé wa lórí Telegram"
+        },
+        "href": "https://t.me/shroyalschools"
+      }
     }
   ]
 }

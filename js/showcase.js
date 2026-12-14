@@ -123,7 +123,7 @@
     cd.hidden=false;
     var lab=cd.querySelector('[data-cd-label]');
     if(lab&&!lab.textContent.trim()){
-      try{lab.textContent=target.toLocaleDateString(rtl?'ar':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos',numberingSystem:'latn'});}catch(e){}
+      try{lab.textContent=target.toLocaleDateString(rtl?'ar':(/^fr/.test(d.documentElement.lang)?'fr-FR':'en-GB'),{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos',numberingSystem:'latn'});}catch(e){}
     }
     var u={};cd.querySelectorAll('[data-u]').forEach(function(b){u[b.dataset.u]=b;});
     var sTile=cd.querySelector('.sx-cdx-u.is-s');
@@ -175,12 +175,14 @@
      One file, /data/events.json, feeds both. An event disappears by itself once it ends. */
   var boards=d.querySelectorAll('[data-events]');
   if(boards.length&&window.fetch){
-    var L=rtl?'ar':'en';
+    var L=rtl?'ar':(/^(fr|yo)/.test(d.documentElement.lang)?d.documentElement.lang.slice(0,2):'en');
     var T={en:{starts:'Starts in',now:'Happening now',d:'d',h:'h',m:'m',ics:'Add to calendar',when:'When',where:'Where',speaker:'Speaker',more:'More upcoming'},
+           fr:{starts:'Commence dans',now:'En cours',d:'j',h:'h',m:'min',ics:'Ajouter au calendrier',when:'Quand',where:'Où',speaker:'Intervenant',more:'Autres événements à venir'},
+           yo:{starts:'Ó bẹ̀rẹ̀ ní',now:'Ó ń lọ lọ́wọ́',d:'ọj',h:'wkt',m:'ìṣj',ics:'Fi kún kàlẹ́ńdà',when:'Ìgbà wo',where:'Níbo',speaker:'Olùbánisọ̀rọ̀',more:'Àwọn tí ó ń bọ̀ mìíràn'},
            ar:{starts:'تبدأ بعد',now:'جارية الآن',d:'يوم',h:'ساعة',m:'دقيقة',ics:'أضِف إلى التقويم',when:'الموعد',where:'المكان',speaker:'المحاضر',more:'فعاليات قادمة أخرى'}}[L];
     var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
     var tx=function(o){return o?(o[L]||o.en||''):'';};
-    var fmt=function(dt,o){try{return dt.toLocaleString(L==='ar'?'ar':'en-GB',Object.assign({timeZone:'Africa/Lagos',numberingSystem:'latn'},o));}catch(e){return dt.toDateString();}};
+    var fmt=function(dt,o){try{return dt.toLocaleString(L==='ar'?'ar':(L==='fr'?'fr-FR':'en-GB'),Object.assign({timeZone:'Africa/Lagos',numberingSystem:'latn'},o));}catch(e){return dt.toDateString();}};
     var IC={
       speaker:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>',
       when:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',

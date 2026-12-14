@@ -10,7 +10,7 @@
 // no error message shown to a visitor. No fabricated content is ever
 // generated client-side.
 (function () {
-  var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var lang = (function(l){ l = (l || '').slice(0, 2); return (l === 'ar' || l === 'fr' || l === 'yo') ? l : 'en'; })(document.documentElement.lang);
   var dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
 
   var CATEGORY_LABELS = {
@@ -23,6 +23,16 @@
       admissions: 'القبول', events: 'الفعاليات', academic_notices: 'إشعارات أكاديمية',
       quran_college: 'كلية القرآن الكريم', arabic_studies: 'الدراسات العربية',
       scholarships: 'المنح الدراسية', parent_notices: 'إشعارات لأولياء الأمور', general: 'عام',
+    },
+    fr: {
+      admissions: 'Admissions', events: 'Événements', academic_notices: 'Avis académiques',
+      quran_college: "Qur'an College", arabic_studies: 'Études arabes',
+      scholarships: 'Bourses', parent_notices: 'Avis aux parents', general: 'Général',
+    },
+    yo: {
+      admissions: 'Ìforúkọsílẹ̀', events: 'Ìṣẹ̀lẹ̀', academic_notices: 'Ìkéde ẹ̀kọ́',
+      quran_college: "Qur'an College", arabic_studies: 'Ẹ̀kọ́ Lárúbáwá',
+      scholarships: 'Ẹ̀bùn ẹ̀kọ́', parent_notices: 'Ìkéde fún òbí', general: 'Gbogbogbò',
     },
   };
   var STRINGS = {
@@ -40,10 +50,24 @@
       rsvp: 'سأحضر', rsvpDone: 'أنت مسجّل للحضور', rsvpCount1: 'شخص سيحضر', rsvpCountN: 'أشخاص سيحضرون',
       share: 'مشاركة', shareCopied: 'تم نسخ الرابط', galleryTitle: 'صور من اليوم',
     },
+    fr: {
+      venue: 'Lieu', archived: 'Archivé', archiveEmptyTitle: 'Aucun avis pour le moment',
+      archiveEmptyBody: 'Rien n’a encore été publié dans cette catégorie. Revenez bientôt, ou parcourez une autre catégorie ci-dessus.',
+      countdownEmpty: 'Aucun événement programmé à venir.', days: 'Jours', hours: 'H', mins: 'Min',
+      rsvp: 'Je serai présent', rsvpDone: 'Vous êtes inscrit', rsvpCount1: 'personne inscrite', rsvpCountN: 'personnes inscrites',
+      share: 'Partager', shareCopied: 'Lien copié', galleryTitle: 'Photos de la journée',
+    },
+    yo: {
+      venue: 'Ibi ìpàdé', archived: 'Ti di àtijọ́', archiveEmptyTitle: 'Kò sí ìkéde kankan síbẹ̀',
+      archiveEmptyBody: 'A kò tíì tẹ ohunkóhun jáde ní ẹ̀ka yìí. Ẹ padà wá láìpẹ́, tàbí kí ẹ wo ẹ̀ka mìíràn lókè.',
+      countdownEmpty: 'Kò sí ìṣẹ̀lẹ̀ tí a ti ṣètò tó ń bọ̀.', days: 'Ọjọ́', hours: 'Wákàtí', mins: 'Ìṣẹ́jú',
+      rsvp: 'Èmi yóò wá', rsvpDone: 'Ẹ ti forúkọ sílẹ̀ láti wá', rsvpCount1: 'ènìyàn kan yóò wá', rsvpCountN: 'ènìyàn yóò wá',
+      share: 'Pín in', shareCopied: 'A ti da ìjápọ̀ náà kọ', galleryTitle: 'Àwọn àwòrán ọjọ́ náà',
+    },
   };
   var t = STRINGS[lang];
   var catLabel = function (c) { return (CATEGORY_LABELS[lang] || CATEGORY_LABELS.en)[c] || c; };
-  var archiveHref = lang === 'ar' ? '/ar/announcements/' : '/announcements/';
+  var archiveHref = lang === 'en' ? '/announcements/' : '/' + lang + '/announcements/';
 
   function escapeHtml(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -53,7 +77,8 @@
     if (!iso) return '';
     try {
       var d = new Date(iso + 'T00:00:00');
-      return d.toLocaleDateString(lang === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+      if (lang === 'yo') { var YM = ['Oṣù Ṣẹ́rẹ́', 'Oṣù Èrèlè', 'Oṣù Ẹrẹ̀nà', 'Oṣù Ìgbé', 'Oṣù Ẹ̀bibi', 'Oṣù Òkúdu', 'Oṣù Agẹmọ', 'Oṣù Ògún', 'Oṣù Owewe', 'Oṣù Ọ̀wàrà', 'Oṣù Bélú', 'Oṣù Ọ̀pẹ']; return d.getDate() + ' ' + YM[d.getMonth()] + ' ' + d.getFullYear(); }
+      return d.toLocaleDateString(lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     } catch (e) { return iso; }
   }
 
