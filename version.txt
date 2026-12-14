@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bf3d8b9f29a8edc433c7658d619bd2896330ed27
-short       bf3d8b9f2
+commit      0341442f70eff25e78cfca9b899a5510c2604ba1
+short       0341442f7
 branch      ccr-7543b8da-c7japh
-subject     Remove duplicate values strip; photo depth; clear incident-reporting wording with Hostel Guardian
-built (UTC) 2026-12-14T13:07:15Z
-assets      shrs-pwa-6ea1fa59fa
+subject     Values strip removed, photo depth, incident-reporting wording (#202)
+built (UTC) 2026-12-14T13:10:43Z
+assets      shrs-pwa-a7b528dfdf
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
