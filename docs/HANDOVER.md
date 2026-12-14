@@ -430,3 +430,6 @@ names.
 - Every slide uses the school's own photos (no stock): courtyard, primary classroom, chemistry lab, primary classroom 2, examination hall, ICT lab, Spell Africa finalists, Islamic studies class, Qur'an study circle, graduating class, games area, graduates with the Chairman. Avoid campus-aerial/campus-building here: their signboards show phone numbers.
 - Tags are solid jewel pills with white text (the old gold-on-gold Finance pill was unreadable).
 - Owner rejected the site-wide Jost digit override (PR #204, reverted in #205): do not change number fonts globally. The owner will point to the specific number style they want.
+
+### Owner rule: photos are never darkened
+- No dark gradient washes, dimming or desaturation over photographs. Images stay bright and vibrant (a light brightness/saturation lift is fine). Where text sits on a photo, put it on an ivory frosted panel with dark ink (see "BRIGHT IMAGES" at the end of css/site.css: photo reel captions, learning carousel captions, card images, the phone comparison table).
