@@ -440,3 +440,7 @@ names.
 
 ### Homepage four facts: living gold frame
 - "THE FOUR FACTS: living gold frame" at the end of css/site.css: two comets of white-gold light orbit the gold channel (conic-gradient on `.sx-facts::before`, masked to the channel, animated through the registered `--sxfa` angle), khatam stars glint in turn, a warm sheen crosses each card in sequence, medallions breathe. Applies to `.sx-facts:not(.is-crest)`.
+
+### Gold frame and figures light (Dec 2026)
+- Four-facts frame: travelling light slowed to 20 s; no hover speed-up (owner: fast looked cheap). Never put a `filter` animation on `.sx-facts` — it flattens the 3D depth.
+- School in figures cards: each has `<span class="sx-orbit">` with the same slow comet (18 s, staggered by `--i`).
