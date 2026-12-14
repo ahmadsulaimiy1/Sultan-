@@ -2976,3 +2976,10 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 @media (prefers-reduced-motion:reduce){.sx.is-ready .sx-pillars.sx-rv li,.sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}}
 html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li,html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}
 .sx .sx-hero-text .sx-lead strong{font-weight:600;color:var(--sx-ink);}
+/* the school motto */
+.sx .sx-motto{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:22px 0 0;}
+.sx .sx-motto span{position:relative;padding-inline-start:18px;font:700 11px/1.4 var(--sx-display);letter-spacing:.24em;text-transform:uppercase;color:var(--sx-ink-3);}
+.sx .sx-motto span::before{content:"";position:absolute;inset-inline-start:0;top:.4em;width:7px;height:7px;transform:rotate(45deg);background:var(--sx-metal);}
+.sx .sx-motto em{font:italic 500 clamp(22px,2.2vw,28px)/1.25 var(--sx-serif);color:var(--sx-gold-text);}
+[dir="rtl"] .sx .sx-motto span{font:700 15px/1.4 var(--sx-arabic);letter-spacing:0;}
+[dir="rtl"] .sx .sx-motto em{font:700 clamp(22px,2.2vw,28px)/1.4 var(--sx-arabic);font-style:normal;}
