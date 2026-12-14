@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      f3d0ed25e165ea0dae1436b046865df518c39036
-short       f3d0ed25e
+commit      cd004b2b1f3d35fdad598738cb08e8e2bb0c219a
+short       cd004b2b1
 branch      ccr-7543b8da-c7japh
-subject     Bright images: remove dark washes; captions on ivory frosted panels
-built (UTC) 2026-12-14T16:03:49Z
-assets      shrs-pwa-1eba9da52d
+subject     Bright images: no dark washes over photos (#207)
+built (UTC) 2026-12-14T16:40:51Z
+assets      shrs-pwa-fb9cbe54cd
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
