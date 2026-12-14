@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      1c751ffa438b9e08bce9873ac1abf7c43947380a
-short       1c751ffa4
+commit      c1e9218bc4e2edbf6f368b3e4e0ac8e73df2d74f
+short       c1e9218bc
 branch      ccr-7543b8da-c7japh
-subject     Phones open the full design with a choice of phone layout; colour fidelity across browsers
-built (UTC) 2026-12-14T09:47:20Z
-assets      shrs-pwa-01f6933e56
+subject     Homepage welcome: a clear promise to parents
+built (UTC) 2026-12-14T09:59:44Z
+assets      shrs-pwa-3cd75d4c60
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

@@ -2320,6 +2320,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 html[data-view="full"] .whatsapp-float,
 html[data-view="full"] .to-top,
 html[data-view="full"] .assistant-root{zoom:var(--vz,1);}
+/* The round launchers sit a fifth smaller in the full design, so they
+   frame the opening photograph instead of covering its caption; they
+   remain comfortably above the minimum touch size. */
+html[data-view="full"] .whatsapp-float,
+html[data-view="full"] .to-top{zoom:calc(var(--vz,1) * .8);}
+html[data-view="full"] .assistant-launcher{zoom:.8;}
 .view-sheet{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;
   zoom:var(--vz,1);padding:0 12px 14px;padding-bottom:max(14px,env(safe-area-inset-bottom));}
 .view-sheet .vs-card{pointer-events:auto;position:relative;width:100%;max-width:420px;padding:22px 20px 18px;border-radius:22px;
