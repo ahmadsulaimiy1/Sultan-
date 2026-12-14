@@ -137,3 +137,14 @@ html.at-arriving::after{content:"";position:fixed;inset:0;z-index:2147483000;poi
 html[dir="rtl"].at-arriving::after{transform-origin:left center;}
 @keyframes atArrive{from{transform:scaleX(1);}to{transform:scaleX(0);}}
 @media print{.at-sweep,html.at-arriving::after{display:none !important;}}
+
+/* "Desktop site" notice (js/view-mode.js forcedDesktop) */
+.vm-note{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483001;width:min(420px,calc(100vw - 28px));padding:18px 20px 16px;border-radius:18px;
+  background:linear-gradient(165deg,#FFFEFA,#F8F0DD);border:1px solid rgba(198,161,91,.6);box-shadow:0 24px 48px -18px rgba(42,32,22,.5);
+  font:400 14.5px/1.55 'Inter',system-ui,sans-serif;color:#2B2117;}
+[dir="rtl"] .vm-note{font-family:'Cairo','Inter',sans-serif;}
+.vm-note b{display:block;margin-bottom:6px;font:600 17px/1.3 'Cormorant Garamond','Amiri',serif;color:#7E1222;}
+[dir="rtl"] .vm-note b{font-family:'Cairo',sans-serif;font-size:16px;}
+.vm-note p{margin:0 0 12px;}
+.vm-note button{min-height:38px;padding:8px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px/1 'Inter',sans-serif;color:#fff;background:linear-gradient(180deg,#B32437,#8E1626);}
+html[data-view="full"] .vm-note{zoom:calc(var(--vz,1) * .85);}

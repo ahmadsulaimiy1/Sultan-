@@ -83,7 +83,13 @@
       var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
       if (land) dev = Math.max(screen.width, screen.height);
       var ok = v === 'phone' ? w <= dev + 40 : w >= DESKTOP_W - 40;
-      if (ok) return;
+      if (ok) { try { sessionStorage.removeItem('shrsVmTried'); } catch (e) {} return; }
+      // Tried once already and the browser still refuses: it is set to
+      // "Desktop site". Say so, rather than reloading in a loop.
+      var tried = null;
+      try { tried = sessionStorage.getItem('shrsVmTried'); } catch (e) {}
+      if (v === 'phone' && tried === 'phone') { forcedDesktop(); return; }
+      try { sessionStorage.setItem('shrsVmTried', v); } catch (e) {}
       try { sessionStorage.setItem('shrsSweep', String(Date.now())); } catch (e) {}
       var b = document.createElement('div'); b.className = 'at-sweep is-on'; b.setAttribute('aria-hidden', 'true');
       document.body.appendChild(b);
@@ -198,10 +204,41 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('is-in'); }); });
   }
 
+  // "Desktop site" (Chrome, Samsung Internet) makes the browser ignore the
+  // page's viewport, so the phone layout cannot be applied from the page.
+  // The page then keeps the full design and tells the reader how to change
+  // the browser setting.
+  var T_NOTE = /^ar/.test(d.lang || '') ? {
+    h: 'المتصفح على وضع «موقع سطح المكتب»',
+    p: 'هذا الوضع يُبقي كل المواقع في تخطيط الحاسوب، فلا يمكن للموقع أن يعرض تخطيط الهاتف. لإيقافه: افتح قائمة المتصفح (⋮) وأزِل العلامة عن «موقع سطح المكتب»، ثم اضغط زر الهاتف مرة أخرى.',
+    ok: 'حسناً'
+  } : {
+    h: 'Your browser is set to \u201cDesktop site\u201d',
+    p: 'That setting keeps every website in its computer layout, so this site cannot switch to the phone layout. To turn it off, open your browser menu (\u22ee) and untick \u201cDesktop site\u201d (Samsung Internet: \u201cDesktop version\u201d), then tap the phone icon again.',
+    ok: 'Understood'
+  };
+  function forcedDesktop() {
+    try { sessionStorage.removeItem('shrsVmTried'); } catch (e) {}
+    try { store.setItem('shrsView', 'full'); document.cookie = 'shrsView=full;path=/;max-age=31536000;SameSite=Lax'; } catch (e) {}
+    d.setAttribute('data-view', 'full');
+    setZoom(); sync();
+    if (document.querySelector('.vm-note')) return;
+    var n = document.createElement('div');
+    n.className = 'vm-note'; n.setAttribute('role', 'alertdialog'); n.setAttribute('aria-live', 'assertive');
+    n.innerHTML = '<b>' + T_NOTE.h + '</b><p>' + T_NOTE.p + '</p><button type="button">' + T_NOTE.ok + '</button>';
+    n.querySelector('button').addEventListener('click', function () { n.remove(); });
+    document.body.appendChild(n);
+  }
+
   function init() {
     mountToggle();
     foot();
     sync();
+    // Arrived in the phone layout, but the browser has laid the page out at
+    // desktop width all the same: "Desktop site" is on.
+    if (current() === 'phone' && window.innerWidth > Math.max(screen.width, screen.height) + 40) {
+      setTimeout(forcedDesktop, 400);
+    }
     var asked = null;
     try { asked = store.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie) || [])[1]; } catch (e) {}
     if (current() !== 'full' || asked) return;
