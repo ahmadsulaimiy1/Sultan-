@@ -1,12 +1,12 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      4dfee322b6d0b44c24c1a99cde6aa7de37855d8c
-short       4dfee322b
+commit      df57b511a23ae83356708e2293293ca44706f04b
+short       df57b511a
 branch      ccr-7543b8da-c7japh
-subject     Header: restore the Home tile
-built (UTC) 2026-12-14T03:22:55Z
-assets      shrs-pwa-3d9f4fb068
-pages       172
+subject     Header: restore the Home tile (#181)
+built (UTC) 2026-12-14T03:36:30Z
+assets      shrs-pwa-7c562555a5
+pages       176
 
 If the commit above is not the one you expect, the deploy has not run
 or has not finished. If it IS the one you expect but a page still looks

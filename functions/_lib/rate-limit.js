@@ -49,6 +49,10 @@ export const LIMITS = {
     { suffix: 'burst', limit: 12, windowSeconds: 300 },    // 12 messages / 5 minutes
     { suffix: 'daily', limit: 120, windowSeconds: 86400 }, // 120 messages / day
   ],
+  careers: [
+    { suffix: 'hourly', limit: 4, windowSeconds: 3600 },   // job applications from one address
+    { suffix: 'daily', limit: 10, windowSeconds: 86400 },
+  ],
   whatsapp: [
     { suffix: 'burst', limit: 20, windowSeconds: 300 },    // a real conversation is chattier
     { suffix: 'daily', limit: 200, windowSeconds: 86400 },

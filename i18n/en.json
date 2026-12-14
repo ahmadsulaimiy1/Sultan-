@@ -348,5 +348,7 @@
   "nav.howToApply.desc": "The steps, the documents and which school by age",
   "nav.fees": "School Fees",
   "nav.fees.desc": "Fees for new entrants, 2026/2027 session",
-  "nav.applyOnline.desc": "The application form, through the Parent Portal"
+  "nav.applyOnline.desc": "The application form, through the Parent Portal",
+  "nav.careers": "Careers",
+  "nav.careers.desc": "Teaching and staff posts; submit your CV."
 }

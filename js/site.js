@@ -291,7 +291,7 @@
     }
   })();
 
-  document.querySelectorAll('.contact-form').forEach(form=>{
+  document.querySelectorAll('.contact-form:not([data-own-submit])').forEach(form=>{
     const btn = form.querySelector('button[type="submit"]');
     const originalText = btn.textContent;
     const successText = form.dataset.successText || originalText;

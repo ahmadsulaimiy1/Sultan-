@@ -715,6 +715,40 @@
     ]
   },
   {
+    "slug": "careers",
+    "output": "careers/index.html",
+    "title": "Careers — Sultan Hanafi Royal Schools",
+    "description": "Teaching and staff positions at Sultan Hanafi Royal Schools, Ikorodu, Lagos. Submit your CV for posts in the Royal College, the Nursery & Primary School, Qur'an and Islamic studies, boarding and administration.",
+    "contentFile": "pages/careers.html",
+    "altHref": "/ar/careers/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/careers.js"
+    ]
+  },
+  {
+    "slug": "careers-ar",
+    "output": "ar/careers/index.html",
+    "title": "الوظائف — مدارس السلطان حنفي الملكية",
+    "description": "وظائف التدريس والعمل في مدارس السلطان حنفي الملكية بإيكورودو، لاغوس. أرسل سيرتك الذاتية لوظائف الكلية الملكية ومدرسة الحضانة والابتدائية والقرآن والدراسات الإسلامية والسكن والإدارة.",
+    "contentFile": "pages/careers.ar.html",
+    "lang": "ar",
+    "dir": "rtl",
+    "altHref": "/careers/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/careers.js"
+    ]
+  },
+  {
     "slug": "facilities-ar",
     "output": "ar/facilities/index.html",
     "title": "المرافق — مدارس السلطان حنفي الملكية",

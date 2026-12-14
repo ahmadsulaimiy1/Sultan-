@@ -356,3 +356,182 @@
   }
   whenReady(begin);
 })();
+
+/* ===================================================================
+   THE PROCESSION — the laptop counterpart of the phone's drift
+   Where all the plates fit on one row nothing can drift, so the light
+   moves instead. A band of warm lamplight is carried slowly along the
+   row, from the first plate to the last, at a walking pace with soft
+   starts and stops; each plate warms and rises a little as the light
+   reaches it. The light rests, returns, and settles beneath the plate
+   of the page being read, leaving a fine gold rail there. Afterwards
+   the rail follows the pointer from plate to plate and returns home
+   when the pointer leaves. Any click, key or touch ends the procession
+   at once. Reduced motion: the rail simply stands under the current
+   plate. It runs once per page, and only while the row is in view.
+   =================================================================== */
+(function () {
+  'use strict';
+  var ribbon = document.querySelector('.mobile-nav-ribbon');
+  if (!ribbon) return;
+  var root = document.documentElement;
+  var tiles = Array.prototype.slice.call(ribbon.querySelectorAll('.mnr-item'));
+  if (tiles.length < 2) return;
+  function reduced() {
+    return root.getAttribute('data-pc-motion') === 'reduced' ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function fits() { return ribbon.scrollWidth - ribbon.clientWidth < 24; }
+
+  var lamp = document.createElement('i');
+  lamp.className = 'mnr-lantern';
+  lamp.setAttribute('aria-hidden', 'true');
+  lamp.innerHTML = '<i class="mnr-lantern-glow"></i><i class="mnr-lantern-rail"></i>';
+
+  var SPEED = 105;   // px per second at cruising pace
+  var RAMP = 2.8;    // seconds to gather pace, and to come to rest
+  var REST = 1700;   // ms held at the far end
+  var x = 0, raf = 0, timer = 0, running = false, done = false, home = null;
+
+  function profile(total, ramp) {
+    var r = Math.min(ramp, total / 2), cruise = total - 2 * r, dr = r / 2, D = 2 * dr + cruise;
+    return function (t) {
+      var s;
+      if (t <= 0) return 0;
+      if (t >= total) return 1;
+      if (t < r) s = (t / 2) - (r / (2 * Math.PI)) * Math.sin(Math.PI * t / r);
+      else if (t < r + cruise) s = dr + (t - r);
+      else { var u = t - r - cruise; s = dr + cruise + (u / 2) + (r / (2 * Math.PI)) * Math.sin(Math.PI * u / r); }
+      return s / D;
+    };
+  }
+  // Where a plate's centre sits, measured from the row's left edge.
+  function centre(t) {
+    var rb = ribbon.getBoundingClientRect(), b = t.getBoundingClientRect();
+    return b.left - rb.left + b.width / 2;
+  }
+  // The lamp is the size of one plate and stands where the plates stand.
+  function size() {
+    var b = tiles[0].getBoundingClientRect(), rb = ribbon.getBoundingClientRect();
+    lamp.style.width = b.width.toFixed(1) + 'px';
+    lamp.style.top = (b.top - rb.top).toFixed(1) + 'px';
+    lamp.style.height = b.height.toFixed(1) + 'px';
+    lamp.style.bottom = 'auto';
+    return b.width;
+  }
+  function place(c) {
+    x = c;
+    lamp.style.transform = 'translate3d(' + (c - parseFloat(lamp.style.width || 0) / 2).toFixed(2) + 'px,0,0)';
+  }
+  function current() { return ribbon.querySelector('.mnr-item[aria-current="page"]') || tiles[0]; }
+
+  function catchUnder(c) {
+    tiles.forEach(function (t) {
+      if (t.__proc) return;
+      var r = t.getBoundingClientRect(), rb = ribbon.getBoundingClientRect();
+      var l = r.left - rb.left, rr = l + r.width;
+      if (c >= l + r.width * 0.35 && c <= rr - r.width * 0.35) {
+        t.__proc = true;
+        t.classList.remove('is-caught', 'is-bowed'); void t.offsetWidth;
+        t.classList.add('is-caught', 'is-bowed');
+        setTimeout(function () { t.classList.remove('is-bowed'); }, 4300);
+      }
+    });
+  }
+
+  function glide(from, to, light, next) {
+    // The way home is unlit and a little quicker than the procession.
+    var v = light ? SPEED : SPEED * 1.6, ramp = light ? RAMP : RAMP * 0.8;
+    var dist = Math.abs(to - from), T = Math.max(2 * ramp, dist / v + ramp), f = profile(T, ramp), t0 = performance.now();
+    (function step(now) {
+      if (!running) return;
+      var t = (now - t0) / 1000, c = from + (to - from) * f(t);
+      place(c);
+      if (light) catchUnder(c);
+      if (t < T) raf = requestAnimationFrame(step); else next();
+    })(t0);
+  }
+
+  // At rest: the glow is put away and the rail stands under a plate,
+  // moving between plates on a slow eased transition.
+  function rest(target) {
+    running = false; done = true;
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    lamp.classList.add('is-rest');
+    lamp.classList.remove('is-moving');
+    home = current();
+    place(centre(target || home));
+  }
+  function interrupt() { if (running) rest(current()); }
+
+  function start() {
+    if (done || running || !fits()) return;
+    if (reduced()) { size(); lamp.classList.add('is-on'); rest(current()); return; }
+    size();
+    var first = centre(tiles[0]), last = centre(tiles[tiles.length - 1]), back = centre(current());
+    running = true;
+    tiles.forEach(function (t) { t.__proc = false; });
+    place(first);
+    lamp.classList.add('is-moving');
+    void lamp.offsetWidth;
+    lamp.classList.add('is-on');
+    timer = setTimeout(function () {
+      glide(first, last, true, function () {
+        timer = setTimeout(function () {
+          glide(last, back, false, function () { rest(current()); });
+        }, REST);
+      });
+    }, 900);
+  }
+
+  function mount() {
+    if (lamp.parentNode !== ribbon) ribbon.appendChild(lamp);
+    ribbon.classList.toggle('has-lantern', fits());
+  }
+  mount();
+
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) {
+    ribbon.addEventListener(ev, interrupt, { passive: true });
+  });
+  ribbon.addEventListener('focusin', function (e) {
+    interrupt();
+    var t = e.target.closest && e.target.closest('.mnr-item');
+    if (t && done && fits()) place(centre(t));
+  });
+  tiles.forEach(function (t) {
+    t.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch' || !fits()) return;
+      if (running) rest(t);
+      if (done) place(centre(t));
+    });
+  });
+  ribbon.addEventListener('pointerleave', function () {
+    if (done && fits()) place(centre(home || current()));
+  });
+  ribbon.addEventListener('focusout', function (e) {
+    if (done && fits() && !ribbon.contains(e.relatedTarget)) place(centre(home || current()));
+  });
+
+  var rz = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      mount();
+      if (!fits()) { if (running) rest(current()); return; }
+      size();
+      if (done) { lamp.classList.add('is-on'); place(centre(home || current())); }
+    }, 150);
+  });
+
+  function whenVisible(fn) {
+    if (!('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { threshold: 0.6 });
+    io.observe(ribbon);
+  }
+  function go() { if (fits()) whenVisible(start); }
+  // As on the phone: let the gold curtain lift and the page settle first.
+  if (document.readyState === 'complete') setTimeout(go, 1600);
+  else window.addEventListener('load', function () { setTimeout(go, 1600); }, { once: true });
+})();

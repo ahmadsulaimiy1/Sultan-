@@ -45,6 +45,7 @@ const SECRETS = [
   { name: 'VAPID_SUBJECT', group: 'Push', blocks: 'The same — a contact mailto: the push services require.' },
   { name: 'DOCUMENT_HASH_SECRET', group: 'Documents', blocks: 'Certificate and transcript verification hashes.' },
   { name: 'PORTAL_SETUP_TOKEN', group: 'Core', blocks: 'Running the one-time database setup.', optional: true },
+  { name: 'CAREERS_EMAIL', group: 'Email', blocks: 'Nothing — job applications from the Careers page go to info@shroyalschools.com unless this names somewhere else.', optional: true },
   { name: 'ESCALATION_EMAIL', group: 'Email', blocks: 'Nothing — escalations go to info@shroyalschools.com unless this names somewhere else.', optional: true },
   { name: 'ANTHROPIC_MODEL', group: 'Assistant', blocks: 'Nothing — the assistant uses its default model unless this overrides it.', optional: true },
 ];
