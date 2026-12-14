@@ -2947,3 +2947,18 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 /* Calm by design: only one slow light moves; the stars, cards and medallions stay still. */
 @media (prefers-reduced-motion:reduce){.sx .sx-facts:not(.is-crest)::before,.sx .sx-facts:not(.is-crest),.sx .sx-facts:not(.is-crest) li,.sx .sx-facts:not(.is-crest) li::after,.sx .sx-facts:not(.is-crest) svg{animation:none !important;}}
 
+
+/* ==== HOMEPAGE WELCOME: greeting, one sentence, three aligned pillars ==== */
+.sx .sx-names .sx-welcome{font:italic 500 17px/1 var(--sx-serif);letter-spacing:.02em;text-transform:none;color:var(--sx-gold-text);margin-inline-end:.35em;}
+[dir="rtl"] .sx .sx-names .sx-ar .sx-welcome{font:500 20px/1 var(--sx-arabic);letter-spacing:0;}
+.sx .sx-pillars{list-style:none;margin:22px 0 4px;padding:0;display:grid;gap:12px;max-width:620px;}
+.sx .sx-pillars li{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:baseline;padding:12px 0 12px;border-top:1px solid rgba(169,129,58,.28);}
+.sx .sx-pillars li:last-child{border-bottom:1px solid rgba(169,129,58,.28);}
+.sx .sx-pillars b{position:relative;padding-inline-start:18px;font:700 12px/1.4 var(--sx-display);letter-spacing:.2em;text-transform:uppercase;color:var(--sx-crimson,#8E1626);}
+.sx .sx-pillars b::before{content:"";position:absolute;inset-inline-start:0;top:.42em;width:7px;height:7px;transform:rotate(45deg);background:var(--sx-metal);}
+[dir="rtl"] .sx .sx-pillars b{font:700 17px/1.4 var(--sx-arabic);letter-spacing:0;}
+.sx .sx-pillars span{font:400 17px/1.55 var(--sx-serif);color:var(--sx-ink-2);text-wrap:pretty;}
+[dir="rtl"] .sx .sx-pillars span{font:400 17px/1.8 var(--sx-arabic);}
+@media (max-width:640px){.sx .sx-pillars li{grid-template-columns:1fr;gap:4px;}}
+.sx .sx-names:has(.sx-welcome){flex-direction:column;align-items:flex-start;gap:10px;}
+.sx .sx-names:has(.sx-welcome) .sx-sep{display:none;}

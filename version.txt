@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      d45707a067b7f06b4ab6b080fde9feed8550f673
-short       d45707a06
+commit      2ee6cf93f81f306a8c91556fe42d4bedba57d913
+short       2ee6cf93f
 branch      ccr-7543b8da-c7japh
-subject     Calm the School in figures cards (#213)
-built (UTC) 2026-12-14T17:28:38Z
-assets      shrs-pwa-b2f6c778a6
+subject     Remove unused figures-card light styles (#214)
+built (UTC) 2026-12-14T17:45:37Z
+assets      shrs-pwa-3ce58fdec6
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
