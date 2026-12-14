@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      2ee6cf93f81f306a8c91556fe42d4bedba57d913
-short       2ee6cf93f
+commit      f91192d3da8a776c304d47e9a1e0cd88b1060a62
+short       f91192d3d
 branch      ccr-7543b8da-c7japh
-subject     Remove unused figures-card light styles (#214)
-built (UTC) 2026-12-14T17:45:37Z
+subject     Homepage welcome: greeting, one clear sentence, three aligned pillars
+built (UTC) 2026-12-14T17:48:34Z
 assets      shrs-pwa-3ce58fdec6
 pages       176
 
