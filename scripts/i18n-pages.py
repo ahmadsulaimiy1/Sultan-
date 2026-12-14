@@ -28,7 +28,9 @@ LANGS = ('fr', 'yo')
 INLINE = set('a abbr b bdi bdo br cite code data dfn em i kbd mark q s samp small span strong sub sup time u var wbr del ins'.split())
 SKIP = set('script style svg noscript template math'.split())
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
-ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-label', 'data-title')
+ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-label', 'data-title', 'data-l', 'data-k',
+         'data-success-text', 'data-sending-text', 'data-error-text', 'data-all-l', 'data-close',
+         'data-prev', 'data-next', 'data-empty')
 LETTER = re.compile(r'[A-Za-z]')
 
 
@@ -301,6 +303,9 @@ def cmd_apply():
             for k, v in tm.items():
                 if k.startswith('@raw:') and k[5:] in html:
                     html = html.replace(k[5:], v)
+            # Policy search reads data-text: add the translated title so a
+            # search typed in this language finds the policy too.
+            html = re.sub(r'(<a [^>]*?data-text=")([^"]*)"((?:[^>]*)>)((?:(?!</a>).)*)', lambda m: m.group(1) + m.group(2) + ' ' + re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', m.group(4))).strip().lower().replace('"', '&quot;') + '"' + m.group(3) + m.group(4), html, flags=re.S)
             cf = 'pages/%s.%s.html' % (stem, lang)
             with open(os.path.join(ROOT, cf), 'w', encoding='utf-8') as f:
                 f.write(html)

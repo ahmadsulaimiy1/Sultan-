@@ -12,7 +12,7 @@
   if (!root || !window.SHRS_ADHKAR) return;
 
   var DATA = window.SHRS_ADHKAR;
-  var LANG = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  var LANG = (function (l) { l = (l || '').slice(0, 2); return ['ar', 'fr', 'yo'].indexOf(l) !== -1 ? l : 'en'; })(document.documentElement.lang);
   var RTL = document.documentElement.dir === 'rtl';
 
   var STORAGE_KEY = 'shrsAdhkarProgress';
@@ -85,6 +85,72 @@
       wirdEssential: 'أساسي', wirdStandard: 'موسّع', wirdAdvanced: 'متقدّم',
       wirdEssentialSub: 'الورد الأساسي', wirdStandardSub: 'يضيف الحماية والاستغفار', wirdAdvancedSub: 'يضيف الصلاة على النبي والشكر والرزق',
       wirdQuranNote: 'يُستحب في الورد المتقدّم إتباع ذلك بقراءة هادئة من القرآن الكريم — ﴿فَاقْرَءُوا مَا تَيَسَّرَ مِنَ الْقُرْآنِ﴾ (المزّمّل: ٢٠) — بقدر ما يسمح الوقت.',
+    },
+    fr: {
+      priorityHead: 'Adhkār prioritaires', dailyEssentials: 'L’essentiel du jour', dailyEssentialsSub: 'La litanie de base du jour',
+      greatestProtection: 'La plus grande protection', greatestProtectionSub: 'Textes de protection du Coran et de la Sunna',
+      mostRewarding: 'Les plus récompensés', mostRewardingSub: 'L’istighfār — revenir à Allah',
+      mostRecommended: 'Les plus recommandés', mostRecommendedSub: 'Les ṣalawāt sur le Prophète ﷺ',
+      items: 'invocations', min: 'min',
+      quick2: '2 minutes', quick5: '5 minutes', quick10: '10 minutes', quickFull: 'Complet',
+      essentials: 'Essentiels', session: 'Séance',
+      searchPlaceholder: 'Rechercher un adhkār par nom ou par sens…',
+      favourites: 'Favoris', noFavourites: 'Pas encore de favoris — touchez le ♡ d’un adhkār pour l’enregistrer ici.',
+      noResults: 'Aucun adhkār ne correspond à votre recherche.',
+      sessionCompleted: 'Terminés', sessionRemaining: 'Restants', sessionPercent: 'Progression',
+      sessionTimeLeft: 'Temps restant', sessionClose: 'Fermer',
+      recite: 'Réciter', of: 'sur', tapToCount: 'Touchez ou balayez pour compter', recited: 'Récité', target: 'objectif',
+      completeBadge: 'Récité ✓ — nombre prescrit atteint',
+      prev: 'Précédent', next: 'Suivant', reset: 'Remettre à zéro',
+      sound: 'Son', vibration: 'Vibration', theme: 'Thème', voice: 'Voix',
+      play: 'Lecture', pause: 'Pause', loop: 'En boucle', autoAdvance: 'Avance automatique', autoCount: 'Comptage automatique avec la voix',
+      speed: 'Vitesse', noVoice: 'Votre appareil ne propose pas encore de voix arabe — le texte ci-dessus reste disponible pour suivre la lecture.',
+      themeRoyal: 'Café royal et or', themeMadinah: 'Marbre de Médine', themeMakkah: 'La Mecque, noir et or',
+      themeEmerald: 'Émeraude islamique', themeDesert: 'Parchemin du désert', themeExecutive: 'Contemporain',
+      close: 'Fermer', settings: 'Réglages',
+      streakLabel: 'jours d’affilée', noStreak: 'Commencez aujourd’hui', achievements: 'Réussites',
+      achv3: 'Régularité 3 jours', achv7: 'Régularité 7 jours', achv30: 'Régularité 30 jours', achvFirst: 'Premier parcours complet',
+      estReading: 'Temps de lecture estimé',
+      recentlyViewed: 'Consultés récemment',
+      myProgress: 'Ma progression', daysThisWeek: 'Cette semaine', daysThisMonth: 'Ce mois-ci', totalDays: 'Total des jours',
+      favouritesSaved: 'Favoris enregistrés', startTodayLong: 'Terminez les adhkār du jour pour commencer votre série.',
+      wirdHead: 'Programme quotidien de wird', wirdSub: 'Une routine complète, pas une liste à cocher — choisissez jusqu’où aller aujourd’hui.',
+      wirdEssential: 'Essentiel', wirdStandard: 'Standard', wirdAdvanced: 'Avancé',
+      wirdEssentialSub: 'La litanie de base', wirdStandardSub: 'Ajoute protection et pardon', wirdAdvancedSub: 'Ajoute ṣalawāt, gratitude et rizq',
+      wirdQuranNote: 'La pratique avancée se poursuit traditionnellement par une récitation personnelle et paisible du Coran — « récitez ce qui vous est facile du Coran » (Coran 73:20) — aussi longtemps que le temps le permet.'
+    },
+    yo: {
+      priorityHead: 'Adhkār Pàtàkì', dailyEssentials: 'Pàtàkì Òní', dailyEssentialsSub: 'Wird ìpìlẹ̀ òní',
+      greatestProtection: 'Ààbò Tí Ó Tóbi Jùlọ', greatestProtectionSub: 'Ọ̀rọ̀ ààbò láti inú Al-Qur’an àti Sunnah',
+      mostRewarding: 'Ẹ̀san Tí Ó Pọ̀ Jùlọ', mostRewardingSub: 'Istighfār — pípadà sọ́dọ̀ Allah',
+      mostRecommended: 'Tí A Gbà Níyànjú Jùlọ', mostRecommendedSub: 'Ṣalawāt fún Ànábì ﷺ',
+      items: 'àdúà', min: 'ìṣj',
+      quick2: 'Ìṣẹ́jú 2', quick5: 'Ìṣẹ́jú 5', quick10: 'Ìṣẹ́jú 10', quickFull: 'Kíkún',
+      essentials: 'Pàtàkì', session: 'Ìjókòó',
+      searchPlaceholder: 'Wá adhkār nípa orúkọ tàbí ìtumọ̀…',
+      favourites: 'Àyànfẹ́', noFavourites: 'Kò sí àyànfẹ́ síbẹ̀ — tẹ ♡ lórí adhkār èyíkéyìí láti fi pamọ́ síbí.',
+      noResults: 'Kò sí adhkār tí ó bá ìwádìí rẹ mu.',
+      sessionCompleted: 'Ó ti parí', sessionRemaining: 'Ó kù', sessionPercent: 'Ìlọsíwájú',
+      sessionTimeLeft: 'Àkókò tí ó kù', sessionClose: 'Pa á dé',
+      recite: 'Ka á', of: 'nínú', tapToCount: 'Tẹ tàbí fà á láti kà', recited: 'A ti kà á', target: 'iye',
+      completeBadge: 'A ti kà á ✓ — iye tí a là sílẹ̀ ti pé',
+      prev: 'Ti tẹ́lẹ̀', next: 'Tó kàn', reset: 'Tún kíkà bẹ̀rẹ̀',
+      sound: 'Ìró', vibration: 'Gbígbọ̀n', theme: 'Àwòṣe', voice: 'Ohùn',
+      play: 'Ṣe é', pause: 'Dá dúró', loop: 'Àtúnṣe léraléra', autoAdvance: 'Tẹ̀síwájú fúnra rẹ̀', autoCount: 'Kíkà fúnra rẹ̀ pẹ̀lú ohùn',
+      speed: 'Ìyára', noVoice: 'Ẹ̀rọ rẹ kò tíì ní ohùn Lárúbáwá — ọ̀rọ̀ tí ó wà lókè ṣì wà fún kíkà tẹ̀lé e.',
+      themeRoyal: 'Kọfí Ọba àti Wúrà', themeMadinah: 'Òkúta Mábù Madinah', themeMakkah: 'Makkah Dúdú àti Wúrà',
+      themeEmerald: 'Ẹ́mẹ́rádì Ẹ̀sìn Ìmàle', themeDesert: 'Ìwé Aṣálẹ̀', themeExecutive: 'Ti Òde Òní',
+      close: 'Pa á dé', settings: 'Ètò',
+      streakLabel: 'ọjọ́ léraléra', noStreak: 'Bẹ̀rẹ̀ lónìí', achievements: 'Àṣeyọrí',
+      achv3: 'Ìdúróṣinṣin Ọjọ́ 3', achv7: 'Ìdúróṣinṣin Ọjọ́ 7', achv30: 'Ìdúróṣinṣin Ọjọ́ 30', achvFirst: 'Ìparí Àkọ́kọ́',
+      estReading: 'Àkókò kíkà',
+      recentlyViewed: 'Tí o wò láìpẹ́',
+      myProgress: 'Ìlọsíwájú Mi', daysThisWeek: 'Ọ̀sẹ̀ Yìí', daysThisMonth: 'Oṣù Yìí', totalDays: 'Àpapọ̀ Ọjọ́',
+      favouritesSaved: 'Àyànfẹ́ tí a fi pamọ́', startTodayLong: 'Parí adhkār òní láti bẹ̀rẹ̀ ọjọ́ léraléra rẹ.',
+      wirdHead: 'Ètò Wird Ojoojúmọ́', wirdSub: 'Ìlànà kíkún, kì í ṣe àkọsílẹ̀ lásán — yan bí o ṣe máa lọ jìnnà tó lónìí.',
+      wirdEssential: 'Pàtàkì', wirdStandard: 'Déédé', wirdAdvanced: 'Gíga',
+      wirdEssentialSub: 'Wird ìpìlẹ̀', wirdStandardSub: 'Ó fi ààbò àti àforíjìn kún un', wirdAdvancedSub: 'Ó fi ṣalawāt, ọpẹ́ àti rizq kún un',
+      wirdQuranNote: 'Ìṣe gíga máa ń tẹ̀síwájú pẹ̀lú kíkà Al-Qur’an fúnra ẹni ní ìrọ̀rùn — “ẹ ka ohun tí ó bá rọrùn fún yín nínú Al-Qur’an” (Al-Qur’an 73:20) — fún ìgbà tí àkókò bá gbà.'
     },
   }[LANG];
 
@@ -330,7 +396,7 @@
       var sample = items[0];
       var previewHTML = sample
         ? '<p class="apc-arabic" lang="ar" dir="rtl">' + sample.arabic + '</p>' +
-          '<p class="apc-translation">' + esc(LANG === 'ar' ? sample.translation.ar : sample.translation.en) + '</p>'
+          '<p class="apc-translation">' + esc((sample.translation[LANG] || sample.translation.en)) + '</p>'
         : '';
       html += '<button type="button" class="adk-priority-card" data-open-category="' + c.catId + '">' +
         c.icon + '<h4>' + esc(c.title) + '</h4><p>' + esc(c.sub) + '</p>' +
@@ -399,7 +465,7 @@
     var mount = root.querySelector('[data-adk-wird]');
     if (!mount) return;
     var period = todaysPeriodId();
-    var periodLabel = DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG];
+    var periodLabel = DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG] || '' ;
     var cards = WIRD_TIERS.map(function (tier) {
       var items = buildWirdItems(period, tier.extraCats);
       var secs = items.reduce(function (s, i) { return s + i.seconds; }, 0);
@@ -437,7 +503,7 @@
     var mount = root.querySelector('[data-adk-cat-nav]');
     if (!mount) return;
     mount.innerHTML = DATA.categories.map(function (c) {
-      return '<button type="button" class="adk-cat-btn" data-cat="' + c.id + '">' + ICONS[c.icon] + '<span>' + esc(c.label[LANG]) + '</span></button>';
+      return '<button type="button" class="adk-cat-btn" data-cat="' + c.id + '">' + ICONS[c.icon] + '<span>' + esc(c.label[LANG] || '' ) + '</span></button>';
     }).join('');
     mount.querySelectorAll('[data-cat]').forEach(function (btn) {
       btn.addEventListener('click', function () { openCategory(btn.getAttribute('data-cat')); });
@@ -453,8 +519,8 @@
   function openCategory(catId) {
     var cat = DATA.categories.filter(function (c) { return c.id === catId; })[0];
     var items = DATA.itemsByCategory(catId);
-    startSession(items, cat ? cat.label[LANG] : catId);
-    renderCategoryContent(catId, items, cat ? cat.label[LANG] : catId);
+    startSession(items, cat ? cat.label[LANG] || ''  : catId);
+    renderCategoryContent(catId, items, cat ? cat.label[LANG] || ''  : catId);
     markActiveCategoryBtn(catId);
     scrollToContent();
   }
@@ -477,7 +543,7 @@
       '<button type="button" class="adk-fav-btn' + (isFav ? ' is-fav' : '') + '" data-fav-toggle="' + item.id + '" aria-label="favourite">' + ICONS.fav + '</button>' +
       '</div>' +
       '<p class="adk-arabic-preview" lang="ar" dir="rtl">' + item.arabic + '</p>' +
-      '<p class="adk-translation-preview">' + esc(LANG === 'ar' ? item.translation.ar : item.translation.en) + '</p>' +
+      '<p class="adk-translation-preview">' + esc((item.translation[LANG] || item.translation.en)) + '</p>' +
       '</div>';
   }
 
@@ -526,7 +592,7 @@
       var q = input.value.trim().toLowerCase();
       if (!q) { renderPriorityPanel(); markActiveCategoryBtn(''); return; }
       var matches = DATA.items.filter(function (it) {
-        var hay = (itemLabel(it) + ' ' + it.translation.en + ' ' + (it.translation.ar || '') + ' ' + it.arabic).toLowerCase();
+        var hay = (itemLabel(it) + ' ' + it.translation.en + ' ' + (it.translation[LANG] || '') + ' ' + (it.translation.ar || '') + ' ' + it.arabic).toLowerCase();
         return hay.indexOf(q) !== -1;
       });
       renderCategoryContent('search', matches, T.searchPlaceholder.replace('…', '') + ' "' + input.value.trim() + '"');
@@ -659,8 +725,8 @@
     modal.querySelector('[data-ctr-arabic]').textContent = item.arabic;
     var translitEl = modal.querySelector('[data-ctr-translit]');
     if (LANG === 'ar') { translitEl.hidden = true; } else { translitEl.hidden = false; translitEl.textContent = item.transliteration; }
-    modal.querySelector('[data-ctr-translation]').textContent = LANG === 'ar' ? item.translation.ar : item.translation.en;
-    modal.querySelector('[data-ctr-meta]').textContent = (LANG === 'ar' ? item.reference.ar : item.reference.en) + ' · ' + (LANG === 'ar' ? item.virtue.ar : item.virtue.en);
+    modal.querySelector('[data-ctr-translation]').textContent = (item.translation[LANG] || item.translation.en);
+    modal.querySelector('[data-ctr-meta]').textContent = (item.reference[LANG] || item.reference.en) + ' · ' + (item.virtue[LANG] || item.virtue.en);
 
     var favBtn = modal.querySelector('[data-ctr-fav]');
     favBtn.classList.toggle('is-on', getFavourites().indexOf(item.id) !== -1);
@@ -874,8 +940,8 @@
     // Default landing content: today's period, shown immediately.
     var period = todaysPeriodId();
     var items = DATA.itemsByCategory(period);
-    startSession(items, DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG]);
-    renderCategoryContent(period, items, DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG]);
+    startSession(items, DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG] || '' );
+    renderCategoryContent(period, items, DATA.categories.filter(function (c) { return c.id === period; })[0].label[LANG] || '' );
     markActiveCategoryBtn(period);
 
     // Only reached once every render call above has actually succeeded —

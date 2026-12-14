@@ -4,7 +4,7 @@
   <div class="mh-dust" aria-hidden="true"></div>
   <nav class="wrap">
     <a href="/" class="brand">
-      <span class="crest-shimmer-wrap"><img class="brand-mark" src="/assets/images/brand-mark-foil.webp" width="420" height="297" alt="Sultan Hanafi Royal Schools crest" /></span>
+      <span class="crest-shimmer-wrap"><img class="brand-mark" src="/assets/images/brand-mark-foil.webp" width="420" height="297" alt="{{t:px.crestAlt}}" /></span>
       <span class="brand-text"><span class="line-dual" dir="auto">{{t:brand.dual}}</span><span class="line1">{{t:brand.name}}</span><span class="line2">{{t:brand.sub}}</span></span>
     </a>
     <span class="mh-standing"><span class="mh-standing-t">{{t:masthead.established}}</span><span class="mh-standing-d">&middot;</span><span class="mh-standing-t">{{t:masthead.place}}</span></span>
@@ -12,7 +12,7 @@
          from the first paint, wherever the reader already is. Its icon and
          its label are written by js/edition-toggle.js, because both name the
          edition currently in force. -->
-    <button type="button" class="edition-toggle" data-edition-toggle aria-label="Edition"></button>
+    <button type="button" class="edition-toggle" data-edition-toggle aria-label="{{t:px.edition}}"></button>
     <button class="listen-toggle" data-listen-toggle hidden aria-label="{{t:listen.open}}" title="{{t:listen.open}}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="13.5" width="4.5" height="7" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="search-toggle" data-search-toggle aria-label="{{t:search.open}}" title="{{t:search.label}}">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -23,7 +23,7 @@
     <div class="navlinks">
       <div class="nav-drawer-head">
         <span class="ndh-title">{{t:nav.fullMenu}}</span>
-        <button type="button" class="nav-drawer-close" aria-label="Close menu" onclick="document.querySelector('.navlinks').classList.remove('open')">
+        <button type="button" class="nav-drawer-close" aria-label="{{t:px.closeMenu}}" onclick="document.querySelector('.navlinks').classList.remove('open')">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -233,13 +233,13 @@
             <a class="portal-gateway-card" href="/verify-identity/">
               <span class="pgc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
               <span class="pgc-name">{{t:nav.verifyIdentity}}</span>
-              <span class="pgc-desc">Confirm a student, guardian, or staff ID card is real.</span>
+              <span class="pgc-desc">{{t:px.vId}}</span>
               <span class="pgc-enter">{{t:action.verify}} →</span>
             </a>
             <a class="portal-gateway-card" href="/verify-receipt/">
               <span class="pgc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M12 7.5v9M9.3 9.8c0-1.1 1.1-2 2.7-2s2.7.9 2.7 2-1.1 1.6-2.7 2c-1.6.4-2.7 1-2.7 2.1s1.1 2 2.7 2 2.7-.9 2.7-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
               <span class="pgc-name">{{t:nav.verifyReceipt}}</span>
-              <span class="pgc-desc">Confirm a fee payment receipt was genuinely issued.</span>
+              <span class="pgc-desc">{{t:px.vReceipt}}</span>
               <span class="pgc-enter">{{t:action.verify}} →</span>
             </a>
           </div>
@@ -262,122 +262,122 @@
           <input type="radio" name="pgx" id="pgx-alumni" class="pgx-radio" />
           <input type="radio" name="pgx" id="pgx-verify" class="pgx-radio" />
             <div class="pgx-head">
-              <h4>Which of these are you?</h4>
-              <p>Choose the description that fits you, and the gateway it opens is set out beside it.</p>
+              <h4>{{t:px.who}}</h4>
+              <p>{{t:px.whoSub}}</p>
             </div>
             <div class="pgx-body">
-              <div class="pgx-nav" role="group" aria-label="Choose the category you belong to">
+              <div class="pgx-nav" role="group" aria-label="{{t:px.chooseCat}}">
             <label class="pgx-cat" for="pgx-parent">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 20c0-3.6 2.4-6 5-6s5 2.4 5 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M13.5 15.2c2.2.4 3.7 2.3 3.7 4.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-              <span class="pgx-cat-t">I am a parent or guardian</span>
+              <span class="pgx-cat-t">{{t:px.c1}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-student">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6L2.5 10 12 14l9.5-4L12 6z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 12v5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M21.5 10v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-              <span class="pgx-cat-t">I am a student here</span>
+              <span class="pgx-cat-t">{{t:px.c2}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-applicant">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13H6V4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 12.5l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="pgx-cat-t">I am applying for a place</span>
+              <span class="pgx-cat-t">{{t:px.c3}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-teacher">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6L2 10l10 4 10-4-10-4z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 12v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
-              <span class="pgx-cat-t">I teach at the school</span>
+              <span class="pgx-cat-t">{{t:px.c4}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-office">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8.5 6.5V5a1.5 1.5 0 011.5-1.5h4A1.5 1.5 0 0115.5 5v1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 12h17" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
-              <span class="pgx-cat-t">I work in an office of the school</span>
+              <span class="pgx-cat-t">{{t:px.c5}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-executive">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.1 5.7L12 15.6l-4.9 2.9 1.1-5.7-4.2-3.9 5.6-.6L12 3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
-              <span class="pgx-cat-t">I sit on the Board or the Management Council</span>
+              <span class="pgx-cat-t">{{t:px.c6}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-alumni">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 9.8v4.7c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V9.8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M21 8v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
-              <span class="pgx-cat-t">I am a graduate of the school</span>
+              <span class="pgx-cat-t">{{t:px.c7}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
             <label class="pgx-cat" for="pgx-verify">
               <span class="pgx-cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.6-3 8-7 9.5-4-1.5-7-4.9-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="pgx-cat-t">I am verifying a document</span>
+              <span class="pgx-cat-t">{{t:px.c8}}</span>
               <span class="pgx-cat-arrow" aria-hidden="true">&rarr;</span>
             </label>
               </div>
               <div class="pgx-panes">
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Parent / Guardian Portal</h3>
-              <p class="pgx-pane-d">The account for parents and guardians. Admissions, fees, reports and memorisation records are held under a single sign-in.</p>
-              <ul class="pgx-pane-points"><li>Admission status, from enquiry through to offer</li><li>Fees, payment history and verifiable receipts</li><li>Your child's academic record and Ḥifẓ progress</li><li>Announcements addressed to your family</li></ul>
-              <p class="pgx-pane-need">Free to create, and open to any parent or guardian.</p>
-              <a class="pgx-pane-cta" href="/portal/login/">Enter the Parent Portal &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p1t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p1d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p1a}}</li><li>{{t:px.p1b}}</li><li>{{t:px.p1c}}</li><li>{{t:px.p1e}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p1n}}</p>
+              <a class="pgx-pane-cta" href="/portal/login/">{{t:px.p1c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
               <h3 class="pgx-pane-t">{{t:footer.studentPortal}}</h3>
-              <p class="pgx-pane-d">For students of the Royal College, the School of Islamic and Arabic Studies and the Qur'ān College.</p>
-              <ul class="pgx-pane-points"><li>Ḥifẓ progress, recorded by portion</li><li>Class enrolment, timetable and results</li><li>Digital identity card, verifiable on request</li></ul>
-              <p class="pgx-pane-need">Requires the student credential issued to you at enrolment.</p>
-              <a class="pgx-pane-cta" href="/portal/student/login/">Enter the Student Portal &rarr;</a>
+              <p class="pgx-pane-d">{{t:px.p2d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p2a}}</li><li>{{t:px.p2b}}</li><li>{{t:px.p2c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p2n}}</p>
+              <a class="pgx-pane-cta" href="/portal/student/login/">{{t:px.p2c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Applicant Portal</h3>
-              <p class="pgx-pane-d">Applications are made through a Parent/Guardian account, which is created first at no cost. Every document submitted remains on that account.</p>
-              <ul class="pgx-pane-points"><li>Stage 1 — create your Parent/Guardian account</li><li>Stage 2 — confirm the school and the class</li><li>Stage 3 — complete and submit the application</li></ul>
-              <p class="pgx-pane-need">Sign in with your Parent/Guardian account, or create one first.</p>
-              <a class="pgx-pane-cta" href="/portal/apply/">Begin an Application &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p3t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p3d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p3a}}</li><li>{{t:px.p3b}}</li><li>{{t:px.p3c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p3n}}</p>
+              <a class="pgx-pane-cta" href="/portal/apply/">{{t:px.p3c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Academic Staff Portal</h3>
-              <p class="pgx-pane-d">For principals and teaching staff of the Royal College, the School of Islamic and Arabic Studies, the Qur'ān College and the Nursery and Primary School.</p>
-              <ul class="pgx-pane-points"><li>Your classes, registers and timetable</li><li>Entering and releasing results</li><li>Academic leadership records, by appointment</li></ul>
-              <p class="pgx-pane-need">Requires a teaching credential issued by your school's administration.</p>
-              <a class="pgx-pane-cta" href="/portal/staff/teacher/">Enter the Academic Staff Portal &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p4t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p4d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p4a}}</li><li>{{t:px.p4b}}</li><li>{{t:px.p4c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p4n}}</p>
+              <a class="pgx-pane-cta" href="/portal/staff/teacher/">{{t:px.p4c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Administrative Portal</h3>
-              <p class="pgx-pane-d">A single sign-in for the administrative offices. After signing in, the Office Switcher lists the offices assigned to your account.</p>
-              <ul class="pgx-pane-points"><li>Registrar — enrolment, records, transcripts and credentials</li><li>Finance — fees, receipts and institutional accounts</li><li>Human Resources and the wider institutional services</li></ul>
-              <p class="pgx-pane-need">Requires a staff credential. Access is set by the offices assigned to the account.</p>
-              <a class="pgx-pane-cta" href="/portal/staff/offices/">Enter the Administrative Portal &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p5t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p5d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p5a}}</li><li>{{t:px.p5b}}</li><li>{{t:px.p5c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p5n}}</p>
+              <a class="pgx-pane-cta" href="/portal/staff/offices/">{{t:px.p5c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Executive Portal</h3>
-              <p class="pgx-pane-d">For the Board of Governors and the offices responsible for Sultan Hanafi Royal Schools as a whole.</p>
-              <ul class="pgx-pane-points"><li>Consolidated analytics across every school at once</li><li>Governance papers, council and committee records</li><li>Institution-level oversight of admissions, finance and academic standing</li></ul>
-              <p class="pgx-pane-need">Requires an executive credential issued by the Institutional Administration Centre.</p>
-              <a class="pgx-pane-cta" href="/portal/founder/">Enter the Executive Portal &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p6t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p6d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p6a}}</li><li>{{t:px.p6b}}</li><li>{{t:px.p6c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p6n}}</p>
+              <a class="pgx-pane-cta" href="/portal/founder/">{{t:px.p6c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Alumni Portal</h3>
-              <p class="pgx-pane-d">Every credential issued by the school can be verified publicly. Graduates may contact Alumni Relations directly.</p>
-              <ul class="pgx-pane-points"><li>Alumni records and services</li><li>Public verification of credentials</li><li>Contact with Alumni Relations</li></ul>
-              <p class="pgx-pane-need">No account is required.</p>
-              <a class="pgx-pane-cta" href="/alumni-portal/">View the Alumni Portal &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p7t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p7d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p7a}}</li><li>{{t:px.p7b}}</li><li>{{t:px.p7c}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p7n}}</p>
+              <a class="pgx-pane-cta" href="/alumni-portal/">{{t:px.p7c2}} &rarr;</a>
             </div>
             <div class="pgx-pane">
               <p class="pgx-pane-eyebrow">{{t:portal.yourGateway}}</p>
-              <h3 class="pgx-pane-t">Public Verification Portal</h3>
-              <p class="pgx-pane-d">Employers, universities and examination bodies may confirm the authenticity of any document issued by the school. No account is required.</p>
-              <ul class="pgx-pane-points"><li>Certificates, transcripts and Ijāzah</li><li>Graduation documents</li><li>Student, guardian and staff identity cards</li><li>Fee receipts</li></ul>
-              <p class="pgx-pane-need">Free of charge. Enter the reference number or scan the QR code.</p>
-              <a class="pgx-pane-cta" href="/verify/">Verify a Document &rarr;</a>
+              <h3 class="pgx-pane-t">{{t:px.p8t}}</h3>
+              <p class="pgx-pane-d">{{t:px.p8d}}</p>
+              <ul class="pgx-pane-points"><li>{{t:px.p8a}}</li><li>{{t:px.p8b}}</li><li>{{t:px.p8c}}</li><li>{{t:px.p8e}}</li></ul>
+              <p class="pgx-pane-need">{{t:px.p8n}}</p>
+              <a class="pgx-pane-cta" href="/verify/">{{t:px.p8c2}} &rarr;</a>
             </div>
               </div>
             </div>
             <div class="pgx-foot">
-              <a class="nmi-cta" href="/portal/select/">See all eight gateways <span class="arrow" aria-hidden="true">→</span></a>
-              <a class="nmi-secondary" href="/portal/register/">New here? Create a Parent Account <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="nmi-cta" href="/portal/select/">{{t:px.all8}} <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="nmi-secondary" href="/portal/register/">{{t:px.newAcct}} <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -388,7 +388,7 @@
     </div>
     <span class="mh-glint" aria-hidden="true"></span>
   </nav>
-  <div class="mobile-nav-ribbon" role="navigation" aria-label="Institutional sections">
+  <div class="mobile-nav-ribbon" role="navigation" aria-label="{{t:px.sections}}">
     <a href="/" class="mnr-item mnr-home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.5V20h4.5v-5h3v5H18V9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
       <span>{{t:breadcrumb.home}}</span>

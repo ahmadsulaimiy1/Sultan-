@@ -320,7 +320,7 @@ function updateServiceWorkerVersion() {
 const ADHKAR_STATIC_STRINGS = {
   en: { jumpMorning: 'Read Morning Adhkār', jumpEvening: 'Read Evening Adhkār', morningHead: 'Morning Adhkār', eveningHead: 'Evening Adhkār', repeatLabel: 'Repeat' },
   ar: { jumpMorning: 'اقرأ أذكار الصباح', jumpEvening: 'اقرأ أذكار المساء', morningHead: 'أذكار الصباح', eveningHead: 'أذكار المساء', repeatLabel: 'التكرار' },
-  yo: { jumpMorning: 'Ka Àdhkār Àárọ̀', jumpEvening: 'Ka Àdhkār Ìrọ̀lẹ́', morningHead: 'Àdhkār Àárọ̀', eveningHead: 'Àdhkār Ìrọ̀lẹ́', repeatLabel: 'Àtúnsọ' },
+  yo: { jumpMorning: 'Ka Adhkār Àárọ̀', jumpEvening: 'Ka Adhkār Ìrọ̀lẹ́', morningHead: 'Adhkār Àárọ̀', eveningHead: 'Adhkār Ìrọ̀lẹ́', repeatLabel: 'Àtúnsọ' },
   fr: { jumpMorning: 'Lire les Adhkār du matin', jumpEvening: 'Lire les Adhkār du soir', morningHead: 'Adhkār du matin', eveningHead: 'Adhkār du soir', repeatLabel: 'Répétitions' },
 };
 
@@ -757,7 +757,7 @@ ${localizeLinks(assistant, lang)}
 ${localizeLinks(search, lang)}
 ${personalisation}
 
-<script src="/js/locale-registry.js"></script>
+${(lang === 'fr' || lang === 'yo') ? `<script src="/js/ui-strings.${lang}.js"></script>\n<script src="/js/ui-i18n.js"></script>\n` : ''}<script src="/js/locale-registry.js"></script>
 <script src="/js/i18n-core.js"></script>
 <script src="/js/i18n.js" defer></script>
 <script src="/js/adhkar-data.js" defer></script>

@@ -8,8 +8,8 @@
     var isMorning = new Date().getHours() < 12;
     var list = isMorning ? window.SHRS_ADHKAR.morning : window.SHRS_ADHKAR.evening;
     var item = list[Math.floor(Math.random() * list.length)];
-    var translation = lang === 'ar' ? item.translation.ar : item.translation.en;
-    var reference = lang === 'ar' ? item.reference.ar : item.reference.en;
+    var translation = item.translation[lang] || item.translation.en;
+    var reference = item.reference[lang] || item.reference.en;
     var arabic = document.createElement('p');
     arabic.className = 'at-arabic';
     arabic.lang = 'ar';

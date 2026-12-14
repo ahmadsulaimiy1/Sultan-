@@ -5,6 +5,7 @@
   var root = document.querySelector('[data-tb]');
   if (!root) return;
   var AR = (document.documentElement.lang || '').indexOf('ar') === 0;
+  var LG = (document.documentElement.lang || 'en').slice(0, 2);
 
   var P = {
     subhan: { ar: 'سُبْحَانَ اللَّهِ', tr: 'Subḥān Allāh', en: 'Glory be to Allah' },
@@ -26,7 +27,14 @@
   };
   var T = AR
     ? { of: 'من', step: 'الذكر', done: 'تمّ، تقبّل الله', again: 'ابدأوا من جديد', src: 'المصدر:', today: 'اليوم', free: 'عدٌّ حرّ' }
-    : { of: 'of', step: 'Dhikr', done: 'Complete. May Allah accept it.', again: 'Start again', src: 'Source:', today: 'Today', free: 'Free count' };
+    : ({
+      fr: { of: 'sur', step: 'Dhikr', done: 'Terminé. Qu’Allah l’accepte.', again: 'Recommencer', src: 'Source :', today: 'Aujourd’hui', free: 'Comptage libre' },
+      yo: { of: 'nínú', step: 'Dhikr', done: 'Ó ti parí. Kí Allah gbà á.', again: 'Tún bẹ̀rẹ̀', src: 'Orísun:', today: 'Òní', free: 'Kíkà láìní ààlà' }
+    })[LG] || { of: 'of', step: 'Dhikr', done: 'Complete. May Allah accept it.', again: 'Start again', src: 'Source:', today: 'Today', free: 'Free count' };
+  var MEAN = {
+    fr: { subhan: 'Gloire à Allah', hamd: 'Toute louange est à Allah', akbar: 'Allah est le plus Grand', tahlil: 'Nul ne mérite d’être adoré en dehors d’Allah, Seul, sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.', istighfar: 'Je demande pardon à Allah', bihamdih: 'Gloire et louange à Allah', salawat: 'Ô Allah, prie sur Muhammad' },
+    yo: { subhan: 'Ògo ni fún Allah', hamd: 'Gbogbo ọpẹ́ ni fún Allah', akbar: 'Allah ló tóbi jùlọ', tahlil: 'Kò sí ẹni tí ó yẹ fún ìjọ́sìn àfi Allah nìkan, kò ní akẹgbẹ́. Tirẹ̀ ni ìjọba, tirẹ̀ sì ni ọpẹ́, Òun sì ni Alágbára lórí ohun gbogbo.', istighfar: 'Mo tọrọ àforíjìn lọ́dọ̀ Allah', bihamdih: 'Ògo ni fún Allah, ọpẹ́ sì ni fún Un', salawat: 'Allah, ṣe ìkẹ́ fún Muhammad' }
+  }[LG] || {};
 
   var $ = function (s) { return root.querySelector(s); };
   var dial = $('[data-tb-tap]'), nEl = $('[data-tb-n]'), tEl = $('[data-tb-target]'), ring = $('[data-tb-ring]');
@@ -54,7 +62,7 @@
     var set = SETS[state.set], st = set.steps[state.step], p = P[st[0]], target = st[1];
     arEl.textContent = st[0] === 'free' ? '' : p.ar;
     if (trEl) trEl.textContent = p.tr;
-    if (enEl) enEl.textContent = p.en;
+    if (enEl) enEl.textContent = MEAN[st[0]] || p.en;
     root.classList.toggle('is-free', st[0] === 'free');
     root.classList.toggle('is-long', p.ar.length > 40);
     nEl.textContent = state.n;

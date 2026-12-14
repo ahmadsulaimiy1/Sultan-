@@ -1941,8 +1941,8 @@
   {
     "slug": "adhkar-yo",
     "output": "yo/adhkar/index.html",
-    "title": "Àdhkār Àárọ̀ àti Ìrọ̀lẹ́ — Sultan Hanafi Royal Schools",
-    "description": "Àdhkār àárọ̀ àti ìrọ̀lẹ́ àti ìrántí fún gbogbo àsìkò ọjọ́, pẹ̀lú Lárúbáwá, kíkọ rẹ̀ ní álífábẹ́ẹ̀tì, ìtumọ̀, orísun, ẹ̀rọ-ìkàwé àti kíké.",
+    "title": "Adhkār Àárọ̀ àti Ìrọ̀lẹ́ — Sultan Hanafi Royal Schools",
+    "description": "Adhkār àárọ̀ àti ìrọ̀lẹ́ àti ìrántí fún gbogbo àsìkò ọjọ́, pẹ̀lú Lárúbáwá, kíkọ rẹ̀ ní álífábẹ́ẹ̀tì, ìtumọ̀, orísun, ẹ̀rọ-ìkàwé àti kíké.",
     "contentFile": "pages/adhkar.yo.html",
     "lang": "yo",
     "dir": "ltr",
@@ -2915,6 +2915,40 @@
     "lang": "yo",
     "dir": "ltr",
     "altHref": "/about/governance/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "policies-fr",
+    "output": "fr/policies/index.html",
+    "title": "Politiques de l’école — Sultan Hanafi Royal Schools",
+    "description": "Les vingt-cinq politiques de l’école en intégralité, réparties en cinq domaines, chacune avec son code, son bureau responsable, son autorité d’approbation et son cycle de révision.",
+    "contentFile": "pages/policies.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/policies/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "policies-yo",
+    "output": "yo/policies/index.html",
+    "title": "Àwọn Ìlànà Ilé-ẹ̀kọ́ — Sultan Hanafi Royal Schools",
+    "description": "Gbogbo ìlànà mẹ́ẹ̀ẹ́dọ́gbọ̀n ilé-ẹ̀kọ́ ní kíkún, lábẹ́ ẹ̀ka márùn-ún, ọ̀kọ̀ọ̀kan pẹ̀lú kóòdù rẹ̀, ọ́fíìsì tí ó ni ín, aláṣẹ tí ó fọwọ́ sí i àti àkókò àtúnyẹ̀wò rẹ̀.",
+    "contentFile": "pages/policies.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/policies/",
     "prestige": true,
     "extraCss": [
       "/css/site.css"
