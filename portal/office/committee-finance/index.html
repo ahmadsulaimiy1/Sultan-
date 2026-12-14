@@ -20,7 +20,7 @@
     var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
     var q=/[?&]view=(phone|full)\b/.exec(location.search);
     if(q) ls.setItem('shrsView', q[1]);
-    var pref=ls.getItem('shrsView');
+    var pref=ls.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie)||[])[1];
     var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
     var small=Math.min(screen.width, screen.height) <= 900;
     if(!(touch && small)) return;
@@ -44,7 +44,6 @@
 (function(){
   try{
     var d=document.documentElement;
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var go=function(){
       var t=+sessionStorage.getItem('shrsSweep')||0;
       if(!t || Date.now()-t>4000) return;
@@ -57,7 +56,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
+<link rel="stylesheet" href="/css/view-mode.css?v=4639b9a8ea" />
 <meta name="robots" content="noindex" />
 <title>Finance Committee — Sultan Hanafi Royal Schools</title>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png">
@@ -106,7 +105,7 @@
 <link rel="stylesheet" href="/css/portal-masthead.css?v=b8fa02697e">
 <!--/SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/portal-sx.css?v=44af39419d">
-<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
+<meta name="shrs-build" content="shrs-pwa-6dbf9a6168">
 </head>
 <body class="portal-body" data-office-slug="committee-finance">
 <!--SHRS:PCH-TOP-->
@@ -1673,7 +1672,7 @@ document.addEventListener('DOMContentLoaded', function(){
 <script src="/js/mega.js?v=ba35fe741c" defer></script>
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
+<script src="/js/view-mode.js?v=9a92b90302" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=3ca5a66ffa" defer></script>

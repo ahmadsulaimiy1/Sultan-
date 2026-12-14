@@ -20,7 +20,7 @@
     var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
     var q=/[?&]view=(phone|full)\b/.exec(location.search);
     if(q) ls.setItem('shrsView', q[1]);
-    var pref=ls.getItem('shrsView');
+    var pref=ls.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie)||[])[1];
     var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
     var small=Math.min(screen.width, screen.height) <= 900;
     if(!(touch && small)) return;
@@ -44,7 +44,6 @@
 (function(){
   try{
     var d=document.documentElement;
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var go=function(){
       var t=+sessionStorage.getItem('shrsSweep')||0;
       if(!t || Date.now()-t>4000) return;
@@ -57,7 +56,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
+<link rel="stylesheet" href="/css/view-mode.css?v=4639b9a8ea" />
 <meta name="robots" content="noindex" />
 <title>Sultan Hanafi Royal Schools — The Student Experience Edition</title>
 <link rel="stylesheet" href="/css/fonts.css?v=9c04a7b6b7">
@@ -72,7 +71,7 @@
 <meta property="og:image" content="https://shroyalschools.com/assets/images/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="/js/measure.js?v=1c428831fe"></script>
-<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
+<meta name="shrs-build" content="shrs-pwa-6dbf9a6168">
 </head>
 <body class="pros-body">
 
@@ -405,6 +404,6 @@
   <div class="se-folio"><span>Student Experience Edition 2026</span><span>17</span></div>
 </section>
 
-<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
+<script src="/js/view-mode.js?v=9a92b90302" defer></script>
 </body>
 </html>

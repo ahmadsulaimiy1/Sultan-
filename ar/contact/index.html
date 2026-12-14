@@ -17,7 +17,7 @@
     var DESKTOP_W=1100, d=document.documentElement, ls=window.localStorage;
     var q=/[?&]view=(phone|full)\b/.exec(location.search);
     if(q) ls.setItem('shrsView', q[1]);
-    var pref=ls.getItem('shrsView');
+    var pref=ls.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie)||[])[1];
     var touch=window.matchMedia && matchMedia('(pointer:coarse)').matches;
     var small=Math.min(screen.width, screen.height) <= 900;
     if(!(touch && small)) return;
@@ -41,7 +41,6 @@
 (function(){
   try{
     var d=document.documentElement;
-    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var go=function(){
       var t=+sessionStorage.getItem('shrsSweep')||0;
       if(!t || Date.now()-t>4000) return;
@@ -54,7 +53,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=aecc61e41c" />
+<link rel="stylesheet" href="/css/view-mode.css?v=4639b9a8ea" />
 <!-- Instant pages: the browser prerenders a page the moment the reader shows
      intent (a finger or pointer on its link), so it opens at once. Portal
      pages are only prefetched, never prerendered, because they sign in. -->
@@ -162,7 +161,7 @@
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/contact/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/contact/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/contact/" />
-<meta name="shrs-build" content="shrs-pwa-4ef96522d5">
+<meta name="shrs-build" content="shrs-pwa-6dbf9a6168">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1774,7 +1773,7 @@
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=5b8669b440" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=863bd5bf35" defer></script>
+<script src="/js/view-mode.js?v=9a92b90302" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=3ca5a66ffa" defer></script>

@@ -409,3 +409,5 @@ names.
 - The display switch lives at the right-hand end of the date and prayer strip, not in the contact bar.
 - The assistant's name is Mursil (not Al-Mursil). Its welcome is chosen from five wordings (assistant-data.*.js "greetings"), never the one the device saw last; the helper card has several wordings for every line.
 - The gold curtain is back, without the delay: a gold band sweeps across on the click (js/view-mode.js) while the next page loads, and the arriving page opens under gold and draws it away in half a second (partials/head.html boot script + css/view-mode.css "THE GOLD CURTAIN"). Never hold a navigation back for it.
+- The gold curtain shows on every page change, whatever the motion settings (owner's instruction); its animations carry !important so the global reduced-motion rule cannot freeze them.
+- The display switch checks, half a second after switching, that the browser really re-laid the page; where a phone browser ignores a live viewport change, the page reloads once under the curtain. The choice is kept in localStorage and a year-long cookie (some in-app browsers clear storage), so the first-visit choice appears once only.

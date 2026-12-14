@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0a1e07d754e0fe0355bab96d98dd68bcad7e27d5
-short       0a1e07d75
+commit      cb2f0169d1a927079c48f296de3c3325e3083c97
+short       cb2f0169d
 branch      ccr-7543b8da-c7japh
-subject     Mursil, varied greetings and lines, and the gold curtain without the wait
-built (UTC) 2026-12-14T11:04:36Z
-assets      shrs-pwa-4ef96522d5
+subject     Mursil, varied greetings and lines, and the gold curtain without the wait (#193)
+built (UTC) 2026-12-14T11:10:39Z
+assets      shrs-pwa-6dbf9a6168
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
