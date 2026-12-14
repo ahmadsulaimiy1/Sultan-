@@ -296,6 +296,11 @@ def cmd_apply():
                 last = b
             out.append(src[last:])
             html = ''.join(out)
+            # '@raw:<english>' entries replace exact strings the segmenter
+            # does not reach, e.g. JSON message attributes read by scripts.
+            for k, v in tm.items():
+                if k.startswith('@raw:') and k[5:] in html:
+                    html = html.replace(k[5:], v)
             cf = 'pages/%s.%s.html' % (stem, lang)
             with open(os.path.join(ROOT, cf), 'w', encoding='utf-8') as f:
                 f.write(html)

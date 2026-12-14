@@ -2306,5 +2306,77 @@
       "/js/sx.js",
       "/js/careers.js"
     ]
+  },
+  {
+    "slug": "heritage-fr",
+    "output": "fr/about/heritage/index.html",
+    "title": "Histoire et patrimoine — Sultan Hanafi Royal Schools",
+    "description": "Les dates de l’histoire de Sultan Hanafi Royal Schools depuis juillet 2016, chacune avec sa source : articles de presse, registres publics et archives de l’école.",
+    "contentFile": "pages/heritage.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/about/heritage/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "heritage-yo",
+    "output": "yo/about/heritage/index.html",
+    "title": "Ìtàn àti Àjogúnbá — Sultan Hanafi Royal Schools",
+    "description": "Àwọn ọjọ́ pàtàkì nínú ìtàn Sultan Hanafi Royal Schools láti Oṣù Keje 2016, ọ̀kọ̀ọ̀kan pẹ̀lú orísun rẹ̀: ìròyìn ìwé ìròyìn, àkọsílẹ̀ gbangba àti àkọsílẹ̀ ilé-ẹ̀kọ́ fúnra rẹ̀.",
+    "contentFile": "pages/heritage.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/about/heritage/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "press-fr",
+    "output": "fr/press/index.html",
+    "title": "Espace presse — Sultan Hanafi Royal Schools",
+    "description": "L’espace presse de SHRS : la couverture nationale citée et datée, la fiche d’information, les biographies des dirigeants, les éléments de marque et un service presse qui répond sources à l’appui.",
+    "contentFile": "pages/press.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/press/",
+    "prestige": true,
+    "story": true,
+    "ogImage": "/assets/images/campus/graduation-prize-giving.jpg",
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "press-yo",
+    "output": "yo/press/index.html",
+    "title": "Ibùdó Ìròyìn — Sultan Hanafi Royal Schools",
+    "description": "Ibùdó Ìròyìn SHRS: ìròyìn orílẹ̀-èdè pẹ̀lú orísun àti ọjọ́, ìwé àlàyé ṣókí, ìtàn ìgbésí ayé àwọn aláṣẹ, àmì ilé-ẹ̀kọ́, àti ọ́fíìsì ìròyìn tí ń dáhùn pẹ̀lú orísun.",
+    "contentFile": "pages/press.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/press/",
+    "prestige": true,
+    "story": true,
+    "ogImage": "/assets/images/campus/graduation-prize-giving.jpg",
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]
