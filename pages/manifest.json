@@ -2888,5 +2888,39 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "about-governance-fr",
+    "output": "fr/about/governance/index.html",
+    "title": "Gouvernance et direction — Sultan Hanafi Royal Schools",
+    "description": "Le Conseil de gouvernance, l’équipe de direction et les principaux responsables de Sultan Hanafi Royal Schools.",
+    "contentFile": "pages/about-governance.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/about/governance/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "about-governance-yo",
+    "output": "yo/about/governance/index.html",
+    "title": "Ìṣàkóso àti Aṣáájú — Sultan Hanafi Royal Schools",
+    "description": "Ìgbìmọ̀ Alábòójútó, Ẹgbẹ́ Ìṣàkóso, àti àwọn òṣìṣẹ́ pàtàkì tí ń ṣàkóso Sultan Hanafi Royal Schools.",
+    "contentFile": "pages/about-governance.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/about/governance/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
   }
 ]
