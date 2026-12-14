@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8509ae93bc4c1579a03b2c757c22a35ec4dd8b53
-short       8509ae93b
+commit      deb1c7e5816a0bc2e0366e746544eb78ef5e3dc3
+short       deb1c7e58
 branch      ccr-7543b8da-c7japh
-subject     Islamic dress code, stronger wording, twelve learning areas, compact display switch (#189)
-built (UTC) 2026-12-14T10:26:44Z
+subject     Instant pages, offline reading and a more polished admission form
+built (UTC) 2026-12-14T10:27:00Z
 assets      shrs-pwa-b817adb84a
 pages       176
 
