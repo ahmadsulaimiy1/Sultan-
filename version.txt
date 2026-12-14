@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      63001b9c4f459b9818cbd210292be5d9d8fcbaab
-short       63001b9c4
+commit      8227034ccf7d053455a88f22c61bdcbf8398c251
+short       8227034cc
 branch      ccr-7543b8da-c7japh
-subject     French and Yoruba: menus, settings, Mursil, adhkār, tasbīḥ, notices and all script text
-built (UTC) 2026-12-14T20:50:45Z
-assets      shrs-pwa-fb90c68f50
+subject     Fresh addresses for three scripts cached stale at the edge
+built (UTC) 2026-12-14T21:06:40Z
+assets      shrs-pwa-4e15c16e48
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
