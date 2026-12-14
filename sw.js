@@ -10,7 +10,7 @@
 // and as a speed boost for static assets (css/js/images), which are
 // safe to serve stale-while-revalidate since a page reload always
 // re-fetches its own HTML fresh.
-const CACHE_VERSION = 'shrs-pwa-97ac8a4e04';
+const CACHE_VERSION = 'shrs-pwa-cdd5455c48';
 const APP_SHELL = [
   '/css/brand.css',
   '/css/personalisation.css',
