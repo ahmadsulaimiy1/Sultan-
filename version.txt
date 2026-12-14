@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ee9d58ff1a601e081a9e6e97b83fe5cbf6f35094
-short       ee9d58ff1
+commit      ee97e917bab423fc7e416627dd0cde814baa1947
+short       ee97e917b
 branch      ccr-7543b8da-c7japh
-subject     Learning areas: animated 3D card deck (#208)
-built (UTC) 2026-12-14T16:48:20Z
+subject     Mursil answers common questions itself when live answers are off; no technical errors shown
+built (UTC) 2026-12-14T16:49:27Z
 assets      shrs-pwa-a46c373b73
 pages       176
 
