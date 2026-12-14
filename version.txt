@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      558959eabd98b346c2c0e9692d4d2fb83c17197c
-short       558959eab
+commit      72e1f4904aca5e08ef8e390ee9cef4d9512ea43f
+short       72e1f4904
 branch      ccr-7543b8da-c7japh
-subject     Slower gold frame light, 3D depth restored; travelling light on figures cards
-built (UTC) 2026-12-14T17:06:31Z
-assets      shrs-pwa-bf26a6de02
+subject     Calm the four-facts frame: one soft slow light only
+built (UTC) 2026-12-14T17:24:35Z
+assets      shrs-pwa-ac2bae2921
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
