@@ -17,7 +17,7 @@ const APP_SHELL = [
   '/css/announcements.css',
   '/js/site.js',
   '/js/personalisation.js',
-  '/assets/images/favicon.png',
+  '/assets/images/favicon.png?v=2',
   '/assets/images/pwa-icon-192.png',
   '/assets/images/pwa-icon-512.png',
   '/offline/',

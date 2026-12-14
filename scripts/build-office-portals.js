@@ -34,7 +34,7 @@ function pageHtml(office) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
 <title>${name} — Sultan Hanafi Royal Schools</title>
-<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- THE SHARED PORTAL CHROME. These 33 pages are stamped from this file
      rather than assembled by scripts/build.js, and that is exactly how they
@@ -303,7 +303,7 @@ function directoryIndexHtml(officesByLayer, layerLabels) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
 <title>All Offices — Sultan Hanafi Royal Schools</title>
-<link rel="icon" type="image/png" href="/assets/images/favicon.png">
+<link rel="icon" type="image/png" href="/assets/images/favicon.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- THE SHARED PORTAL CHROME. These 33 pages are stamped from this file
      rather than assembled by scripts/build.js, and that is exactly how they
