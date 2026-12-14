@@ -273,7 +273,12 @@ def handle_rule(rule, out, _unused):
     if not scoped:
         return
     lines = []
-    for name, val, imp in decls_of(rule):
+    decls = list(decls_of(rule))
+    on_gold = any(n in ('background', 'background-image') and 'gradient' in v and is_metal(v) and 'url(' not in v
+                  and 'padding-box' not in v for n, v, i in decls)
+    for name, val, imp in decls:
+        if on_gold and name in TEXT_PROPS:
+            continue  # dark lettering on a gold plate stays dark
         if name in BG_PROPS:
             fn = map_hair if name.startswith('border') or name == 'outline-color' else map_surface
             if name.startswith('border') and 'gradient' in val:
