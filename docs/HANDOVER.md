@@ -351,3 +351,8 @@ names.
 - Staff e-mail addresses and phone numbers were supplied privately: never publish them on the site or commit them.
 - Women staff are styled Mrs. (owner, Dec 2026).
 - `/news/provisional-approval/` (en, ar): the full account of the 15 October 2026 approval, written from the school's four statements on the .ng site (published 23 and 30 November 2026). The .ng posts also carry a Getty Images stock photo: never use it.
+
+## Homepage news and Governance profiles (Dec 2026)
+- Homepage `#latest-news` (after the opening) repeats the first five cards of /news/ (generator: scratchpad gen/home_news.py copies them from pages/news(.ar).html). Keep it in step when the news page changes.
+- Governance `#profiles`: expandable biographies of the Board and senior officers, drawn from the profile pages on shroyalschools.ng and rewritten. Owner-confirmed facts override .ng: founder holds a doctorate (not "pursuing"); no "CEO"; Oladele is Head, R&D (not Principal); Qur'an College principal is Imam Ahmad Sulaimiy; Head Teacher is Mrs. Mariam Anofi-AbdulKareem (never Kareemat Abdurazaq); email info@shroyalschools.com. No Shaykh Abubakr profile yet (the .ng site gives only credentials).
+- Dr. Ismail Seriki represents the parents on the Board.

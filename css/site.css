@@ -2398,3 +2398,9 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 .sx .sx-story-src{margin-top:28px;font:italic 400 15px/1.5 var(--sx-serif);color:var(--sx-ink-3);}
 [dir="rtl"] .sx .sx-story-meta dt{letter-spacing:0;font-family:'Cairo',var(--sx-sans);font-size:12.5px;}
 @media (max-width:640px){.sx .sx-story-meta{grid-template-columns:1fr;}.sx .sx-story-sec p:not(.sx-label){font-size:16.5px;}}
+/* Governance profiles */
+.sx .sx-bios summary > span{display:flex;flex-direction:column;gap:4px;}
+.sx .sx-bios summary b{font-weight:500;}
+.sx .sx-bios .sx-bio-role{font:500 12.5px/1.4 var(--sx-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sx-crimson);}
+[dir="rtl"] .sx .sx-bios .sx-bio-role{letter-spacing:0;text-transform:none;font-family:'Cairo',var(--sx-sans);font-size:14px;}
+.sx .sx-bios details{scroll-margin-top:120px;}
