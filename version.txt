@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ce6e4075ceaa7a4b4715ffa28ef34acace7ddc71
-short       ce6e4075c
+commit      49c923604826070e94a0d207f1bfdd7df3bd1c5d
+short       49c923604
 branch      ccr-7543b8da-c7japh
-subject     Careers page with CV submission; header procession animation on laptops
-built (UTC) 2026-12-14T03:37:35Z
-assets      shrs-pwa-7c562555a5
+subject     Careers page with CV submission; header procession on laptops (#182)
+built (UTC) 2026-12-14T03:40:15Z
+assets      shrs-pwa-f0632fc4d0
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
