@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      60edfe40bae05ca08a7a861ff4174096ff47fde0
-short       60edfe40b
+commit      66cb202dcde38bda334158ed9665e8545a0b165f
+short       66cb202dc
 branch      ccr-7543b8da-c7japh
-subject     Fresh addresses for three scripts cached stale at the edge (#231)
-built (UTC) 2026-12-14T22:05:00Z
+subject     Night edition rebuilt from the white design; brown dark and Royal editions retired
+built (UTC) 2026-12-14T22:07:52Z
 assets      shrs-pwa-9e7bc7b67d
 pages       176
 
