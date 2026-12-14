@@ -356,6 +356,8 @@ if __name__ == '__main__':
                 sys.exit('%s: %d translations for %d segments' % (lang, len(arr), len(src)))
             tm = load_tm(lang)
             for k, v in zip(src, arr):
+                if v == '=':          # unchanged in this language (names, codes)
+                    v = k
                 if v and v.strip():
                     tm[norm(k)] = v.strip()
             save_tm(lang, tm)
