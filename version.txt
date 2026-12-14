@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      1c7f1354e6b5e91396f3a6e89bb1b4bbe6ba3f05
-short       1c7f1354e
+commit      de9d335d2b814f7e0aab3cb8b23af3783dd9a165
+short       de9d335d2
 branch      ccr-7543b8da-c7japh
-subject     Homepage figures, term countdown and admission status (#197)
-built (UTC) 2026-12-14T12:33:24Z
+subject     Homepage figures redesigned: engraved ledger, rolling numerals, astrolabe countdown, admissions proclamation
+built (UTC) 2026-12-14T12:34:04Z
 assets      shrs-pwa-9deee834ac
 pages       176
 
