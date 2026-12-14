@@ -171,4 +171,86 @@
     }
     frame();
   });
+  /* ---------------- events: the notice board and the News & Events diary ----------------
+     One file, /data/events.json, feeds both. An event disappears by itself once it ends. */
+  var boards=d.querySelectorAll('[data-events]');
+  if(boards.length&&window.fetch){
+    var L=rtl?'ar':'en';
+    var T={en:{starts:'Starts in',now:'Happening now',d:'d',h:'h',m:'m',ics:'Add to calendar',when:'When',where:'Where',speaker:'Speaker',more:'More upcoming'},
+           ar:{starts:'تبدأ بعد',now:'جارية الآن',d:'يوم',h:'ساعة',m:'دقيقة',ics:'أضِف إلى التقويم',when:'الموعد',where:'المكان',speaker:'المحاضر',more:'فعاليات قادمة أخرى'}}[L];
+    var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var tx=function(o){return o?(o[L]||o.en||''):'';};
+    var fmt=function(dt,o){try{return dt.toLocaleString(L==='ar'?'ar':'en-GB',Object.assign({timeZone:'Africa/Lagos',numberingSystem:'latn'},o));}catch(e){return dt.toDateString();}};
+    var IC={
+      speaker:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>',
+      when:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+      where:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
+      online:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg>'
+    };
+    function ics(ev){
+      var z=function(dt){return dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');};
+      var s0=new Date(ev.start),e0=new Date(ev.end||+new Date(ev.start)+7200000);
+      var fold=function(t){return String(t).replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n');};
+      var body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sultan Hanafi Royal Schools//Events//EN','BEGIN:VEVENT',
+        'UID:'+ev.id+'@shroyalschools.com','DTSTAMP:'+z(new Date()),'DTSTART:'+z(s0),'DTEND:'+z(e0),
+        'SUMMARY:'+fold(tx(ev.kind)+': '+tx(ev.title)),'LOCATION:'+fold(tx(ev.venue)),
+        'DESCRIPTION:'+fold([tx(ev.subtitle),tx(ev.speaker),tx(ev.online)].filter(Boolean).join('\n')),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+      var a=d.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar'}));a.download=ev.id+'.ics';
+      d.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    }
+    function card(ev,feat){
+      var s0=new Date(ev.start),e0=new Date(ev.end||+s0+7200000);
+      var time=fmt(s0,{hour:'numeric',minute:'2-digit'})+' – '+fmt(e0,{hour:'numeric',minute:'2-digit'});
+      var meta='';
+      if(ev.speaker)meta+='<li>'+IC.speaker+'<span><i>'+T.speaker+'</i>'+esc(tx(ev.speaker))+'</span></li>';
+      meta+='<li>'+IC.when+'<span><i>'+T.when+'</i>'+esc(fmt(s0,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' · '+esc(time)+'</span></li>';
+      if(ev.venue)meta+='<li>'+IC.where+'<span><i>'+T.where+'</i>'+esc(tx(ev.venue))+'</span></li>';
+      if(ev.online)meta+='<li>'+IC.online+'<span>'+esc(tx(ev.online))+'</span></li>';
+      var link=ev.link&&ev.link.href?'<a class="sx-ev-link" href="'+esc(ev.link.href)+'" rel="noopener" target="_blank">'+esc(tx(ev.link.label))+'</a>':'';
+      return '<article class="sx-ev'+(feat?' is-feat':'')+'" data-ev="'+esc(ev.id)+'">'
+        +'<div class="sx-ev-leaf" aria-hidden="true"><span class="m">'+esc(fmt(s0,{month:'short'}))+'</span><b>'+esc(fmt(s0,{day:'numeric'}))+'</b><span class="w">'+esc(fmt(s0,{weekday:'long'}))+'</span></div>'
+        +'<div class="sx-ev-main"><p class="sx-ev-kind">'+esc(tx(ev.kind))+'</p><h3 class="sx-ev-t">'+esc(tx(ev.title))+'</h3>'
+        +(ev.subtitle?'<p class="sx-ev-sub">'+esc(tx(ev.subtitle))+'</p>':'')
+        +'<ul class="sx-ev-meta">'+meta+'</ul>'+(ev.note?'<p class="sx-ev-note">'+esc(tx(ev.note))+'</p>':'')+'</div>'
+        +'<div class="sx-ev-side"><p class="sx-ev-in"><i>'+T.starts+'</i><b data-ev-cd="'+esc(ev.start)+'" data-ev-end="'+esc(e0.toISOString())+'">—</b></p>'
+        +'<button type="button" class="sx-btn sx-ev-ics">'+T.ics+'</button>'+link+'</div></article>';
+    }
+    function mini(ev){
+      var s0=new Date(ev.start);
+      return '<li><span class="sx-evm-d">'+esc(fmt(s0,{day:'numeric',month:'short'}))+'</span><span class="sx-evm-k">'+esc(tx(ev.kind))+'</span><span class="sx-evm-t">'+esc(tx(ev.title))+'</span></li>';
+    }
+    function tickAll(){
+      var now=Date.now();
+      d.querySelectorAll('[data-ev-cd]').forEach(function(b){
+        var s0=Date.parse(b.dataset.evCd),e0=Date.parse(b.dataset.evEnd),ms=s0-now;
+        if(now>=e0){var c=b.closest('.sx-ev');if(c)c.remove();return;}
+        if(ms<=0){b.textContent=T.now;b.parentNode.classList.add('is-now');return;}
+        var dd=Math.floor(ms/86400000),hh=Math.floor(ms%86400000/3600000),mm=Math.floor(ms%3600000/60000);
+        var u=function(n,l){return '<span>'+n+'<small>'+l+'</small></span>';};
+        var pl=function(n,f){if(L!=='ar')return f[0];return n===1?f[1]:n===2?f[2]:(n>=3&&n<=10)?f[3]:f[1];};
+        b.innerHTML=(dd?u(dd,pl(dd,[T.d,'يوم','يومان','أيام'])):'')+u(hh,pl(hh,[T.h,'ساعة','ساعتان','ساعات']))+u((mm<10?'0':'')+mm,pl(mm,[T.m,'دقيقة','دقيقتان','دقائق']));
+      });
+    }
+    var hour=new Date().toISOString().slice(0,13).replace(/\D/g,'');
+    fetch('/data/events.json?h='+hour,{headers:{accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.events)return;
+      var now=Date.now();
+      var up=j.events.filter(function(e){var e0=Date.parse(e.end||e.start)+(e.end?0:7200000);return e0>now;}).sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start);});
+      if(!up.length)return;
+      boards.forEach(function(el){
+        var html;
+        if(el.dataset.events==='board'){
+          html='<div class="sx-board-h"><p class="sx-board-k"><span class="sx-board-pin" aria-hidden="true"></span>'+esc(el.dataset.k||'')+'</p><a class="sx-board-all" href="'+esc(el.dataset.all||'/news/#events')+'">'+esc(el.dataset.allL||'')+'</a></div>'+card(up[0],true);
+          if(up.length>1)html+='<p class="sx-evm-h">'+T.more+'</p><ul class="sx-evm">'+up.slice(1,3).map(mini).join('')+'</ul>';
+        }else html=up.map(function(e,i){return card(e,i===0);}).join('');
+        el.innerHTML=html;el.hidden=false;
+        var sec=el.closest('[hidden]');if(sec)sec.hidden=false;
+        el.querySelectorAll('.sx-ev').forEach(function(c){
+          var ev=up.filter(function(e){return e.id===c.dataset.ev;})[0];
+          c.querySelector('.sx-ev-ics').addEventListener('click',function(){ics(ev);});
+        });
+      });
+      tickAll();setInterval(tickAll,20000);
+    }).catch(function(){});
+  }
 })();

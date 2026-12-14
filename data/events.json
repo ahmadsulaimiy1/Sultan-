@@ -1,0 +1,18 @@
+{
+  "_note": "Upcoming events for the homepage notice board and the News & Events page. Times are Lagos time (+01:00). An event disappears by itself once it has ended. Newest edits: keep dates in ISO form.",
+  "events": [
+    {
+      "id": "public-lecture-2026-12-20",
+      "start": "2026-12-20T10:00:00+01:00",
+      "end": "2026-12-20T13:00:00+01:00",
+      "kind": { "en": "Public lecture", "ar": "محاضرة عامة" },
+      "title": { "en": "Digital Society, Social Media and Public Ethics", "ar": "المجتمع الرقمي ووسائل التواصل الاجتماعي والأخلاق العامة" },
+      "subtitle": { "en": "Preserving personal dignity and social harmony online", "ar": "صون الكرامة الشخصية والوئام الاجتماعي على الإنترنت" },
+      "speaker": { "en": "Imam Abdulhakeem Abdulraheem Alkutubi", "ar": "الإمام عبد الحكيم عبد الرحيم الكتبي" },
+      "venue": { "en": "Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road, Ikorodu, Lagos", "ar": "كلية السلطان حنفي الملكية، 15 طريق إيموونلا، موقف AP، متفرّع من طريق غبيريغبي–أغورا، إيكورودو، لاغوس" },
+      "online": { "en": "Also online: meeting code 24e7-5159-86ac", "ar": "وعبر الإنترنت أيضاً: رمز الاجتماع 24e7-5159-86ac" },
+      "note": { "en": "Open to the public. All are warmly invited.", "ar": "مفتوحة للجميع، والدعوة عامة." },
+      "link": { "label": { "en": "Follow on Telegram", "ar": "تابعونا على تيليغرام" }, "href": "https://t.me/shroyalschools" }
+    }
+  ]
+}
