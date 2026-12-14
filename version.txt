@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b18078745fac6a97adf7ecf87305abae710a3005
-short       b18078745
+commit      4430a9bd346ae2bec375741c7ba1923188a7c036
+short       4430a9bd3
 branch      ccr-7543b8da-c7japh
-subject     Full menu: no overlapping sections, Contact entry, Overview labels; Gallery tile and Contact in the red band; Chairman title; full school names; heads' titles; 2017 campus name
-built (UTC) 2026-12-14T01:55:14Z
+subject     Merge main
+built (UTC) 2026-12-14T01:57:12Z
 assets      shrs-pwa-e47df15e24
 pages       160
 
