@@ -1339,7 +1339,7 @@ export const RC_PROGRAMMES = {
   // four — the only gap was that this route never had wording for its first
   // stage. pages/academics-nursery-primary.html is this school's own account
   // of itself: "Sultan Hanafi Nursery and Primary School takes children from
-  // the age of two to the age of ten, from Creche through to Primary 6."
+  // the age of two to the age of ten, from Creche through to Primary 5."
   // Nursery is the years inside that range that precede Primary 1; the page
   // gives no further breakdown (no "Nursery 1 / Nursery 2", no year count for
   // the stage on its own), so none is invented here — the same restraint PRY

@@ -2360,3 +2360,27 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
   .sx #boarding .sx-fees td.sx-fee-t::before{font-weight:700;color:var(--sx-ink);background:linear-gradient(180deg,#FFFDF7,#FBF4E3);}
 }
 @media (min-width:1280px){.sx #boarding .sx-fees thead th[scope="col"]{font-size:10px;letter-spacing:.04em;}}
+
+/* Subjects by stage */
+.sx .sx-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px;}
+.sx .sx-subj-card{padding:26px 28px 28px;border-radius:24px;border:1.5px solid #E5D3A0;background:linear-gradient(180deg,#FFFEFA,#FBF6EA);box-shadow:var(--sx-lift);}
+.sx .sx-subj-card h4{margin:0 0 14px;font:600 22px/1.3 var(--sx-serif);color:var(--sx-ink);}
+.sx .sx-subj-card ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px;}
+.sx .sx-subj-card li{padding:8px 15px 7px;border-radius:999px;background:#fff;border:1px solid #EADBB4;font:500 15px/1.3 var(--sx-sans);color:var(--sx-ink-2);}
+@media (max-width:760px){.sx .sx-subjects{grid-template-columns:1fr;}.sx .sx-subj-card{padding:22px 20px;}}
+
+/* Graduands */
+.sx .sx-grads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:10px;}
+.sx .sx-grad-card{position:relative;padding:30px 30px 28px;border-radius:26px;border:1.5px solid #E5D3A0;background:linear-gradient(180deg,#FFFFFF,#FBF6EA);box-shadow:var(--sx-lift);overflow:hidden;}
+.sx .sx-grad-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--b,#B88A2E),var(--c,#8A6418));}
+.sx .sx-grad-card header{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #EFE2BF;}
+.sx .sx-grad-sub{margin:0;font:700 11px/1.4 var(--sx-display);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--sx-gold-text));}
+.sx .sx-grad-card h3{margin:6px 0 4px;font:600 24px/1.25 var(--sx-serif);color:var(--sx-ink);}
+.sx .sx-grad-n{margin:0;font:500 14px/1.4 var(--sx-sans);color:var(--sx-ink-3);}
+.sx .sx-grad-card ol{margin:0;padding:0;list-style:none;counter-reset:g;columns:2;column-gap:28px;}
+.sx .sx-grad-card li{counter-increment:g;break-inside:avoid;display:flex;gap:10px;align-items:baseline;padding:7px 0;font:500 16px/1.4 var(--sx-sans);color:var(--sx-ink);}
+.sx .sx-grad-card li::before{content:counter(g);flex:0 0 22px;font:600 13px/1 var(--sx-serif);color:var(--c,var(--sx-gold-text));text-align:end;}
+[dir="rtl"] .sx .sx-grad-sub{letter-spacing:0;font-family:'Cairo',var(--sx-sans);font-size:13px;}
+[dir="rtl"] .sx .sx-grad-card li{direction:rtl;}
+@media (max-width:900px){.sx .sx-grads{grid-template-columns:1fr;}}
+@media (max-width:520px){.sx .sx-grad-card ol{columns:1;}.sx .sx-grad-card{padding:24px 20px;}}

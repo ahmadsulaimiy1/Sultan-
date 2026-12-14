@@ -1,12 +1,12 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b37a69df1637ac702a06573a280f8bb3b1af65a8
-short       b37a69df1
+commit      3a586fedf57d3122ceb4c94eae5c90013df9621e
+short       3a586fedf
 branch      ccr-7543b8da-c7japh
-subject     School Fees page for the 2026/2027 session
-built (UTC) 2026-12-14T02:44:40Z
-assets      shrs-pwa-5b0bd3fb30
-pages       164
+subject     Boarding fees and the boarder's list (#176)
+built (UTC) 2026-12-14T02:55:03Z
+assets      shrs-pwa-0203cbd491
+pages       168
 
 If the commit above is not the one you expect, the deploy has not run
 or has not finished. If it IS the one you expect but a page still looks
