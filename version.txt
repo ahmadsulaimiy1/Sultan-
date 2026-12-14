@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c1e9218bc4e2edbf6f368b3e4e0ac8e73df2d74f
-short       c1e9218bc
+commit      c147e42b6586c68a60cd51847428d7b5dd22d8fd
+short       c147e42b6
 branch      ccr-7543b8da-c7japh
-subject     Homepage welcome: a clear promise to parents
-built (UTC) 2026-12-14T09:59:44Z
-assets      shrs-pwa-3cd75d4c60
+subject     Homepage welcome: a clear promise to parents (#185)
+built (UTC) 2026-12-14T10:03:53Z
+assets      shrs-pwa-a8ad5c7550
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

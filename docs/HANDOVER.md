@@ -378,3 +378,8 @@ names.
 - Headline: "Excellence in learning. Firm in faith." (ar: التميّز في العلم، والثبات على الإيمان.) with a promise-to-parents paragraph. The owner chose this direction; keep it.
 - The four facts are Approved (links to /news/provisional-approval/) · Classes Creche to SSS 3 · National curriculum with the Qur'an · Day and boarding. The half-typed "Two campuses, five schools" typer line was removed.
 - In the full design on phones, the WhatsApp, to-top and chat launchers are drawn at 0.8 of their phone size so they no longer cover the hero caption.
+
+## Curriculum positioning (December 2026)
+- Owner's instruction: never present the school as running the national curriculum only. It runs the Nigerian national curriculum **blended with international content and standards**, and every pupil studies the sciences, the arts and humanities, financial intelligence, artificial intelligence, British and American English, Islamic and Arabic studies and Qur'an memorisation.
+- Homepage: lead paragraph, the "Curriculum: National and international, blended" fact, and a new `#learning` section ("One school day, a complete education.") with eight subject tiles (`.sx-people.is-learn`, four columns on laptops). Home meta title and description, the Royal College page and the chat assistant say the same.
+- Do not name a specific international examination board (Cambridge, IGCSE, SAT and so on) until the owner confirms one.
