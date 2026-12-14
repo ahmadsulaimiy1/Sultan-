@@ -220,6 +220,46 @@
   });
 })();
 
+/* Depth: inside every clipping photo frame the picture moves a little
+   slower than the page as it scrolls past, as if seen through a window, and
+   on a computer it eases closer under the pointer. The picture is held at a
+   6% enlargement so its edges never show. Portraits are left untouched so
+   no face is ever cropped. Stands down for visitors who ask for less motion. */
+(function () {
+  var root = document.querySelector('.sx');
+  if (!root || !('IntersectionObserver' in window)) return;
+  if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+      document.documentElement.getAttribute('data-pc-motion') === 'reduced') return;
+  var live = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+    queue();
+  }, { rootMargin: '10% 0px' });
+  root.querySelectorAll('.sx-img, .sx-card-img, .sx-visit-photo').forEach(function (fr) {
+    var img = fr.querySelector('img');
+    if (!img || fr.closest('.sx-hero-media, .sx-reel, .sx-person, .sx-lb')) return;
+    if (/\/(leadership|staff)\//.test(img.currentSrc || img.src)) return;
+    var ov = getComputedStyle(fr).overflow;
+    if (ov !== 'hidden' && ov !== 'clip') return;
+    fr.classList.add('sx-plx');
+    io.observe(fr);
+  });
+  var ticking = false;
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+  function paint() {
+    ticking = false;
+    var vh = innerHeight;
+    live.forEach(function (fr) {
+      var r = fr.getBoundingClientRect();
+      var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+      p = Math.max(-1, Math.min(1, p));
+      fr.style.setProperty('--py', (-p * r.height * 0.025).toFixed(1) + 'px');
+    });
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+})();
+
 /* A band of light crosses each card once as it arrives, so the arrival
    reads on a phone as well as under a pointer. The light lives in its own
    clipped layer, so the card's layout and overflow are left alone. */

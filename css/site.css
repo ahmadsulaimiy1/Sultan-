@@ -2742,3 +2742,13 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
   .sx .sx-cdx-sep{display:flex;}
   .sx .sx-astro-dial{width:200px;}
 }
+
+/* Depth in photo frames (js/sx.js adds .sx-plx): a slow parallax inside the
+   frame and, on a computer, an unhurried move closer under the pointer. */
+.sx .sx-plx img{scale:1.06;translate:0 var(--py,0px);transition:scale 1.6s cubic-bezier(.16,1,.3,1);will-change:translate;}
+.sx .sx-plx.sx-settle:not(.is-settled) img{scale:1.12;}
+@media (hover:hover) and (pointer:fine){.sx .sx-plx:hover img{scale:1.11;}}
+@media (prefers-reduced-motion:reduce){.sx .sx-plx img{scale:1;translate:none;}}
+html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
+.sx .sx-plx.is-settled img{scale:1.06;}
+@media (hover:hover) and (pointer:fine){.sx .sx-plx.sx-plx:hover img{scale:1.11;}}
