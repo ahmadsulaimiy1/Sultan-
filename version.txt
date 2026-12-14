@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      136bf251fb9e52f42dbe3bd0986cf46c9f86bbb2
-short       136bf251f
+commit      0a1e07d754e0fe0355bab96d98dd68bcad7e27d5
+short       0a1e07d75
 branch      ccr-7543b8da-c7japh
-subject     Al-Mursil, the CLEVER showcase, helper prompts and a better-placed display switch (#192)
-built (UTC) 2026-12-14T11:04:08Z
+subject     Mursil, varied greetings and lines, and the gold curtain without the wait
+built (UTC) 2026-12-14T11:04:36Z
 assets      shrs-pwa-4ef96522d5
 pages       176
 
