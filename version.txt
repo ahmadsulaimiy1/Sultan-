@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      2e58f952b817edfb127d95c09f0d1406d0afdddc
-short       2e58f952b
+commit      558959eabd98b346c2c0e9692d4d2fb83c17197c
+short       558959eab
 branch      ccr-7543b8da-c7japh
-subject     Four facts: living gold frame (#210)
-built (UTC) 2026-12-14T17:05:02Z
+subject     Slower gold frame light, 3D depth restored; travelling light on figures cards
+built (UTC) 2026-12-14T17:06:31Z
 assets      shrs-pwa-bf26a6de02
 pages       176
 
