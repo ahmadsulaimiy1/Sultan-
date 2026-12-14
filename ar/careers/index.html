@@ -101,7 +101,8 @@
     var raw = localStorage.getItem('shrsPersonalisation_v2');
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
-    html.setAttribute('data-pc-theme', (!p.theme || p.theme === 'royal') ? 'light' : p.theme);
+    html.setAttribute('data-pc-theme', 'light');
+    if (p.theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
     html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
@@ -158,12 +159,13 @@
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
 <link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
+<link rel="stylesheet" href="/css/midnight.css?v=5eb584d571">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/careers/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/careers/" />
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/careers/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/careers/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/careers/" />
-<meta name="shrs-build" content="shrs-pwa-4e15c16e48">
+<meta name="shrs-build" content="shrs-pwa-9e7bc7b67d">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1198,7 +1200,6 @@
         <div class="pc-option">
           <div class="pc-option-label"><span class="pc-option-title">المظهر</span></div>
           <div class="pc-segmented" data-pc-set="theme" role="radiogroup" aria-label="المظهر">
-            <button type="button" data-value="royal" role="radio">الملكي</button>
             <button type="button" data-value="light" role="radio" aria-checked="true" class="is-active">فاتح (افتراضي)</button>
             <button type="button" data-value="dark" role="radio">داكن</button>
           </div>
@@ -1658,8 +1659,8 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=7c6bfe87a8" defer></script>
-<script src="/js/personalisation.js?v=4621278274" defer></script>
-<script src="/js/edition-toggle.js?v=dce1ef6847" defer></script>
+<script src="/js/personalisation.js?v=c8cf0a636e" defer></script>
+<script src="/js/edition-toggle.js?v=6f9a190197" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=a46389f1a0" defer></script>
 <script src="/js/regalia.js?v=dcbc4f952c" defer></script>
