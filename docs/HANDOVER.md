@@ -372,3 +372,9 @@ names.
 - In the full design the floating controls (.whatsapp-float, .to-top, .assistant-root), the sheet and the footer switch are scaled by zoom:var(--vz) so they keep their phone size; the chat panel is fitted to the screen width.
 - Portal, prospectus and other hand-made pages keep their responsive layout (the script lives only in the shared head partial).
 - Colour fidelity: meta color-scheme "only light" + CSS color-scheme (Chrome/Opera/Brave/Edge auto-dark); a prefers-color-scheme rule so Samsung Internet does not force its dark inversion; meta darkreader-lock (Dark Reader extension); format-detection off (iOS no longer recolours numbers blue); text-size-adjust:100% (no uneven font boosting); every Cache-Control in _headers carries no-transform (data-saver browsers and networks may not recompress images or CSS). The same colour lock was added to the 85 hand-made pages.
+
+
+## Homepage welcome (December 2026)
+- Headline: "Excellence in learning. Firm in faith." (ar: التميّز في العلم، والثبات على الإيمان.) with a promise-to-parents paragraph. The owner chose this direction; keep it.
+- The four facts are Approved (links to /news/provisional-approval/) · Classes Creche to SSS 3 · National curriculum with the Qur'an · Day and boarding. The half-typed "Two campuses, five schools" typer line was removed.
+- In the full design on phones, the WhatsApp, to-top and chat launchers are drawn at 0.8 of their phone size so they no longer cover the hero caption.
