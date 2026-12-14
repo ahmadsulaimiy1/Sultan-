@@ -63,7 +63,7 @@
     "slug": "academics-nursery-primary",
     "output": "academics/nursery-primary/index.html",
     "title": "Sultan Hanafi Nursery & Primary School — Sultan Hanafi Royal Schools",
-    "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 5, ages two to ten, the Nigerian curriculum with daily Islamic formation.",
+    "description": "Sultan Hanafi Nursery and Primary School in Ikorodu: Creche to Primary 5, ages two to ten, a blended national and international curriculum with daily Islamic formation.",
     "contentFile": "pages/academics-nursery-primary.html",
     "altHref": "/ar/academics/nursery-primary/",
     "prestige": true,
@@ -2507,6 +2507,176 @@
     "lang": "yo",
     "dir": "ltr",
     "altHref": "/admission/fees/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-fr",
+    "output": "fr/academics/index.html",
+    "title": "Enseignement — Sultan Hanafi Royal Schools",
+    "description": "Les cinq écoles de Sultan Hanafi Royal Schools à Ikorodu : âges, programmes, départements du Royal College, examens et ce qu’un élève obtient en fin de parcours.",
+    "contentFile": "pages/academics.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/academics/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-yo",
+    "output": "yo/academics/index.html",
+    "title": "Ẹ̀kọ́ — Sultan Hanafi Royal Schools",
+    "description": "Ilé-ẹ̀kọ́ márààrún ti Sultan Hanafi Royal Schools ní Ìkọrọdú: ọjọ́ orí, ètò ẹ̀kọ́, ẹ̀ka Royal College, ìdánwò àti ohun tí akẹ́kọ̀ọ́ ń gbà nígbà tí ó bá parí.",
+    "contentFile": "pages/academics.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/academics/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-nursery-primary-fr",
+    "output": "fr/academics/nursery-primary/index.html",
+    "title": "Sultan Hanafi Nursery & Primary School — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Nursery and Primary School à Ikorodu : de la crèche au Primary 5, de deux à dix ans, un programme national et international combiné avec une formation islamique quotidienne.",
+    "contentFile": "pages/academics-nursery-primary.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/academics/nursery-primary/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-nursery-primary-yo",
+    "output": "yo/academics/nursery-primary/index.html",
+    "title": "Sultan Hanafi Nursery & Primary School — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Nursery and Primary School ní Ìkọrọdú: Creche sí Primary 5, ọmọ ọdún méjì sí mẹ́wàá, ètò ẹ̀kọ́ àpapọ̀ ti orílẹ̀-èdè àti àgbáyé pẹ̀lú ìdàgbàsókè Ìsìláàmù ojoojúmọ́.",
+    "contentFile": "pages/academics-nursery-primary.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/academics/nursery-primary/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-royal-college-fr",
+    "output": "fr/academics/royal-college/index.html",
+    "title": "Sultan Hanafi Royal College — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Royal College à Ikorodu : de la JSS 1 à la SSS 3 dès dix ans, sept départements, des laboratoires, le BECE, le WAEC et le NECO, en externat et en internat.",
+    "contentFile": "pages/academics-royal-college.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/academics/royal-college/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-royal-college-yo",
+    "output": "yo/academics/royal-college/index.html",
+    "title": "Sultan Hanafi Royal College — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Royal College ní Ìkọrọdú: JSS 1 sí SSS 3 láti ọmọ ọdún mẹ́wàá, ẹ̀ka méje, yàrá ìwádìí, BECE, WAEC àti NECO, ọ̀sán àti ibùgbé.",
+    "contentFile": "pages/academics-royal-college.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/academics/royal-college/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-arabic-islamic-studies-fr",
+    "output": "fr/academics/arabic-islamic-studies/index.html",
+    "title": "Sultan Hanafi School of Islamic & Arabic Studies — Sultan Hanafi Royal Schools",
+    "description": "L’arabe et les sciences islamiques selon le programme saoudien, pour tous les âges, les après-midi en semaine et le week-end, à Ikorodu.",
+    "contentFile": "pages/academics-arabic-islamic-studies.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/academics/arabic-islamic-studies/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-arabic-islamic-studies-yo",
+    "output": "yo/academics/arabic-islamic-studies/index.html",
+    "title": "Sultan Hanafi School of Islamic & Arabic Studies — Sultan Hanafi Royal Schools",
+    "description": "Lárúbáwá àti ìmọ̀ Ìsìláàmù lórí ètò ẹ̀kọ́ Saudi, fún gbogbo ọjọ́ orí, ní ọ̀sán ọjọ́ iṣẹ́ àti ní òpin ọ̀sẹ̀, ní Ìkọrọdú.",
+    "contentFile": "pages/academics-arabic-islamic-studies.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/academics/arabic-islamic-studies/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-quran-college-fr",
+    "output": "fr/academics/quran-college/index.html",
+    "title": "Sultan Hanafi Qur'an College — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Qur'an College à Ikorodu : le Hifz de tout le Coran en 24 à 36 mois, en externat ou en internat, jusqu’à l’Ijazah.",
+    "contentFile": "pages/academics-quran-college.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/academics/quran-college/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "academics-quran-college-yo",
+    "output": "yo/academics/quran-college/index.html",
+    "title": "Sultan Hanafi Qur'an College — Sultan Hanafi Royal Schools",
+    "description": "Sultan Hanafi Qur'an College ní Ìkọrọdú: Hifz gbogbo Al-Qur'ān ní oṣù 24 sí 36, ní ọ̀sán tàbí ní ibùgbé, títí dé Ijazah.",
+    "contentFile": "pages/academics-quran-college.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/academics/quran-college/",
     "prestige": true,
     "extraCss": [
       "/css/site.css"
