@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      699e1bc3b930786d436851a73fd2942af8629d73
-short       699e1bc3b
+commit      02b86fb31503ed148fe6f7efe3515ce6aa484e16
+short       02b86fb31
 branch      ccr-7543b8da-c7japh
-subject     Explain Desktop-site mode when the phone layout cannot apply
-built (UTC) 2026-12-14T11:51:01Z
-assets      shrs-pwa-c04271a809
+subject     Merge main
+built (UTC) 2026-12-14T12:24:57Z
+assets      shrs-pwa-07a78525a7
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

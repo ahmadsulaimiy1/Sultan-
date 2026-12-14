@@ -2543,3 +2543,123 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
   .sx .sx-clv *,.sx .sx-clv *::before,.sx .sx-clv *::after{animation:none !important;transition:none !important;}
   .sx .sx-clv.is-live:not(.is-in) .sx-clv-l{opacity:1;transform:none;filter:none;}
 }
+
+/* ================================================================ THE SCHOOL IN FIGURES
+   A deep royal panel: six figures that count up inside drawing gold rings as
+   the panel arrives, a live visit counter, the countdown to the next term
+   and the admissions card. A figure the school has not confirmed is simply
+   not shown (the card carries `hidden` until js/showcase.js fills it). */
+.sx .sx-figs-panel{position:relative;overflow:hidden;margin-top:40px;padding:clamp(28px,4vw,52px);border-radius:30px;color:#F7EEDF;isolation:isolate;
+  background:radial-gradient(120% 90% at 10% 0%,#5A1020 0%,#2A0810 45%,#140608 100%);
+  box-shadow:0 40px 80px -40px rgba(42,8,16,.7),inset 0 0 0 1px rgba(233,206,138,.35);}
+.sx .sx-figs-panel::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;
+  background:repeating-linear-gradient(90deg,rgba(233,206,138,.35) 0 1px,transparent 1px 120px),repeating-linear-gradient(0deg,rgba(233,206,138,.25) 0 1px,transparent 1px 120px);
+  -webkit-mask:radial-gradient(80% 70% at 50% 40%,#000,transparent);mask:radial-gradient(80% 70% at 50% 40%,#000,transparent);}
+.sx .sx-figs-aura{position:absolute;z-index:-1;width:60%;aspect-ratio:1;left:-10%;top:-30%;border-radius:50%;filter:blur(40px);opacity:.55;
+  background:conic-gradient(from 0deg,rgba(233,206,138,.0),rgba(233,206,138,.45),rgba(179,36,55,.5),rgba(233,206,138,.0));animation:sxAura 18s linear infinite;}
+@keyframes sxAura{to{transform:rotate(360deg);}}
+.sx .sx-figs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;}
+.sx .sx-fig{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 10px 20px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(233,206,138,.28);
+  backdrop-filter:blur(6px);transition:transform .6s cubic-bezier(.2,.8,.2,1),border-color .6s ease;}
+.sx .sx-fig:hover{transform:translateY(-6px);border-color:rgba(233,206,138,.7);}
+.sx .sx-fig-ring{position:relative;display:grid;place-items:center;width:116px;height:116px;margin-bottom:6px;}
+.sx .sx-fig-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.sx .sx-fig-ring circle{fill:none;stroke:rgba(233,206,138,.16);stroke-width:3;}
+.sx .sx-fig-ring .is-arc{stroke:#E2C27A;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;filter:drop-shadow(0 0 6px rgba(233,206,138,.6));
+  transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1);}
+.sx .sx-fig.is-counted .sx-fig-ring .is-arc{stroke-dashoffset:var(--arc,40);}
+.sx .sx-fig-num{position:absolute;top:22px;left:0;right:0;height:116px;display:grid;place-items:center;font:600 clamp(36px,3.6vw,48px)/1 var(--sx-serif);
+  color:#FFF6DF;font-variant-numeric:tabular-nums;text-shadow:0 0 24px rgba(233,206,138,.45);}
+.sx .sx-fig-l{margin-top:8px;font:600 12px/1.2 'Cinzel','Amiri',serif;letter-spacing:.2em;text-transform:uppercase;color:#E9CE8A;}
+.sx .sx-fig-s{margin-top:6px;font:400 13px/1.45 var(--sx-sans);color:rgba(247,238,223,.72);max-width:20ch;}
+[dir="rtl"] .sx .sx-fig-l{font-family:'Cairo',var(--sx-sans);letter-spacing:0;font-size:15px;}
+[dir="rtl"] .sx .sx-fig-s{font-family:'Cairo',var(--sx-sans);}
+.sx .sx-fig[data-live] .sx-fig-l::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:8px;vertical-align:2px;border-radius:50%;background:#3BD07F;box-shadow:0 0 0 0 rgba(59,208,127,.6);animation:sxLive 1.8s ease-out infinite;}
+@keyframes sxLive{to{box-shadow:0 0 0 9px rgba(59,208,127,0);}}
+.sx .sx-cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:22px;}
+.sx .sx-cd,.sx .sx-adm{position:relative;overflow:hidden;padding:24px 26px;border-radius:22px;border:1px solid rgba(233,206,138,.4);
+  background:linear-gradient(150deg,rgba(233,206,138,.16),rgba(255,255,255,.03));}
+.sx .sx-cd::after,.sx .sx-adm::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,246,223,.22) 48%,transparent 66%) -150% 0/250% 100% no-repeat;animation:sxSheen 7s ease-in-out infinite;}
+@keyframes sxSheen{0%,70%{background-position:-150% 0;}100%{background-position:250% 0;}}
+.sx .sx-cd-h,.sx .sx-adm-h{margin:0 0 14px;font:600 13px/1.3 'Cinzel','Amiri',serif;letter-spacing:.18em;text-transform:uppercase;color:#E9CE8A;}
+[dir="rtl"] .sx .sx-cd-h,[dir="rtl"] .sx .sx-adm-h{font-family:'Cairo',var(--sx-sans);letter-spacing:0;font-size:16px;}
+.sx .sx-cd-units{display:flex;gap:10px;}
+.sx .sx-cd-u{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.sx .sx-cd-u b{position:relative;display:grid;place-items:center;width:100%;height:70px;border-radius:14px;font:600 38px/1 var(--sx-serif);color:#FFF6DF;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#3A0D16 0%,#3A0D16 49%,#2A0810 51%,#2A0810 100%);box-shadow:inset 0 0 0 1px rgba(233,206,138,.35),0 10px 20px -12px rgba(0,0,0,.6);}
+.sx .sx-cd-u b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45);}
+.sx .sx-cd-u b.is-flip{animation:sxFlip .5s cubic-bezier(.3,.7,.3,1);}
+@keyframes sxFlip{0%{transform:rotateX(0);}45%{transform:rotateX(-80deg);filter:brightness(1.4);}100%{transform:rotateX(0);}}
+.sx .sx-cd-u i{font:500 11px/1 var(--sx-sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,238,223,.7);}
+[dir="rtl"] .sx .sx-cd-u i{letter-spacing:0;font-size:13px;font-family:'Cairo',var(--sx-sans);}
+.sx .sx-cd-date{margin:14px 0 2px;font:600 18px/1.3 var(--sx-serif);color:#FFF6DF;}
+.sx .sx-cd-note{margin:0;font:400 12.5px/1.4 var(--sx-sans);color:rgba(247,238,223,.6);}
+.sx .sx-cd-live,.sx .sx-adm-dot{position:absolute;top:22px;inset-inline-end:22px;width:9px;height:9px;border-radius:50%;background:#3BD07F;animation:sxLive 1.8s ease-out infinite;}
+.sx .sx-adm-p{margin:0 0 18px;font:400 16px/1.6 var(--sx-sans);color:rgba(247,238,223,.86);max-width:44ch;}
+[dir="rtl"] .sx .sx-adm-p{font-family:'Cairo',var(--sx-sans);}
+.sx .sx-adm-a{display:flex;flex-wrap:wrap;align-items:center;gap:18px;}
+.sx .sx-adm-link{color:#E9CE8A;font:600 14px/1.2 var(--sx-sans);text-decoration:underline;text-underline-offset:4px;}
+@media (max-width:700px){.sx .sx-figs{grid-template-columns:repeat(2,1fr);gap:12px;}.sx .sx-fig-ring{width:96px;height:96px;}.sx .sx-fig-num{height:96px;font-size:32px;}.sx .sx-cd-u b{height:58px;font-size:30px;}}
+
+/* ================================================================ THE PHOTO REEL
+   Eight photographs, one at a time: each arrives with a slow cinematic push
+   (Ken Burns), its caption rising line by line over a soft dark foot. A gold
+   bar for each slide fills while it is shown; thumbnails below; swipe,
+   arrows and keys all move it. It turns only while on screen and pauses
+   under the pointer. */
+.sx .sx-reel{margin-top:36px;}
+.sx .sx-reel-stage{position:relative;overflow:hidden;border-radius:28px;aspect-ratio:16/9;background:#140608;
+  box-shadow:0 40px 80px -40px rgba(20,24,32,.7),0 0 0 1px rgba(198,161,91,.5);touch-action:pan-y;}
+.sx .sx-reel-list{list-style:none;margin:0;padding:0;position:absolute;inset:0;}
+.sx .sx-reel-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s;}
+.sx .sx-reel-s.is-on{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s;z-index:1;}
+.sx .sx-reel-s figure{margin:0;position:absolute;inset:0;}
+.sx .sx-reel-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transform-origin:var(--o,50% 50%);}
+.sx .sx-reel-s:nth-child(odd){--o:30% 40%;}
+.sx .sx-reel-s:nth-child(even){--o:70% 60%;}
+.sx .sx-reel-s.is-on img{animation:sxKen 9s ease-out forwards;}
+@keyframes sxKen{from{transform:scale(1.12);}to{transform:scale(1.0);}}
+.sx .sx-reel-s figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,6,4,0) 45%,rgba(10,6,4,.78) 100%);}
+.sx .sx-reel-s figcaption{position:absolute;z-index:2;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:clamp(44px,6vw,64px);color:#FFF6DF;display:flex;flex-direction:column;gap:6px;}
+.sx .sx-reel-s figcaption > *{opacity:0;transform:translateY(16px);}
+.sx .sx-reel-s.is-on figcaption > *{animation:sxCap .9s cubic-bezier(.2,.8,.2,1) forwards;}
+.sx .sx-reel-s.is-on figcaption > :nth-child(2){animation-delay:.15s;}
+.sx .sx-reel-s.is-on figcaption > :nth-child(3){animation-delay:.3s;}
+.sx .sx-reel-s.is-on figcaption > :nth-child(4){animation-delay:.45s;}
+@keyframes sxCap{to{opacity:1;transform:none;}}
+.sx .sx-reel-n{font:600 11px/1 var(--sx-sans);letter-spacing:.24em;color:rgba(255,246,223,.7);}
+.sx .sx-reel-e{align-self:flex-start;padding:5px 12px;border-radius:999px;font:600 11px/1 'Cinzel','Amiri',serif;letter-spacing:.18em;text-transform:uppercase;color:#2A1A06;background:linear-gradient(180deg,#F1DDA4,#C6A15B);}
+.sx .sx-reel-s b{font:600 clamp(26px,3.4vw,46px)/1.1 var(--sx-serif);text-shadow:0 2px 18px rgba(0,0,0,.5);}
+.sx .sx-reel-l{max-width:52ch;font:400 clamp(14px,1.3vw,17px)/1.55 var(--sx-sans);color:rgba(255,246,223,.88);}
+[dir="rtl"] .sx .sx-reel-e{letter-spacing:0;font-family:'Cairo',var(--sx-sans);font-size:13px;}
+[dir="rtl"] .sx .sx-reel-s b{font-family:'Amiri','Cairo',serif;}
+[dir="rtl"] .sx .sx-reel-l{font-family:'Cairo',var(--sx-sans);}
+.sx .sx-reel-bar{position:absolute;z-index:3;left:clamp(20px,4vw,48px);right:clamp(20px,4vw,48px);bottom:22px;display:flex;gap:8px;}
+.sx .sx-reel-bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,246,223,.25);overflow:hidden;}
+.sx .sx-reel-bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#C6A15B,#F1DDA4);}
+.sx .sx-reel-bar i.is-done b{width:100%;}
+.sx .sx-reel.is-playing .sx-reel-bar i.is-on b{animation:sxBar var(--reel-t,6.5s) linear forwards;}
+.sx .sx-reel:not(.is-playing) .sx-reel-bar i.is-on b{width:100%;}
+@keyframes sxBar{to{width:100%;}}
+.sx .sx-reel-btn{position:absolute;z-index:3;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#2A1A06;border:1px solid rgba(255,246,223,.6);background:rgba(255,246,223,.82);backdrop-filter:blur(6px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s ease;}
+.sx .sx-reel-btn svg{width:22px;height:22px;}
+.sx .sx-reel-btn:hover{transform:scale(1.08);background:#FFF6DF;}
+.sx .sx-reel-btn.is-prev{left:18px;}.sx .sx-reel-btn.is-next{right:18px;}
+[dir="rtl"] .sx .sx-reel-btn svg{transform:scaleX(-1);}
+[dir="rtl"] .sx .sx-reel-btn.is-prev{left:auto;right:18px;}[dir="rtl"] .sx .sx-reel-btn.is-next{right:auto;left:18px;}
+.sx .sx-reel-thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:14px;}
+.sx .sx-reel-t{position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#ddd;opacity:.55;filter:saturate(.7);
+  transition:opacity .5s ease,filter .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);}
+.sx .sx-reel-t img{width:100%;height:100%;object-fit:cover;display:block;}
+.sx .sx-reel-t i{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .5s ease;}
+.sx .sx-reel-t.is-on{opacity:1;filter:none;transform:translateY(-4px);}
+.sx .sx-reel-t.is-on i{box-shadow:inset 0 0 0 3px #C6A15B;}
+.sx .sx-reel-t:hover{opacity:.9;filter:none;}
+@media (max-width:700px){.sx .sx-reel-stage{aspect-ratio:4/5;border-radius:20px;}.sx .sx-reel-btn{width:42px;height:42px;margin-top:-21px;}.sx .sx-reel-thumbs{grid-template-columns:repeat(4,1fr);gap:8px;}}
+@media (prefers-reduced-motion:reduce){.sx .sx-reel-s.is-on img{animation:none;transform:none;}.sx .sx-figs-aura,.sx .sx-cd::after,.sx .sx-adm::after{animation:none;}}
+.sx .sx-fig[hidden],.sx .sx-cd[hidden]{display:none !important;}
+.sx .sx-reel-s figcaption b{color:#FFF6DF;}
+.sx .sx-reel-n{direction:ltr;unicode-bidi:isolate;align-self:flex-start;}
