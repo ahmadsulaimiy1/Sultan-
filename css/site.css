@@ -2975,3 +2975,4 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 .sx.is-ready .sx-pillars.sx-rv.is-in li::after{transform:scaleX(1);}
 @media (prefers-reduced-motion:reduce){.sx.is-ready .sx-pillars.sx-rv li,.sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}}
 html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li,html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}
+.sx .sx-hero-text .sx-lead strong{font-weight:600;color:var(--sx-ink);}
