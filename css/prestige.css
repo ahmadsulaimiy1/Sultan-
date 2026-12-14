@@ -1650,7 +1650,7 @@
 .cert-verify-form input{
   flex:1;min-width:240px;padding:15px 18px;border-radius:var(--pr-r-pill);
   border:1px solid rgba(var(--lv-gs,198,161,91),.4);background:rgb(var(--lv-p1,255,253,249));
-  font-family:'Jost','Inter',sans-serif;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.06em;
+  font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;letter-spacing:.06em;
   box-shadow:inset 0 2px 5px rgba(var(--lv-cfd2s,42,28,16),.07);
   transition:border-color .3s,box-shadow .3s;}
 .cert-verify-form input:focus{outline:none;border-color:var(--pr-gold);

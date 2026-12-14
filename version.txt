@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      a83936fcaa51cd19d9161afd13a332d1686e92e5
-short       a83936fca
+commit      5096af7ee90ce9af5353eafcbf33da0b58f4f7db
+short       5096af7ee
 branch      ccr-7543b8da-c7japh
-subject     House numerals: Jost digits site-wide, matched to each typeface
-built (UTC) 2026-12-14T13:29:29Z
-assets      shrs-pwa-6501ea5182
+subject     Revert site-wide Jost numerals; numbers return to their original faces
+built (UTC) 2026-12-14T15:21:08Z
+assets      shrs-pwa-a7b528dfdf
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

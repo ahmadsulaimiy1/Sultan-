@@ -2809,7 +2809,7 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
 .cc-reissue-dialog::backdrop{background:rgba(8,5,2,.72);backdrop-filter:blur(2px);}
 .cc-reissue-dialog h3{font-family:'Cinzel','Amiri',serif;letter-spacing:.06em;color:#F3DFAE;margin:0 0 8px;}
 .cc-reissue-serial-line{font-size:.8rem;line-height:1.55;color:rgba(247,238,223,.8);margin:0 0 14px;}
-.cc-reissue-serial-line strong{color:#E9CE8A;font-family:'Jost','Inter',sans-serif;font-weight:500;letter-spacing:.06em;}
+.cc-reissue-serial-line strong{color:#E9CE8A;font-family:'Courier New',monospace;}
 .cc-reissue-dialog label{display:block;font-size:.74rem;letter-spacing:.04em;color:rgba(233,206,138,.85);margin:0 0 12px;}
 .cc-reissue-dialog input,.cc-reissue-dialog select,.cc-reissue-dialog textarea{display:block;width:100%;margin-top:5px;
   background:#0E0903;border:1px solid rgba(233,206,138,.3);border-radius:7px;color:#F7EEDF;padding:8px 10px;font-size:.9rem;}
