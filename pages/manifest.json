@@ -1432,5 +1432,425 @@
     "extraScripts": [
       "/js/sx.js"
     ]
+  },
+  {
+    "slug": "videos-fr",
+    "output": "fr/videos/index.html",
+    "title": "Galerie vidéo — Sultan Hanafi Royal Schools",
+    "description": "Films de la vie scolaire et des grands moments de Sultan Hanafi Royal Schools, à Ikorodu.",
+    "contentFile": "pages/videos.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/videos/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "videos-yo",
+    "output": "yo/videos/index.html",
+    "title": "Fídíò — Sultan Hanafi Royal Schools",
+    "description": "Àwọn fídíò ìgbésí ayé ilé-ẹ̀kọ́ àti àwọn ayẹyẹ Sultan Hanafi Royal Schools, Ìkọrọdú.",
+    "contentFile": "pages/videos.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/videos/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "announcements-fr",
+    "output": "fr/announcements/index.html",
+    "title": "Avis — Sultan Hanafi Royal Schools",
+    "description": "Avis d’admission, événements, avis pédagogiques et lettres aux parents de Sultan Hanafi Royal Schools, par catégorie.",
+    "contentFile": "pages/announcements.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/announcements/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "announcements-yo",
+    "output": "yo/announcements/index.html",
+    "title": "Àwọn Ìkéde — Sultan Hanafi Royal Schools",
+    "description": "Ìkéde ìgbàwọlé, àwọn ìṣẹ̀lẹ̀, ìkéde ẹ̀kọ́ àti lẹ́tà sí àwọn òbí láti Sultan Hanafi Royal Schools, ní ìsọ̀rí-ìsọ̀rí.",
+    "contentFile": "pages/announcements.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/announcements/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "marketplace-fr",
+    "output": "fr/marketplace/index.html",
+    "title": "La boutique — Sultan Hanafi Royal Schools",
+    "description": "Manuels, uniformes, fournitures, matériel d’apprentissage du Coran et de l’arabe, et publications propres à SHRS.",
+    "contentFile": "pages/marketplace.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/marketplace/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "marketplace-yo",
+    "output": "yo/marketplace/index.html",
+    "title": "Ọjà — Sultan Hanafi Royal Schools",
+    "description": "Ìwé-ẹ̀kọ́, aṣọ ilé-ẹ̀kọ́, ohun-èlò ìkọ̀wé, ohun-èlò fún kíkọ́ Al-Qur'ān àti èdè Lárúbáwá, àti àwọn ìwé tí SHRS fúnra rẹ̀ tẹ̀ jáde.",
+    "contentFile": "pages/marketplace.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/marketplace/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-certificate-fr",
+    "output": "fr/verify-certificate/index.html",
+    "title": "Vérifier un certificat — Sultan Hanafi Royal Schools",
+    "description": "Confirmez l’authenticité d’un certificat ou d’une ijazah délivré par Sultan Hanafi Royal Schools grâce au numéro de référence imprimé.",
+    "contentFile": "pages/verify-certificate.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/verify-certificate/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-certificate-yo",
+    "output": "yo/verify-certificate/index.html",
+    "title": "Ṣàyẹ̀wò Ìwé-ẹ̀rí — Sultan Hanafi Royal Schools",
+    "description": "Jẹ́rìí sí i pé ìwé-ẹ̀rí tàbí Ijazah tí Sultan Hanafi Royal Schools fúnni jẹ́ ojúlówó, pẹ̀lú nọ́ńbà ìtọ́kasí tí a tẹ̀ sí i.",
+    "contentFile": "pages/verify-certificate.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/verify-certificate/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-graduation-document-fr",
+    "output": "fr/verify-graduation-document/index.html",
+    "title": "Vérifier un document de fin d’études — Sultan Hanafi Royal Schools",
+    "description": "Confirmez l’authenticité d’un certificat de fin d’études, d’un relevé de notes, d’un supplément au diplôme ou d’un autre document de fin d’études délivré par Sultan Hanafi Royal Schools, grâce au numéro de référence imprimé.",
+    "contentFile": "pages/verify-graduation-document.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/verify-graduation-document/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-graduation-document-yo",
+    "output": "yo/verify-graduation-document/index.html",
+    "title": "Ṣàyẹ̀wò Ìwé Ìparí-ẹ̀kọ́ — Sultan Hanafi Royal Schools",
+    "description": "Jẹ́rìí sí i pé Ìwé-ẹ̀rí Ìparí-ẹ̀kọ́, Àkọsílẹ̀ Àbájáde, Àfikún Dìpúlómà tàbí ìwé ìparí-ẹ̀kọ́ mìíràn tí Sultan Hanafi Royal Schools fúnni jẹ́ ojúlówó, pẹ̀lú nọ́ńbà ìtọ́kasí tí a tẹ̀ sí i.",
+    "contentFile": "pages/verify-graduation-document.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/verify-graduation-document/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "graduate-profile-fr",
+    "output": "fr/graduate-profile/index.html",
+    "title": "Profil de diplômé — Sultan Hanafi Royal Schools",
+    "description": "Le profil numérique permanent et public d’un diplômé : chaque document de fin d’études que lui a délivré Sultan Hanafi Royal Schools, chacun vérifiable de façon indépendante.",
+    "contentFile": "pages/graduate-profile.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/graduate-profile/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "graduate-profile-yo",
+    "output": "yo/graduate-profile/index.html",
+    "title": "Àkọsílẹ̀ Akẹ́kọ̀ọ́ Tí Ó Jáde — Sultan Hanafi Royal Schools",
+    "description": "Àkọsílẹ̀ díjítà títí láé ti akẹ́kọ̀ọ́ tí ó jáde, tí ó dára fún gbogbo ènìyàn láti rí — gbogbo ìwé ìparí-ẹ̀kọ́ tí Sultan Hanafi Royal Schools fún un, tí a lè ṣàyẹ̀wò ọ̀kọ̀ọ̀kan wọn.",
+    "contentFile": "pages/graduate-profile.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/graduate-profile/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-receipt-fr",
+    "output": "fr/verify-receipt/index.html",
+    "title": "Vérifier un reçu — Sultan Hanafi Royal Schools",
+    "description": "Confirmez l’authenticité d’un reçu de frais délivré par Sultan Hanafi Royal Schools grâce au numéro de reçu imprimé.",
+    "contentFile": "pages/verify-receipt.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/verify-receipt/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-receipt-yo",
+    "output": "yo/verify-receipt/index.html",
+    "title": "Ṣàyẹ̀wò Ìwé-ẹ̀rí Ìsanwó — Sultan Hanafi Royal Schools",
+    "description": "Jẹ́rìí sí i pé ìwé-ẹ̀rí ìsanwó owó ilé-ẹ̀kọ́ tí Sultan Hanafi Royal Schools fúnni jẹ́ ojúlówó, pẹ̀lú nọ́ńbà tí a tẹ̀ sí i.",
+    "contentFile": "pages/verify-receipt.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/verify-receipt/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-identity-fr",
+    "output": "fr/verify-identity/index.html",
+    "title": "Vérifier une identité — Sultan Hanafi Royal Schools",
+    "description": "Confirmez l’authenticité d’une carte d’identité d’élève, de parent ou tuteur, ou de membre du personnel délivrée par Sultan Hanafi Royal Schools, grâce au numéro d’identité imprimé.",
+    "contentFile": "pages/verify-identity.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/verify-identity/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-identity-yo",
+    "output": "yo/verify-identity/index.html",
+    "title": "Ṣàyẹ̀wò Ìdánimọ̀ — Sultan Hanafi Royal Schools",
+    "description": "Jẹ́rìí sí i pé káàdì ìdánimọ̀ akẹ́kọ̀ọ́, òbí/alágbàtọ́ tàbí òṣìṣẹ́ tí Sultan Hanafi Royal Schools fúnni jẹ́ ojúlówó, pẹ̀lú nọ́ńbà ìdánimọ̀ tí a tẹ̀ sí i.",
+    "contentFile": "pages/verify-identity.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/verify-identity/",
+    "prestige": true,
+    "idcard": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-fr",
+    "output": "fr/verify/index.html",
+    "title": "Portail public de vérification — Sultan Hanafi Royal Schools",
+    "description": "Vérifiez un certificat, un document de fin d’études, une carte d’identité, un reçu de paiement ou un profil de diplômé délivré par Sultan Hanafi Royal Schools, à partir du registre de l’école.",
+    "contentFile": "pages/verify.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/verify/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "verify-yo",
+    "output": "yo/verify/index.html",
+    "title": "Ẹnu-ọ̀nà Ìṣàyẹ̀wò fún Gbogbo Ènìyàn — Sultan Hanafi Royal Schools",
+    "description": "Ṣàyẹ̀wò ìwé-ẹ̀rí, ìwé ìparí-ẹ̀kọ́, káàdì ìdánimọ̀, ìwé-ẹ̀rí ìsanwó tàbí àkọsílẹ̀ akẹ́kọ̀ọ́ tí ó jáde tí Sultan Hanafi Royal Schools fúnni, pẹ̀lú àkọsílẹ̀ ilé-ẹ̀kọ́.",
+    "contentFile": "pages/verify.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/verify/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "alumni-portal-fr",
+    "output": "fr/alumni-portal/index.html",
+    "title": "Portail des anciens élèves — Sultan Hanafi Royal Schools",
+    "description": "Le portail en libre-service des anciens élèves de Sultan Hanafi Royal Schools : accès aux diplômes vérifiés, dons, événements et annuaire des anciens.",
+    "contentFile": "pages/alumni-portal.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/alumni-portal/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "alumni-portal-yo",
+    "output": "yo/alumni-portal/index.html",
+    "title": "Ẹnu-ọ̀nà Àwọn Akẹ́kọ̀ọ́ Àtijọ́ — Sultan Hanafi Royal Schools",
+    "description": "Ẹnu-ọ̀nà tí àwọn akẹ́kọ̀ọ́ tí ó jáde ní Sultan Hanafi Royal Schools fúnra wọn ń lò — ìwé-ẹ̀rí tí a ti ṣàyẹ̀wò, ìtọrẹ, àwọn ìṣẹ̀lẹ̀ àti àtòjọ àwọn akẹ́kọ̀ọ́ àtijọ́.",
+    "contentFile": "pages/alumni-portal.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/alumni-portal/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "online-courses-fr",
+    "output": "fr/online-courses/index.html",
+    "title": "Cours en ligne — Sultan Hanafi Royal Schools",
+    "description": "Ce que SHRS propose déjà en matière d’apprentissage numérique, et ce qui est réellement en préparation.",
+    "contentFile": "pages/online-courses.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/online-courses/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "online-courses-yo",
+    "output": "yo/online-courses/index.html",
+    "title": "Àwọn Ẹ̀kọ́ Orí Ayélujára — Sultan Hanafi Royal Schools",
+    "description": "Ẹ̀kọ́ díjítà tí ó ti wà ní SHRS lónìí, àti èyí tí a ń gbèrò lóòótọ́.",
+    "contentFile": "pages/online-courses.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/online-courses/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js"
+    ]
+  },
+  {
+    "slug": "tasbih-fr",
+    "output": "fr/tasbih/index.html",
+    "title": "Tasbīḥ — Sultan Hanafi Royal Schools",
+    "description": "Un compteur de tasbīḥ pour le rappel après la prière et avant le sommeil, et pour d’autres adhkār, chacun avec son nombre et sa source.",
+    "contentFile": "pages/tasbih.fr.html",
+    "lang": "fr",
+    "dir": "ltr",
+    "altHref": "/tasbih/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/tasbih.js"
+    ]
+  },
+  {
+    "slug": "tasbih-yo",
+    "output": "yo/tasbih/index.html",
+    "title": "Tasbīḥ — Sultan Hanafi Royal Schools",
+    "description": "Ẹ̀rọ-ìkàwé tasbīḥ fún ìrántí lẹ́yìn ìrun àti ṣáájú oorun, àti fún àwọn àdhkār mìíràn, ọ̀kọ̀ọ̀kan pẹ̀lú iye rẹ̀ àti orísun rẹ̀.",
+    "contentFile": "pages/tasbih.yo.html",
+    "lang": "yo",
+    "dir": "ltr",
+    "altHref": "/tasbih/",
+    "prestige": true,
+    "extraCss": [
+      "/css/site.css"
+    ],
+    "extraScripts": [
+      "/js/sx.js",
+      "/js/tasbih.js"
+    ]
   }
 ]
