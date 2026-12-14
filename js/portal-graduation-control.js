@@ -47,7 +47,7 @@
     { code: 'principal', label: 'Principal' },
     { code: 'vp_academic', label: 'Vice Principal (Academic)' },
     { code: 'vp_administration', label: 'Vice Principal (Administration)' },
-    { code: 'founder', label: 'Founder & CEO' },
+    { code: 'founder', label: 'Chairman, Board of Governors' },
   ];
   bulkStageEl.innerHTML = BULK_STAGE_OPTIONS.map(function(s){ return '<option value="' + s.code + '">' + s.label + '</option>'; }).join('');
 
@@ -317,7 +317,7 @@
         var escalateBtn = el('button', 'registrar-btn', 'Escalate to Founder review');
         escalateBtn.type = 'button';
         escalateBtn.addEventListener('click', function(){
-          var reason = prompt('Reason for escalating this graduation record to the Founder & CEO:');
+          var reason = prompt('Reason for escalating this graduation record to the Chairman, Board of Governors:');
           if(reason == null) return;
           decide(record.id, 'founder', 'escalate_to_founder', reason.trim() || null);
         });
@@ -453,7 +453,7 @@
       var data = await res.json();
       if(!res.ok) throw new Error(data.error || 'Could not complete that action.');
       var message = data.chainComplete ? 'Cleared — every institutional clearance is now complete and the record has locked.'
-        : data.escalated ? 'Escalated to the Founder & CEO.'
+        : data.escalated ? 'Escalated to the Chairman, Board of Governors.'
         : data.status === 'returned' ? 'Returned to an earlier stage.'
         : data.status === 'correction_requested' ? 'Correction requested — the guardian has been notified.'
         : 'Updated.';
