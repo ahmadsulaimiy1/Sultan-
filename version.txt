@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      66993f05ebe45c37c7775e1f3d66c60327ab7302
-short       66993f05e
+commit      2e3a4945c06be8c15d4b4aaf4fdcb8e33ebe560f
+short       2e3a4945c
 branch      ccr-7543b8da-c7japh
-subject     French and Yoruba editions: translation pipeline and the first twelve pages
-built (UTC) 2026-12-14T19:30:35Z
+subject     Build
+built (UTC) 2026-12-14T19:35:29Z
 assets      shrs-pwa-58859d60f7
 pages       176
 
