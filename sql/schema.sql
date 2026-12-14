@@ -2665,3 +2665,10 @@ CREATE INDEX IF NOT EXISTS idx_service_identity_grants_active
 -- alongside it — a row attributed to AESI must never read as, or be
 -- confusable with, a human staff member acting on personal authority.
 ALTER TABLE staff_audit_log ADD COLUMN IF NOT EXISTS actor_service_identity_id INTEGER REFERENCES service_identities(id);
+
+-- The website's visit counter (functions/api/visits.js): one row per day,
+-- West Africa Time. Created on first use if absent.
+CREATE TABLE IF NOT EXISTS site_visits (
+  day   DATE PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0
+);

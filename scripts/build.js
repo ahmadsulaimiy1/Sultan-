@@ -799,6 +799,7 @@ ${elevateScripts}${prestigeScripts}${idcardScripts}${homefxScript}${storyScript}
 <script src="/js/instant.js" defer></script>
 <script src="/js/clever.js" defer></script>
 <script src="/js/concierge.js" defer></script>
+<script src="/js/showcase.js" defer></script>
 <script src="/js/kinetic.js" defer></script>
 <script src="/js/thrift.js" defer></script>
 ${extraScripts}
@@ -1087,7 +1088,7 @@ const PCH_JS = ['/js/locale-registry.js', '/js/i18n-core.js', '/js/i18n.js', '/j
   '/js/edition-toggle.js', '/js/footer-live.js', '/js/adhkar-data.js', '/js/reflections-data.js', '/js/prayer-times.js',
   '/js/personalisation.js', '/js/livery-prompt.js', '/js/atelier.js', '/js/regalia.js',
   '/js/site.js', '/js/announcements.js', '/js/search.js', '/js/site-chrome.js',
-  '/js/listen.js', '/js/mega.js', '/js/edge.js', '/js/chrome.js', '/js/view-mode.js', '/js/instant.js', '/js/clever.js', '/js/concierge.js', '/js/kinetic.js'];
+  '/js/listen.js', '/js/mega.js', '/js/edge.js', '/js/chrome.js', '/js/view-mode.js', '/js/instant.js', '/js/clever.js', '/js/concierge.js', '/js/showcase.js', '/js/kinetic.js'];
 
 function pchBlock(name, body) {
   return `<!--SHRS:PCH-${name}-->\n${body}<!--/SHRS:PCH-${name}-->`;
