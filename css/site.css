@@ -2947,14 +2947,3 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 /* Calm by design: only one slow light moves; the stars, cards and medallions stay still. */
 @media (prefers-reduced-motion:reduce){.sx .sx-facts:not(.is-crest)::before,.sx .sx-facts:not(.is-crest),.sx .sx-facts:not(.is-crest) li,.sx .sx-facts:not(.is-crest) li::after,.sx .sx-facts:not(.is-crest) svg{animation:none !important;}}
 
-/* ==== THE SCHOOL IN FIGURES: the same travelling light ====
-   One slow comet of gold light circles each figure card's edge, every card
-   at its own point in the circuit so the panel shimmers gently rather than
-   pulsing together. 18 s a circuit: deliberate, never hurried. */
-.sx .sx-lg-i .sx-orbit{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;padding:1.5px;
-  background:conic-gradient(from var(--sxfa),transparent 0deg,transparent 250deg,rgba(241,216,146,0) 262deg,rgba(241,216,146,.55) 318deg,rgba(255,246,223,.95) 344deg,#FFFFFF 352deg,rgba(255,255,255,0) 356deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  filter:drop-shadow(0 0 3px rgba(255,236,180,.95)) drop-shadow(0 0 9px rgba(241,200,110,.6));
-  opacity:0;transition:opacity 1.2s ease;animation:sxFactsOrbit 18s linear infinite;animation-delay:calc(var(--i,0) * -3s);}
-.sx .sx-lg.is-in .sx-lg-i .sx-orbit{opacity:1;}
-@media (prefers-reduced-motion:reduce){.sx .sx-lg-i .sx-orbit{animation:none;opacity:0;}}
