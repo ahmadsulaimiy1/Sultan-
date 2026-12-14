@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b590b19cc8e57931f902a440a5256681d45532bd
-short       b590b19cc
+commit      699e1bc3b930786d436851a73fd2942af8629d73
+short       699e1bc3b
 branch      ccr-7543b8da-c7japh
-subject     Curtain on every page change; phone layout switch always takes effect (#194)
-built (UTC) 2026-12-14T11:50:34Z
+subject     Explain Desktop-site mode when the phone layout cannot apply
+built (UTC) 2026-12-14T11:51:01Z
 assets      shrs-pwa-c04271a809
 pages       176
 
