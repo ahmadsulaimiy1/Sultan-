@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      4e0dd33b6f9be55d57db93581e7d6a54a103644c
-short       4e0dd33b6
+commit      a3aae34141a9891b0857add8bc04c8d670bdab23
+short       a3aae3414
 branch      ccr-7543b8da-c7japh
-subject     Homepage figures v3: refined cards with icons, bold modern numerals, tile countdown
-built (UTC) 2026-12-14T12:52:05Z
-assets      shrs-pwa-3a2496f9db
+subject     Figures and countdown: refined cards, modern numerals, tile countdown (#199)
+built (UTC) 2026-12-14T12:55:29Z
+assets      shrs-pwa-a30c270787
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
