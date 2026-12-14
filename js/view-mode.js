@@ -56,7 +56,12 @@
   // Change the layout in place: the viewport, the marker the styles read and
   // the scale of the controls; then return the reader to the same point.
   function apply(v, remember) {
-    if (remember !== false) { try { store.setItem('shrsView', v); } catch (e) {} }
+    if (remember !== false) {
+      try { store.setItem('shrsView', v); } catch (e) {}
+      // A cookie as well: some in-app browsers (WhatsApp, Instagram) clear
+      // local storage between visits, and the choice must still hold.
+      try { document.cookie = 'shrsView=' + v + ';path=/;max-age=31536000;SameSite=Lax'; } catch (e) {}
+    }
     if (v === current()) { sync(); return; }
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var ratio = window.scrollY / max;
@@ -70,6 +75,20 @@
       var q = location.search.replace(/([?&])view=(phone|full)&?/, '$1').replace(/[?&]$/, '');
       try { history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {}
     }
+    // Most browsers re-lay the page the moment the viewport changes. Some
+    // phone browsers do not; there the page is reloaded once, under the gold
+    // curtain, so the switch always takes effect.
+    setTimeout(function () {
+      var w = window.innerWidth, dev = Math.min(screen.width, screen.height);
+      var land = window.matchMedia && matchMedia('(orientation: landscape)').matches;
+      if (land) dev = Math.max(screen.width, screen.height);
+      var ok = v === 'phone' ? w <= dev + 40 : w >= DESKTOP_W - 40;
+      if (ok) return;
+      try { sessionStorage.setItem('shrsSweep', String(Date.now())); } catch (e) {}
+      var b = document.createElement('div'); b.className = 'at-sweep is-on'; b.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(b);
+      setTimeout(function () { location.reload(); }, 240);
+    }, 450);
     var settle = function () {
       try { window.dispatchEvent(new Event('resize')); } catch (e) {}
       // A row of tiles scrolled sideways for the narrow layout returns to its
@@ -184,7 +203,7 @@
     foot();
     sync();
     var asked = null;
-    try { asked = store.getItem('shrsView'); } catch (e) {}
+    try { asked = store.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie) || [])[1]; } catch (e) {}
     if (current() !== 'full' || asked) return;
     var go = function () { setTimeout(sheet, 3200); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
@@ -198,12 +217,6 @@
    that opens draws the gold away (partials/head.html, "on arrival"). */
 (function () {
   var d = document.documentElement;
-  function motionOK() {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    if (d.getAttribute('data-pc-motion') === 'reduced') return false;
-    if (d.getAttribute('data-pc-pagewipe') === 'off') return false;
-    return true;
-  }
   var band = null;
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -216,7 +229,6 @@
     try { url = new URL(a.href, location.href); } catch (err) { return; }
     if (url.origin !== location.origin || /^\/api\//.test(url.pathname) || /\.(pdf|docx?|zip|png|jpe?g|webp)$/i.test(url.pathname)) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
-    if (!motionOK()) return;
     // This listener runs after the link's own handlers (bubbling, at the
     // document), so a click they cancelled has already returned above.
     (function () {

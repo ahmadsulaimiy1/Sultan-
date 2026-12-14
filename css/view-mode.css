@@ -129,12 +129,11 @@ html[data-view="full"] .cg-card{zoom:calc(var(--vz,1) * .8);width:300px;bottom:1
 .at-sweep{position:fixed;inset:0;z-index:2147483000;pointer-events:none;transform:scaleX(0);transform-origin:left center;
   background:linear-gradient(100deg,#1A1006 0%,#5C4318 22%,#C6A15B 46%,#F1DDA4 52%,#C6A15B 58%,#5C4318 80%,#1A1006 100%);}
 [dir="rtl"] .at-sweep{transform-origin:right center;}
-.at-sweep.is-on{animation:atSweepIn .26s cubic-bezier(.7,0,.3,1) forwards;}
+.at-sweep.is-on{animation:atSweepIn .26s cubic-bezier(.7,0,.3,1) forwards !important;}
 @keyframes atSweepIn{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 html.at-arriving::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;transform-origin:right center;
   background:linear-gradient(100deg,#1A1006 0%,#5C4318 22%,#C6A15B 46%,#F1DDA4 52%,#C6A15B 58%,#5C4318 80%,#1A1006 100%);
-  animation:atArrive .5s cubic-bezier(.7,0,.3,1) .04s both;}
+  animation:atArrive .5s cubic-bezier(.7,0,.3,1) .04s both !important;}
 html[dir="rtl"].at-arriving::after{transform-origin:left center;}
 @keyframes atArrive{from{transform:scaleX(1);}to{transform:scaleX(0);}}
-@media (prefers-reduced-motion:reduce){.at-sweep,html.at-arriving::after{display:none;}}
 @media print{.at-sweep,html.at-arriving::after{display:none !important;}}
