@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      451beaa5b3e863c07efcc52ffbe3bb20c610f019
-short       451beaa5b
+commit      b590b19cc8e57931f902a440a5256681d45532bd
+short       b590b19cc
 branch      ccr-7543b8da-c7japh
-subject     Curtain on every page change; phone layout switch always takes effect
-built (UTC) 2026-12-14T11:11:29Z
-assets      shrs-pwa-6dbf9a6168
+subject     Curtain on every page change; phone layout switch always takes effect (#194)
+built (UTC) 2026-12-14T11:50:34Z
+assets      shrs-pwa-c04271a809
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
