@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ee97e917bab423fc7e416627dd0cde814baa1947
-short       ee97e917b
+commit      1de839b3998c8614b3888751a0edefc167ee13d9
+short       1de839b39
 branch      ccr-7543b8da-c7japh
-subject     Mursil answers common questions itself when live answers are off; no technical errors shown
-built (UTC) 2026-12-14T16:49:27Z
-assets      shrs-pwa-a46c373b73
+subject     Four facts: travelling light around the gold frame, glinting stars, card sheen
+built (UTC) 2026-12-14T17:00:27Z
+assets      shrs-pwa-87b66bb253
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
