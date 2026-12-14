@@ -254,3 +254,43 @@
     }).catch(function(){});
   }
 })();
+
+/* Learning atlas: the twelve areas as a swiping picture carousel.
+   The track scrolls natively (finger swipe, trackpad); this script marks
+   the card in focus, keeps the counter and progress line in step, and
+   advances on its own every 6.5 s while the carousel is on screen. It
+   pauses on hover, on touch, when a key or button is used, and when the
+   tab is hidden. */
+(function(){
+  var root=document.querySelector('[data-atlas]');if(!root)return;
+  var vp=root.querySelector('.sx-at-viewport'),slides=[].slice.call(root.querySelectorAll('.sx-at-s')),
+      dots=[].slice.call(root.querySelectorAll('.sx-at-d')),count=root.querySelector('.sx-at-count b'),
+      rtl=document.documentElement.dir==='rtl',MS=6500,cur=-1,timer=0,inView=false,hold=false,userAt=0;
+  root.style.setProperty('--at-ms',MS+'ms');
+  function pad(n){return (n<10?'0':'')+n;}
+  function mark(i){if(i===cur)return;cur=i;
+    slides.forEach(function(s,k){s.classList.toggle('is-on',k===i);});
+    dots.forEach(function(d,k){d.classList.toggle('is-on',k===i);d.classList.toggle('is-past',k<i);
+      var b=d.querySelector('i');if(k===i&&b){b.style.animation='none';void b.offsetWidth;b.style.animation='';}});
+    if(count)count.textContent=pad(i+1);}
+  function nearest(){var r=vp.getBoundingClientRect(),best=0,bd=1e9,edge=rtl?r.right:r.left,mobile=innerWidth<=760;
+    slides.forEach(function(s,k){var b=s.getBoundingClientRect(),d=mobile?Math.abs((b.left+b.width/2)-(r.left+r.width/2)):Math.abs((rtl?b.right:b.left)-edge-(rtl?-24:24));if(d<bd){bd=d;best=k;}});return best;}
+  function go(i,smooth){i=(i+slides.length)%slides.length;var s=slides[i],r=vp.getBoundingClientRect(),b=s.getBoundingClientRect(),mobile=innerWidth<=760;
+    var delta=mobile?(b.left+b.width/2)-(r.left+r.width/2):(rtl?(b.right-r.right+24):(b.left-r.left-24));
+    vp.scrollBy({left:delta,behavior:smooth===false?'auto':'smooth'});mark(i);arm();}
+  function arm(){clearTimeout(timer);if(!inView||hold||document.hidden)return;timer=setTimeout(function(){go(cur+1);},MS);}
+  var st=0;vp.addEventListener('scroll',function(){cancelAnimationFrame(st);st=requestAnimationFrame(function(){mark(nearest());});},{passive:true});
+  vp.addEventListener('scrollend',function(){if(Date.now()-userAt<800)arm();});
+  root.querySelector('.is-prev').addEventListener('click',function(){userAt=Date.now();go(cur-1);});
+  root.querySelector('.is-next').addEventListener('click',function(){userAt=Date.now();go(cur+1);});
+  dots.forEach(function(d,k){d.addEventListener('click',function(){userAt=Date.now();go(k);});});
+  function pause(on){hold=on;root.classList.toggle('is-paused',on);if(on)clearTimeout(timer);else arm();}
+  root.addEventListener('mouseenter',function(){pause(true);});root.addEventListener('mouseleave',function(){pause(false);});
+  vp.addEventListener('touchstart',function(){pause(true);},{passive:true});
+  vp.addEventListener('touchend',function(){userAt=Date.now();setTimeout(function(){pause(false);},2500);},{passive:true});
+  root.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();userAt=Date.now();go(cur+((e.key==='ArrowRight')!==rtl?1:-1));}});
+  vp.tabIndex=0;
+  document.addEventListener('visibilitychange',arm);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting&&es[0].intersectionRatio>.35;if(inView)arm();else{clearTimeout(timer);}},{threshold:[0,.35,.6]}).observe(root);}else{inView=true;}
+  mark(0);
+})();
