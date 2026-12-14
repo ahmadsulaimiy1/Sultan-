@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      cd004b2b1f3d35fdad598738cb08e8e2bb0c219a
-short       cd004b2b1
+commit      392a24d5b0ca0f03e66b87097247a436f5f38900
+short       392a24d5b
 branch      ccr-7543b8da-c7japh
-subject     Bright images: no dark washes over photos (#207)
-built (UTC) 2026-12-14T16:40:51Z
+subject     Learning areas: animated 3D card deck with drag, tilt and auto-turn
+built (UTC) 2026-12-14T16:41:51Z
 assets      shrs-pwa-fb9cbe54cd
 pages       176
 
