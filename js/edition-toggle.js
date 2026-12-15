@@ -56,7 +56,9 @@
   }
 
   var html = document.documentElement;
-  var theme = loadPrefs().theme;
+  var _p0 = loadPrefs();
+  /* until the visitor chooses, the edition follows the phone or computer's own dark mode */
+  var theme = (_p0.themeSet ? _p0.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
   if (ORDER.indexOf(theme) < 0) theme = 'light';
 
   var buttons = [];
@@ -80,6 +82,7 @@
     if (theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     var p = loadPrefs();
     p.theme = theme;
+    p.themeSet = true;
     savePrefs(p);
     render();
   }
@@ -136,9 +139,34 @@
   // The edition can also be changed from the Personalisation Centre; the icon
   // follows it rather than going stale.
   document.addEventListener('sultan:personalisation-changed', function (e) {
-    var t = e && e.detail && e.detail.theme;
+    var d = e && e.detail; if (!d) return;
+    var t = d.themeSet ? d.theme : (html.hasAttribute('data-night') ? 'dark' : 'light');
     if (t && ORDER.indexOf(t) > -1 && t !== theme) { theme = t; render(); }
   });
+
+  /* Not yet chosen: follow the device as it changes (a phone that turns dark at sunset) */
+  function applyNight(t) {
+    theme = t;
+    if (t === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
+    render();
+  }
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys = function () { if (!loadPrefs().themeSet) applyNight(mq.matches ? 'dark' : 'light'); };
+    if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
+  } catch (err) {}
+
+  /* for the night prompt: read the edition, or choose one */
+  window.SHRSEdition = {
+    current: function () { return theme; },
+    chosen: function () { return !!loadPrefs().themeSet; },
+    choose: function (t) {
+      if (ORDER.indexOf(t) < 0) return;
+      var p = loadPrefs(); p.theme = t; p.themeSet = true; savePrefs(p);
+      html.setAttribute('data-pc-theme', 'light');
+      applyNight(t);
+    }
+  };
   document.addEventListener('shrs:locale-changed', render);
 
   if (document.readyState === 'loading') {

@@ -799,6 +799,7 @@ ${elevateScripts}${prestigeScripts}${idcardScripts}${homefxScript}${storyScript}
 <script src="/js/instant.js" defer></script>
 <script src="/js/clever.js" defer></script>
 <script src="/js/concierge.js" defer></script>
+<script src="/js/night-prompt.js" defer></script>
 <script src="/js/showcase.js" defer></script>
 <script src="/js/kinetic.js" defer></script>
 <script src="/js/thrift.js" defer></script>
