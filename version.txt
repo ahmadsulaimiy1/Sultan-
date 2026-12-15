@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      3048bcceba2ddc8881a3b26c9cbb90b0aea64d36
-short       3048bcceb
+commit      15d1821b6ecb08702ddb5ef6ce5078adbf4f19f6
+short       15d1821b6
 branch      ccr-7543b8da-c7japh
-subject     Mr. before the founder's name
-built (UTC) 2026-12-15T21:16:35Z
+subject     CLEVER values exactly as on shroyalschools.ng
+built (UTC) 2026-12-15T21:18:25Z
 assets      shrs-pwa-9a48919bb1
 pages       176
 
