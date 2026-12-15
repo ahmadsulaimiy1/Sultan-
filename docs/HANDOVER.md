@@ -473,4 +473,4 @@ Night sets `html[data-night="on"]` on top of the white design.
   (black stone, fine gold veins), made from the Calacatta file; gen.py swaps it in.
 - The Chairman's message (Home excerpt, full letter on About) is written to parents:
   trust and safety, learning with faith, character, partnership, an invitation to visit.
-  The founder's family history lives on the Heritage page only.
+  It keeps the founder's own story (his late father, the NYSC year, his career and governance).
