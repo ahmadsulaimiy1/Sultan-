@@ -49,7 +49,7 @@ D=[
 ("What are the first-term fees, and what do they include?","Quels sont les frais du premier trimestre, et que comprennent-ils ?","Kí ni owó tẹ́ẹ̀mù àkọ́kọ́, kí ló sì wà nínú rẹ̀?"),
 ("Start an application","Commencer une candidature","Bẹ̀rẹ̀ ìbẹ̀wẹ̀"),
 ("Thinking of applying? I can take you through the classes, the fees and the entrance assessment, step by step.","Vous pensez postuler ? Je peux vous présenter les classes, les frais et le test d’entrée, étape par étape.","Ṣé o fẹ́ bẹ̀wẹ̀? Mo lè tọ́ ọ sọ́nà nípa àwọn kíláàsì, owó àti ìdánwò àbáwọlé, ní ìgbésẹ̀ kọ̀ọ̀kan."),
-("Applying takes about ten minutes online. If anything is unclear, I am right here.","Postuler en ligne prend une dizaine de minutes. Si quelque chose n’est pas clair, je suis là.","Bíbẹ̀wẹ̀ lórí ayélujára gba nǹkan bí ìṣẹ́jú mẹ́wàá. Bí nǹkan kan kò bá yé ọ, mo wà níbí."),
+("Applying takes about 10 to 15 minutes online. If anything is unclear, I am right here.","Postuler en ligne prend une dizaine de minutes. Si quelque chose n’est pas clair, je suis là.","Bíbẹ̀wẹ̀ lórí ayélujára gba nǹkan bí ìṣẹ́jú mẹ́wàá. Bí nǹkan kan kò bá yé ọ, mo wà níbí."),
 ("Not sure which class to apply for? Tell me your child’s age and last class, and I will advise you.","Vous hésitez sur la classe ? Indiquez-moi l’âge de votre enfant et sa dernière classe, et je vous conseillerai.","Ṣé o kò dá ọ lójú kíláàsì tí o máa bẹ̀wẹ̀ fún? Sọ ọjọ́ orí ọmọ rẹ àti kíláàsì tí ó parí kẹ́yìn, màá sì gbà ọ́ nímọ̀ràn."),
 ("School fees","Frais de scolarité","Owó ilé-ẹ̀kọ́"),
 ("Apply online","Postuler en ligne","Bẹ̀wẹ̀ lórí ayélujára"),

@@ -62,7 +62,7 @@ export const DOCUMENT_SIGNATORIES = {
     { role: 'BRD', institutionScoped: false, label: 'Board Chair' },
   ],
   founder_ceo_award: [
-    { role: 'EXE', institutionScoped: false, label: 'Founder & Head of Schools' },
+    { role: 'EXE', institutionScoped: false, label: 'Chairman, Board of Governors' },
   ],
   alumni_registration: [
     { role: 'REG', institutionScoped: false, label: 'Registrar' },
@@ -153,7 +153,7 @@ export async function resolveSignatories(sql, documentType, institutionId) {
 const CERTIFICATE_CONDITIONAL_STAGES = [
   { stageCode: 'vp_academic', role: 'VPAC', institutionScoped: false, label: 'Vice Principal (Academic)' },
   { stageCode: 'vp_administration', role: 'VPAD', institutionScoped: false, label: 'Vice Principal (Administration)' },
-  { stageCode: 'founder', role: 'EXE', institutionScoped: false, label: 'Founder & Head of Schools' },
+  { stageCode: 'founder', role: 'EXE', institutionScoped: false, label: 'Chairman, Board of Governors' },
 ];
 
 export async function resolveCertificateSignatories(sql, institutionId, clearanceRows) {

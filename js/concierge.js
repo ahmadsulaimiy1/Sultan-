@@ -48,12 +48,12 @@
       ['Working out the fees for a particular class? Tell me the class and I will set out the total for you.', 'هل تريد معرفة رسوم صفٍّ معيّن؟ أخبرني بالصف وسأوضّح لك الإجمالي.'],
       ['Every class has its own first-term total. Ask me, and I will explain exactly what it covers.', 'لكل صفٍّ إجماليّ خاص للفصل الأول. اسألني وسأوضّح لك ما يشمله بالتحديد.'],
       ['Comparing day and boarding fees? I can put the two side by side for your child’s class.', 'تقارن بين رسوم الدراسة النهارية والسكن الداخلي؟ أستطيع أن أضعهما جنباً إلى جنب لصفّ طفلك.']]),
-      [ASK('Ask about fees', 'اسأل عن الرسوم', AR ? 'ما رسوم الفصل الأول، وماذا تشمل؟' : 'What are the first-term fees, and what do they include?'), L('Start an application', 'ابدأ طلب الالتحاق', P + '/admission/apply/')]],
+      [ASK('Ask about fees', 'اسأل عن الرسوم', AR ? 'ما رسوم الفصل الأول، وماذا تشمل؟' : 'What are the first-term fees, and what do they include?'), L('Start an application', 'ابدأ طلب الالتحاق', '/admission/apply/')]],
     [/\/admission\//, V([
       ['Thinking of applying? I can take you through the classes, the fees and the entrance assessment, step by step.', 'تفكّر في التقديم؟ أستطيع أن أشرح لك الصفوف والرسوم واختبار القبول خطوةً خطوة.'],
-      ['Applying takes about ten minutes online. If anything is unclear, I am right here.', 'التقديم عبر الإنترنت يستغرق نحو عشر دقائق. وإن احتجت إلى توضيح فأنا هنا.'],
+      ['Applying takes about 10 to 15 minutes online. If anything is unclear, I am right here.', 'التقديم عبر الإنترنت يستغرق نحو 10 إلى 15 دقيقة. وإن احتجت إلى توضيح فأنا هنا.'],
       ['Not sure which class to apply for? Tell me your child’s age and last class, and I will advise you.', 'لست متأكداً من الصف المناسب؟ أخبرني بعمر طفلك وآخر صفٍّ درس فيه، وسأنصحك.']]),
-      [L('School fees', 'الرسوم الدراسية', P + '/admission/fees/'), L('Apply online', 'قدّم الآن', P + '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', AR ? 'كيف أقدّم لطفلي؟' : 'How do I apply for my child?')]],
+      [L('School fees', 'الرسوم الدراسية', P + '/admission/fees/'), L('Apply online', 'قدّم الآن', '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', AR ? 'كيف أقدّم لطفلي؟' : 'How do I apply for my child?')]],
     [/\/academics\/|\/curriculum/, V([
       ['Not sure which school suits your child? Tell me their age and I will suggest the right one.', 'لست متأكداً أيّ مدرسة تناسب طفلك؟ أخبرني بعمره وسأقترح لك الأنسب.'],
       ['Five schools, one standard. I can explain how they fit together, from the creche to the Ijazah.', 'خمس مدارس ومعيار واحد. أستطيع أن أشرح كيف تتكامل، من الحضانة إلى الإجازة.'],
@@ -74,7 +74,7 @@
     [/\/(gallery|media|news|student-life)/, V([
       ['Like what you see? The school would be glad to welcome you on a campus visit.', 'أعجبك ما رأيت؟ يسعد المدرسة أن تستقبلك في زيارةٍ للحرم.'],
       ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيبها؟']]),
-      [L('Arrange a visit', 'رتّب زيارة', P + '/contact/'), L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+      [L('Arrange a visit', 'رتّب زيارة', P + '/contact/'), L('Apply online', 'قدّم الآن', '/admission/apply/')]],
     [/\/contact\//, V([
       ['Messages sent from this page travel over an encrypted connection and go straight to the school office.', 'تنتقل الرسائل المرسلة من هذه الصفحة عبر اتصالٍ مشفّر وتصل مباشرةً إلى مكتب المدرسة.'],
       ['Prefer a quicker answer? Ask me here, or message the office on WhatsApp.', 'تفضّل جوابًا أسرع؟ اسألني هنا، أو راسل المكتب على واتساب.']]),
@@ -89,7 +89,7 @@
       ['I am Mursil, the smart digital agent of Sultan Hanafi Royal Schools. I know this school in detail, from the creche to the Ijazah, and I answer at any hour. Try me.', 'أنا مُرسِل، الوكيل الرقمي الذكي لمدارس السلطان حنفي الملكية. أعرف هذه المدرسة بالتفصيل، من الحضانة إلى الإجازة، وأجيب في أي ساعة. جرّبني.'],
       ['Fees, classes, boarding, the calendar or the next step to apply: ask me, and you will have a clear answer in seconds. I am Mursil.', 'الرسوم، الصفوف، السكن الداخلي، التقويم، أو خطوتك التالية للتقديم: اسألني، وستحصل على جواب واضح في ثوانٍ. أنا مُرسِل.'],
       ['I speak English, Arabic, French and Yoruba, and on most browsers I can listen as well as read. Press the microphone and simply tell me what you need.', 'أتحدث العربية والإنجليزية والفرنسية واليوروبا، وفي معظم المتصفحات أستطيع أن أستمع كما أقرأ. اضغط على الميكروفون وأخبرني بما تحتاج.']]),
-      [ASK('Ask Mursil', 'اسأل مُرسِل', ''), L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+      [ASK('Ask Mursil', 'اسأل مُرسِل', ''), L('Apply online', 'قدّم الآن', '/admission/apply/')]],
     [V([
       ['Do you lead a school? StromeX Technologies built me for Sultan Hanafi. The same platform runs admissions, portals, results and parent communication, and helps a school grow.', 'هل تقود مدرسة؟ طوّرتني StromeX Technologies لمدارس السلطان حنفي. والمنصة نفسها تدير القبول والبوابات والنتائج والتواصل مع أولياء الأمور، وتساعد المدرسة على النمو.']]),
       [ASK('Ask how', 'اسأل كيف', AR ? 'من طوّر مُرسِل، وكيف يمكن لمدرستي الاستفادة من المنصة نفسها؟' : TR('Who developed Mursil, and how can my school use the same platform?'))]],
@@ -131,7 +131,7 @@
       [L('The policies', 'السياسات', P + '/policies/'), ASK('Ask Mursil', 'اسأل مُرسِل', '')]],
     'figures': [V([
       ['The school is growing every term, and places for the new session are open now.', 'المدرسة تنمو كل فصل، والمقاعد للعام الجديد متاحةٌ الآن.']]),
-      [L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+      [L('Apply online', 'قدّم الآن', '/admission/apply/')]],
     'reel': [V([
       ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيب زيارة؟']]),
       [L('Arrange a visit', 'رتّب زيارة', P + '/contact/')]],
@@ -139,8 +139,8 @@
       ['Not sure which of the five schools suits your child? Tell me their age and I will advise you.', 'لست متأكداً أيّ المدارس الخمس تناسب طفلك؟ أخبرني بعمره وسأنصحك.']]),
       [ASK('Help me choose', 'ساعدني في الاختيار', AR ? 'أيّ مدرسة تناسب طفلي؟' : 'Which school is right for my child?')]],
     'admission': [V([
-      ['Applying takes about ten minutes online, and your details travel over an encrypted connection.', 'التقديم عبر الإنترنت يستغرق نحو عشر دقائق، وتنتقل بياناتكم عبر اتصالٍ مشفّر.']]),
-      [L('Apply online', 'قدّم الآن', P + '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', '')]],
+      ['Applying takes about 10 to 15 minutes online, and your details travel over an encrypted connection.', 'التقديم عبر الإنترنت يستغرق نحو 10 إلى 15 دقيقة، وتنتقل بياناتكم عبر اتصالٍ مشفّر.']]),
+      [L('Apply online', 'قدّم الآن', '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', '')]],
     'questions': [V([
       ['Is there a worry about boarding we have not answered? Ask me, and I will answer it now.', 'هل من أمرٍ يقلقك بشأن السكن الداخلي لم نُجب عنه؟ اسألني وسأجيبك الآن.']]),
       [ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
