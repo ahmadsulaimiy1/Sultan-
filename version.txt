@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c9221d35405ee81aa3d510dd7f0cc89e0a967b0e
-short       c9221d354
+commit      c91d8439d736a3d90e9f3782cb38a408b58d6537
+short       c91d8439d
 branch      ccr-7543b8da-c7japh
-subject     Boarding scroll story; sons and daughters promise (#258)
-built (UTC) 2026-12-15T13:38:00Z
+subject     Prestige design for the promise story
+built (UTC) 2026-12-15T13:39:57Z
 assets      shrs-pwa-1866ff3066
 pages       176
 
