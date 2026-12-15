@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b0a01edd1c23bec211baf27d8e862ac717cef06f
-short       b0a01edd1
+commit      aec546ef9961148ae6a2a995be322658863b6a7a
+short       aec546ef9
 branch      ccr-7543b8da-c7japh
-subject     Offer the layout choice at the start of every visit (#268)
-built (UTC) 2026-12-15T17:07:16Z
+subject     Mursil welcomes each visitor
+built (UTC) 2026-12-15T17:07:20Z
 assets      shrs-pwa-6cf32fe35c
 pages       176
 
