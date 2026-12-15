@@ -56,7 +56,7 @@ D=[
 ("Ask a question","Poser une question","Béèrè ìbéèrè"),
 ("How do I apply for my child?","Comment inscrire mon enfant ?","Báwo ni mo ṣe lè bẹ̀wẹ̀ fún ọmọ mi?"),
 ("Not sure which school suits your child? Tell me their age and I will suggest the right one.","Vous ne savez pas quelle école convient à votre enfant ? Indiquez-moi son âge et je vous proposerai la bonne.","Ṣé o kò mọ ilé-ẹ̀kọ́ tí ó bá ọmọ rẹ mu? Sọ ọjọ́ orí rẹ̀ fún mi, màá sì dábàá èyí tí ó yẹ."),
-("Five schools, one standard. I can explain how they fit together, from the creche to the Ijazah.","Cinq écoles, une même exigence. Je peux vous expliquer comment elles s’articulent, de la crèche à l’Ijazah.","Ilé-ẹ̀kọ́ márùn-ún, ìlànà kan. Mo lè ṣàlàyé bí wọ́n ṣe so pọ̀, láti creche dé Ijazah."),
+("Four schools, one standard. I can explain how they fit together, from the creche to the Ijazah.","Quatre écoles, une même exigence. Je peux vous expliquer comment elles s’articulent, de la crèche à l’Ijazah.","Ilé-ẹ̀kọ́ mẹ́rin, ìlànà kan. Mo lè ṣàlàyé bí wọ́n ṣe so pọ̀, láti creche dé Ijazah."),
 ("Curious how the national and international curriculum is blended? Ask me for an example.","Curieux de savoir comment le programme national et le programme international se combinent ? Demandez-moi un exemple.","Ṣé o fẹ́ mọ bí a ṣe da ètò ẹ̀kọ́ orílẹ̀-èdè pọ̀ mọ́ ti àgbáyé? Béèrè àpẹẹrẹ lọ́wọ́ mi."),
 ("Help me choose","Aidez-moi à choisir","Ràn mí lọ́wọ́ láti yàn"),
 ("Which school is right for my child?","Quelle école convient à mon enfant ?","Ilé-ẹ̀kọ́ wo ló tọ́ fún ọmọ mi?"),

@@ -10,7 +10,7 @@
      · the escalation, built from the safeguarding cards
      · the numbered undertakings
      · gilt motes drifting in the royal band
-     · the five institutions, filtered by the student's age
+     · the four institutions, filtered by the student's age
      · the questions families ask
 
    One rule governs all of it: NOTHING HERE INVENTS A LABEL. Every

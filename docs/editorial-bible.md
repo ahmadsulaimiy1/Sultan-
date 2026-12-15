@@ -207,7 +207,7 @@ stay off the site until the owner confirms them.
     usually 24–36 months. Led by Imam Ahmad Sulaimiy.
   - **Online & Distance Learning School:** recognised 4 August 2026, with no
     programme yet.
-- **Founder, Chairman of the Board and Head of Schools:** Dr. Zakariya
+- **Founder, Chairman of the Board and Head of Schools:** Zakariya
   Olanrewaju Anofi. Founded in memory of his father, Anofi Aliu Akano, whose
   schooling was cut short (Punch, August 2023).
 - **Address, phones, email and office hours** as on the current contact page.

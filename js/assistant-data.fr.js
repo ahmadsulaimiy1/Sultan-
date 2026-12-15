@@ -5,11 +5,11 @@ window.ASSISTANT_CONFIG = {
   "strings": {
     "title": "Mursil",
     "subtitle": "L’agent numérique de Sultan Hanafi Royal Schools",
-    "disclosure": "Mursil est l’agent IA de l’école, développé par StromeX Technologies. Il répond au nom de l’école sur les admissions, les frais, les cinq écoles, l’internat et la vie scolaire, et aide aux devoirs. Les questions qui demandent une décision concernant un enfant en particulier sont transmises au bureau compétent.",
+    "disclosure": "Mursil est l’agent IA de l’école, développé par StromeX Technologies. Il répond au nom de l’école sur les admissions, les frais, les quatre écoles, l’internat et la vie scolaire, et aide aux devoirs. Les questions qui demandent une décision concernant un enfant en particulier sont transmises au bureau compétent.",
     "greeting": "Assalamu alaikum. Je m’appelle Mursil, l’agent numérique de Sultan Hanafi Royal Schools, développé par StromeX Technologies. Je peux vous guider dans les admissions et les frais, vous aider à choisir l’école qui convient à votre enfant, vous présenter l’internat et la vie scolaire, ou aider aux devoirs. Comment puis-je vous aider aujourd’hui ?",
     "greetings": [
       "Assalamu alaikum. Je m’appelle Mursil, l’agent numérique de Sultan Hanafi Royal Schools, développé par StromeX Technologies. Je peux vous guider dans les admissions et les frais, vous aider à choisir l’école qui convient à votre enfant, vous présenter l’internat et la vie scolaire, ou aider aux devoirs. Comment puis-je vous aider aujourd’hui ?",
-      "Bienvenue à Sultan Hanafi Royal Schools. Je suis Mursil, l’agent numérique de l’école, développé par StromeX Technologies. Une place pour votre enfant, les frais d’une classe ou une question sur nos cinq écoles : je suis là pour vous aider. Que souhaitez-vous savoir ?",
+      "Bienvenue à Sultan Hanafi Royal Schools. Je suis Mursil, l’agent numérique de l’école, développé par StromeX Technologies. Une place pour votre enfant, les frais d’une classe ou une question sur nos quatre écoles : je suis là pour vous aider. Que souhaitez-vous savoir ?",
       "Assalamu alaikum, et merci de votre visite. Je m’appelle Mursil et je représente Sultan Hanafi Royal Schools en ligne ; StromeX Technologies m’a conçu pour l’école. Indiquez-moi l’âge de votre enfant et je vous proposerai l’école qui lui convient, ou posez-moi toute question sur les admissions, l’internat ou le programme.",
       "Ravi de vous accueillir. Je suis Mursil, l’agent numérique de Sultan Hanafi Royal Schools, développé par StromeX Technologies. Je peux vous présenter les frais, expliquer le test d’entrée, décrire le programme coranique ou aider un élève à réviser. Par où commençons-nous ?",
       "Assalamu alaikum. Ici Mursil, l’agent numérique de Sultan Hanafi Royal Schools, développé par StromeX Technologies. Parents, élèves et visiteurs s’adressent d’abord à moi : admissions, frais, vie scolaire et devoirs. Que puis-je faire pour vous ?"
@@ -48,8 +48,8 @@ window.ASSISTANT_CONFIG = {
   },
   "starters": [
     {
-      "label": "Nos cinq écoles",
-      "prompt": "Quelles sont les cinq écoles de Sultan Hanafi Royal Schools, et en quoi diffèrent-elles ?"
+      "label": "Nos quatre écoles",
+      "prompt": "Quelles sont les quatre écoles de Sultan Hanafi Royal Schools, et en quoi diffèrent-elles ?"
     },
     {
       "label": "Procédure d’admission",

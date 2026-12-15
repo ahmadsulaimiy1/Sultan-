@@ -373,7 +373,7 @@
     });
   }
 
-  // Five Schools Overview — one intelligence card per institution, each
+  // Four Schools Overview — one intelligence card per institution, each
   // real: active students, staff, attendance rate, fee collection rate.
   var SCHOOL_ACCENTS = ['var(--gold)', 'var(--forest-green)', 'var(--oxford-navy)', 'var(--terracotta)'];
   function renderSchools(schools){
@@ -475,7 +475,7 @@
       sentences.push('Institutional health has not been computed yet — too few of attendance, fee collection, and governance seat-fill are on file.');
     }
 
-    sentences.push(overview.totalStudents + ' active student(s) are enrolled across the five schools, supported by ' + overview.totalStaff + ' active staff.');
+    sentences.push(overview.totalStudents + ' active student(s) are enrolled across the four schools, supported by ' + overview.totalStaff + ' active staff.');
 
     var concernParts = [];
     if(alerts.admissionsPending > 0) concernParts.push(alerts.admissionsPending + ' admissions application(s) awaiting review');
@@ -603,7 +603,7 @@
       : band === 'afternoon' ? 'Good Afternoon, Founder'
       : 'Good Evening, Founder';
     var motto = band === 'morning' ? 'May Allah place barakah in today’s decisions.'
-      : band === 'afternoon' ? 'Five schools. One vision.'
+      : band === 'afternoon' ? 'Four schools. One vision.'
       : 'The institution remains operational.';
     if(data.viewedBy) eyebrow = 'Welcome Back, ' + data.viewedBy;
     return { eyebrow: eyebrow, motto: motto };
@@ -674,7 +674,7 @@
     // not a separately-authored marketing sentence.
     var narrativeEl = document.querySelector('[data-founder-narrative]');
     if(narrativeEl){
-      var parts = [data.students.totalActive + ' active learner(s) across the five schools'];
+      var parts = [data.students.totalActive + ' active learner(s) across the four schools'];
       if(data.hifz.enrolledCount > 0) parts.push(data.hifz.enrolledCount + ' pursuing the Hifz journey');
       if(data.finance && data.finance.totalCollected != null) {
         parts.push(formatCurrency(data.finance.totalCollected) + ' collected against ' + formatCurrency(data.finance.totalInvoiced) + ' invoiced this term');

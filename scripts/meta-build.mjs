@@ -75,7 +75,7 @@ const PAGES = [
    'The founding, governance and standard of Sultan Hanafi Royal Schools — a leading premium school in Ikorodu, Lagos State, blending national and international education with Islamic values. Est. 2016.'],
 
   ['/academics/', null,
-   'The five institutions of Sultan Hanafi Royal Schools: Nursery and Primary, Royal College, Islamic and Arabic Studies, Qur’an College, and Online Learning.'],
+   'The four schools of Sultan Hanafi Royal Schools: Nursery and Primary, Royal College, Islamic and Arabic Studies, and the Qur’an College.'],
 
   ['/curriculum/', null,
    'How the Nigerian and Islamic curricula are taught together at Sultan Hanafi Royal Schools — subjects, assessment, and how the two streams meet in one timetable.'],

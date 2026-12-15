@@ -181,7 +181,7 @@ const MUST_APPEAR = [
   'Sultan Hanafi Royal Schools', PROG.school,
   ...TITLES, ...AWARDS,
   'Federal Republic of Nigeria', PROG.signatory.name,
-  'Dr. Zakariya Olanrewaju Anofi', 'Student Identity Number',
+  'Zakariya Olanrewaju Anofi', 'Student Identity Number',
 ];
 for (const s of MUST_APPEAR) check(`the sheet says "${s}"`, printHtml.includes(s));
 

@@ -62,7 +62,7 @@
     if (!payload.applicantChildName || !payload.institutionName) {
       errorEl.textContent = !payload.applicantChildName
         ? 'Please give the child\u2019s full name.'
-        : 'Please choose which of the five schools this application is for.';
+        : 'Please choose which school this application is for.';
       errorEl.classList.add('is-visible');
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
