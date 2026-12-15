@@ -70,7 +70,7 @@ D=[
 ("Ask about boarding","Questions sur l’internat","Béèrè nípa ilé-ìgbé"),
 ("Tell me about boarding.","Parlez-moi de l’internat.","Sọ fún mi nípa ilé-ìgbé."),
 ("Interested in joining the staff? Send your CV from this page and the office will be in touch.","Vous souhaitez rejoindre l’équipe ? Envoyez votre CV depuis cette page et le bureau vous contactera.","Ṣé o fẹ́ darapọ̀ mọ́ òṣìṣẹ́ wa? Fi CV rẹ ránṣẹ́ láti ojú-ewé yìí, ọ́fíìsì yóò sì kàn sí ọ."),
-("The school looks for teachers who combine subject knowledge with good character. Ask me what roles it recruits for.","L’école recherche des enseignants qui allient maîtrise de leur matière et qualités morales. Demandez-moi quels postes elle propose.","Ilé-ẹ̀kọ́ ń wá olùkọ́ tí ó ní ìmọ̀ nínú ẹ̀kọ́ wọn àti ìwà rere. Bi mí ní àwọn ipò tí ó ń gbanisíṣẹ́ fún."),
+("The school looks for educators who combine subject knowledge with good character. Ask me what roles it recruits for.","L’école recherche des enseignants qui allient maîtrise de leur matière et qualités morales. Demandez-moi quels postes elle propose.","Ilé-ẹ̀kọ́ ń wá olùkọ́ tí ó ní ìmọ̀ nínú ẹ̀kọ́ wọn àti ìwà rere. Bi mí ní àwọn ipò tí ó ń gbanisíṣẹ́ fún."),
 ("Ask about vacancies","Questions sur les postes","Béèrè nípa àyè iṣẹ́"),
 ("What roles does the school recruit for?","Pour quels postes l’école recrute-t-elle ?","Àwọn ipò wo ni ilé-ẹ̀kọ́ ń gbanisíṣẹ́ fún?"),
 ("Like what you see? The school would be glad to welcome you on a campus visit.","Ce que vous voyez vous plaît ? L’école sera heureuse de vous accueillir pour une visite du campus.","Ṣé ohun tí o rí wù ọ́? Inú ilé-ẹ̀kọ́ yóò dùn láti gbà ọ́ wọlé fún ìbẹ̀wò sí ogba."),

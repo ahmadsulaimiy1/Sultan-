@@ -69,7 +69,7 @@
       [L('Boarding fees', 'رسوم السكن', P + '/admission/fees/#boarding'), ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
     [/\/careers\//, V([
       ['Interested in joining the staff? Send your CV from this page and the office will be in touch.', 'تودّ العمل معنا؟ أرسل سيرتك الذاتية من هذه الصفحة، وسيتواصل معك المكتب.'],
-      ['The school looks for teachers who combine subject knowledge with good character. Ask me what roles it recruits for.', 'تبحث المدرسة عن معلّمين يجمعون بين التمكّن من المادة وحسن الخلق. اسألني عن الوظائف المطلوبة.']]),
+      ['The school looks for educators who combine subject knowledge with good character. Ask me what roles it recruits for.', 'تبحث المدرسة عن معلّمين يجمعون بين التمكّن من المادة وحسن الخلق. اسألني عن الوظائف المطلوبة.']]),
       [ASK('Ask about vacancies', 'اسأل عن الوظائف', AR ? 'ما الوظائف التي تبحث عنها المدرسة؟' : 'What roles does the school recruit for?')]],
     [/\/(gallery|media|news|student-life)/, V([
       ['Like what you see? The school would be glad to welcome you on a campus visit.', 'أعجبك ما رأيت؟ يسعد المدرسة أن تستقبلك في زيارةٍ للحرم.'],
