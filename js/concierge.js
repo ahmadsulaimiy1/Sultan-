@@ -169,7 +169,7 @@
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
     var panel = document.querySelector('[data-assistant-panel]');
     if (panel && !panel.hidden) return true;
-    var open = document.querySelectorAll('.view-sheet, .pc-panel.is-open, .navlinks.open, [role="dialog"][aria-modal="true"]');
+    var open = document.querySelectorAll('.view-sheet, .mw.is-in, .pc-panel.is-open, .navlinks.open, [role="dialog"][aria-modal="true"]');
     for (var i = 0; i < open.length; i++) {
       var r = open[i].getBoundingClientRect(), cs = getComputedStyle(open[i]);
       var onScreen = r.right > 4 && r.left < innerWidth - 4 && r.bottom > 4 && r.top < innerHeight - 4;

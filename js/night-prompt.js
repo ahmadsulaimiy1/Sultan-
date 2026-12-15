@@ -118,7 +118,7 @@
   function busy() {
     var a = document.activeElement;
     if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
-    var els = document.querySelectorAll('.is-open[class*="menu"], .assistant-panel.is-open, .pc-drawer.is-open, .vm-note, .cg-card.is-in, [aria-modal="true"]:not([hidden])');
+    var els = document.querySelectorAll('.is-open[class*="menu"], .mw.is-in, .view-sheet, .assistant-panel.is-open, .pc-drawer.is-open, .vm-note, .cg-card.is-in, [aria-modal="true"]:not([hidden])');
     for (var i = 0; i < els.length; i++) {
       var r = els[i].getBoundingClientRect(), cs = getComputedStyle(els[i]);
       if (r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && +cs.opacity > 0.05) return true;

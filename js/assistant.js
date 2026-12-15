@@ -103,6 +103,12 @@
     broadcastCovering();
   }
   toggleBtn.addEventListener('click', function(){ panel.hidden ? open() : close(); });
+  /* For Mursil's welcome card: open the conversation, or open it listening. */
+  window.SHRSAssistant = {
+    open: function(){ open(); },
+    listen: function(){ open(); if(micBtn && !micBtn.disabled && !recognizing) setTimeout(function(){ micBtn.click(); }, 250); },
+    hasVoice: function(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+  };
   // Other parts of the site (the helper prompts in js/concierge.js) can open
   // the assistant with a question already asked.
   document.addEventListener('sultan:ask', function(e){

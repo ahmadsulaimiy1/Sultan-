@@ -31,7 +31,7 @@
   function resting() { return get(STORAGE_KEY) === '1' || (Date.now() - (+get(SEEN_KEY) || 0)) < REST; }
   function busy() {
     var a = document.activeElement;
-    return /^\/(portal|admission\/apply|prospectus)\b/.test(location.pathname) || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName));
+    return /^\/(portal|admission\/apply|prospectus)\b/.test(location.pathname) || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || !!document.querySelector('.mw.is-in, .view-sheet, .np.is-in');
   }
 
   var SHARE = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
