@@ -66,3 +66,28 @@ html[data-night] .sx{--sx-gloss:linear-gradient(118deg,rgba(255,255,255,0) 18%,r
 
 /* the tile of the page being read: its name in bright gold at night */
 html[data-night][lang]:not(#_a):not(#_b) .mnr-item[aria-current="page"] span{color:#F1DE9C!important}
+
+/* ---- Composition: the night page has a rhythm of its own ----
+   Every other section is laid on a lifted band, lit softly from above like
+   moonlight on stone, and set off by fine gold rules; the page reads as a
+   sequence of chapters rather than one sheet of navy. */
+html[data-night] .sx > .sx-sec{position:relative;isolation:isolate;}
+html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec){
+  background:
+    radial-gradient(60% 120px at 50% 0%,rgba(226,195,119,.07),transparent 100%),
+    radial-gradient(80% 70% at 50% 0%,rgba(96,128,210,.07),transparent 70%),
+    linear-gradient(180deg,#0C1324 0%,#0E162A 50%,#0C1324 100%);
+  padding-bottom:110px;margin-bottom:-10px;
+}
+@media (max-width:760px){html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec){padding-bottom:76px;}}
+html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::before,
+html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(1100px,86%);height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(216,178,92,.34) 30%,rgba(243,225,160,.55) 50%,rgba(216,178,92,.34) 70%,transparent);
+}
+html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::before{top:0;}
+html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::after{bottom:0;}
+/* the hero is lit from the upper right, as if by a low moon */
+html[data-night] .sx-hero{background:radial-gradient(900px 520px at 78% 8%,rgba(96,128,210,.10),transparent 65%),radial-gradient(500px 300px at 82% 14%,rgba(226,195,119,.06),transparent 70%);}
+/* type set for a dark page: body copy a touch softer, so it does not glare */
+html[data-night] .sx p{-webkit-font-smoothing:antialiased;}

@@ -102,7 +102,7 @@
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
     html.setAttribute('data-pc-theme', 'light');
-    if (p.theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
+    if (p.themeSet ? p.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
     html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
@@ -159,13 +159,13 @@
 <link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
 <link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
 <link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
-<link rel="stylesheet" href="/css/midnight.css?v=6e2a4b3801">
+<link rel="stylesheet" href="/css/midnight.css?v=1978850244">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/press/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/press/" />
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/press/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/press/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/press/" />
-<meta name="shrs-build" content="shrs-pwa-9d82490faf">
+<meta name="shrs-build" content="shrs-pwa-02fd0f9f97">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1661,8 +1661,8 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=7c6bfe87a8" defer></script>
-<script src="/js/personalisation.js?v=c8cf0a636e" defer></script>
-<script src="/js/edition-toggle.js?v=6f9a190197" defer></script>
+<script src="/js/personalisation.js?v=769b71592f" defer></script>
+<script src="/js/edition-toggle.js?v=0b12b97bb1" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=a46389f1a0" defer></script>
 <script src="/js/regalia.js?v=dcbc4f952c" defer></script>
@@ -1696,6 +1696,7 @@
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=aca83e76b8" defer></script>
+<script src="/js/night-prompt.js?v=77a48aa749" defer></script>
 <script src="/js/showcase.js?v=1a1d5e4c29" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>

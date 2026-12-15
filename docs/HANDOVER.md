@@ -474,3 +474,8 @@ Night sets `html[data-night="on"]` on top of the white design.
 - The Chairman's message (Home excerpt, full letter on About) is written to parents:
   trust and safety, learning with faith, character, partnership, an invitation to visit.
   It keeps the founder's own story (his late father, the NYSC year, his career and governance).
+- Night follows the device's dark mode until the visitor chooses (`themeSet:true`
+  in shrsPersonalisation_v2). `js/night-prompt.js` occasionally (at most once in
+  five days) offers Day or Night to suit the hour; not on the portal, form or prospectus.
+- Night depth: surfaces that cast a shadow (cards, panels) map to a lighter navy
+  than plain bands; every other homepage section sits on a lifted band with gold rules.

@@ -73,16 +73,44 @@ def map_surface(r, g, b, a):
         return None
     if a < 0.35:  # faint white highlights and gloss: keep as a soft light
         return fmt(255, 255, 255, a * 0.35)
-    l = 0.085 + (1.0 - L) * 0.55  # 1.0 -> 0.085, 0.82 -> ~0.185
-    rr, gg, bb = navy(l, 0.40)
+    # Depth comes from lightness, as in any well-made dark interface: the page
+    # is darkest, section bands sit a step above it, and anything that floats
+    # (a card, panel, menu: a rule that casts a shadow) a clear step above that.
+    t = min(1.0, (1.0 - L) / 0.20)          # 0 for white, 1 for the deepest cream
+    if RAISED[0]:
+        l = 0.128 + t * 0.030               # cards: #141D33 .. #182340
+        sat = 0.36
+    else:
+        l = 0.074 + t * 0.026               # bands: #0C1220 .. #101830
+        sat = 0.40
+    rr, gg, bb = navy(l, sat)
     return fmt(rr, gg, bb, a)
 
 
+RAISED = [False]
+
+
+def casts_shadow(decls):
+    for n, v, i in decls:
+        if n == 'box-shadow' and v.strip() != 'none':
+            if 'var(--' in v and re.search(r'lift|shadow|elev', v):
+                return True
+            for part in split_top(v):
+                if 'inset' in part:
+                    continue
+                nums = re.findall(r'(-?[\d.]+)px', part)
+                if len(nums) >= 3 and float(nums[2]) >= 6:
+                    return True
+    return False
+
+
 def map_hair(r, g, b, a):
+    """Light hairlines become quiet neutral ones; gold is kept for the borders
+    that were drawn in gold on purpose."""
     L = lum(r, g, b)
     if L < 0.80:
         return None
-    return fmt(216, 178, 92, 0.20 * a)
+    return fmt(255, 255, 255, round(0.085 * a, 3))
 
 
 def map_text(r, g, b, a):
@@ -293,8 +321,9 @@ def handle_rule(rule, out, _unused):
         return
     lines = []
     decls = list(decls_of(rule))
+    RAISED[0] = casts_shadow(decls)
     on_gold = any(n in ('background', 'background-image') and 'gradient' in v and is_metal(v) and 'url(' not in v
-                  and 'padding-box' not in v for n, v, i in decls)
+                  and 'padding-box' not in v and 'no-repeat' not in v for n, v, i in decls)
     for name, val, imp in decls:
         if on_gold and name in TEXT_PROPS:
             continue  # dark lettering on a gold plate stays dark
@@ -394,7 +423,7 @@ def livery_night():
             L = lum(r, g, b)
             h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
             if L >= 0.80:
-                rr, gg, bb = navy(0.085 + (1.0 - L) * 0.55, 0.40)
+                rr, gg, bb = navy(0.100 + min(1.0, (1.0 - L) / 0.20) * 0.040, 0.38)
             elif L <= 0.42 and not (sat > 0.45 and (h < 0.04 or h > 0.93)) and not (sat > 0.3 and 0.07 < h < 0.15):
                 t = min(1.0, L / 0.42); v = 238 - t * 52
                 rr, gg, bb = v, v - 6, v - 20

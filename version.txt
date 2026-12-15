@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      d8bad51e12321858e89078c58e13a52ced2d7338
-short       d8bad51e1
+commit      0faad1f2c40ce4de6c62c9eeec1b042295f9edc0
+short       0faad1f2c
 branch      ccr-7543b8da-c7japh
-subject     Chairman's letter: founder's story restored alongside the parent-centred passages
-built (UTC) 2026-12-15T06:31:25Z
-assets      shrs-pwa-9d82490faf
+subject     Chairman's letter: founder's story restored alongside the parent-centred passages (#235)
+built (UTC) 2026-12-15T06:48:07Z
+assets      shrs-pwa-02fd0f9f97
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
