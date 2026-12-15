@@ -1,10 +1,9 @@
 /* The Day / Night invitation.
 
-   The site follows the device's own dark mode until the visitor chooses an
-   edition. Now and then (never more than once in five days, and never in the
+   The Day edition is the default on every device; Night is a choice. Now and then (never more than once in five days, and never in the
    middle of a form) a small card asks whether the edition suits the hour:
 
-   - Night came on by itself, to match the phone      -> keep Night, or Day?
+   - the phone is in dark mode, the site in Day       -> try Night?
    - Day edition, but it is evening or night locally  -> try Night?
    - Night edition in the middle of the day           -> back to Day?
 
@@ -18,25 +17,25 @@
 
   var T = {
     en: {
-      auto: ['The Night edition is on', 'It matches your phone’s dark mode. Easier on the eyes after sunset.', 'Keep Night', 'Switch to Day'],
+      auto: ['Your phone is in dark mode', 'A Night edition of the site is available, designed to be easier on the eyes after sunset.', 'Switch to Night', 'Stay in Day'],
       eve: ['Reading after dark?', 'The Night edition is gentler on the eyes in the evening.', 'Switch to Night', 'Stay in Day'],
       day: ['It is daytime', 'The Day edition is brighter and clearer in daylight.', 'Switch to Day', 'Keep Night'],
       close: 'Close'
     },
     ar: {
-      auto: ['الطبعة الليلية مفعّلة', 'تتوافق مع الوضع الداكن في هاتفك، وهي أريح للعين بعد الغروب.', 'إبقاء الليلية', 'التحويل إلى النهارية'],
+      auto: ['هاتفك في الوضع الداكن', 'تتوفّر طبعة ليلية من الموقع، أريح للعين بعد الغروب.', 'التحويل إلى الليلية', 'البقاء على النهارية'],
       eve: ['تقرأ بعد المغرب؟', 'الطبعة الليلية ألطف على العين في المساء.', 'التحويل إلى الليلية', 'البقاء على النهارية'],
       day: ['إنه النهار', 'الطبعة النهارية أوضح وأسطع في ضوء النهار.', 'التحويل إلى النهارية', 'إبقاء الليلية'],
       close: 'إغلاق'
     },
     fr: {
-      auto: ['L’édition Nuit est activée', 'Elle suit le mode sombre de votre téléphone. Plus douce pour les yeux après le coucher du soleil.', 'Garder Nuit', 'Passer en Jour'],
+      auto: ['Votre téléphone est en mode sombre', 'Une édition Nuit du site est disponible, plus douce pour les yeux après le coucher du soleil.', 'Passer en Nuit', 'Rester en Jour'],
       eve: ['Vous lisez le soir ?', 'L’édition Nuit est plus douce pour les yeux en soirée.', 'Passer en Nuit', 'Rester en Jour'],
       day: ['Il fait jour', 'L’édition Jour est plus claire à la lumière du jour.', 'Passer en Jour', 'Garder Nuit'],
       close: 'Fermer'
     },
     yo: {
-      auto: ['Ẹ̀dà Alẹ́ ti tàn', 'Ó bá ipò dúdú fóònù yín mu. Ó rọ ojú lẹ́yìn tí oòrùn bá wọ̀.', 'Fi Alẹ́ sílẹ̀', 'Yí padà sí Ọ̀sán'],
+      auto: ['Fóònù yín wà ní ipò dúdú', 'Ẹ̀dà Alẹ́ ojú-òpó yìí wà, ó sì rọ ojú lẹ́yìn tí oòrùn bá wọ̀.', 'Yí padà sí Alẹ́', 'Dúró ní Ọ̀sán'],
       eve: ['Ṣé ẹ ń kà lálẹ́?', 'Ẹ̀dà Alẹ́ rọ ojú jù ní ìrọ̀lẹ́.', 'Yí padà sí Alẹ́', 'Dúró ní Ọ̀sán'],
       day: ['Ọ̀sán ni', 'Ẹ̀dà Ọ̀sán mọ́lẹ̀ ó sì ṣe kedere ní ojúmọmọ.', 'Yí padà sí Ọ̀sán', 'Fi Alẹ́ sílẹ̀'],
       close: 'Pa á dé'
@@ -52,7 +51,8 @@
     var E = window.SHRSEdition; if (!E) return null;
     var night = E.current() === 'dark', h = new Date().getHours();
     var evening = h >= 19 || h < 6, daytime = h >= 8 && h < 17;
-    if (night && !E.chosen()) return { kind: 'auto', yes: 'dark', no: 'light' };
+    var dev = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    if (!night && !E.chosen() && dev) return { kind: 'auto', yes: 'dark', no: 'light' };
     if (!night && evening) return { kind: 'eve', yes: 'dark', no: 'light' };
     if (night && daytime) return { kind: 'day', yes: 'light', no: 'dark' };
     return null;

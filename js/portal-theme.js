@@ -36,7 +36,7 @@
   }
 
   var prefs = loadPrefs();
-  var theme = (prefs.themeSet ? prefs.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+  var theme = (!!prefs.themeSet && prefs.theme === 'dark') ? 'dark' : 'light';
   document.documentElement.setAttribute('data-pc-theme', 'light');
   if (theme === 'dark') document.documentElement.setAttribute('data-night', 'on'); else document.documentElement.removeAttribute('data-night');
 

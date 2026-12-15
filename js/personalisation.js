@@ -114,7 +114,7 @@
     /* Two editions: Clear and Midnight. Midnight is the Clear design at night
        (css/midnight.css under [data-night]); the old dark and Royal editions are retired. */
     html.setAttribute('data-pc-theme', 'light');
-    if (prefs.themeSet ? prefs.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
+    if (!!prefs.themeSet && prefs.theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     html.setAttribute('data-pc-livery', prefs.livery);
     html.setAttribute('data-pc-ornament', prefs.ornament);
     html.setAttribute('data-pc-corners', prefs.corners);

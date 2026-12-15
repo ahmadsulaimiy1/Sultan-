@@ -58,7 +58,7 @@
   var html = document.documentElement;
   var _p0 = loadPrefs();
   /* until the visitor chooses, the edition follows the phone or computer's own dark mode */
-  var theme = (_p0.themeSet ? _p0.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
+  var theme = (!!_p0.themeSet && _p0.theme === 'dark') ? 'dark' : 'light';
   if (ORDER.indexOf(theme) < 0) theme = 'light';
 
   var buttons = [];
@@ -144,7 +144,7 @@
     if (t && ORDER.indexOf(t) > -1 && t !== theme) { theme = t; render(); }
   });
 
-  /* Not yet chosen: follow the device as it changes (a phone that turns dark at sunset) */
+  /* The Day edition is the house default on every device; Night is the visitor's choice */
   function applyNight(t) {
     theme = t;
     if (t === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
@@ -152,7 +152,7 @@
   }
   try {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var onSys = function () { if (!loadPrefs().themeSet) applyNight(mq.matches ? 'dark' : 'light'); };
+    var onSys = function () { /* Day stays the default; a dark device is only offered Night (js/night-prompt.js) */ };
     if (mq.addEventListener) mq.addEventListener('change', onSys); else if (mq.addListener) mq.addListener(onSys);
   } catch (err) {}
 
