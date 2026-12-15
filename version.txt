@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      142189f991fb3af8400c784673f1a822a1bfc583
-short       142189f99
+commit      d5fa5e2ed0a262f33bda80ddf9d4027c53ed9bc7
+short       d5fa5e2ed
 branch      ccr-7543b8da-c7japh
-subject     Correct Islamic dates; tidy the Personalisation Centre; balanced lines; Mursil more present (#270)
-built (UTC) 2026-12-15T18:17:18Z
+subject     Second full audit: broken links, titles, unverified quotes, consistent facts
+built (UTC) 2026-12-15T18:20:05Z
 assets      shrs-pwa-1b41c45179
 pages       176
 
