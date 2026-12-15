@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      08444c4cd93b26a7b86f510cc9f5fc7207c1e59c
-short       08444c4cd
+commit      f95d4101084cf84e4fe867bf77d33c7aac12f4bc
+short       f95d41010
 branch      ccr-7543b8da-c7japh
-subject     Peace-of-mind section, cinematic sliders, premium sounds, smarter Mursil
-built (UTC) 2026-12-15T13:07:57Z
-assets      shrs-pwa-6b8410a506
+subject     Peace-of-mind section, cinematic sliders, premium sounds, smarter Mursil (#256)
+built (UTC) 2026-12-15T13:24:15Z
+assets      shrs-pwa-3b9b6bead7
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
