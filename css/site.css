@@ -3208,3 +3208,40 @@ html[data-pc-progress="off"] .pc-progress{display:none;}
 .pc-resume button{border:0;cursor:pointer;font:inherit;}
 .pc-resume-go{padding:8px 16px;border-radius:999px;background:linear-gradient(180deg,#F7E6B0,#C6A15B);color:#5A0C18;font-weight:600 !important;}
 .pc-resume-x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);color:#FFF6DF;font-size:18px !important;line-height:1;}
+/* The install offer: a small lacquered card in the house style */
+.pwa-install-banner{position:fixed !important;z-index:9992;left:12px !important;right:auto !important;bottom:16px !important;top:auto !important;width:min(380px,calc(100vw - 96px));display:grid !important;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
+  padding:12px 12px 12px 12px !important;border-radius:20px !important;border:1px solid rgba(235,211,138,.6) !important;flex-wrap:nowrap !important;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 60%),linear-gradient(180deg,#B8243C,#7E1120) !important;color:#FFF6DF !important;
+  box-shadow:0 22px 44px -18px rgba(80,10,20,.75) !important;opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);}
+[dir="rtl"] .pwa-install-banner{left:auto !important;right:12px !important;}
+.pwa-install-banner.is-in{opacity:1;transform:none;}
+.pwa-crest{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFFDF6,#F0E2BC);box-shadow:0 0 0 1.5px #D4AF5F;}
+.pwa-crest img{width:34px;height:auto;}
+.pwa-install-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.pwa-install-copy strong{font:600 16px/1.2 var(--sx-serif,'Cormorant Garamond',serif);color:#FFF6DF;}
+.pwa-install-banner .pwa-install-text{flex:none !important;font:400 12.5px/1.45 var(--sx-sans,system-ui) !important;color:rgba(255,246,223,.86) !important;}
+.pwa-install-text svg{vertical-align:-2px;color:#F1DDA4;}
+.pwa-install-text b{color:#F7E6B0;font-weight:600;}
+.pwa-install-banner .pwa-install-btn{grid-column:2;justify-self:start;padding:7px 16px !important;border:0 !important;border-radius:999px !important;background:linear-gradient(180deg,#F7E6B0,#C6A15B) !important;color:#5A0C18 !important;font:600 12.5px/1 var(--sx-sans,system-ui) !important;}
+.pwa-install-banner .pwa-install-close{grid-column:3;grid-row:1;align-self:start;width:28px;height:28px;border-radius:50%;border:0 !important;background:rgba(255,255,255,.12) !important;color:#FFF6DF !important;font-size:17px !important;line-height:1 !important;}
+/* Phones: the commitment story keeps its crimson stage, condensed to a slim
+   lacquered bar that travels with the reader through the eight commitments */
+@media (max-width:1000px){
+  .sx .sx-pz-grid{display:block;}
+  .sx .sx-pz-aside{display:block;position:sticky;top:10px;z-index:6;margin:0 0 22px;}
+  .sx .sx-pz-stage{padding:12px 18px 14px;border-radius:20px;box-shadow:0 18px 34px -20px rgba(110,15,28,.75);}
+  .sx .sx-pz-stage::after{inset:5px;border-radius:15px;}
+  .sx .sx-pz-photo{aspect-ratio:auto;height:auto;background:none;box-shadow:none;border-radius:0;overflow:visible;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .sx .sx-pz-photo img,.sx .sx-pz-photo::after,.sx .sx-pz-flash{display:none;}
+  .sx .sx-pz-cap{position:static;order:1;font-size:19px;line-height:1.2;text-shadow:none;}
+  .sx .sx-pz-tag{position:static;order:2;flex:none;gap:6px;}
+  .sx .sx-pz-tag::after{display:none;}
+  .sx .sx-pz-tag em{display:none;}
+  .sx .sx-pz-tag b{font-size:18px;}
+  .sx .sx-pz-index{display:none;}
+  .sx .sx-pz-meter{margin:10px 0 0;}
+  .sx .sx-pz-list{gap:22px;}
+}
+@media (max-width:640px){
+  .sx .sx-pillars span{font-size:18.5px;line-height:1.5;}
+}
