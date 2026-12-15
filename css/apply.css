@@ -280,7 +280,7 @@
   background:linear-gradient(168deg,rgb(var(--lv-w14s,58,41,25)),rgb(var(--lv-w146,34,22,9))); border:1px solid rgba(var(--lv-gbs,233,206,138),.4);
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .ap-step.is-active{ animation:none; }
   .ap-rail::after{ transition:none; }
   .ap-btn,.ap-choice label,.ap-doc-btn{ transition:none; }
@@ -542,7 +542,7 @@
 /* ==========================================================================
    RESPECT THE READER
    ========================================================================== */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .ap-foot-thread::after,
   .ap-foot::before,
   .ap-topbar::after{ animation:none !important; }
@@ -874,7 +874,7 @@ body:has(.ap-shell){ background:#FFFFFF; }
   .ap-shell .ap-emb{width:50px;height:50px;right:16px;top:18px;}
   .ap-shell .ap-emb svg{width:23px;height:23px;}
 }
-@media (prefers-reduced-motion:reduce){.ap-shell .ap-emb,.ap-shell .ap-help a{transition:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.ap-shell .ap-emb,.ap-shell .ap-help a{transition:none;}}
 /* the save note now sits at the head of the sidebar */
 .ap-shell .ap-side .ap-save{display:flex;width:100%;justify-content:flex-start;margin:0 0 18px;padding:9px 14px;font-size:.58rem;letter-spacing:.14em;}
 .ap-shell .ap-campus{white-space:nowrap;}

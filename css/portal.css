@@ -215,7 +215,7 @@ body.portal-body > *{position:relative;z-index:1;}
   from{transform:scale(1.05) translate3d(0,0,0);}
   to{transform:scale(1.12) translate3d(0,-1.8%,0);}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .portal-aside::after{animation:none;transform:scale(1.05);}
 }
 html[data-pc-motion="reduced"] .portal-aside::after{animation:none;transform:scale(1.05);}
@@ -319,7 +319,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
   animation:portalCardSweep 12s ease-in-out infinite;
 }
 @keyframes portalCardSweep{0%,15%{background-position:0% 0;}55%,100%{background-position:-160% 0;}}
-@media (prefers-reduced-motion:reduce){.portal-card::before{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.portal-card::before{animation:none;}}
 @media (max-width:600px){.portal-card{padding:28px 22px;}}
 .portal-card h1{font-family:'Cormorant Garamond','Amiri',serif;font-weight:600;font-size:1.85rem;margin:0 0 8px;color:var(--portal-heading);letter-spacing:0.01em;}
 .portal-card .sub{font-size:0.86rem;color:var(--ink-soft);margin-bottom:24px;line-height:1.55;}
@@ -651,7 +651,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
     0 14px 26px -12px rgba(var(--lv-w04,20,13,4),0.26),
     inset 0 1px 0 rgba(var(--lv-bev,255,255,255),0.65);
 }
-@media (prefers-reduced-motion:reduce){.pfd-section:hover{transform:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.pfd-section:hover{transform:none;}}
 /* Scroll reveal — sections below the fold stay invisible until they
    enter the viewport (see the IntersectionObserver in js/portal-
    founder-dashboard.js), so the page keeps "unfolding" as an Executive
@@ -659,7 +659,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
 .pfd-section.js-scroll-pending{opacity:0;transform:translateY(28px);}
 .pfd-section.js-scroll-in{animation:pfd-scroll-reveal .6s cubic-bezier(.2,.7,.3,1) both;}
 @keyframes pfd-scroll-reveal{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .pfd-section.js-scroll-pending{opacity:1;transform:none;}
   .pfd-section.js-scroll-in{animation:none;}
 }
@@ -668,7 +668,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
   background-image:linear-gradient(90deg,var(--gold) 0%,var(--gold-bright) 45%,var(--gold) 65%,var(--gold-bright) 100%);
   animation:gold-edge-sweep 20s linear infinite;
 }
-@media (prefers-reduced-motion:reduce){.pfd-section::before{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.pfd-section::before{animation:none;}}
 .pfd-section h2{font-family:'Cinzel','Amiri',serif;font-size:var(--h4-size,1.3rem);margin:0 0 14px;color:var(--portal-heading);}
 .pfd-subhead{font-family:'Cinzel','Amiri',serif;font-size:0.82rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--portal-heading);margin:20px 0 10px;}
 .pfd-note{font-size:0.8rem;color:var(--ink-soft);margin-top:10px;}
@@ -734,7 +734,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
 .pfd-alert-row:nth-child(5){animation-delay:0.2s;}
 .pfd-alert-row:nth-child(n+6){animation-delay:0.24s;}
 @keyframes pfd-row-in{from{opacity:0;transform:translateX(-8px);}to{opacity:1;transform:translateX(0);}}
-@media (prefers-reduced-motion:reduce){.pfd-alert-row{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.pfd-alert-row{animation:none;}}
 
 /* Elegant loading state — shown the moment a returning visitor's saved
    session/token is used to auto-load a dashboard (see js/portal-
@@ -751,7 +751,7 @@ html[data-pc-imagery="none"] .portal-aside::after{display:none;}
   background-size:220% 100%;animation:pls-shimmer 1.8s ease-in-out infinite;
 }
 @keyframes pls-shimmer{0%{background-position:120% 0;}100%{background-position:-20% 0;}}
-@media (prefers-reduced-motion:reduce){.pls-hero,.pls-card{animation:none;background-position:0 0;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.pls-hero,.pls-card{animation:none;background-position:0 0;}}
 
 /* Founder Command Centre — Strategic Progress Centre. Same honest
    "template, not adopted fact" treatment as office Strategic
@@ -1292,7 +1292,7 @@ select.registrar-search-row-select{
 @keyframes wizard-confetti-fall{
   to{transform:translateY(110vh) rotate(720deg);opacity:0.2;}
 }
-@media (prefers-reduced-motion:reduce){.confetti-piece{animation:none;display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.confetti-piece{animation:none;display:none;}}
 
 /* --- Checklist panel (dashboard) --- */
 .dashboard-checklist{padding:16px 20px;}
@@ -1325,7 +1325,7 @@ select.registrar-search-row-select{
   background-image:linear-gradient(90deg,var(--gold) 0%,var(--gold-bright) 45%,var(--gold) 65%,var(--gold-bright) 100%);
   animation:gold-edge-sweep 20s linear infinite;
 }
-@media (prefers-reduced-motion:reduce){.exec-card::before{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-card::before{animation:none;}}
 @keyframes gold-edge-sweep{
   0%{background-position:0% 0;}
   100%{background-position:-220% 0;}
@@ -1375,7 +1375,7 @@ select.registrar-search-row-select{
   50%{transform:translate(14px,10px);}
   100%{transform:translate(0,0);}
 }
-@media (prefers-reduced-motion:reduce){.exec-welcome::before{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-welcome::before{animation:none;}}
 /* One-shot gold light sweep (Founder Override Directive, Phase 1 Item
    3 correction — "gold sweep across executive cards, not constant, not
    distracting"). A single sheen crosses the hero once, ~1.1s after the
@@ -1400,7 +1400,7 @@ select.registrar-search-row-select{
   0%{background-position:140% 0, 0 0, 0 0, 18px 18px, 18px 18px, right 18px bottom 18px, right 18px bottom 18px;}
   100%{background-position:-40% 0, 0 0, 0 0, 18px 18px, 18px 18px, right 18px bottom 18px, right 18px bottom 18px;}
 }
-@media (prefers-reduced-motion:reduce){.exec-welcome{animation:none;background-position:-40% 0, 0 0, 0 0, 18px 18px, 18px 18px, right 18px bottom 18px, right 18px bottom 18px;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-welcome{animation:none;background-position:-40% 0, 0 0, 0 0, 18px 18px, 18px 18px, right 18px bottom 18px, right 18px bottom 18px;}}
 @media (max-width:640px){.exec-welcome{background-image:linear-gradient(100deg, transparent 30%, rgba(var(--lv-gbs,233,206,138),0.16) 46%, transparent 62%),
     radial-gradient(650px 260px at 88% -20%, rgba(var(--lv-gbs,233,206,138),0.14), transparent 65%),
     linear-gradient(135deg, var(--navy-bg) 0%, var(--navy-deep-bg) 100%);
@@ -1460,7 +1460,7 @@ select.registrar-search-row-select{
    a "live" pulse on the one indicator that's genuinely a live status
    (institutional health), not decoration applied everywhere. */
 @keyframes health-dot-pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.55;transform:scale(0.82);}}
-@media (prefers-reduced-motion:reduce){.exec-welcome-health .dot{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-welcome-health .dot{animation:none;}}
 
 /* Arrival Sequence — a one-time, ~2.4s overlay played the moment a
    Founder/Executive's real dashboard data resolves (see js/portal-
@@ -1505,7 +1505,7 @@ body.portal-body > .exec-arrival{
 @keyframes exec-arrival-sweep{from{background-position:130% 0;}to{background-position:-30% 0;}}
 @keyframes exec-arrival-crest-in{from{opacity:0;transform:scale(0.85);}to{opacity:0.92;transform:scale(1);}}
 @keyframes exec-arrival-line-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-@media (prefers-reduced-motion:reduce){.exec-arrival{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-arrival{display:none;}}
 
 /* Executive Timeline — "the institution is alive." A soft pulse dot per
    row and a NEW tag on anything from the last 24 hours (computed
@@ -1519,7 +1519,7 @@ body.portal-body > .exec-arrival{
   display:inline-block;margin-inline-start:8px;font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;
   font-weight:700;color:var(--navy-deep);background:var(--gold-bright);padding:1px 7px;border-radius:99px;vertical-align:middle;
 }
-@media (prefers-reduced-motion:reduce){.pfd-timeline-dot{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.pfd-timeline-dot{animation:none;}}
 
 /* ============================================================
    Portal Gateway Atmosphere System (Founder Override Directive,
@@ -1617,10 +1617,10 @@ body.portal-body[data-atmosphere="certificates"]{--atmos:var(--charcoal-deep);--
    Executive Briefing sentence that follows it. */
 .exec-typewriter-caret::after{content:'';display:inline-block;width:2px;height:0.9em;background:currentColor;margin-inline-start:2px;vertical-align:-0.05em;animation:exec-caret-blink 0.9s steps(1) infinite;}
 @keyframes exec-caret-blink{50%{opacity:0;}}
-@media (prefers-reduced-motion:reduce){.exec-typewriter-caret::after{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-typewriter-caret::after{animation:none;}}
 .exec-welcome-narrative{opacity:0;transition:opacity .7s ease;}
 .exec-welcome-narrative.is-revealed{opacity:1;}
-@media (prefers-reduced-motion:reduce){.exec-welcome-narrative{opacity:1;transition:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.exec-welcome-narrative{opacity:1;transition:none;}}
 
 /* ============================================================
    Executive Typography System (Founder Override Directive, Phase 1
@@ -1733,7 +1733,7 @@ body.portal-body[data-atmosphere] .portal-child-card:hover{
     0 14px 28px -14px rgba(var(--lv-w04,20,13,4),0.28),
     inset 0 1px 0 rgba(var(--lv-bev,255,255,255),0.65);
 }
-@media (prefers-reduced-motion:reduce){body.portal-body[data-atmosphere] .portal-child-card:hover{transform:none;box-shadow:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){body.portal-body[data-atmosphere] .portal-child-card:hover{transform:none;box-shadow:none;}}
 
 /* The eyebrow icon — one monoline SVG per atmosphere, identical paths
    to the matching card in the header's "Login to Portals" menu (see
@@ -1844,7 +1844,7 @@ body.portal-body[data-atmosphere="certificates"]::before{
   background-image:repeating-linear-gradient(0deg, var(--atmos) 0 1px, transparent 1px 30px);
   opacity:0.04;
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   body.portal-body[data-atmosphere] .exec-welcome::before{animation:none;}
 }
 
@@ -1890,7 +1890,7 @@ body.portal-body[data-atmosphere="certificates"]::before{
   from{opacity:0;transform:translateY(14px);}
   to{opacity:1;transform:translateY(0);}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .portal-wrap > *{animation:none;}
 }
 
@@ -1930,7 +1930,7 @@ body.portal-body[data-atmosphere="certificates"]::before{
 @keyframes id-card-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
 .id-card-3d.is-dragging{cursor:grabbing;animation-play-state:paused;}
 .id-card-3d:focus-visible{outline:2px solid var(--card-accent-bright);outline-offset:6px;border-radius:calc(var(--btn-radius) - 2px);}
-@media (prefers-reduced-motion:reduce){.id-card-3d{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.id-card-3d{animation:none;}}
 /* Verification glow — a soft, slow-breathing halo in the card's own
    accent colour behind it, the "this credential is live and verified"
    cue a security strip gives a physical card. Sits inside the mount
@@ -1974,7 +1974,7 @@ body.portal-body[data-atmosphere="certificates"]::before{
   animation:id-card-sweep 9s ease-in-out infinite;
 }
 @keyframes id-card-sweep{0%,20%{transform:translateX(-30%);}55%,100%{transform:translateX(30%);}}
-@media (prefers-reduced-motion:reduce){.id-card-sheen{animation:none;display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.id-card-sheen{animation:none;display:none;}}
 .id-card-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .id-card-brand{font-family:'Cinzel','Amiri',serif;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;color:color-mix(in srgb, var(--card-ink) 75%, transparent);}
 .id-card-founder-ribbon{
@@ -2511,7 +2511,7 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
 .gateway-card h2{position:relative;z-index:1;font-family:'Cormorant Garamond','Amiri',serif;font-size:1.4rem;color:var(--portal-heading);margin:0;}
 .gateway-card p{position:relative;z-index:1;font-size:0.88rem;color:var(--ink-soft);line-height:1.55;flex:1;margin:0;}
 .gateway-card-cta{position:relative;z-index:1;font-family:'Cinzel','Amiri',serif;font-size:0.74rem;letter-spacing:0.04em;color:var(--gate-accent,var(--gold-bright));font-weight:700;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .gateway-card{transition:none;}
   .gateway-card:hover,.gateway-card:focus-visible{transform:none;}
   .gateway-card::before{display:none;}
@@ -2705,7 +2705,7 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
 .cc-prod-dash.is-live .cc-prod-bar-fill{background-image:linear-gradient(90deg,#C6A15B,#FFE9A8,#C6A15B);background-size:200% 100%;animation:ccBarSheen 1.6s linear infinite;}
 @keyframes ccBarSheen{to{background-position:-200% 0;}}
 .cc-prod-note{margin:12px 0 0;font-size:.72rem;line-height:1.6;color:rgba(247,238,223,.6);}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .cc-prod-dash.is-live .cc-prod-dash-lamp,.cc-prod-dash.is-live .cc-prod-bar-fill{animation:none;}
 }
 
@@ -2766,7 +2766,7 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
   border:1px solid rgba(233,206,138,.4);border-radius:99px;padding:5px 14px;cursor:pointer;
   transition:background .3s ease,border-color .3s ease,color .3s ease;}
 .cc-eng-toggle:hover,.cc-eng-toggle:focus-visible{border-color:#E9CE8A;background:rgba(233,206,138,.2);color:#FFF6DF;}
-@media (prefers-reduced-motion:reduce){.cc-prod-tech .cc-prod-console{transition:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.cc-prod-tech .cc-prod-console{transition:none;}}
 /* The official-masters halt notice: shown only when the registry's
    render service cannot supply the approved template during a live
    batch. Sits over the production hall, never over the workflow. */
@@ -2849,7 +2849,7 @@ html[data-pc-theme="dark"] .pr-section.gw-band.is-ivory{
 .reg-dir-card.is-emerald{--dirtone:#84BE9C;}
 .reg-dir-card.is-amethyst{--dirtone:#A98FCB;}
 .reg-dir-card.is-bronze{--dirtone:#C6A15B;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .reg-dir-card,.reg-dir-card:hover{transform:none;transition:none;}
   .reg-dir-card:hover::before,.reg-dir-card:focus-visible::before{animation:none;opacity:.8;}
 }

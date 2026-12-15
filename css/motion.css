@@ -159,7 +159,7 @@
 .mo-in .mo-org-line,.mo-org-line.mo-in{stroke-dashoffset:0;}
 
 /* ---------- Reduced motion ---------------------------------------- */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .mo-draw path,.mo-draw circle,.mo-draw rect,.mo-draw line,
   .mo-draw polyline,.mo-draw polygon,.mo-org-line{
     stroke-dasharray:none!important;stroke-dashoffset:0!important;transition:none!important;}

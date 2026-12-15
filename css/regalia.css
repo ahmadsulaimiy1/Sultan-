@@ -54,7 +54,7 @@
 @supports not (background:conic-gradient(from 0deg,red,blue)){.rg-light::before{display:none;}}
 html[data-pc-ornament="none"] .rg-light::before,
 html[data-pc-motion="reduced"] .rg-light::before{display:none;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rg-light::before{animation:none;opacity:.5;}
 }
 
@@ -67,7 +67,7 @@ html[data-pc-motion="reduced"] .rg-light::before{display:none;}
   transform:translateX(-140%);}
 .rg-sweep.is-lit::after{animation:rg-pass 1.4s cubic-bezier(.3,.7,.3,1) .25s 1 both;}
 @keyframes rg-pass{to{transform:translateX(140%);}}
-@media (prefers-reduced-motion:reduce){.rg-sweep::after{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.rg-sweep::after{display:none;}}
 
 /* ===================================================================
    2. THE DRAWN FIGURES
@@ -98,7 +98,7 @@ html[data-pc-motion="reduced"] .rg-light::before{display:none;}
   background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);
   background-size:240% 100%;animation:rg-bar-sheen 4.6s ease-in-out infinite;}
 @keyframes rg-bar-sheen{0%,100%{background-position:200% 0;}55%{background-position:-60% 0;}}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rg-bar-fill{transition:none;transform:scaleX(1);}
   .rg-bar-fill::after{animation:none;}
 }
@@ -121,7 +121,7 @@ html[data-pc-motion="reduced"] .rg-light::before{display:none;}
   font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;
   color:rgb(var(--lv-gt,124,94,40));}
 .rg-ring-s{display:block;margin-top:4px;font-size:.78rem;color:var(--ink-soft);}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rg-ring .arc{transition:none;stroke-dashoffset:calc(283 - (283 * var(--v,0) / 100));}
 }
 
@@ -231,7 +231,7 @@ html[data-pc-motion="reduced"] .adk-sd-stat::before,
 html[data-pc-motion="reduced"] .adk-progress-stat::before,
 html[data-pc-motion="reduced"] .adk-achv-badge::before,
 html[data-pc-motion="reduced"] .adk-ctr-dial::before{display:none;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .adk-priority-card::before,.adk-wird-card::before,.adk-quick-mode::before,
   .adk-sd-stat::before,.adk-progress-stat::before,.adk-achv-badge::before,
   .adk-ctr-dial::before{animation:none;opacity:.45;}
@@ -258,7 +258,7 @@ html[data-pc-motion="reduced"] .adk-ctr-dial::before{display:none;}
 .adk-progress-panel.is-lit .adk-progress-head::after,
 .adk-wird-panel.is-lit .adk-wird-head::after,
 .adk-section-head::after{transform:scaleX(1);}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .adk-priority-head::after,.adk-progress-head::after,
   .adk-wird-head::after,.adk-section-head::after{transition:none;transform:scaleX(1);}
 }
@@ -321,7 +321,7 @@ html[data-pc-motion="reduced"] .adk-ctr-dial::before{display:none;}
 @supports not (background:conic-gradient(from 0deg,red,blue)){.rg-edge{display:none;}}
 html[data-pc-ornament="none"] .rg-edge,
 html[data-pc-motion="reduced"] .rg-edge{display:none;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rg-edge{animation:none;opacity:.4;}
   .rg-edged.is-lit > .rg-edge{opacity:.4;}
 }
@@ -378,7 +378,7 @@ html[data-pc-motion="reduced"] .rg-edge{display:none;}
 .pr-btn.rg-edged > .rg-edge.is-diamond{padding:.9px;}
 .pr-btn.is-gold.rg-edged.is-lit > .rg-edge{opacity:.7;}
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rg-edge.is-diamond{animation:none;opacity:.3;}
   .rg-edged.is-lit > .rg-edge.is-diamond{opacity:.3;}
 }

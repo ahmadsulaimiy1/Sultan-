@@ -503,7 +503,7 @@ a.dc-tile:hover .dc-tile-link{ gap:.8rem; }
 /* --------------------------------------------------------------------------
    12. Motion preferences — everything above stops
    -------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .mvv .monogram-rail .mono-letter::before{ animation:none !important; opacity:.5; }
   .campus-life-carousel .ic-slide img{ transition:none !important; transform:none !important; }
   .el-3d{ transform:none !important; }
@@ -787,7 +787,7 @@ a.dc-tile:hover .dc-tile-link{ gap:.8rem; }
   width:30px; background:linear-gradient(90deg,rgb(var(--lv-gbs,233,206,138)),rgb(var(--lv-gs,198,161,91))); border-color:transparent;
 }
 
-@media (prefers-reduced-motion: reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .mvv .mono-letter .md.el-typed-done{
     animation:none !important; background:none !important; color:rgb(var(--lv-w13,107,90,69)) !important;
     -webkit-text-fill-color:rgb(var(--lv-w13,107,90,69));
@@ -1006,7 +1006,7 @@ footer.el-in [data-el-rise="4"]{ transition-delay:.29s; }
 footer.el-in [data-el-rise="5"]{ transition-delay:.37s; }
 footer.el-in [data-el-rise="6"]{ transition-delay:.45s; }
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   header.nav::after, footer:not(.ap-foot)::after, .foot-arrival::after{ animation:none !important; }
   footer:not(.ap-foot)::after{ opacity:0; }
   footer:not(.ap-foot) [data-el-rise]{ opacity:1 !important; transform:none !important; transition:none !important; }

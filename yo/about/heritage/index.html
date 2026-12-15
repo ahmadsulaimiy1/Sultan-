@@ -4,6 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script id="shrs-view-boot">
+/* Motion follows the site's own setting, not the computer's. Many laptops
+   switch "animations" off system-wide for speed, which would silence every
+   reel, reveal and typed message here. Motion now stays on unless the
+   visitor chooses Reduced Motion in the Personalisation Centre. */
+(function(){
+  try{
+    var mm=window.matchMedia; if(!mm||mm.__shrs) return;
+    var red=false; try{ red=(JSON.parse(localStorage.getItem('shrsPersonalisation_v2')||'{}').motion==='reduced'); }catch(e){}
+    var fake=function(q,m){ return { matches:m, media:q, onchange:null, addListener:function(){}, removeListener:function(){}, addEventListener:function(){}, removeEventListener:function(){}, dispatchEvent:function(){return false;} }; };
+    var wrapped=function(q){
+      var s=String(q);
+      if(/prefers-reduced-motion/.test(s)){
+        if(/reduce/.test(s) && !/no-preference/.test(s)) return fake(s, red);
+        if(/no-preference/.test(s)) return fake(s, !red);
+      }
+      return mm.call(window,q);
+    };
+    wrapped.__shrs=1; window.matchMedia=wrapped;
+  }catch(e){}
+})();
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
@@ -53,7 +73,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=e992d09766" />
+<link rel="stylesheet" href="/css/view-mode.css?v=fee318032f" />
 <!-- Instant pages: the browser prerenders a page the moment the reader shows
      intent (a finger or pointer on its link), so it opens at once. Portal
      pages are only prefetched, never prerendered, because they sign in. -->
@@ -85,16 +105,16 @@
 <meta name="twitter:image" content="https://shroyalschools.com/assets/images/og-share.jpg">
 <link rel="stylesheet" href="/css/fonts.css?v=166689a247">
 <link rel="stylesheet" href="/css/liveries.css?v=ec61571dad">
-<link rel="stylesheet" href="/css/brand.css?v=60ee025eb9">
+<link rel="stylesheet" href="/css/brand.css?v=e913d4b263">
 <link rel="stylesheet" href="/css/islamic-pattern.css?v=1">
 <link rel="stylesheet" href="/css/running-light.css?v=1">
 <link rel="stylesheet" href="/css/lively-icons.css?v=1">
 <link rel="stylesheet" href="/css/lively-photos.css?v=1">
-<link rel="stylesheet" href="/css/personalisation.css?v=c7100c35f2">
-<link rel="stylesheet" href="/css/announcements.css?v=1d1adda574">
-<link rel="stylesheet" href="/css/atelier.css?v=449c6e6559">
-<link rel="stylesheet" href="/css/menu.css?v=fa0155aff6">
-<link rel="stylesheet" href="/css/regalia.css?v=17fec9ed91">
+<link rel="stylesheet" href="/css/personalisation.css?v=29c50d9b37">
+<link rel="stylesheet" href="/css/announcements.css?v=a940020b42">
+<link rel="stylesheet" href="/css/atelier.css?v=222ad54367">
+<link rel="stylesheet" href="/css/menu.css?v=cead00b5be">
+<link rel="stylesheet" href="/css/regalia.css?v=1ff9e3682b">
 <script>
 (function(){
   try{
@@ -149,23 +169,23 @@
   }catch(err){ /* localStorage unavailable (private mode etc.) — defaults apply */ }
 })();
 </script>
-<link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
-<link rel="stylesheet" href="/css/site.css?v=6e637c8c61">
-<link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
-<link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
-<link rel="stylesheet" href="/css/masthead.css?v=d9750649a2">
-<link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
-<link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
-<link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
-<link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
-<link rel="stylesheet" href="/css/midnight.css?v=aa2d12ee66">
+<link rel="stylesheet" href="/css/i18n.css?v=b5c2ddbca0">
+<link rel="stylesheet" href="/css/site.css?v=9cfba4ac91">
+<link rel="stylesheet" href="/css/prestige.css?v=e799f925d3">
+<link rel="stylesheet" href="/css/motion.css?v=fce8a3276c">
+<link rel="stylesheet" href="/css/masthead.css?v=d8659fb1ee">
+<link rel="stylesheet" href="/css/armorial.css?v=9c750abaab">
+<link rel="stylesheet" href="/css/kinetic.css?v=cc11fa6e81">
+<link rel="stylesheet" href="/css/listen.css?v=9c54443680">
+<link rel="stylesheet" href="/css/clock.css?v=63652af3a2">
+<link rel="stylesheet" href="/css/chrome.css?v=a062586b8e">
+<link rel="stylesheet" href="/css/midnight.css?v=e6bf27d4d2">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/about/heritage/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/about/heritage/" />
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/about/heritage/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/about/heritage/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/about/heritage/" />
-<meta name="shrs-build" content="shrs-pwa-1b41c45179">
+<meta name="shrs-build" content="shrs-pwa-89bcb23492">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1774,7 +1794,7 @@
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=20ed03e150" defer></script>
 <script src="/js/welcome-agent.js?v=2f8bd8ff6c" defer></script>
-<script src="/js/night-prompt.js?v=84e1369c53" defer></script>
+<script src="/js/night-prompt.js?v=f40a3f2433" defer></script>
 <script src="/js/showcase.js?v=a82aa8a193" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>

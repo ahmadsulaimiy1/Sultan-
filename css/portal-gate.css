@@ -164,7 +164,7 @@ body.pg-body:not(#pg-x) .pg-foot-meta{display:block;max-width:1240px;margin:18px
   font:700 10.5px/1 var(--pg-display);letter-spacing:.22em;text-transform:uppercase;color:var(--pg-gold-text) !important;text-align:center;}
 
 /* ---- Arrival -------------------------------------------------------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .pg-intro,.pg-more{animation:pgRise .9s var(--pg-ease) both;}
   .pg-more{animation-delay:.12s;}
   .pg-plate{animation:pgRise 1s var(--pg-ease) .06s both;}

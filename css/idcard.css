@@ -183,7 +183,7 @@ html[data-pc-theme="light"] .idc-hint{color:rgb(var(--lv-ink2,87,71,47));}
   background:radial-gradient(120% 90% at 12% 8%, rgb(var(--lv-w132,106,42,40)) 0%, rgb(var(--lv-w133,72,29,28)) 42%, rgb(var(--lv-w134,46,18,17)) 76%, rgb(var(--lv-w135,30,12,11)) 100%);
 }
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .idc{animation:none;transform:rotateX(4deg) rotateY(-14deg);}
   .idc-scan::before{animation:none;opacity:0;}
   .idc-flip{transition:none;}

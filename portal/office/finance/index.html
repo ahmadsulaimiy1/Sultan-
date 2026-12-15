@@ -7,6 +7,26 @@
 <style>@media (prefers-color-scheme:dark){html{color-scheme:only light}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script id="shrs-view-boot">
+/* Motion follows the site's own setting, not the computer's. Many laptops
+   switch "animations" off system-wide for speed, which would silence every
+   reel, reveal and typed message here. Motion now stays on unless the
+   visitor chooses Reduced Motion in the Personalisation Centre. */
+(function(){
+  try{
+    var mm=window.matchMedia; if(!mm||mm.__shrs) return;
+    var red=false; try{ red=(JSON.parse(localStorage.getItem('shrsPersonalisation_v2')||'{}').motion==='reduced'); }catch(e){}
+    var fake=function(q,m){ return { matches:m, media:q, onchange:null, addListener:function(){}, removeListener:function(){}, addEventListener:function(){}, removeEventListener:function(){}, dispatchEvent:function(){return false;} }; };
+    var wrapped=function(q){
+      var s=String(q);
+      if(/prefers-reduced-motion/.test(s)){
+        if(/reduce/.test(s) && !/no-preference/.test(s)) return fake(s, red);
+        if(/no-preference/.test(s)) return fake(s, !red);
+      }
+      return mm.call(window,q);
+    };
+    wrapped.__shrs=1; window.matchMedia=wrapped;
+  }catch(e){}
+})();
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
@@ -56,7 +76,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=e992d09766" />
+<link rel="stylesheet" href="/css/view-mode.css?v=fee318032f" />
 <meta name="robots" content="noindex" />
 <title>Finance Office — Sultan Hanafi Royal Schools</title>
 <link rel="icon" type="image/png" href="/assets/images/favicon.png?v=2">
@@ -70,43 +90,43 @@
      footer at all while every neighbouring portal page had one, because
      portal-chrome.js (which injects the colophon at runtime) was not loaded.
      Anything added to the portal chrome belongs in BOTH templates below. -->
-<link rel="stylesheet" href="/css/brand.css?v=60ee025eb9">
+<link rel="stylesheet" href="/css/brand.css?v=e913d4b263">
 <!--SHRS:PCH-CSS-->
 <link rel="stylesheet" href="/css/liveries.css?v=ec61571dad">
 <link rel="stylesheet" href="/css/islamic-pattern.css?v=28318c2c39">
-<link rel="stylesheet" href="/css/running-light.css?v=18291196a1">
-<link rel="stylesheet" href="/css/lively-icons.css?v=b44b9d3ad2">
+<link rel="stylesheet" href="/css/running-light.css?v=5b4b1a0b46">
+<link rel="stylesheet" href="/css/lively-icons.css?v=a7b248c447">
 <link rel="stylesheet" href="/css/lively-photos.css?v=197c4eab73">
-<link rel="stylesheet" href="/css/personalisation.css?v=c7100c35f2">
-<link rel="stylesheet" href="/css/announcements.css?v=1d1adda574">
-<link rel="stylesheet" href="/css/atelier.css?v=449c6e6559">
-<link rel="stylesheet" href="/css/menu.css?v=fa0155aff6">
-<link rel="stylesheet" href="/css/regalia.css?v=17fec9ed91">
-<link rel="stylesheet" href="/css/site.css?v=6e637c8c61">
+<link rel="stylesheet" href="/css/personalisation.css?v=29c50d9b37">
+<link rel="stylesheet" href="/css/announcements.css?v=a940020b42">
+<link rel="stylesheet" href="/css/atelier.css?v=222ad54367">
+<link rel="stylesheet" href="/css/menu.css?v=cead00b5be">
+<link rel="stylesheet" href="/css/regalia.css?v=1ff9e3682b">
+<link rel="stylesheet" href="/css/site.css?v=9cfba4ac91">
 <!--/SHRS:PCH-CSS-->
-<link rel="stylesheet" href="/css/portal.css?v=09b77f6597">
-<link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
-<link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
-<link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
-<link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/portal-chrome.css?v=7debe5a782">
-<link rel="stylesheet" href="/css/portal-command.css?v=4a0f0445cb">
+<link rel="stylesheet" href="/css/portal.css?v=1281ea3e8e">
+<link rel="stylesheet" href="/css/i18n.css?v=b5c2ddbca0">
+<link rel="stylesheet" href="/css/prestige.css?v=e799f925d3">
+<link rel="stylesheet" href="/css/motion.css?v=fce8a3276c">
+<link rel="stylesheet" href="/css/clock.css?v=63652af3a2">
+<link rel="stylesheet" href="/css/portal-chrome.css?v=a3cdcecd39">
+<link rel="stylesheet" href="/css/portal-command.css?v=08512d3e26">
 <script src="/js/locale-registry.js?v=12a47e1dff"></script>
 <script src="/js/i18n-core.js?v=fa10590d08"></script>
 <script src="/js/portal-theme.js?v=38879e0260"></script>
 <script src="/js/i18n.js?v=bb7e68a368" defer></script>
 <script src="/js/portal-shell.js?v=4cccdbf1a2"></script>
 <!--SHRS:PCH-CSS2-->
-<link rel="stylesheet" href="/css/masthead.css?v=d9750649a2">
-<link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
-<link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
-<link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
-<link rel="stylesheet" href="/css/chrome.css?v=f43fb48d68">
+<link rel="stylesheet" href="/css/masthead.css?v=d8659fb1ee">
+<link rel="stylesheet" href="/css/armorial.css?v=9c750abaab">
+<link rel="stylesheet" href="/css/kinetic.css?v=cc11fa6e81">
+<link rel="stylesheet" href="/css/listen.css?v=9c54443680">
+<link rel="stylesheet" href="/css/chrome.css?v=a062586b8e">
 <link rel="stylesheet" href="/css/portal-masthead.css?v=b8fa02697e">
-<link rel="stylesheet" href="/css/midnight.css?v=aa2d12ee66">
+<link rel="stylesheet" href="/css/midnight.css?v=e6bf27d4d2">
 <!--/SHRS:PCH-CSS2-->
 <link rel="stylesheet" href="/css/portal-sx.css?v=44af39419d">
-<meta name="shrs-build" content="shrs-pwa-1b41c45179">
+<meta name="shrs-build" content="shrs-pwa-89bcb23492">
 </head>
 <body class="portal-body" data-office-slug="finance">
 <!--SHRS:PCH-TOP-->
@@ -1315,7 +1335,7 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
 
         <div class="pc-option">
-          <div class="pc-option-label"><span class="pc-option-title">Interface Sound</span><p class="pc-option-desc">A soft sound when buttons are pressed. Off on devices set to reduce motion.</p></div>
+          <div class="pc-option-label"><span class="pc-option-title">Interface Sound</span><p class="pc-option-desc">A soft sound when buttons are pressed. Off when Reduced Motion is chosen.</p></div>
           <div class="pc-segmented" data-pc-set="interfaceSound" role="radiogroup" aria-label="Interface sound">
             <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
             <button type="button" data-value="off" role="radio">Off</button>

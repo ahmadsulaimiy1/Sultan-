@@ -40,7 +40,7 @@ html[data-pc-press="on"] .governance h2,html[data-pc-press="on"] .contact h2{
    It is the single most on-brand motion available to this site: the
    page is signing itself.
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   html[data-pc-motion="standard"] section h2::after,
   html[data-pc-motion="standard"] section h1.page-title::after{
     transform-origin:left center;transform:scaleX(0);
@@ -77,7 +77,7 @@ html[data-pc-press="on"] .governance h2,html[data-pc-press="on"] .contact h2{
 }
 html[data-pc-motes="off"] .at-motes,
 html[data-pc-motion="reduced"] .at-motes{display:none;}
-@media (prefers-reduced-motion:reduce){.at-motes{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.at-motes{display:none;}}
 
 /* -------------------------------------------------------------------
    4. THE VIGNETTE, AND THE LIT CENTRE
@@ -120,7 +120,7 @@ html[data-pc-ornament="none"] .digital-campus-teaser::before{display:none;}
 [dir="rtl"] .hx-mark:hover::after,[dir="rtl"] .pr-card:hover::after,
 [dir="rtl"] .ct-office:hover::after,[dir="rtl"] .dc-tile:hover::after,
 [dir="rtl"] .hx-q:hover::after{transform:translateX(-130%);}
-@media (prefers-reduced-motion:reduce),(hover:none){
+@media (hover:none){
   .hx-mark::after,.pr-card::after,.ct-office::after,.dc-tile::after,
   .hx-q::after,.pr-committee::after{display:none;}
 }
@@ -154,7 +154,7 @@ html[data-pc-ornament="none"] .digital-campus-teaser::before{display:none;}
   transition:background-size .42s cubic-bezier(.16,.8,.24,1),color .3s;}
 [dir="rtl"] .text-link,[dir="rtl"] .hx-mark-link{background-position:100% 100%;}
 .text-link:hover,.hx-mark-link:hover,.ct-office:hover .ct-office-go{background-size:100% 1px;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .text-link,.hx-mark-link,.ct-office-go{transition:none;}
 }
 
@@ -164,7 +164,7 @@ html[data-pc-ornament="none"] .digital-campus-teaser::before{display:none;}
    Transitions API where the browser has it. Where it does not, nothing
    happens and navigation is exactly as it was.
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   html[data-pc-pagewipe="on"]::view-transition-old(root){
     animation:at-fade-out .28s cubic-bezier(.4,0,1,1) both;}
   html[data-pc-pagewipe="on"]::view-transition-new(root){
@@ -183,7 +183,7 @@ html[data-pc-ornament="none"] .digital-campus-teaser::before{display:none;}
 @keyframes at-curtain-in{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 @keyframes at-curtain-out{from{transform:scaleX(1);transform-origin:right center;}
                           to{transform:scaleX(0);transform-origin:right center;}}
-@media (prefers-reduced-motion:reduce){.at-curtain{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.at-curtain{display:none;}}
 
 /* -------------------------------------------------------------------
    9. THE READING RULER
@@ -205,7 +205,7 @@ html[data-pc-ruler="on"] .at-ruler{opacity:1;}
    sheen crosses it — 14 seconds, so it is never the reason your eye
    went there.
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   html[data-pc-ornament="full"] .crest-shimmer-wrap{position:relative;display:inline-block;overflow:hidden;}
   html[data-pc-ornament="full"] .crest-shimmer-wrap::after{
     content:"";position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:screen;
@@ -356,7 +356,7 @@ html[data-pc-ornament="none"] header.nav::after{display:none;}
   from{ transform:scale(1.03) translate3d(0,0,0); }
   to  { transform:scale(1.05) translate3d(-0.7%,-0.8%,0); }
 }
-@media (prefers-reduced-motion:reduce){ .hero-plate{ animation:none; } }
+@media (prefers-reduced-motion:reduce) and (scripting:none){ .hero-plate{ animation:none; } }
 html[data-pc-motion="reduced"] .hero-plate{ animation:none; }
 
 /* ---- The wordmark, set rather than stretched ----------------------
@@ -706,7 +706,7 @@ html[data-pc-motion="reduced"] .hero-plate{ animation:none; }
    still moving. */
 .hero-type.js-type{ transition-delay:.86s; }
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .hero-split .hero-plate-figure,.hero-split .hero-crest,.hero-split .eyebrow,
   .hero-split h1,.hero-split h1 .hero-subline,.hero-split p.lede,
   .hero-split .hero-ctas,.hero-split .hero-aside,

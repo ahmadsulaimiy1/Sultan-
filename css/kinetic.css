@@ -133,7 +133,7 @@ html[data-pc-theme="dark"] .kx-cycle > .kx-word{--kx-accent:rgb(var(--lv-gb,233,
    The ticker stops and becomes a list you scroll yourself; the turning
    word settles on the first of its set; the lines are simply up.
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .kx-ticker .kx-track{animation:none!important;}
   .kx-ticker{overflow-x:auto;}
   .kx-ticker .kx-sheen{display:none;}
