@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      fbc38519441d6fb6f42c6921094f382a581c1e50
-short       fbc385194
+commit      76cd6e63c138525bc5a963720b9f4f600729abb2
+short       76cd6e63c
 branch      ccr-7543b8da-c7japh
-subject     Day edition is the default on every device (#267)
-built (UTC) 2026-12-15T17:00:42Z
+subject     Offer the layout choice at the start of every visit
+built (UTC) 2026-12-15T17:01:07Z
 assets      shrs-pwa-3bd8bbeb0c
 pages       176
 
