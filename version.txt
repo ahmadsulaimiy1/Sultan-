@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      06c3063e9afda0f9acc3fbe2faccca9b9d9333c2
-short       06c3063e9
+commit      d07d38fb09bef711a3cec982db64001de50e2c7b
+short       d07d38fb0
 branch      ccr-7543b8da-c7japh
-subject     Night edition: keep dark lettering on gold plates
-built (UTC) 2026-12-14T22:12:25Z
-assets      shrs-pwa-3fc5eeb66b
+subject     Night edition: keep dark lettering on gold plates (#233)
+built (UTC) 2026-12-15T06:19:27Z
+assets      shrs-pwa-9d82490faf
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

@@ -159,7 +159,26 @@ def split_top(value):
     return parts
 
 
+def nero(value):
+    return value.replace('marble-calacatta-m.webp', 'marble-nero-m.webp').replace('marble-calacatta.webp', 'marble-nero.webp')
+
+
 def recolour(value, fn):
+    if fn is map_surface and 'marble-calacatta' in value:
+        # white Calacatta becomes black-and-gold night marble; the veil over it
+        # is thinned so the gold veins show through
+        layers = split_top(value) if ',' in value else [value]
+        out = []
+        for L in layers:
+            if 'url(' in L:
+                out.append(nero(L))
+                continue
+            v, ch = recolour_one(L, fn)
+            v = re.sub(r'rgba\((\d+),(\d+),(\d+),([\d.]+)\)',
+                       lambda m: 'rgba(%s,%s,%s,%s)' % (m.group(1), m.group(2), m.group(3), round(min(0.42, float(m.group(4))), 3)), v)
+            v = re.sub(r'#([0-9A-Fa-f]{6})\b', lambda m: 'rgba(%d,%d,%d,0.42)' % tuple(int(m.group(1)[i:i+2], 16) for i in (0, 2, 4)), v)
+            out.append(v)
+        return ','.join(out), True
     """Background values are recoloured layer by layer: metal and foil layers
     stay, plain light layers go to night. Over a texture (url) the overlay is
     made nearly opaque so a white marble does not read grey."""
