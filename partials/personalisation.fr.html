@@ -119,6 +119,7 @@
             <button type="button" data-value="small" role="radio">Petite</button>
             <button type="button" data-value="medium" role="radio" aria-checked="true" class="is-active">Moyenne</button>
             <button type="button" data-value="large" role="radio">Grande</button>
+            <button type="button" data-value="xlarge" role="radio">Très grand</button>
           </div>
         </div>
 
@@ -260,6 +261,71 @@
             <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">Activé</button>
             <button type="button" data-value="off" role="radio">Désactivé</button>
           </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Volume sonore</span><p class="pc-option-desc">L’intensité des sons du site, du murmure au plein volume.</p></div>
+          <div class="pc-segmented" data-pc-set="soundLevel" role="radiogroup" aria-label="Volume sonore">
+            <button type="button" data-value="soft" role="radio">Doux</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">Standard</button>
+            <button type="button" data-value="rich" role="radio">Riche</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Sons des photos</span><p class="pc-option-desc">Le déclic d’obturateur et le souffle quand les photos changent d’elles-mêmes.</p></div>
+          <div class="pc-segmented" data-pc-set="photoSound" role="radiogroup" aria-label="Sons des photos">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">Activé</button>
+            <button type="button" data-value="off" role="radio">Désactivé</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Rythme des photos</span><p class="pc-option-desc">La vitesse des diaporamas et du jeu de cartes.</p></div>
+          <div class="pc-segmented" data-pc-set="reelPace" role="radiogroup" aria-label="Rythme des photos">
+            <button type="button" data-value="calm" role="radio">Calme</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">Standard</button>
+            <button type="button" data-value="swift" role="radio">Rapide</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Photos animées</span><p class="pc-option-desc">Les diaporamas et les cartes défilent seuls. Désactivés, ils vous attendent.</p></div>
+          <div class="pc-segmented" data-pc-set="autoplay" role="radiogroup" aria-label="Photos animées">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">Activé</button>
+            <button type="button" data-value="off" role="radio">Désactivé</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Suggestions de Mursil</span><p class="pc-option-desc">La fréquence à laquelle Mursil propose son aide pendant la lecture.</p></div>
+          <div class="pc-segmented" data-pc-set="guidePrompts" role="radiogroup" aria-label="Suggestions de Mursil">
+            <button type="button" data-value="regular" role="radio" aria-checked="true" class="is-active">Régulières</button>
+            <button type="button" data-value="occasional" role="radio">Occasionnelles</button>
+            <button type="button" data-value="off" role="radio">Désactivées</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Progression de lecture</span><p class="pc-option-desc">Une fine ligne dorée en haut de la fenêtre indique où vous en êtes dans la page.</p></div>
+          <div class="pc-segmented" data-pc-set="progressBar" role="radiogroup" aria-label="Progression de lecture">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">Activé</button>
+            <button type="button" data-value="off" role="radio">Désactivé</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Mémoriser ma position</span><p class="pc-option-desc">Sur les pages longues, proposer de revenir là où vous vous étiez arrêté.</p></div>
+          <div class="pc-segmented" data-pc-set="resumePlace" role="radiogroup" aria-label="Mémoriser ma position">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">Activé</button>
+            <button type="button" data-value="off" role="radio">Désactivé</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Rétablir les réglages</span><p class="pc-option-desc">Rendre à chaque réglage le choix d’origine de l’école. Vos réglages restent sur cet appareil uniquement.</p></div>
+          <div class="pc-segmented"><button type="button" data-pc-reset>Rétablir</button></div>
+          <p class="pc-option-desc" data-pc-reset-note hidden>Rétabli.</p>
         </div>
 
                 <div class="pc-option">

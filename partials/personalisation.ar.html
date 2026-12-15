@@ -123,6 +123,7 @@
             <button type="button" data-value="small" role="radio">صغير</button>
             <button type="button" data-value="medium" role="radio" aria-checked="true" class="is-active">متوسط</button>
             <button type="button" data-value="large" role="radio">كبير</button>
+            <button type="button" data-value="xlarge" role="radio">الأكبر</button>
           </div>
         </div>
 
@@ -264,6 +265,71 @@
             <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
             <button type="button" data-value="off" role="radio">إيقاف</button>
           </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">مستوى الصوت</span><p class="pc-option-desc">مدى ارتفاع أصوات الموقع، من الهمس إلى الكامل.</p></div>
+          <div class="pc-segmented" data-pc-set="soundLevel" role="radiogroup" aria-label="مستوى الصوت">
+            <button type="button" data-value="soft" role="radio">خافت</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">عادي</button>
+            <button type="button" data-value="rich" role="radio">غني</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">أصوات الصور</span><p class="pc-option-desc">صوت غالق الكاميرا والانتقال حين تتبدّل الصور تلقائيًا.</p></div>
+          <div class="pc-segmented" data-pc-set="photoSound" role="radiogroup" aria-label="أصوات الصور">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">إيقاع الصور</span><p class="pc-option-desc">سرعة تبدّل شرائط الصور وبطاقات العرض.</p></div>
+          <div class="pc-segmented" data-pc-set="reelPace" role="radiogroup" aria-label="إيقاع الصور">
+            <button type="button" data-value="calm" role="radio">هادئ</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">عادي</button>
+            <button type="button" data-value="swift" role="radio">سريع</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">الصور المتحرّكة</span><p class="pc-option-desc">تتبدّل شرائط الصور والبطاقات تلقائيًا، وعند الإيقاف تنتظرك.</p></div>
+          <div class="pc-segmented" data-pc-set="autoplay" role="radiogroup" aria-label="الصور المتحرّكة">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">اقتراحات مُرسِل</span><p class="pc-option-desc">عدد مرّات عرض مُرسِل للمساعدة أثناء القراءة.</p></div>
+          <div class="pc-segmented" data-pc-set="guidePrompts" role="radiogroup" aria-label="اقتراحات مُرسِل">
+            <button type="button" data-value="regular" role="radio" aria-checked="true" class="is-active">منتظم</button>
+            <button type="button" data-value="occasional" role="radio">أحيانًا</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">شريط تقدّم القراءة</span><p class="pc-option-desc">خطّ ذهبي رفيع أعلى النافذة يبيّن موضعك من الصفحة.</p></div>
+          <div class="pc-segmented" data-pc-set="progressBar" role="radiogroup" aria-label="شريط تقدّم القراءة">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">تذكّر موضعي</span><p class="pc-option-desc">في الصفحات الطويلة، يعرض الرجوع إلى حيث توقّفت في زيارتك السابقة.</p></div>
+          <div class="pc-segmented" data-pc-set="resumePlace" role="radiogroup" aria-label="تذكّر موضعي">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">استعادة الإعدادات الأصلية</span><p class="pc-option-desc">إعادة كل الإعدادات إلى اختيارات المدرسة الأصلية. تُحفظ إعداداتك على هذا الجهاز فقط.</p></div>
+          <div class="pc-segmented"><button type="button" data-pc-reset>استعادة</button></div>
+          <p class="pc-option-desc" data-pc-reset-note hidden>تمّت الاستعادة.</p>
         </div>
 
                 <div class="pc-option">

@@ -150,7 +150,7 @@
 })();
 </script>
 <link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
-<link rel="stylesheet" href="/css/site.css?v=0ca48df4d4">
+<link rel="stylesheet" href="/css/site.css?v=9dea165bb9">
 <link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
 <link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
 <link rel="stylesheet" href="/css/masthead.css?v=d9750649a2">
@@ -165,7 +165,7 @@
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/news/class-of-2026/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/news/class-of-2026/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/news/class-of-2026/" />
-<meta name="shrs-build" content="shrs-pwa-ab03479c31">
+<meta name="shrs-build" content="shrs-pwa-87010da53e">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1137,6 +1137,7 @@
             <button type="button" data-value="small" role="radio">صغير</button>
             <button type="button" data-value="medium" role="radio" aria-checked="true" class="is-active">متوسط</button>
             <button type="button" data-value="large" role="radio">كبير</button>
+            <button type="button" data-value="xlarge" role="radio">الأكبر</button>
           </div>
         </div>
 
@@ -1278,6 +1279,71 @@
             <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
             <button type="button" data-value="off" role="radio">إيقاف</button>
           </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">مستوى الصوت</span><p class="pc-option-desc">مدى ارتفاع أصوات الموقع، من الهمس إلى الكامل.</p></div>
+          <div class="pc-segmented" data-pc-set="soundLevel" role="radiogroup" aria-label="مستوى الصوت">
+            <button type="button" data-value="soft" role="radio">خافت</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">عادي</button>
+            <button type="button" data-value="rich" role="radio">غني</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">أصوات الصور</span><p class="pc-option-desc">صوت غالق الكاميرا والانتقال حين تتبدّل الصور تلقائيًا.</p></div>
+          <div class="pc-segmented" data-pc-set="photoSound" role="radiogroup" aria-label="أصوات الصور">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">إيقاع الصور</span><p class="pc-option-desc">سرعة تبدّل شرائط الصور وبطاقات العرض.</p></div>
+          <div class="pc-segmented" data-pc-set="reelPace" role="radiogroup" aria-label="إيقاع الصور">
+            <button type="button" data-value="calm" role="radio">هادئ</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">عادي</button>
+            <button type="button" data-value="swift" role="radio">سريع</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">الصور المتحرّكة</span><p class="pc-option-desc">تتبدّل شرائط الصور والبطاقات تلقائيًا، وعند الإيقاف تنتظرك.</p></div>
+          <div class="pc-segmented" data-pc-set="autoplay" role="radiogroup" aria-label="الصور المتحرّكة">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">اقتراحات مُرسِل</span><p class="pc-option-desc">عدد مرّات عرض مُرسِل للمساعدة أثناء القراءة.</p></div>
+          <div class="pc-segmented" data-pc-set="guidePrompts" role="radiogroup" aria-label="اقتراحات مُرسِل">
+            <button type="button" data-value="regular" role="radio" aria-checked="true" class="is-active">منتظم</button>
+            <button type="button" data-value="occasional" role="radio">أحيانًا</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">شريط تقدّم القراءة</span><p class="pc-option-desc">خطّ ذهبي رفيع أعلى النافذة يبيّن موضعك من الصفحة.</p></div>
+          <div class="pc-segmented" data-pc-set="progressBar" role="radiogroup" aria-label="شريط تقدّم القراءة">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">تذكّر موضعي</span><p class="pc-option-desc">في الصفحات الطويلة، يعرض الرجوع إلى حيث توقّفت في زيارتك السابقة.</p></div>
+          <div class="pc-segmented" data-pc-set="resumePlace" role="radiogroup" aria-label="تذكّر موضعي">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">تشغيل</button>
+            <button type="button" data-value="off" role="radio">إيقاف</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">استعادة الإعدادات الأصلية</span><p class="pc-option-desc">إعادة كل الإعدادات إلى اختيارات المدرسة الأصلية. تُحفظ إعداداتك على هذا الجهاز فقط.</p></div>
+          <div class="pc-segmented"><button type="button" data-pc-reset>استعادة</button></div>
+          <p class="pc-option-desc" data-pc-reset-note hidden>تمّت الاستعادة.</p>
         </div>
 
                 <div class="pc-option">
@@ -1615,7 +1681,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=7c6bfe87a8" defer></script>
-<script src="/js/personalisation.js?v=769b71592f" defer></script>
+<script src="/js/personalisation.js?v=d9e487ec65" defer></script>
 <script src="/js/edition-toggle.js?v=0b12b97bb1" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=a46389f1a0" defer></script>
@@ -1644,14 +1710,14 @@
 <script src="/js/mega.js?v=ba35fe741c" defer></script>
 <script src="/js/edge.js?v=d66e1b4c05" defer></script>
 <script src="/js/prestige.js?v=58432f532a" defer></script>
-<script src="/js/motion.js?v=a05b05d6fd" defer></script>
+<script src="/js/motion.js?v=b4e11d7c8d" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
 <script src="/js/view-mode.js?v=34eb3fdb9e" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
-<script src="/js/concierge.js?v=5273356f2b" defer></script>
+<script src="/js/concierge.js?v=08bc91013d" defer></script>
 <script src="/js/night-prompt.js?v=a914c10313" defer></script>
-<script src="/js/showcase.js?v=a87b62902a" defer></script>
+<script src="/js/showcase.js?v=a82aa8a193" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
 <script src="/js/sx.js?v=9d1ed97771" defer></script>

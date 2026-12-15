@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bd39ab259c926295969e5dd4a4bab22bcdda5539
-short       bd39ab259
+commit      c9dd25d3064c8abb4082115997901ef092374cbc
+short       c9dd25d30
 branch      ccr-7543b8da-c7japh
-subject     CLEVER values in the school's official wording
-built (UTC) 2026-12-15T14:30:40Z
-assets      shrs-pwa-ab03479c31
+subject     CLEVER values in the school's official wording (#264)
+built (UTC) 2026-12-15T14:53:15Z
+assets      shrs-pwa-87010da53e
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

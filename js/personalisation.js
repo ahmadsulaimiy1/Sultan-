@@ -50,6 +50,13 @@
     floatingAssistant: true,
     floatingApply: true,
     floatingCall: true,
+    soundLevel: 'standard',
+    photoSound: 'on',
+    reelPace: 'standard',
+    autoplay: 'on',
+    guidePrompts: 'regular',
+    progressBar: 'on',
+    resumePlace: 'on',
   };
 
   // School's own coordinates (Ikorodu, Lagos State, Nigeria) — the
@@ -137,6 +144,13 @@
     html.setAttribute('data-pc-links', prefs.links);
     html.setAttribute('data-pc-focus', prefs.focusRing);
     html.setAttribute('data-pc-imagery', prefs.imagery);
+    html.setAttribute('data-pc-soundlvl', prefs.soundLevel);
+    html.setAttribute('data-pc-photosound', prefs.photoSound);
+    html.setAttribute('data-pc-pace', prefs.reelPace);
+    html.setAttribute('data-pc-autoplay', prefs.autoplay);
+    html.setAttribute('data-pc-guide', prefs.guidePrompts);
+    html.setAttribute('data-pc-progress', prefs.progressBar);
+    html.setAttribute('data-pc-resume', prefs.resumePlace);
     // The interface-sound preference is the same preference the floating
     // sound toggle writes, so the two controls are one setting rather
     // than two that can disagree. js/motion.js listens for this event.
@@ -163,6 +177,52 @@
   }
 
   applyAccessibility();
+
+  /* Reading aids. A fine gold line along the top of the window shows how far
+     through the page the reader is; and on long pages the site remembers
+     where the reader stopped and, on the next visit, offers (never forces)
+     to return there. Both live on this device only. */
+  (function(){
+    var d = document, html = d.documentElement;
+    if(/^\/portal\//.test(location.pathname)) return;
+    var bar = d.createElement('div'); bar.className = 'pc-progress'; bar.setAttribute('aria-hidden', 'true');
+    var ticking = false, KEY = 'shrsPlace:' + location.pathname;
+    function measure(){
+      ticking = false;
+      var max = d.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    }
+    function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(measure); } }
+    function start(){
+      d.body.appendChild(bar); measure();
+      addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+      var save = 0;
+      addEventListener('scroll', function(){
+        clearTimeout(save);
+        save = setTimeout(function(){
+          if(html.getAttribute('data-pc-resume') === 'off') return;
+          var long = d.documentElement.scrollHeight > innerHeight * 3;
+          try{ if(long && scrollY > innerHeight) localStorage.setItem(KEY, JSON.stringify({ y: Math.round(scrollY), t: Date.now() })); else if(scrollY < innerHeight * .5) localStorage.removeItem(KEY); }catch(e){}
+        }, 600);
+      }, { passive: true });
+      if(html.getAttribute('data-pc-resume') === 'off' || location.hash) return;
+      var rec = null; try{ rec = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
+      if(!rec || Date.now() - rec.t > 30 * 864e5 || scrollY > 200) return;
+      var L = (html.lang || 'en').slice(0, 2);
+      var T = { en: ['Continue where you left off?', 'Continue', 'Dismiss'], ar: ['هل تتابع من حيث توقّفت؟', 'متابعة', 'إغلاق'],
+                fr: ['Reprendre là où vous vous étiez arrêté ?', 'Reprendre', 'Fermer'], yo: ['Ṣé ẹ fẹ́ tẹ̀síwájú láti ibi tí ẹ dúró sí?', 'Tẹ̀síwájú', 'Pa á dé'] }[L] || null;
+      if(!T) return;
+      var card = d.createElement('div'); card.className = 'pc-resume'; card.setAttribute('role', 'status');
+      card.innerHTML = '<span>' + T[0] + '</span><button type="button" class="pc-resume-go">' + T[1] + '</button><button type="button" class="pc-resume-x" aria-label="' + T[2] + '">&times;</button>';
+      d.body.appendChild(card);
+      requestAnimationFrame(function(){ card.classList.add('is-in'); });
+      function close(){ card.classList.remove('is-in'); setTimeout(function(){ card.remove(); }, 400); }
+      card.querySelector('.pc-resume-go').addEventListener('click', function(){ close(); scrollTo({ top: rec.y, behavior: 'smooth' }); });
+      card.querySelector('.pc-resume-x').addEventListener('click', function(){ close(); try{ localStorage.removeItem(KEY); }catch(e){} });
+      setTimeout(close, 12000);
+    }
+    if(d.body) start(); else d.addEventListener('DOMContentLoaded', start);
+  })();
 
   // --- Root elements (absent on pages that somehow don't include the partial — bail quietly) ---
   var root = document.querySelector('[data-personalisation]');
@@ -262,6 +322,16 @@
   });
 
   applyFloatingVisibility();
+
+  // --- Restore every preference to the school's defaults ---
+  root.querySelectorAll('[data-pc-reset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var keep = { liveryPromptSeen: prefs.liveryPromptSeen };
+      prefs = Object.assign({}, DEFAULTS, keep);
+      savePrefs(prefs); applyAccessibility(); applyFloatingVisibility(); syncControls();
+      var note = root.querySelector('[data-pc-reset-note]'); if(note){ note.hidden = false; setTimeout(function(){ note.hidden = true; }, 3000); }
+    });
+  });
 
   // --- The spoken introduction: play it on request ---
   // Browsers will not produce sound without a gesture, and a press is a
