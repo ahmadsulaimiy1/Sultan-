@@ -2983,3 +2983,8 @@ html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li,html[data-pc-mo
 .sx .sx-motto em{font:italic 500 clamp(22px,2.2vw,28px)/1.25 var(--sx-serif);color:var(--sx-gold-text);}
 [dir="rtl"] .sx .sx-motto span{font:700 15px/1.4 var(--sx-arabic);letter-spacing:0;}
 [dir="rtl"] .sx .sx-motto em{font:700 clamp(22px,2.2vw,28px)/1.4 var(--sx-arabic);font-style:normal;}
+/* Homepage welcome: one serif voice for the introduction and the four pillars */
+html:not([dir="rtl"]):not([data-night]) .sx .sx-opening .sx-lead{max-width:620px;font:500 clamp(20px,1.6vw,23px)/1.55 var(--sx-serif);color:#2E2A26;}
+html:not([dir="rtl"]):not([data-night]) .sx .sx-opening .sx-lead strong{font-weight:700;color:#6E1020;}
+html:not([dir="rtl"]):not([data-night]) .sx .sx-opening .sx-lead em{font-family:var(--sx-serif);font-style:italic;font-weight:600;color:#8C6B22;}
+html:not([dir="rtl"]):not([data-night]) .sx .sx-pillars span{font:500 18px/1.55 var(--sx-serif);color:#3A3530;}
