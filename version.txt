@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      09b74f619c2b0f35eb3bcfbef9bdaaf8f2da885c
-short       09b74f619
+commit      d8bad51e12321858e89078c58e13a52ced2d7338
+short       d8bad51e1
 branch      ccr-7543b8da-c7japh
-subject     Night marble and a parent-centred Chairman's message (#234)
-built (UTC) 2026-12-15T06:30:19Z
+subject     Chairman's letter: founder's story restored alongside the parent-centred passages
+built (UTC) 2026-12-15T06:31:25Z
 assets      shrs-pwa-9d82490faf
 pages       176
 
