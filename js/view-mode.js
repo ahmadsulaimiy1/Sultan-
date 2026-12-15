@@ -27,6 +27,9 @@
     keep: 'الإبقاء على التصميم الكامل',
     toPhone: 'التحويل إلى عرض الهاتف',
     toFull: 'عرض التصميم الكامل',
+    pTitle: 'عرض الهاتف',
+    pBody: 'تتصفّح الموقع بتخطيط الهاتف المبسّط. يمكنك الانتقال إلى التصميم الكامل كما يظهر على الحاسوب في أي وقت من المفتاح الصغير أعلى الصفحة.',
+    keepPhone: 'الإبقاء على عرض الهاتف',
     close: 'إغلاق'
   } : {
     label: 'Display',
@@ -37,6 +40,9 @@
     keep: 'Keep the full design',
     toPhone: 'Switch to the phone layout',
     toFull: 'View the full design',
+    pTitle: 'The phone layout',
+    pBody: 'You are viewing the website in its phone layout. You can switch to the full design, as it appears on a computer, at any time with the small switch at the top of the page.',
+    keepPhone: 'Keep the phone layout',
     close: 'Close'
   };
   var ICON_FULL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 17v3"/></svg>';
@@ -174,8 +180,10 @@
     if (footBtn) footBtn.innerHTML = (v === 'phone' ? ICON_FULL : ICON_PHONE) + '<span>' + (v === 'phone' ? T.toFull : T.toPhone) + '</span>';
   }
 
-  // ---- the sheet: once, on a first visit in the full design
+  // ---- the sheet: at the start of each visit, in either layout
   function sheet() {
+    if (document.querySelector('.vm-note, .view-sheet')) return;
+    var ph = current() === 'phone';
     var s = document.createElement('div');
     s.className = 'view-sheet';
     s.setAttribute('role', 'dialog');
@@ -185,11 +193,11 @@
       '<div class="vs-card">' +
         '<button type="button" class="vs-x" aria-label="' + T.close + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' +
         '<div class="vs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="10.5" rx="1.4"/><path d="M7 18.5h6M10 15v3.5"/><rect x="16" y="9" width="5.5" height="11" rx="1.3"/></svg></div>' +
-        '<p class="vs-t" id="view-sheet-t">' + T.title + '</p>' +
-        '<p class="vs-b">' + T.body + '</p>' +
+        '<p class="vs-t" id="view-sheet-t">' + (ph ? T.pTitle : T.title) + '</p>' +
+        '<p class="vs-b">' + (ph ? T.pBody : T.body) + '</p>' +
         '<div class="vs-a">' +
-          '<button type="button" class="vs-keep">' + T.keep + '</button>' +
-          '<button type="button" class="vs-phone">' + T.toPhone + '</button>' +
+          '<button type="button" class="vs-keep">' + (ph ? T.keepPhone : T.keep) + '</button>' +
+          '<button type="button" class="vs-phone">' + (ph ? T.toFull : T.toPhone) + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(s);
@@ -198,9 +206,10 @@
       s.classList.remove('is-in');
       setTimeout(function () { s.remove(); }, 600);
     }
-    s.querySelector('.vs-keep').addEventListener('click', function () { close('full'); });
-    s.querySelector('.vs-x').addEventListener('click', function () { close('full'); });
-    s.querySelector('.vs-phone').addEventListener('click', function () { close('phone'); });
+    var keepV = ph ? 'phone' : 'full', otherV = ph ? 'full' : 'phone';
+    s.querySelector('.vs-keep').addEventListener('click', function () { close(keepV); });
+    s.querySelector('.vs-x').addEventListener('click', function () { close(keepV); });
+    s.querySelector('.vs-phone').addEventListener('click', function () { close(otherV); });
     requestAnimationFrame(function () { requestAnimationFrame(function () { s.classList.add('is-in'); }); });
   }
 
@@ -239,9 +248,11 @@
     if (current() === 'phone' && window.innerWidth > Math.max(screen.width, screen.height) + 40) {
       setTimeout(forcedDesktop, 400);
     }
-    var asked = null;
-    try { asked = store.getItem('shrsView') || (/(?:^|; )shrsView=(phone|full)/.exec(document.cookie) || [])[1]; } catch (e) {}
-    if (current() !== 'full' || asked) return;
+    /* The choice is offered at the start of every visit (once per browsing
+       session), whichever layout the reader last chose, and never over the
+       portal, a form or the prospectus. */
+    if (/^\/(?:[a-z]{2}\/)?(?:portal|admission\/apply|prospectus)\//.test(location.pathname)) return;
+    try { if (sessionStorage.getItem('shrsVsShown')) return; sessionStorage.setItem('shrsVsShown', '1'); } catch (e) {}
     var go = function () { setTimeout(sheet, 3200); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
   }

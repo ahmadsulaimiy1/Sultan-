@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0dba6a9c522cfb55c36b73eaf0d69262d3c94736
-short       0dba6a9c5
+commit      fbc38519441d6fb6f42c6921094f382a581c1e50
+short       fbc385194
 branch      ccr-7543b8da-c7japh
-subject     Day edition is the default on every device
-built (UTC) 2026-12-15T16:56:38Z
-assets      shrs-pwa-6e936e7ee1
+subject     Day edition is the default on every device (#267)
+built (UTC) 2026-12-15T17:00:42Z
+assets      shrs-pwa-3bd8bbeb0c
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
