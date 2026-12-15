@@ -102,7 +102,7 @@
     var p = raw ? JSON.parse(raw) : {};
     var html = document.documentElement;
     html.setAttribute('data-pc-theme', 'light');
-    if (p.themeSet ? p.theme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
+    if (!!p.themeSet && p.theme === 'dark') html.setAttribute('data-night', 'on'); else html.removeAttribute('data-night');
     var lv = p.livery; if(!lv || lv === 'royal' || lv === 'coffee') lv = 'pearl';
     html.setAttribute('data-pc-livery', lv);
     html.setAttribute('data-pc-ornament', p.ornament || 'full');
@@ -165,7 +165,7 @@
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/news/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/news/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/news/" />
-<meta name="shrs-build" content="shrs-pwa-52c92430fc">
+<meta name="shrs-build" content="shrs-pwa-6e936e7ee1">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1689,8 +1689,8 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=7c6bfe87a8" defer></script>
-<script src="/js/personalisation.js?v=d9e487ec65" defer></script>
-<script src="/js/edition-toggle.js?v=0b12b97bb1" defer></script>
+<script src="/js/personalisation.js?v=c8eff565c7" defer></script>
+<script src="/js/edition-toggle.js?v=56605b3e27" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=a46389f1a0" defer></script>
 <script src="/js/regalia.js?v=dcbc4f952c" defer></script>
@@ -1724,7 +1724,7 @@
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=08bc91013d" defer></script>
-<script src="/js/night-prompt.js?v=a914c10313" defer></script>
+<script src="/js/night-prompt.js?v=082b25768e" defer></script>
 <script src="/js/showcase.js?v=a82aa8a193" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>

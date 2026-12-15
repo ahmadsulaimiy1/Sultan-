@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8ecf6c40e5802cf0a2aa31b51c14292a061c1e3b
-short       8ecf6c40e
+commit      6b2034a3fc38f286b3301515741cd78d7ce24de6
+short       6b2034a3f
 branch      ccr-7543b8da-c7japh
-subject     Phone layout: commitment bar and a refined install offer
-built (UTC) 2026-12-15T16:44:35Z
-assets      shrs-pwa-52c92430fc
+subject     Phone layout: commitment bar and a refined install offer (#266)
+built (UTC) 2026-12-15T16:56:10Z
+assets      shrs-pwa-6e936e7ee1
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
