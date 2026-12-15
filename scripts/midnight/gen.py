@@ -217,9 +217,9 @@ def recolour(value, fn):
             out, any_ch = [], False
             for L in layers:
                 v, ch = recolour_one(L, fn)
-                if ch and textured and 'url(' not in L:
+                if ch and textured and 'url(' not in L and not is_sheen(L):
                     v = re.sub(r'rgba\((\d+),(\d+),(\d+),([\d.]+)\)',
-                               lambda m: 'rgba(%s,%s,%s,%s)' % (m.group(1), m.group(2), m.group(3), max(0.9, float(m.group(4)))), v)
+                               lambda m: 'rgba(%s,%s,%s,%s)' % (m.group(1), m.group(2), m.group(3), m.group(4) if float(m.group(4)) < 0.05 else max(0.9, float(m.group(4)))), v)
                 out.append(v)
                 any_ch = any_ch or ch
             return ','.join(out), any_ch

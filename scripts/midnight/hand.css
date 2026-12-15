@@ -72,22 +72,34 @@ html[data-night][lang]:not(#_a):not(#_b) .mnr-item[aria-current="page"] span{col
    moonlight on stone, and set off by fine gold rules; the page reads as a
    sequence of chapters rather than one sheet of navy. */
 html[data-night] .sx > .sx-sec{position:relative;isolation:isolate;}
-html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec){
+html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec){
   background:
     radial-gradient(60% 120px at 50% 0%,rgba(226,195,119,.07),transparent 100%),
     radial-gradient(80% 70% at 50% 0%,rgba(96,128,210,.07),transparent 70%),
     linear-gradient(180deg,#0C1324 0%,#0E162A 50%,#0C1324 100%);
   padding-bottom:110px;margin-bottom:-10px;
 }
-@media (max-width:760px){html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec){padding-bottom:76px;}}
-html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::before,
-html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::after{
+@media (max-width:760px){html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec){padding-bottom:76px;}}
+html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec)::before,
+html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec)::after{
   content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(1100px,86%);height:1px;z-index:-1;
   background:linear-gradient(90deg,transparent,rgba(216,178,92,.34) 30%,rgba(243,225,160,.55) 50%,rgba(216,178,92,.34) 70%,transparent);
 }
-html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::before{top:0;}
-html[data-night] .sx > .sx-sec:nth-of-type(even):not(.sx-figs-sec)::after{bottom:0;}
+html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec)::before{top:0;}
+html[data-night] :is(.sx:has(> .sx-top, > .sx-opening, > .sx-hero) > .sx-sec:nth-of-type(even), .sx:not(:has(> .sx-top, > .sx-opening, > .sx-hero)) > .sx-sec:nth-of-type(odd), section.sx-pol):not(.sx-figs-sec)::after{bottom:0;}
 /* the hero is lit from the upper right, as if by a low moon */
 html[data-night] .sx-hero{background:radial-gradient(900px 520px at 78% 8%,rgba(96,128,210,.10),transparent 65%),radial-gradient(500px 300px at 82% 14%,rgba(226,195,119,.06),transparent 70%);}
 /* type set for a dark page: body copy a touch softer, so it does not glare */
 html[data-night] .sx p{-webkit-font-smoothing:antialiased;}
+
+/* Footer live panel at night: deep navy field, faint gilt lattice, a soft
+   gold glow under the crest; no silver sweep, no white dome */
+html[data-night][lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .now-panel{
+  background:
+    radial-gradient(56% 42% at 50% 0%, rgba(216,178,92,.16) 0%, rgba(216,178,92,0) 72%) padding-box,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D8B25C' stroke-width='.7' opacity='.12'%3E%3Cpath d='M32 14l5.3 12.7L50 32l-12.7 5.3L32 50l-5.3-12.7L14 32l12.7-5.3z'/%3E%3Cpath d='M32 20l8.5 3.5L44 32l-3.5 8.5L32 44l-8.5-3.5L20 32l3.5-8.5z'/%3E%3Cpath d='M0 0l14 32L0 64M64 0L50 32l14 32M0 0l32 14L64 0M0 64l32-14 32 14'/%3E%3C/g%3E%3C/svg%3E") center top/64px 64px padding-box,
+    linear-gradient(180deg,#111A30 0%,#0D1427 55%,#0A1020 100%) padding-box,
+    var(--ch-metal) border-box !important;
+}
+html[data-night][lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .now-panel::after{background:none !important;}
+html[data-night][lang]:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]):not([data-ch-off]) footer .now-panel > .np-gloss{opacity:.25 !important;}
