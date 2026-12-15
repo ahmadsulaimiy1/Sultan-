@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      2e15d3bd42eab8da9e2b10bff13de90d798dd2cc
-short       2e15d3bd4
+commit      0438531b8862b9a8ddf1041d66445650b380e9e8
+short       0438531b8
 branch      ccr-7543b8da-c7japh
-subject     Peace of mind, redesigned as a scroll story
-built (UTC) 2026-12-15T13:24:19Z
+subject     Peace of mind, redesigned as a scroll story (#257)
+built (UTC) 2026-12-15T13:32:53Z
 assets      shrs-pwa-3b9b6bead7
 pages       176
 
