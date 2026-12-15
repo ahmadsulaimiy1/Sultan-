@@ -56,7 +56,7 @@
       [L('School fees', 'الرسوم الدراسية', P + '/admission/fees/'), L('Apply online', 'قدّم الآن', '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', AR ? 'كيف أقدّم لطفلي؟' : 'How do I apply for my child?')]],
     [/\/academics\/|\/curriculum/, V([
       ['Not sure which school suits your child? Tell me their age and I will suggest the right one.', 'لست متأكداً أيّ مدرسة تناسب طفلك؟ أخبرني بعمره وسأقترح لك الأنسب.'],
-      ['Five schools, one standard. I can explain how they fit together, from the creche to the Ijazah.', 'خمس مدارس ومعيار واحد. أستطيع أن أشرح كيف تتكامل، من الحضانة إلى الإجازة.'],
+      ['Four schools, one standard. I can explain how they fit together, from the creche to the Ijazah.', 'أربع مدارس ومعيار واحد. أستطيع أن أشرح كيف تتكامل، من الحضانة إلى الإجازة.'],
       ['Curious how the national and international curriculum is blended? Ask me for an example.', 'تريد أن تعرف كيف يُمزج المنهج الوطني بالدولي؟ اسألني عن مثال.']]),
       [ASK('Help me choose', 'ساعدني في الاختيار', AR ? 'أيّ مدرسة تناسب طفلي؟' : 'Which school is right for my child?'), L('School fees', 'الرسوم الدراسية', P + '/admission/fees/')]],
     [/\/verify\//, V([
@@ -136,7 +136,7 @@
       ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيب زيارة؟']]),
       [L('Arrange a visit', 'رتّب زيارة', P + '/contact/')]],
     'schools': [V([
-      ['Not sure which of the five schools suits your child? Tell me their age and I will advise you.', 'لست متأكداً أيّ المدارس الخمس تناسب طفلك؟ أخبرني بعمره وسأنصحك.']]),
+      ['Not sure which of the four schools suits your child? Tell me their age and I will advise you.', 'لست متأكداً أيّ المدارس الأربع تناسب طفلك؟ أخبرني بعمره وسأنصحك.']]),
       [ASK('Help me choose', 'ساعدني في الاختيار', AR ? 'أيّ مدرسة تناسب طفلي؟' : 'Which school is right for my child?')]],
     'admission': [V([
       ['Applying takes about 10 to 15 minutes online, and your details travel over an encrypted connection.', 'التقديم عبر الإنترنت يستغرق نحو 10 إلى 15 دقيقة، وتنتقل بياناتكم عبر اتصالٍ مشفّر.']]),

@@ -24,7 +24,7 @@
 })();
 
 /* Homepage motion, second layer: the headline typed in with a gold caret,
-   a line that types and erases the names of the five schools, headings
+   a line that types and erases the names of the four schools, headings
    that rise word by word, lists that arrive in turn, cards that tilt
    under the pointer with a glare, and a slow drift on the hero. All of it
    stands down for visitors who ask for less motion. */

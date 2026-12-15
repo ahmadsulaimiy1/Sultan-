@@ -129,7 +129,7 @@ const ORDER = [
 ];
 
 const OFFICERS = [
-  ['Dr. Zakariya Olanrewaju Anofi', 'د. زكريا أولانريوجو حنفي', 'Chairman, Board of Governors'],
+  ['Zakariya Olanrewaju Anofi', 'زكريا أولانريوجو حنفي', 'Chairman, Board of Governors'],
   ['Imam Ahmad Sulaimiy', 'الإمام أحمد السليمي', 'Principal (Mudeer), Sultan Hanafi Qur’an College'],
   ['Dr. Adegoke Musa Olatunji', '', 'Principal, Sultan Hanafi Royal College'],
   ['Shaykh Abubakr Solah', 'الشيخ أبو بكر صلاح', 'Principal (Ra’ees), School of Islamic and Arabic Studies'],
@@ -155,7 +155,7 @@ const TEL = '+234 (0) 807 374 7650';
 // spelled it — except where the certificate register, which is the permanent
 // record, spells a graduand's name more fully. See the note printed at the end
 // of the build.
-const CHIEF_HOST = ['Dr. Zakariya Olanrewaju Anofi', 'د. زكريا أولانريوجو حنفي',
+const CHIEF_HOST = ['Zakariya Olanrewaju Anofi', 'زكريا أولانريوجو حنفي',
   'Chief Executive Director'];
 
 const LECTURE = {

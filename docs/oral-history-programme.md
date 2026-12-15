@@ -30,7 +30,7 @@ twenty years some will not be.
 
 ## Whom to interview, and what only they know
 
-### The Founder — Dr. Zakariya Olanrewaju Anofi
+### The Founder — Zakariya Olanrewaju Anofi
 - The land: when acquired, from whom, what stood there before
 - Construction: years, builders, what was built first, what it cost in effort
 - The first admission day: date, how many children, the very first pupil's name

@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      9c63977836a544731785b9d013bbc4bae5b966e8
-short       9c6397783
+commit      edbd3aab8b65918ccf293c445d2e3571aa51eaa1
+short       edbd3aab8
 branch      ccr-7543b8da-c7japh
-subject     Animations and interactions run on every laptop
-built (UTC) 2026-12-15T18:31:15Z
-assets      shrs-pwa-89bcb23492
+subject     Animations and interactions run on every laptop (#272)
+built (UTC) 2026-12-15T20:33:06Z
+assets      shrs-pwa-df0a8c1d1e
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

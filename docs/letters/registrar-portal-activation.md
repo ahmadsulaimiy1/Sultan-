@@ -136,6 +136,6 @@ Acting Executive Director
 ICT & Digital Transformation, Sultan Hanafi Royal Schools
 
 **Copy:**
-Alhaji Dr. Zakariya Olanrewaju Anofi  
+Alhaji Zakariya Olanrewaju Anofi  
 Head of Schools & Administrator; Chairman, Board of Governors
 
