@@ -113,7 +113,7 @@
     [ASK('Help me', 'ساعدني', ''), L('Contact the office', 'تواصل مع المكتب', P + '/contact/')]];
   var SEC = {
     'peace-of-mind': [V([
-      ['Every promise in this section is backed by a written school policy. Would you like to read them?', 'كل التزامٍ في هذا القسم تسنده سياسةٌ مكتوبة للمدرسة. هل تودّ الاطلاع عليها؟'],
+      ['Every commitment in this section is backed by a written school policy. Would you like to read them?', 'كل التزامٍ في هذا القسم تسنده سياسةٌ مكتوبة للمدرسة. هل تودّ الاطلاع عليها؟'],
       ['Is there a worry we have not answered here? Ask me, and I will answer it directly.', 'هل من أمرٍ يقلقك لم نُجب عنه هنا؟ اسألني وسأجيبك مباشرةً.']]),
       [L('The policies', 'السياسات', P + '/policies/'), ASK('Ask Mursil', 'اسأل المرسل', '')]],
     'figures': [V([
