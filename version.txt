@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bba2249d2737e7faa1a9fadc6e30693148133939
-short       bba2249d2
+commit      955381471f46403378b61e0fa49f93f140d3549f
+short       955381471
 branch      ccr-7543b8da-c7japh
-subject     Body-text review: confident wording across pages (#247)
-built (UTC) 2026-12-15T12:00:42Z
+subject     Policies library: wording review
+built (UTC) 2026-12-15T12:00:52Z
 assets      shrs-pwa-934898c1e0
 pages       176
 
