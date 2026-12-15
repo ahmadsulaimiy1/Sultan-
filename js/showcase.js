@@ -344,7 +344,7 @@
   var r=document.querySelector('[data-pz]');if(!r)return;
   var cs=[].slice.call(r.querySelectorAll('.sx-pz-c')),im=[].slice.call(r.querySelectorAll('.sx-pz-photo img')),
       ix=[].slice.call(r.querySelectorAll('.sx-pz-index a')),num=r.querySelector('[data-pz-num]'),
-      fl=r.querySelector('.sx-pz-flash'),mt=r.querySelector('.sx-pz-meter b'),cur=-1,lastSnd=0;
+      fl=r.querySelector('.sx-pz-flash'),cap=r.querySelector('[data-pz-cap]'),mt=r.querySelector('.sx-pz-meter b'),cur=-1,lastSnd=0;
   function pad(n){return (n<10?'0':'')+n;}
   function set(k){
     if(k===cur)return;var first=cur<0;cur=k;
@@ -352,6 +352,7 @@
     im.forEach(function(m,j){m.classList.toggle('is-on',j===k);});
     ix.forEach(function(a,j){a.classList.toggle('is-on',j===k);});
     if(num)num.textContent=pad(k+1);
+    if(cap&&ix[k]){cap.textContent=ix[k].textContent.replace(/^\s*\d+\s*/,'');cap.classList.remove('is-in');void cap.offsetWidth;cap.classList.add('is-in');}
     if(mt)mt.style.width=((k+1)/cs.length*100)+'%';
     if(!first&&fl&&getComputedStyle(fl.parentNode).display!=='none'){fl.classList.remove('is-go');void fl.offsetWidth;fl.classList.add('is-go');
       var now=Date.now();if(window.SHRSSound&&now-lastSnd>700){lastSnd=now;window.SHRSSound.auto('shutter');}}
