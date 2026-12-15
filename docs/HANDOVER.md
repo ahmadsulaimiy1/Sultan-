@@ -469,3 +469,8 @@ Night sets `html[data-night="on"]` on top of the white design.
 - Hand adjustments live in `scripts/midnight/hand.css` (appended to the output).
 - After changing any CSS, rerun the generator before `npm run build`.
 - The printed prospectus stays on paper at night (it does not load midnight.css).
+- At night the white Calacatta marble becomes `assets/images/marble-nero.webp`
+  (black stone, fine gold veins), made from the Calacatta file; gen.py swaps it in.
+- The Chairman's message (Home excerpt, full letter on About) is written to parents:
+  trust and safety, learning with faith, character, partnership, an invitation to visit.
+  The founder's family history lives on the Heritage page only.
