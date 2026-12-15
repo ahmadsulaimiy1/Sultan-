@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      f71ba366930fc33aa942a6d9f1c688ee286b9121
-short       f71ba3669
+commit      3048bcceba2ddc8881a3b26c9cbb90b0aea64d36
+short       3048bcceb
 branch      ccr-7543b8da-c7japh
-subject     Use 'educators' for the teaching staff
-built (UTC) 2026-12-15T20:39:05Z
+subject     Mr. before the founder's name
+built (UTC) 2026-12-15T21:16:35Z
 assets      shrs-pwa-9a48919bb1
 pages       176
 
