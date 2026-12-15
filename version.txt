@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      4fea486d962727ce5e1872c64d612e1a6895859d
-short       4fea486d9
+commit      bd2fee4fa99b0360de3e4333803b816077abca6d
+short       bd2fee4fa
 branch      ccr-7543b8da-c7japh
-subject     Richer homepage welcome: Knowledge, Faith, Character, Leadership (#238)
-built (UTC) 2026-12-15T11:15:28Z
-assets      shrs-pwa-5c40967f75
+subject     Homepage welcome set in one serif voice
+built (UTC) 2026-12-15T11:16:07Z
+assets      shrs-pwa-166e7db29d
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
