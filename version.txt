@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c91d8439d736a3d90e9f3782cb38a408b58d6537
-short       c91d8439d
+commit      8c463fe667c52ad930002efb170ca99ea4d18a52
+short       8c463fe66
 branch      ccr-7543b8da-c7japh
-subject     Prestige design for the promise story
-built (UTC) 2026-12-15T13:39:57Z
-assets      shrs-pwa-1866ff3066
+subject     Prestige design for the promise story (#259)
+built (UTC) 2026-12-15T14:04:28Z
+assets      shrs-pwa-eaea93e536
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
