@@ -299,9 +299,61 @@
   }
   function tick(kind) { play(kind === 'firm' ? 'firm' : 'soft'); }
 
+  /* Cinematic voices: built from shaped noise and a few partials. A camera
+     shutter (two blades, a mirror and a soft thunk), a slow-motion swell, a
+     glass chime for primary buttons, a short wooden tap for cards, and a
+     whoosh for a turning deck. Auto-playing slides use them only after the
+     visitor has touched the page, only while the slider is on screen, and
+     always quieter than a deliberate click. */
+  var noiseBuf = null, armed = false;
+  function noise(c) {
+    if (noiseBuf) return noiseBuf;
+    var len = Math.floor(c.sampleRate * 1.2), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return (noiseBuf = b);
+  }
+  function burst(c, at, dur, f, q, gain, type, f2) {
+    var src = c.createBufferSource(), flt = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = noise(c); flt.type = type || 'bandpass'; flt.frequency.setValueAtTime(f, at); flt.Q.value = q;
+    if (f2) flt.frequency.exponentialRampToValueAtTime(f2, at + dur);
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + Math.min(.012, dur / 4));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    src.connect(flt); flt.connect(g); g.connect(c.destination); src.start(at, Math.random() * .5); src.stop(at + dur + .05);
+  }
+  function tone(c, at, f, gain, dur, type, f2) {
+    var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, at + dur);
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + .008);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o.connect(g); g.connect(c.destination); o.start(at); o.stop(at + dur + .05);
+  }
+  var FX = {
+    shutter: function (c, t, v) { burst(c, t, .045, 3800, 1.4, .09 * v); tone(c, t + .004, 150, .05 * v, .06, 'triangle', 70);
+      burst(c, t + .085, .06, 2600, 1.1, .07 * v); burst(c, t + .09, .18, 900, .7, .025 * v, 'lowpass'); },
+    cine: function (c, t, v) { burst(c, t, 1.1, 300, .6, .035 * v, 'bandpass', 1400); tone(c, t, 98, .03 * v, 1.4);
+      tone(c, t + .05, 147, .02 * v, 1.3); tone(c, t + .75, 1568, .016 * v, 1.2); tone(c, t + .78, 2349, .008 * v, 1.0); },
+    whoosh: function (c, t, v) { burst(c, t, .42, 500, .9, .045 * v, 'bandpass', 2600); tone(c, t + .3, 1318, .008 * v, .3); },
+    chime: function (c, t, v) { tone(c, t, 1046, .03 * v, .7); tone(c, t + .004, 2093 * 1.004, .016 * v, .55);
+      tone(c, t + .008, 3136 * 1.01, .007 * v, .4); tone(c, t, 523, .012 * v, .5); },
+    tap: function (c, t, v) { tone(c, t, 520, .03 * v, .09, 'triangle', 380); burst(c, t, .03, 2400, 2, .02 * v); }
+  };
+  function fx(name, vol) {
+    if (!enabled || !FX[name]) return;
+    var c = ensureCtx(); if (!c) return;
+    if (c.state === 'suspended') c.resume();
+    FX[name](c, c.currentTime + .01, vol || 1);
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (armed) return; armed = true; var c = ensureCtx(); if (c && c.state === 'suspended') c.resume(); }, { passive: true, capture: true });
+  });
+  window.SHRSSound = {
+    play: function (n) { if (FX[n]) fx(n, 1); else play(n); },
+    auto: function (n) { if (armed && !document.hidden) fx(n, .55); }
+  };
+
   var FIRM = '.pr-btn, .btn, .btn-gold, .ic-cta, .adm-enquiry-btn, .idc-flip';
   var SOFT = '.pr-chip, .pr-committee, .pr-card, .pr-person, .pr-org-node, .ic-dot, .el-voices-btn, .pr-outcome, .pr-doc';
-  var TOGGLES = '.faq-question, .flow-stage, [aria-expanded]';
+  var TOGGLES = '.faq-question, .flow-stage, [aria-expanded], details > summary';
 
   document.addEventListener('click', function (e) {
     if (!enabled) return;
@@ -313,7 +365,7 @@
     // learns the state as quickly as the eye
     var tog = t.closest(TOGGLES);
     if (tog) {
-      var wasOpen = tog.getAttribute('aria-expanded') === 'true' || tog.classList.contains('is-open');
+      var wasOpen = tog.getAttribute('aria-expanded') === 'true' || tog.classList.contains('is-open') || (tog.tagName === 'SUMMARY' && tog.parentNode.open);
       play(wasOpen ? 'close' : 'open');
       return;
     }
@@ -322,11 +374,14 @@
     if (link) {
       var href = link.getAttribute('href') || '';
       var leaves = href && href.charAt(0) !== '#' && !link.hasAttribute('download');
+      if (leaves && t.closest('.sx-btn, .sx-adm-btn')) { fx('chime', 1); return; }
       if (leaves && t.closest(FIRM)) { play('firm'); return; }
       if (leaves) { play('nav'); return; }
     }
-    if (t.closest(FIRM)) play('firm');
+    if (t.closest('.sx-btn')) fx('chime', 1);
+    else if (t.closest(FIRM)) play('firm');
     else if (t.closest(SOFT)) play('soft');
+    else if (t.closest('.sx-dk, .sx-peace li, .sx-card, .sx-tile, .sx-reel-t, .sx-deck-d')) fx('tap', 1);
   }, { passive: true });
 
   // A verification result announces itself: sung if the record is good,
