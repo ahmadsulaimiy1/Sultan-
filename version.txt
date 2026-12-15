@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      07d7ab491d75f57d33f4486bc52737deb12e0773
-short       07d7ab491
+commit      3042378ad35ecc2c1d12a8ba1b96b088ace16263
+short       3042378ad
 branch      ccr-7543b8da-c7japh
-subject     Night follows the device, a Day/Night prompt, and a composed night page (#236)
-built (UTC) 2026-12-15T07:11:54Z
+subject     Night bands on every page; footer live panel at night
+built (UTC) 2026-12-15T07:12:09Z
 assets      shrs-pwa-de3e3ade86
 pages       176
 
