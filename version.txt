@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      30fb1f386a0c8d5e755cccde6c5a51a913dc2a39
-short       30fb1f386
+commit      4fac0a9c45578ddc02cf16007c06d2adf273c7ec
+short       4fac0a9c4
 branch      ccr-7543b8da-c7japh
-subject     Prestige layer for tiles and questions; wider type in the promise story (#260)
-built (UTC) 2026-12-15T14:07:42Z
+subject     Restore the information cards to their previous design
+built (UTC) 2026-12-15T14:07:45Z
 assets      shrs-pwa-fab3acc944
 pages       176
 
