@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      9bf3b34216dd5c233fe267874beb797baa7e7f34
-short       9bf3b3421
+commit      08444c4cd93b26a7b86f510cc9f5fc7207c1e59c
+short       08444c4cd
 branch      ccr-7543b8da-c7japh
-subject     Homepage: guidance and online-progress questions (#255)
-built (UTC) 2026-12-15T13:06:52Z
+subject     Peace-of-mind section, cinematic sliders, premium sounds, smarter Mursil
+built (UTC) 2026-12-15T13:07:57Z
 assets      shrs-pwa-6b8410a506
 pages       176
 
