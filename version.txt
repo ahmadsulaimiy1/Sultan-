@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0faad1f2c40ce4de6c62c9eeec1b042295f9edc0
-short       0faad1f2c
+commit      f7f8856af900ba00ecdb142b5e12b8f153221662
+short       f7f8856af
 branch      ccr-7543b8da-c7japh
-subject     Chairman's letter: founder's story restored alongside the parent-centred passages (#235)
-built (UTC) 2026-12-15T06:48:07Z
-assets      shrs-pwa-02fd0f9f97
+subject     Night follows the device, a Day/Night prompt, and a composed night page
+built (UTC) 2026-12-15T06:58:48Z
+assets      shrs-pwa-865f5b18a5
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
