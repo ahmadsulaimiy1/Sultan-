@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      84f8dd1f8092d7eb6796ee4e4e6fa40aca3916e5
-short       84f8dd1f8
+commit      3f6c5f2482b5e56f992a4acf0c7189a662cc12d5
+short       3f6c5f248
 branch      ccr-7543b8da-c7japh
-subject     Gold corner marks on information cards (#262)
-built (UTC) 2026-12-15T14:22:08Z
+subject     Commitment in place of Promise
+built (UTC) 2026-12-15T14:22:12Z
 assets      shrs-pwa-ab03479c31
 pages       176
 
