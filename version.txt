@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      018391a26fb106f77a6c4e477d86c2fe14b0df2f
-short       018391a26
+commit      bcc1b75f2898d9f4f12aa89039685f5b07ae3c1a
+short       bcc1b75f2
 branch      ccr-7543b8da-c7japh
-subject     Anti-bullying wording: prevention first
-built (UTC) 2026-12-15T12:49:27Z
+subject     Boarding questions that answer parents' concerns
+built (UTC) 2026-12-15T12:58:08Z
 assets      shrs-pwa-934898c1e0
 pages       176
 
