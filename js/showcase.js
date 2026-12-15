@@ -336,3 +336,30 @@
 })();
 
 /* rev 2026-12-14b */
+
+/* Peace of mind: as each promise reaches the middle of the screen it lights
+   up, the crimson stage beside it cuts to its photograph with a soft flash,
+   the index and the gold meter follow, and the shutter sounds once. */
+(function(){
+  var r=document.querySelector('[data-pz]');if(!r)return;
+  var cs=[].slice.call(r.querySelectorAll('.sx-pz-c')),im=[].slice.call(r.querySelectorAll('.sx-pz-photo img')),
+      ix=[].slice.call(r.querySelectorAll('.sx-pz-index a')),num=r.querySelector('[data-pz-num]'),
+      fl=r.querySelector('.sx-pz-flash'),mt=r.querySelector('.sx-pz-meter b'),cur=-1,lastSnd=0;
+  function pad(n){return (n<10?'0':'')+n;}
+  function set(k){
+    if(k===cur)return;var first=cur<0;cur=k;
+    cs.forEach(function(c,j){c.classList.toggle('is-on',j===k);});
+    im.forEach(function(m,j){m.classList.toggle('is-on',j===k);});
+    ix.forEach(function(a,j){a.classList.toggle('is-on',j===k);});
+    if(num)num.textContent=pad(k+1);
+    if(mt)mt.style.width=((k+1)/cs.length*100)+'%';
+    if(!first&&fl&&getComputedStyle(fl.parentNode).display!=='none'){fl.classList.remove('is-go');void fl.offsetWidth;fl.classList.add('is-go');
+      var now=Date.now();if(window.SHRSSound&&now-lastSnd>700){lastSnd=now;window.SHRSSound.auto('shutter');}}
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(+e.target.getAttribute('data-k'));});},{rootMargin:'-44% 0px -44% 0px'});
+    cs.forEach(function(c){io.observe(c);});
+  }
+  ix.forEach(function(a,j){a.addEventListener('click',function(e){e.preventDefault();cs[j].scrollIntoView({behavior:'smooth',block:'center'});});});
+  set(0);
+})();
