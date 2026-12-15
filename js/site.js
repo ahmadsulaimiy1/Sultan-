@@ -415,3 +415,21 @@
 })();
 
 /* rev 2026-12-14b */
+
+/* Browsers that cannot balance lines themselves (older Safari and Firefox):
+   tie the last two words of each paragraph so none ends on a lone word. */
+(function () {
+  try { if (window.CSS && CSS.supports && CSS.supports('text-wrap', 'pretty')) return; } catch (e) {}
+  function tie() {
+    document.querySelectorAll('main p, .sx p, p, li, figcaption').forEach(function (el) {
+      if (el.dataset.tied || (el.textContent || '').length < 40) return;
+      el.dataset.tied = '1';
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+      while ((n = w.nextNode())) if (n.textContent.trim()) last = n;
+      if (!last) return;
+      var t = last.textContent, i = t.replace(/\s+$/, '').lastIndexOf(' ');
+      if (i > 0 && t.slice(i + 1).trim().length < 14) last.textContent = t.slice(0, i) + ' ' + t.slice(i + 1);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tie); else tie();
+})();

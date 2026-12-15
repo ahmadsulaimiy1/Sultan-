@@ -24,7 +24,7 @@
   function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
   if (+get(LS, 'shrsTipsOff') > Date.now()) return;
 
-  var FIRST = 14e3, GAP = 80e3, DWELL = 100e3, MAX = 9, LINGER = 6000;
+  var FIRST = 12e3, GAP = 50e3, DWELL = 90e3, MAX = 12, LINGER = 9000;
   /* The visitor's own choice in the Personalisation Centre: Regular
      (as designed), Occasional (fewer and further apart) or Off. */
   var GUIDE = 'regular'; try { GUIDE = (JSON.parse(LS.getItem('shrsPersonalisation_v2') || '{}').guidePrompts) || 'regular'; } catch (e) {}
@@ -32,7 +32,7 @@
   if (GUIDE === 'occasional') { FIRST = 30e3; GAP = 200e3; DWELL = 240e3; MAX = 3; }
 
   var T = AR ? {
-    who: 'المرسل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل المرسل'
+    who: 'مُرسِل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل مُرسِل'
   } : {
     who: TR('Mursil · Digital agent'), close: TR('Close'), off: TR('Stop these tips'), ask: TR('Ask Mursil')
   };
@@ -78,7 +78,7 @@
     [/\/contact\//, V([
       ['Messages sent from this page travel over an encrypted connection and go straight to the school office.', 'تنتقل الرسائل المرسلة من هذه الصفحة عبر اتصالٍ مشفّر وتصل مباشرةً إلى مكتب المدرسة.'],
       ['Prefer a quicker answer? Ask me here, or message the office on WhatsApp.', 'تفضّل جوابًا أسرع؟ اسألني هنا، أو راسل المكتب على واتساب.']]),
-      [ASK('Ask Mursil', 'اسأل المرسل', ''), L('WhatsApp the office', 'راسل المكتب على واتساب', 'https://wa.me/2348073747650')]],
+      [ASK('Ask Mursil', 'اسأل مُرسِل', ''), L('WhatsApp the office', 'راسل المكتب على واتساب', 'https://wa.me/2348073747650')]],
     [/\/qur/, V([
       ['Asking about Qur’an memorisation or the Ijazah? I can explain the programme.', 'تسأل عن حفظ القرآن أو الإجازة؟ أستطيع أن أشرح لك البرنامج.'],
       ['From the first surahs to the full Ijazah: ask me how the Qur’an College guides each student.', 'من أوائل السور إلى الإجازة الكاملة: اسألني كيف ترافق كلية القرآن كل طالب.']]),
@@ -86,10 +86,18 @@
   ];
   var GENERAL = [
     [V([
-      ['Assalamu alaikum. I am Mursil, the digital agent of Sultan Hanafi Royal Schools. How may I help you?', 'السلام عليكم. أنا المرسل، الوكيل الرقمي لمدارس السلطان حنفي الملكية. كيف أستطيع مساعدتك؟'],
-      ['Welcome. I am Mursil, and I answer for the school online. Ask me anything about admissions or school life.', 'أهلاً بك. أنا المرسل، وأجيب باسم المدرسة عبر الإنترنت. اسألني عن القبول أو الحياة المدرسية.'],
-      ['Mursil here. If you have a question about the school, I can answer it now.', 'معك المرسل. إن كان لديك سؤال عن المدرسة فأستطيع أن أجيبك الآن.']]),
-      [ASK('Ask Mursil', 'اسأل المرسل', ''), L('Admissions', 'القبول', P + '/admission/')]],
+      ['I am Mursil, the smart digital agent of Sultan Hanafi Royal Schools. I know this school in detail, from the creche to the Ijazah, and I answer at any hour. Try me.', 'أنا مُرسِل، الوكيل الرقمي الذكي لمدارس السلطان حنفي الملكية. أعرف هذه المدرسة بالتفصيل، من الحضانة إلى الإجازة، وأجيب في أي ساعة. جرّبني.'],
+      ['Fees, classes, boarding, the calendar or the next step to apply: ask me, and you will have a clear answer in seconds. I am Mursil.', 'الرسوم، الصفوف، السكن الداخلي، التقويم، أو خطوتك التالية للتقديم: اسألني، وستحصل على جواب واضح في ثوانٍ. أنا مُرسِل.'],
+      ['I speak English, Arabic, French and Yoruba, and on most browsers I can listen as well as read. Press the microphone and simply tell me what you need.', 'أتحدث العربية والإنجليزية والفرنسية واليوروبا، وفي معظم المتصفحات أستطيع أن أستمع كما أقرأ. اضغط على الميكروفون وأخبرني بما تحتاج.']]),
+      [ASK('Ask Mursil', 'اسأل مُرسِل', ''), L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+    [V([
+      ['Do you lead a school? StromeX Technologies built me for Sultan Hanafi. The same platform runs admissions, portals, results and parent communication, and helps a school grow.', 'هل تقود مدرسة؟ طوّرتني StromeX Technologies لمدارس السلطان حنفي. والمنصة نفسها تدير القبول والبوابات والنتائج والتواصل مع أولياء الأمور، وتساعد المدرسة على النمو.']]),
+      [ASK('Ask how', 'اسأل كيف', AR ? 'من طوّر مُرسِل، وكيف يمكن لمدرستي الاستفادة من المنصة نفسها؟' : TR('Who developed Mursil, and how can my school use the same platform?'))]],
+    [V([
+      ['Assalamu alaikum. I am Mursil, the digital agent of Sultan Hanafi Royal Schools. How may I help you?', 'السلام عليكم. أنا مُرسِل، الوكيل الرقمي لمدارس السلطان حنفي الملكية. كيف أستطيع مساعدتك؟'],
+      ['Welcome. I am Mursil, and I answer for the school online. Ask me anything about admissions or school life.', 'أهلاً بك. أنا مُرسِل، وأجيب باسم المدرسة عبر الإنترنت. اسألني عن القبول أو الحياة المدرسية.'],
+      ['Mursil here. If you have a question about the school, I can answer it now.', 'معك مُرسِل. إن كان لديك سؤال عن المدرسة فأستطيع أن أجيبك الآن.']]),
+      [ASK('Ask Mursil', 'اسأل مُرسِل', ''), L('Admissions', 'القبول', P + '/admission/')]],
     [V([
       ['Still deciding? The admissions office can answer you directly.', 'لا تزال تقارن بين المدارس؟ يستطيع مكتب القبول أن يجيبك مباشرةً.'],
       ['Choosing a school is a big decision. I can help you compare, or put you in touch with the admissions office.', 'اختيار المدرسة قرارٌ مهم. أستطيع أن أساعدك في المقارنة، أو أن أصلك بمكتب القبول.']]),
@@ -101,7 +109,7 @@
     [V([
       ['Looking for something in particular? Type your question and I will take you to the right page.', 'تبحث عن أمرٍ محدّد؟ اكتب سؤالك وسأدلّك على الصفحة المناسبة.'],
       ['Short of time? Ask me in one line, and I will answer in one.', 'وقتك ضيّق؟ اسألني في سطر، وسأجيبك في سطر.']]),
-      [ASK('Ask Mursil', 'اسأل المرسل', '')]],
+      [ASK('Ask Mursil', 'اسأل مُرسِل', '')]],
     [V([
       ['A note on your privacy: this platform runs only over encrypted connections, and portal passwords are never stored in readable form.', 'ملاحظة عن خصوصيتكم: تعمل هذه المنصة عبر اتصالاتٍ مشفّرة فقط، ولا تُخزَّن كلمات مرور البوابة بصيغةٍ مقروءة أبدًا.'],
       ['Your information is safe with us. Forms are guarded against automated attacks, and personal data is handled under the school’s Data Protection Policy.', 'معلوماتكم في أمانٍ معنا. فالنماذج محميةٌ من الهجمات الآلية، وتُعالَج البيانات الشخصية وفق سياسة حماية البيانات في المدرسة.']]),
@@ -120,7 +128,7 @@
     'peace-of-mind': [V([
       ['Every commitment in this section is backed by a written school policy. Would you like to read them?', 'كل التزامٍ في هذا القسم تسنده سياسةٌ مكتوبة للمدرسة. هل تودّ الاطلاع عليها؟'],
       ['Is there a worry we have not answered here? Ask me, and I will answer it directly.', 'هل من أمرٍ يقلقك لم نُجب عنه هنا؟ اسألني وسأجيبك مباشرةً.']]),
-      [L('The policies', 'السياسات', P + '/policies/'), ASK('Ask Mursil', 'اسأل المرسل', '')]],
+      [L('The policies', 'السياسات', P + '/policies/'), ASK('Ask Mursil', 'اسأل مُرسِل', '')]],
     'figures': [V([
       ['The school is growing every term, and places for the new session are open now.', 'المدرسة تنمو كل فصل، والمقاعد للعام الجديد متاحةٌ الآن.']]),
       [L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
@@ -138,7 +146,7 @@
       [ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
     'parents-ask': [V([
       ['Have a question that is not listed here? Ask me; I answer at once.', 'لديك سؤالٌ غير مذكور هنا؟ اسألني، فأنا أجيب فورًا.']]),
-      [ASK('Ask Mursil', 'اسأل المرسل', '')]]
+      [ASK('Ask Mursil', 'اسأل مُرسِل', '')]]
   };
   function one(list) { return list[Math.floor(Math.random() * list.length)]; }
 
