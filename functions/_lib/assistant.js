@@ -28,7 +28,7 @@ export const DEFAULT_MODEL = 'claude-sonnet-5';
 // so and point to a real contact channel rather than invent an answer.
 export const SITE_FACTS = `
 SCHOOL: Sultan Hanafi Royal Schools, Ikorodu, Lagos State, Nigeria.
-A hybrid Islamic-and-secular school conglomerate of five institutions under one Board of Governors and one "CLEVER" standard (Creativity and innovation, Leadership, Engagement, Versatility, Ethics, Reliability):
+A hybrid Islamic-and-secular school conglomerate of five institutions under one Board of Governors and one "CLEVER" standard of core values (Creativity, Leadership, Engagement, Versatility, Ethical Behaviour, Reliability):
 SCHOOL IN FIGURES (owner-confirmed, Dec 2026): 5 schools, 2 campuses in Ikorodu, founded July 2016, more than 150 students and more than 30 teaching and support staff. Admission for the 2026/2027 session is open now. The second term resumes on Monday 11 January 2027, in line with the Lagos State school calendar.
 UPCOMING EVENT: a public lecture, "Digital Society, Social Media and Public Ethics: Preserving Personal Dignity and Social Harmony Online", by Imam Abdulhakeem Abdulraheem Alkutubi, on Sunday 20 December 2026 at 10:00 at Sultan Hanafi Royal College, 15 Imowonla Road, AP Bus Stop, off Gberigbe-Agura Road, Ikorodu; also online (meeting code 24e7-5159-86ac). Open to the public. Details are on the News & Events page.
 MOTTO: "Learning Today, Leading Tomorrow." (Arabic: «نتعلّم اليوم، لنقود غدًا»). Quote it exactly when asked for the motto or slogan.
