@@ -1468,7 +1468,7 @@ export const RC_PROGRAMMES = {
       studentM: 'الطالب',
       studentF: 'الطالبة',
       signatoryRole: 'المدير، كلية السلطان حنفي للقرآن',
-      chairmanName: 'زكريا أولانريوجو حنفي',
+      chairmanName: 'السيد زكريا أولانريوجو حنفي',
       chairmanRole: 'رئيس مجلس الإدارة',
       awardLabel: 'الشهادة الممنوحة',
       session: 'العام الدراسي',
@@ -1904,9 +1904,9 @@ function sheetHtml({ cert, qrSvgMarkup }) {
     <img class="rc-sig-ink" src="/assets/images/certificates/signature-chairman.png" alt="" />
     <div class="rc-sig-line"></div>
     ${AR
-      ? `${biPair('Zakariya Olanrewaju Anofi', AR.chairmanName, 'rc-sig-name')}
+      ? `${biPair('Mr. Zakariya Olanrewaju Anofi', AR.chairmanName, 'rc-sig-name')}
     ${biPair('Chairman, Board of Governors', AR.chairmanRole, 'rc-sig-role')}`
-      : `<div class="rc-sig-name">Zakariya Olanrewaju Anofi</div>
+      : `<div class="rc-sig-name">Mr. Zakariya Olanrewaju Anofi</div>
     <div class="rc-sig-role">Chairman, Board of Governors</div>`}
   </div>
 

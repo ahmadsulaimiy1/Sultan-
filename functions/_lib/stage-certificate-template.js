@@ -1547,7 +1547,7 @@ function sheetHtmlOfficial({ cert, qrSvgMarkup, verifyUrl }) {
   <div class="o5-sig o5-sig-2">
     <img class="o5-sig-ink" src="/assets/images/certificates/signature-chairman.png" alt="" />
     <div class="o5-sig-line"></div>
-    <div class="o5-sig-name" dir="rtl">زكريا أولانريوجو حنفي</div>
+    <div class="o5-sig-name" dir="rtl">السيد زكريا أولانريوجو حنفي</div>
     <div class="o5-sig-en">Chairman, Board of Governors</div>
     <div class="o5-sig-ar">رئيس مجلس الإدارة</div>
   </div>
