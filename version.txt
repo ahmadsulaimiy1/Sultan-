@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      d07d38fb09bef711a3cec982db64001de50e2c7b
-short       d07d38fb0
+commit      88794686e2a8e009c659478f5861314419f1207f
+short       88794686e
 branch      ccr-7543b8da-c7japh
-subject     Night edition: keep dark lettering on gold plates (#233)
-built (UTC) 2026-12-15T06:19:27Z
+subject     Night marble and a parent-centred Chairman's message
+built (UTC) 2026-12-15T06:26:35Z
 assets      shrs-pwa-9d82490faf
 pages       176
 
