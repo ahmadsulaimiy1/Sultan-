@@ -3147,14 +3147,6 @@ html[data-night] .sx .sx-pz-c.is-on{box-shadow:0 50px 80px -46px rgba(0,0,0,.95)
    The language of the promise story, carried with restraint: gold corner
    marks inside every tile, a crisper title, and question panels that open
    like a framed folio with an eight-pointed star. */
-.sx .sx-tile{--cg:rgba(198,161,91,.55);
-  background:linear-gradient(var(--cg),var(--cg)) 12px 12px/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) 12px 12px/1px 18px no-repeat padding-box,
-  linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) 12px/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) 12px/1px 18px no-repeat padding-box,
-  linear-gradient(var(--cg),var(--cg)) 12px calc(100% - 12px)/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) 12px calc(100% - 12px)/1px 18px no-repeat padding-box,
-  linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) calc(100% - 12px)/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) calc(100% - 12px)/1px 18px no-repeat padding-box,
-  radial-gradient(120% 70% at 50% 125%,color-mix(in srgb,var(--a,#E0475F) 10%,transparent),transparent 70%) padding-box,linear-gradient(180deg,#FFFFFF,#FFFDF8) padding-box,var(--sx-metal) border-box;}
-.sx .sx-tile:hover{--cg:#C6A15B;}
-.sx .sx-tile h3{font-family:var(--sx-serif);font-weight:600;letter-spacing:-.003em;}
 .sx .sx-faq details{background:linear-gradient(180deg,#FFFFFF,#FFFDF8) padding-box,var(--sx-metal) border-box;}
 .sx .sx-faq summary{font-weight:600;justify-content:flex-start;}
 .sx .sx-faq summary::after{margin-inline-start:auto;}
@@ -3183,5 +3175,4 @@ html[data-night] .sx .sx-pz-c.is-on{box-shadow:0 50px 80px -46px rgba(0,0,0,.95)
 .sx .sx-pz-seal b{font-family:'Jost',var(--sx-sans);font-size:10.5px;letter-spacing:.04em;}
 [dir="rtl"] .sx .sx-pz-q,[dir="rtl"] .sx .sx-pz-pt small,[dir="rtl"] .sx .sx-pz-pt span,[dir="rtl"] .sx .sx-pz-proof li,[dir="rtl"] .sx .sx-pz-index a{font-family:'Cairo',var(--sx-sans);letter-spacing:0;}
 :lang(yo) .sx :is(.sx-pz-q,.sx-pz-pt small,.sx-pz-pt span,.sx-pz-proof li,.sx-pz-index a){font-family:var(--sx-sans);}
-html[data-night] .sx .sx-tile{background:linear-gradient(var(--cg),var(--cg)) 12px 12px/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) 12px 12px/1px 18px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) calc(100% - 12px)/18px 1px no-repeat padding-box,linear-gradient(var(--cg),var(--cg)) calc(100% - 12px) calc(100% - 12px)/1px 18px no-repeat padding-box,linear-gradient(180deg,#171D2E,#131828) padding-box,var(--sx-metal) border-box;}
 html[data-night] .sx .sx-faq details,html[data-night] .sx .sx-faq details[open]{background:linear-gradient(180deg,#171D2E,#131828) padding-box,var(--sx-metal) border-box;}
