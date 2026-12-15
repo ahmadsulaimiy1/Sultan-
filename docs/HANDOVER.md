@@ -479,3 +479,4 @@ Night sets `html[data-night="on"]` on top of the white design.
   five days) offers Day or Night to suit the hour; not on the portal, form or prospectus.
 - Night depth: surfaces that cast a shadow (cards, panels) map to a lighter navy
   than plain bands; every other homepage section sits on a lifted band with gold rules.
+- Night bands now apply on every page: after the hero on pages that have one, from the first section on pages without (Adhkār, verification tools), and on the policy library. The footer's live-clock panel has its own composed night surface in `scripts/midnight/hand.css`. Generator rule: transparent gradient stops stay transparent and gloss layers are never made opaque over a texture.
