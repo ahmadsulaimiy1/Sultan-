@@ -148,3 +148,9 @@ html[dir="rtl"].at-arriving::after{transform-origin:left center;}
 .vm-note p{margin:0 0 12px;}
 .vm-note button{min-height:38px;padding:8px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px/1 'Inter',sans-serif;color:#fff;background:linear-gradient(180deg,#B32437,#8E1626);}
 html[data-view="full"] .vm-note{zoom:calc(var(--vz,1) * .85);}
+/* Mursil: a short "typing" pulse before the words arrive */
+.cg-dots{display:inline-flex;gap:5px;align-items:center;height:1.2em;}
+.cg-dots i{width:6px;height:6px;border-radius:50%;background:#B8923A;opacity:.35;animation:cgDot 1s ease-in-out infinite;}
+.cg-dots i:nth-child(2){animation-delay:.15s;}.cg-dots i:nth-child(3){animation-delay:.3s;}
+@keyframes cgDot{0%,100%{opacity:.3;transform:translateY(0);}40%{opacity:1;transform:translateY(-3px);}}
+.cg-msg:has(.cg-dots)::after{display:none;}

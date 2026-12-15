@@ -5,8 +5,9 @@
    two. It leaves on its own a few seconds after it finishes, at once on the
    close button, and stays while a finger or pointer rests on it.
 
-   Rhythm: the first offer comes after about 40 seconds on a page; later ones
-   at least 7 minutes apart; no more than five in a visit. Closing two in a row
+   Rhythm: the first offer comes after about 14 seconds on a page; later ones
+   at least 80 seconds apart, and some answer the section being read as the
+   visitor scrolls; no more than nine in a visit. Closing two in a row
    rests it for the visit, and "Stop these tips" rests it for a week. Nothing
    is shown in the portal or on the application form. */
 (function () {
@@ -23,7 +24,7 @@
   function set(s, k, v) { try { s.setItem(k, v); } catch (e) {} }
   if (+get(LS, 'shrsTipsOff') > Date.now()) return;
 
-  var FIRST = 40e3, GAP = 7 * 60e3, DWELL = 3 * 60e3, MAX = 5, LINGER = 6000;
+  var FIRST = 14e3, GAP = 80e3, DWELL = 100e3, MAX = 9, LINGER = 6000;
 
   var T = AR ? {
     who: 'المرسل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل المرسل'
@@ -69,6 +70,10 @@
       ['Like what you see? The school would be glad to welcome you on a campus visit.', 'أعجبك ما رأيت؟ يسعد المدرسة أن تستقبلك في زيارةٍ للحرم.'],
       ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيبها؟']]),
       [L('Arrange a visit', 'رتّب زيارة', P + '/contact/'), L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+    [/\/contact\//, V([
+      ['Messages sent from this page travel over an encrypted connection and go straight to the school office.', 'تنتقل الرسائل المرسلة من هذه الصفحة عبر اتصالٍ مشفّر وتصل مباشرةً إلى مكتب المدرسة.'],
+      ['Prefer a quicker answer? Ask me here, or message the office on WhatsApp.', 'تفضّل جوابًا أسرع؟ اسألني هنا، أو راسل المكتب على واتساب.']]),
+      [ASK('Ask Mursil', 'اسأل المرسل', ''), L('WhatsApp the office', 'راسل المكتب على واتساب', 'https://wa.me/2348073747650')]],
     [/\/qur/, V([
       ['Asking about Qur’an memorisation or the Ijazah? I can explain the programme.', 'تسأل عن حفظ القرآن أو الإجازة؟ أستطيع أن أشرح لك البرنامج.'],
       ['From the first surahs to the full Ijazah: ask me how the Qur’an College guides each student.', 'من أوائل السور إلى الإجازة الكاملة: اسألني كيف ترافق كلية القرآن كل طالب.']]),
@@ -91,7 +96,11 @@
     [V([
       ['Looking for something in particular? Type your question and I will take you to the right page.', 'تبحث عن أمرٍ محدّد؟ اكتب سؤالك وسأدلّك على الصفحة المناسبة.'],
       ['Short of time? Ask me in one line, and I will answer in one.', 'وقتك ضيّق؟ اسألني في سطر، وسأجيبك في سطر.']]),
-      [ASK('Ask Mursil', 'اسأل المرسل', '')]]
+      [ASK('Ask Mursil', 'اسأل المرسل', '')]],
+    [V([
+      ['A note on your privacy: this platform runs only over encrypted connections, and portal passwords are never stored in readable form.', 'ملاحظة عن خصوصيتكم: تعمل هذه المنصة عبر اتصالاتٍ مشفّرة فقط، ولا تُخزَّن كلمات مرور البوابة بصيغةٍ مقروءة أبدًا.'],
+      ['Your information is safe with us. Forms are guarded against automated attacks, and personal data is handled under the school’s Data Protection Policy.', 'معلوماتكم في أمانٍ معنا. فالنماذج محميةٌ من الهجمات الآلية، وتُعالَج البيانات الشخصية وفق سياسة حماية البيانات في المدرسة.']]),
+      [L('Data protection', 'حماية البيانات', P + '/policies/#policy-IT-02')]]
   ];
   var READ = [V([
       ['Is the text small on your screen? Switch to the phone layout with the switch at the top of the page.', 'هل النص صغيرٌ على شاشتك؟ يمكنك التبديل إلى تخطيط الهاتف من المفتاح أعلى الصفحة.'],
@@ -102,6 +111,30 @@
       ['You have been reading for a while. Is there a question I can answer for you?', 'تقرأ منذ مدّة. هل من سؤالٍ أستطيع أن أجيبك عنه؟'],
       ['Still with us? If something is unclear, ask me; that is what I am here for.', 'ما زلت معنا؟ إن كان شيءٌ غير واضح فاسألني، فهذا ما أنا هنا من أجله.']]),
     [ASK('Help me', 'ساعدني', ''), L('Contact the office', 'تواصل مع المكتب', P + '/contact/')]];
+  var SEC = {
+    'peace-of-mind': [V([
+      ['Every promise in this section is backed by a written school policy. Would you like to read them?', 'كل التزامٍ في هذا القسم تسنده سياسةٌ مكتوبة للمدرسة. هل تودّ الاطلاع عليها؟'],
+      ['Is there a worry we have not answered here? Ask me, and I will answer it directly.', 'هل من أمرٍ يقلقك لم نُجب عنه هنا؟ اسألني وسأجيبك مباشرةً.']]),
+      [L('The policies', 'السياسات', P + '/policies/'), ASK('Ask Mursil', 'اسأل المرسل', '')]],
+    'figures': [V([
+      ['The school is growing every term, and places for the new session are open now.', 'المدرسة تنمو كل فصل، والمقاعد للعام الجديد متاحةٌ الآن.']]),
+      [L('Apply online', 'قدّم الآن', P + '/admission/apply/')]],
+    'reel': [V([
+      ['Photographs tell part of the story; a visit tells the rest. Shall I help you arrange one?', 'الصور تروي جزءاً من القصة، والزيارة تروي الباقي. هل أساعدك في ترتيب زيارة؟']]),
+      [L('Arrange a visit', 'رتّب زيارة', P + '/contact/')]],
+    'schools': [V([
+      ['Not sure which of the five schools suits your child? Tell me their age and I will advise you.', 'لست متأكداً أيّ المدارس الخمس تناسب طفلك؟ أخبرني بعمره وسأنصحك.']]),
+      [ASK('Help me choose', 'ساعدني في الاختيار', AR ? 'أيّ مدرسة تناسب طفلي؟' : 'Which school is right for my child?')]],
+    'admission': [V([
+      ['Applying takes about ten minutes online, and your details travel over an encrypted connection.', 'التقديم عبر الإنترنت يستغرق نحو عشر دقائق، وتنتقل بياناتكم عبر اتصالٍ مشفّر.']]),
+      [L('Apply online', 'قدّم الآن', P + '/admission/apply/'), ASK('Ask a question', 'اطرح سؤالاً', '')]],
+    'questions': [V([
+      ['Is there a worry about boarding we have not answered? Ask me, and I will answer it now.', 'هل من أمرٍ يقلقك بشأن السكن الداخلي لم نُجب عنه؟ اسألني وسأجيبك الآن.']]),
+      [ASK('Ask about boarding', 'اسأل عن السكن', AR ? 'أخبرني عن السكن الداخلي.' : 'Tell me about boarding.')]],
+    'parents-ask': [V([
+      ['Have a question that is not listed here? Ask me; I answer at once.', 'لديك سؤالٌ غير مذكور هنا؟ اسألني، فأنا أجيب فورًا.']]),
+      [ASK('Ask Mursil', 'اسأل المرسل', '')]]
+  };
   function one(list) { return list[Math.floor(Math.random() * list.length)]; }
 
   function ctxMsg() {
@@ -168,7 +201,7 @@
   }
   function armHide() { clearTimeout(hideT); hideT = setTimeout(hide, LINGER); }
   function hide() {
-    clearTimeout(hideT); clearInterval(typing); typing = null;
+    clearTimeout(hideT); if (typing && typing !== 1) clearInterval(typing); typing = null;
     if (card) card.classList.remove('is-up');
   }
   function act(label, target) {
@@ -200,16 +233,16 @@
     shown++; set(SS, 'shrsTipsN', shown); set(SS, 'shrsTipsAt', Date.now()); set(SS, 'shrsTipsUsed', used.join(','));
     var text = m[0];
     if (reduce) { msg.textContent = text; card.classList.add('is-done'); armHide(); return; }
-    msg.textContent = ''; var i = 0;
-    clearInterval(typing);
-    typing = setInterval(function () {
+    msg.innerHTML = '<span class="cg-dots" aria-hidden="true"><i></i><i></i><i></i></span>'; var i = 0;
+    clearInterval(typing); typing = 1;
+    setTimeout(function () { if (typing !== 1) return; msg.textContent = ''; typing = setInterval(function () {
       i += 1 + (text.charAt(i) === ' ' ? 1 : 0);
       msg.textContent = text.slice(0, i);
       if (i >= text.length) {
         clearInterval(typing); typing = null; card.classList.add('is-done');
         if (!card.classList.contains('is-held')) armHide();
       }
-    }, 26);
+    }, 22); }, 650);
   }
 
   var ticker, enteredAt = Date.now(), dwellDone = false;
@@ -227,4 +260,21 @@
     if (m) show(m);
   }
   ticker = setInterval(tick, 5000);
+  if ('IntersectionObserver' in window) {
+    var secT = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var id = e.target.id;
+        clearTimeout(secT[id]);
+        if (!e.isIntersecting) return;
+        secT[id] = setTimeout(function () {
+          if (closes >= 2 || shown >= MAX || used.indexOf('s:' + id) >= 0) return;
+          if ((card && card.classList.contains('is-up')) || busy()) return;
+          if (Date.now() - lastAt() < 30e3 || Date.now() - enteredAt < 8e3) return;
+          used.push('s:' + id); show([one(SEC[id][0]), SEC[id][1]]);
+        }, 2200);
+      });
+    }, { threshold: 0.35 });
+    Object.keys(SEC).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
 })();

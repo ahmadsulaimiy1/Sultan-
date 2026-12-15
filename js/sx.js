@@ -147,7 +147,7 @@
   });
 
   /* lists whose members arrive one after another */
-  ['.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four', '.sx-quick', '.sx-offices', '.sx-cards'].forEach(function (sel) {
+  ['.sx-peace', '.sx-facts', '.sx-virtues', '.sx-reach', '.sx-mosaic', '.sx-tiles', '.sx-people', '.sx-pair', '.sx-faq', '.sx-cards.is-four', '.sx-quick', '.sx-offices', '.sx-cards'].forEach(function (sel) {
     root.querySelectorAll(sel).forEach(function (list) {
       list.classList.add('sx-stagger');
       Array.prototype.slice.call(list.children).forEach(function (c, i) { c.style.setProperty('--k', i); });
