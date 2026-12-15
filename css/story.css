@@ -587,7 +587,7 @@ html[data-pc-theme="dark"] .st-pl-seal .gl{stroke:var(--st-gold-b);}
    site's own Motion: Reduced or the operating system's setting, every
    figure is drawn complete and still — nothing is hidden, only held.
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .st-sign-ink path,.st-sh-body,.st-sh-rule,.st-chain-wire,.st-esc-rail{stroke-dashoffset:0!important;}
   .st-sh-q .dev,.st-rose-seg .seg,.st-chain-node,.st-esc-stn,.st-pledges li{
     opacity:1!important;transform:none!important;transition:none!important;}
@@ -1033,7 +1033,7 @@ html[data-pc-theme="dark"] .rec-medal .rs{fill:rgb(var(--lv-gb,233,206,138));}
   .att-by{flex-direction:column;gap:10px;}
   .att-who{text-align:center;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .att-seal .a,.att-seal .k{stroke-dashoffset:0!important;transition:none!important;}
 }
 html[data-pc-motion="reduced"] .att-seal .a,

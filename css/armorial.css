@@ -400,7 +400,7 @@ html[data-pc-theme="dark"] .arm-plate{
 /* -------------------------------------------------------------------
    8. MOTION: REDUCED
    ------------------------------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .pr-ico::after,.pr-quad-ico::after,.wf-ico::after,.page-hero-icon::after{animation:none!important;opacity:.65;}
   .pr-card::after,.wf-card::after{transition:none!important;}
   .arm-sheen{-webkit-text-fill-color:currentColor;background-image:none;}

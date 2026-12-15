@@ -69,7 +69,7 @@
   animation-duration: 10s, 7s !important;
 }
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .mnr-item svg::before{ animation:none; opacity:.55; }
 }
 html[data-pc-motion="reduced"] .mnr-item svg::before{ animation:none; opacity:.55; }

@@ -232,7 +232,7 @@
 .sx.is-ready .sx-steps.is-in .sx-step-name{opacity:1;animation:sx-name-in .6s var(--sx-ease) calc(.45s + var(--i) * var(--step-t)) backwards;}
 .sx.is-ready .sx-steps.is-in .sx-stone::after{animation:sx-glint 6s ease-in-out calc(1.6s + var(--i) * .35s) infinite;}
 .sx.is-ready .sx-steps.is-in .sx-stone::before{animation:sx-halo 1s ease-out calc(.55s + var(--i) * var(--step-t)) 1 both;}
-@media (prefers-reduced-motion:reduce){.sx.is-ready .sx-steps::after{transform:none !important;animation:none !important}.sx.is-ready .sx-steps .sx-stone,.sx.is-ready .sx-steps .sx-step-name{opacity:1;animation:none !important}.sx .sx-stone::after,.sx .sx-stone::before{animation:none !important}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx.is-ready .sx-steps::after{transform:none !important;animation:none !important}.sx.is-ready .sx-steps .sx-stone,.sx.is-ready .sx-steps .sx-step-name{opacity:1;animation:none !important}.sx .sx-stone::after,.sx .sx-stone::before{animation:none !important}}
 html[data-pc-motion="reduced"] .sx.is-ready .sx-steps::after{transform:none !important;animation:none !important;}
 html[data-pc-motion="reduced"] .sx.is-ready .sx-steps .sx-stone,html[data-pc-motion="reduced"] .sx.is-ready .sx-steps .sx-step-name{opacity:1;animation:none;}
 
@@ -289,7 +289,7 @@ html[data-pc-motion="reduced"] .sx.is-ready .sx-steps .sx-stone,html[data-pc-mot
 .sx.is-ready .sx-card.sx-rv.is-in:hover{transform:translateY(-6px);}
 .sx.is-ready .sx-wipe img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--sx-ease) .2s;}
 .sx.is-ready .sx-wipe.is-in img{clip-path:inset(0 0 0 0);}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx *,.sx *::before,.sx *::after{transition:none!important;animation:none!important;}
   .sx.is-ready .sx-rv{opacity:1;transform:none;}
   .sx.is-ready .sx-wipe img{clip-path:none;}
@@ -465,7 +465,7 @@ body:has(.sx) .gt-rail,.sx .hfx-mark,.sx .rg-edge{display:none;}
 .sx .sx-virtues svg{width:64px;height:64px;padding:16px;
   background:radial-gradient(ellipse 62% 36% at 50% 16%,rgba(255,255,255,.75),rgba(255,255,255,0) 72%) padding-box,radial-gradient(circle at 50% 120%,rgba(255,120,140,.45),rgba(255,120,140,0) 55%) padding-box,var(--sx-enamel) padding-box,var(--sx-metal-v) border-box;}
 .sx .sx-medal{background:radial-gradient(ellipse 62% 36% at 50% 16%,rgba(255,255,255,.7),rgba(255,255,255,0) 72%) padding-box,radial-gradient(circle at 50% 120%,rgba(255,120,140,.45),rgba(255,120,140,0) 55%) padding-box,var(--sx-enamel) padding-box,var(--sx-metal-v) border-box;}
-@media (prefers-reduced-motion:reduce){.sx .sx-virtues li::after,.sx .sx-act::after,.sx .sx-place::after,.sx .sx-hours::after{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-virtues li::after,.sx .sx-act::after,.sx .sx-place::after,.sx .sx-hours::after{display:none;}}
 html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="reduced"] .sx .sx-act::after{display:none;}
 
 /* visit contacts in pairs on wide screens so nothing has to wrap */
@@ -602,7 +602,7 @@ html[data-pc-motion="reduced"] .sx .sx-virtues li::after,html[data-pc-motion="re
 .sx .is-tilt .sx-glare,.sx .is-tilt > .sx-glare{opacity:1;}
 .sx .sx-card.is-tilt,.sx .sx-facts li.is-tilt,.sx .sx-virtues li.is-tilt,.sx .sx-act.is-tilt,.sx .sx-place.is-tilt{transition:transform .12s linear,box-shadow .35s ease;will-change:transform;}
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx .sx-words .sx-w,.sx .sx-stagger > *,.sx .sx-sign-who{opacity:1 !important;transform:none !important;filter:none !important;clip-path:none !important;}
 }
 html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"] .sx .sx-sign-who{opacity:1 !important;clip-path:none !important;animation:none !important;}
@@ -648,7 +648,7 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
   box-shadow:0 0 0 2.5px #fff,0 0 0 3.5px rgba(184,146,58,.55),inset 0 -5px 8px rgba(0,0,0,.25),0 10px 16px -8px var(--c);text-shadow:0 1px 1px rgba(0,0,0,.4);}
 .sx .sx-card:hover .sx-card-name{color:var(--b);}
 .sx .sx-card-text{color:var(--sx-ink-2);}
-@media (prefers-reduced-motion:reduce){.sx .sx-card::after{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-card::after{display:none;}}
 
 /* ---- The Established seal as a struck coin ------------------------------
    A crimson-and-gold coin with real thickness: seven gold discs stacked
@@ -772,7 +772,7 @@ html[data-pc-motion="reduced"] .sx .sx-stagger > *,html[data-pc-motion="reduced"
     box-shadow:inset 0 1.5px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -16px 20px -18px rgba(110,80,21,.24),0 1px 0 #EADFC4,0 2px 0 #DFD0A8,0 3px 0 #CDB97F,0 4px 0 #B8923A,0 5px 1px rgba(110,80,21,.25),0 22px 26px -10px rgba(20,24,32,.42) !important;}
   .sx .sx-facts li:hover b + *,.sx .sx-facts li:hover span{color:var(--b);}
 }
-@media (prefers-reduced-motion:reduce){.sx .sx-facts li,.sx .sx-facts.is-on li,.sx .sx-facts li:hover{animation:none !important;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-facts li,.sx .sx-facts.is-on li,.sx .sx-facts li:hover{animation:none !important;}}
 
 /* =====================================================================
    THE SHARED SYSTEM: building blocks for every page built on .sx
@@ -1087,7 +1087,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   .sx .sx-facts.is-crest li:hover .sx-emblem img{animation-play-state:paused;transform:scale(1.1) translateY(-2px);}
   .sx .sx-facts.is-crest li:hover .sx-emblem::after{animation:sx-em-shine .9s ease-out 1 forwards;animation-delay:-.55s;}
 }
-@media (prefers-reduced-motion:reduce){.sx .sx-facts.is-crest .sx-emblem,.sx .sx-facts.is-crest .sx-emblem img,.sx .sx-facts.is-crest .sx-emblem::before,.sx .sx-facts.is-crest .sx-emblem::after{animation:none !important;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-facts.is-crest .sx-emblem,.sx .sx-facts.is-crest .sx-emblem img,.sx .sx-facts.is-crest .sx-emblem::before,.sx .sx-facts.is-crest .sx-emblem::after{animation:none !important;}}
 
 /* ---- Admission ---------------------------------------------------------- */
 .sx .sx-panel-intro{margin:12px 0 0;max-width:620px;color:rgba(255,246,230,.86);font-size:16.5px;line-height:1.65;}
@@ -1299,7 +1299,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
 .sx .sx-lantern.is-l{left:-4px;}
 .sx .sx-lantern.is-r{right:-26px;top:-90px;width:38px;height:122px;animation-delay:-3s;}
 @keyframes sx-sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
-@media (prefers-reduced-motion:reduce){.sx .sx-lantern{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-lantern{animation:none;}}
 @media (max-width:760px){.sx .sx-lantern{top:-40px;width:34px;height:108px;}.sx .sx-lantern.is-l{left:-6px;}.sx .sx-lantern.is-r{right:6px;top:-50px;width:30px;height:96px;}}
 /* the jewelled rosette medallion */
 .sx .sx-rose{position:relative;display:grid;place-items:center;flex:none;width:80px;height:80px;}
@@ -1441,7 +1441,7 @@ html[data-pc-motion="reduced"] .sx *,html[data-pc-motion="reduced"] .sx *::befor
   animation:sxOnyxTurn 14s linear infinite;}
 .sx .sx-onyx-disc i::after{content:"";position:absolute;top:-30%;bottom:-30%;left:30%;width:28%;
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));animation:sxOnyxSheen 5.5s ease-in-out infinite;}
-@media (prefers-reduced-motion:reduce){.sx .sx-onyx-disc::before,.sx .sx-onyx-disc::after,.sx .sx-onyx-disc i,.sx .sx-onyx-disc i::before,.sx .sx-onyx-disc i::after{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-onyx-disc::before,.sx .sx-onyx-disc::after,.sx .sx-onyx-disc i,.sx .sx-onyx-disc i::before,.sx .sx-onyx-disc i::after{animation:none;}}
 @media (max-width:1100px) and (min-width:761px){.sx .sx-offices--3{grid-template-columns:1fr;max-width:760px;}}
 /* Odd final rosette card sits centred */
 @media (min-width:1101px){.sx .sx-offices > :last-child:nth-child(3n+1){grid-column:2;}}
@@ -2178,7 +2178,7 @@ html:not([data-pc-theme="dark"]):not([data-pc-theme="royal"]) .sx-pol .policy-he
   transition:background-position 0s;}
 .sx .sx-btn:hover::after{background-position:-60% 0;transition:background-position 1.1s cubic-bezier(.16,1,.3,1);}
 .sx .sx-btn.is-ghost::after{background-image:linear-gradient(110deg,transparent 35%,rgba(233,206,138,.35) 50%,transparent 65%);}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx .sx-settle img{scale:1;transition:none;}
   .sx.is-ready .sx-rv .sx-label::before{transform:none;transition:none;}
   .sx .sx-btn::after{display:none;}
@@ -2224,7 +2224,7 @@ html[data-pc-motion="reduced"] .sx .sx-btn::after{display:none;}
 .sx .sx-offices.is-on .sx-rose-core{animation:sx-pop .9s cubic-bezier(.3,1.5,.5,1) calc(var(--k) * 120ms + .35s) backwards;}
 @keyframes sx-pop{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx .sx-gleam{display:none;}
   .sx .sx-quick a span::after,.sx .sx-rose-core::after,.sx .sx-medal::after{animation:none;display:none;}
   .sx .sx-rose-star,.sx .sx-quick.is-on > * span,.sx .sx-offices.is-on .sx-rose-core{animation:none;}
@@ -2281,7 +2281,7 @@ html[data-pc-motion="reduced"] .sx .sx-rose-star,html[data-pc-motion="reduced"] 
 @keyframes sx-breath{from{transform:scale(1)}to{transform:scale(1.045)}}
 .sx .sx-rv.is-in .sx-frame img{animation:sx-breath 22s ease-in-out 2.4s infinite alternate;}
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx .sx-rv :is(.sx-frame,.sx-card-img,.sx-gal-open,.sx-visit-photo) img,.sx .sx-mosaic.sx-rv img{transform:none !important;filter:none !important;opacity:1 !important;animation:none !important;transition:none !important;}
   .sx .sx-frame .sx-img::after{animation:none !important;opacity:0 !important;}
 }
@@ -2539,7 +2539,7 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
   .sx .sx-clv.is-live .sx-clv-wm{font-size:130px;top:auto;bottom:-20px;transform:none;}
   .sx .sx-clv.is-live .sx-clv-body p{font-size:15.5px;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .sx .sx-clv *,.sx .sx-clv *::before,.sx .sx-clv *::after{animation:none !important;transition:none !important;}
   .sx .sx-clv.is-live:not(.is-in) .sx-clv-l{opacity:1;transform:none;filter:none;}
 }
@@ -2601,7 +2601,7 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 .sx .sx-reel-t.is-on i{box-shadow:inset 0 0 0 3px #C6A15B;}
 .sx .sx-reel-t:hover{opacity:.9;filter:none;}
 @media (max-width:700px){.sx .sx-reel-stage{aspect-ratio:4/5;border-radius:20px;}.sx .sx-reel-btn{width:42px;height:42px;margin-top:-21px;}.sx .sx-reel-thumbs{grid-template-columns:repeat(4,1fr);gap:8px;}}
-@media (prefers-reduced-motion:reduce){.sx .sx-reel-s.is-on img{animation:none;transform:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-reel-s.is-on img{animation:none;transform:none;}}
 .sx .sx-reel-s figcaption b{color:#FFF6DF;}
 .sx .sx-reel-n{direction:ltr;unicode-bidi:isolate;align-self:flex-start;}
 
@@ -2748,7 +2748,7 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 .sx .sx-plx img{scale:1.06;translate:0 var(--py,0px);transition:scale 1.6s cubic-bezier(.16,1,.3,1);will-change:translate;}
 .sx .sx-plx.sx-settle:not(.is-settled) img{scale:1.12;}
 @media (hover:hover) and (pointer:fine){.sx .sx-plx:hover img{scale:1.11;}}
-@media (prefers-reduced-motion:reduce){.sx .sx-plx img{scale:1;translate:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-plx img{scale:1;translate:none;}}
 html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 .sx .sx-plx.is-settled img{scale:1.06;}
 @media (hover:hover) and (pointer:fine){.sx .sx-plx.sx-plx:hover img{scale:1.11;}}
@@ -2928,7 +2928,7 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
   .sx .sx-deck-btn{width:44px;height:44px;} .sx .sx-deck-ctl{gap:14px;}
   .sx .sx-deck-dots{display:none;}
 }
-@media (prefers-reduced-motion:reduce){.sx .sx-dk{transition-duration:.01s;}.sx .sx-dk.is-on img{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-dk{transition-duration:.01s;}.sx .sx-dk.is-on img{animation:none;}}
 
 /* ==== THE FOUR FACTS: living gold frame ====
    Two comets of white-gold light travel the gold channel around the four
@@ -2945,7 +2945,7 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
   animation:sxFactsOrbit 28s linear infinite;}
 @keyframes sxFactsOrbit{to{--sxfa:360deg;}}
 /* Calm by design: only one slow light moves; the stars, cards and medallions stay still. */
-@media (prefers-reduced-motion:reduce){.sx .sx-facts:not(.is-crest)::before,.sx .sx-facts:not(.is-crest),.sx .sx-facts:not(.is-crest) li,.sx .sx-facts:not(.is-crest) li::after,.sx .sx-facts:not(.is-crest) svg{animation:none !important;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-facts:not(.is-crest)::before,.sx .sx-facts:not(.is-crest),.sx .sx-facts:not(.is-crest) li,.sx .sx-facts:not(.is-crest) li::after,.sx .sx-facts:not(.is-crest) svg{animation:none !important;}}
 
 
 /* ==== HOMEPAGE WELCOME: greeting, one sentence, three aligned pillars ==== */
@@ -2973,7 +2973,7 @@ html[data-pc-motion="reduced"] .sx .sx-plx img{scale:1;translate:none;}
 .sx.is-ready .sx-pillars.sx-rv li::after{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--n,0) * .22s + .25s);}
 .sx.is-ready .sx-pillars.sx-rv.is-in li{opacity:1;transform:none;}
 .sx.is-ready .sx-pillars.sx-rv.is-in li::after{transform:scaleX(1);}
-@media (prefers-reduced-motion:reduce){.sx.is-ready .sx-pillars.sx-rv li,.sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx.is-ready .sx-pillars.sx-rv li,.sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}}
 html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li,html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li::after{opacity:1;transform:none;transition:none;}
 .sx .sx-hero-text .sx-lead strong{font-weight:600;color:var(--sx-ink);}
 /* the school motto */
@@ -3005,7 +3005,7 @@ html[data-pc-motion="reduced"] .sx.is-ready .sx-pillars.sx-rv li,html[data-pc-mo
 @keyframes sxShot{0%{transform:scale(1.2);filter:brightness(1.25) contrast(1.05);}100%{transform:scale(1.12);filter:none;}}
 @keyframes sxSlow{0%{transform:scale(1.2);filter:blur(3px) saturate(.9);}35%{filter:blur(0) saturate(1);}100%{transform:scale(1.04);}}
 @keyframes sxFlash{0%{opacity:0;}18%{opacity:.6;}100%{opacity:0;}}
-@media (prefers-reduced-motion:reduce){.sx .sx-reel-flash{display:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-reel-flash{display:none;}}
 
 /* overflow:clip keeps the clipping but, unlike hidden, lets sticky panels stick */
 @supports (overflow:clip){.sx{overflow:clip;}}

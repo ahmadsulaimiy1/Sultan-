@@ -50,7 +50,7 @@ html[data-night][data-pc-theme="light"] .ann-countdown-num{color:#E2C377}
 html[data-night][data-pc-theme="light"] .ann-countdown-label{color:rgba(228,222,208,0.78)}
 html[data-night][data-pc-theme="light"] .ann-countdown-empty{color:rgba(228,222,208,0.7)}
 /* from atelier.css */
-@media (prefers-reduced-motion:no-preference){html[data-night][data-pc-ornament="full"] .crest-shimmer-wrap::after{background:linear-gradient(104deg,transparent 42%,rgba(12,16,28,0.42) 50%,transparent 58%)}}
+@media all{html[data-night][data-pc-ornament="full"] .crest-shimmer-wrap::after{background:linear-gradient(104deg,transparent 42%,rgba(12,16,28,0.42) 50%,transparent 58%)}}
 /* from menu.css */
 @media (max-width:2000px){html[data-night] .navlinks{--fm-paper:#0D111D;--fm-ink:#E4DED0;--fm-ink-2:#CAC4B6;--fm-plate-bg:linear-gradient(158deg,#0C101B 0%,#0E1320 100%);--fm-plate-ink:#D2CCBE}html[data-night] .navlinks .nav-drawer-close{background:linear-gradient(158deg,rgba(255,255,255,0.049),rgba(255,255,255,0.01))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.01)!important}html[data-night] .navlinks .nav-drawer-close:hover, html[data-night] .navlinks .nav-drawer-close:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,0.015),
                0 0 0 4px rgba(201,169,97,.18)!important}}

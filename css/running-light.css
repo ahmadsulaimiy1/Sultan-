@@ -164,6 +164,6 @@ html[data-pc-motion="reduced"] header.nav::before,
 html[data-pc-motion="reduced"] footer:not(.ap-foot)::after{
   animation:none; opacity:0;
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   header.nav::before, footer:not(.ap-foot)::after{ animation:none; opacity:0; }
 }

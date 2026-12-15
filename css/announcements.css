@@ -241,7 +241,7 @@
 }
 .ann-countdown-num{ display:inline-block; }
 .ann-countdown-num.is-turning{ animation:ann-cd-turn .5s cubic-bezier(.16,.84,.28,1); }
-@media (prefers-reduced-motion:reduce){ .ann-countdown-num.is-turning{ animation:none; } }
+@media (prefers-reduced-motion:reduce) and (scripting:none){ .ann-countdown-num.is-turning{ animation:none; } }
 html[data-pc-motion="reduced"] .ann-countdown-num.is-turning{ animation:none; }
 
 /* The empty state is not an error, and should not read as one. */

@@ -213,7 +213,7 @@
     var(--gold-bright,#E9CE8A) 45%,
     rgb(var(--lv-wh,255,255,255)) 60%)!important;
   -webkit-text-fill-color:transparent!important;color:transparent!important;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .portal-brand .line1{
     background:none!important;-webkit-text-fill-color:#FFF6DF!important;color:#FFF6DF!important;}
 }
@@ -469,7 +469,7 @@ html.has-portal-chrome body > .portal-main{flex:1 0 auto;}
   .pch-col-brand{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;}
   .pch-crest{grid-row:auto;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .portal-topbar::after{animation:none;transform:scaleX(1);}
   .pch-link,.portal-logout{transition:none;}
 }
@@ -851,7 +851,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .pch-strip-link:focus-visible{
 
 html:not([data-pc-theme="dark"]) body.portal-body .portal-brand .line1{
   background-image:linear-gradient(100deg,var(--rgo-ink) 30%,var(--rgo-gold-deep) 45%,var(--rgo-ink) 60%)!important;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .portal-brand .line1{
     background:none!important;-webkit-text-fill-color:var(--rgo-ink)!important;color:var(--rgo-ink)!important;}
 }
@@ -995,7 +995,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{
   0%,22%{background-position:135% -25%;}
   62%,100%{background-position:-35% 65%;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{animation:none;opacity:.5;}
 }
 html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-col::before{
@@ -1087,7 +1087,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{
   filter:blur(.7px) drop-shadow(0 0 4px var(--pch-ring-soft));
   animation:pchVesselSpin 4.5s linear infinite;}
 @keyframes pchVesselSpin{to{transform:rotate(360deg);}}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{animation:none;opacity:.75;}
 }
 html[data-pc-motion="reduced"] html:not([data-pc-theme="dark"]) body.portal-body .pch-link::after{
@@ -1176,7 +1176,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .pch-now::after{animation-dura
   0%,18%{background-position:140% -40%,0 0,0 0;}
   62%,100%{background-position:-40% 70%,0 0,0 0;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .pch-strip::before,
   html:not([data-pc-theme="dark"]) body.portal-body .pch-mast::before,
   html:not([data-pc-theme="dark"]) body.portal-body .pch-foot::after,
@@ -1271,7 +1271,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card::before{
   filter:drop-shadow(0 0 3px rgba(44,93,168,.22));
   animation:pchFrameTravel 9s linear infinite;}
 @keyframes pchFrameTravel{to{background-position:-280% 0;}}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .portal-child-card::before{
     animation:none;opacity:.7;background-position:0 0;}
 }
@@ -1330,7 +1330,7 @@ html:not([data-pc-theme="dark"]) body.portal-body .pch-now::before{
   filter:drop-shadow(0 0 3px rgba(140,104,52,.22));
   animation:pchFrameTravelRev 11s linear infinite;}
 @keyframes pchFrameTravelRev{to{background-position:280% 0;}}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   html:not([data-pc-theme="dark"]) body.portal-body .pch-arrival::before,
   html:not([data-pc-theme="dark"]) body.portal-body .pch-now::before{
     animation:none;opacity:.7;background-position:0 0;}
@@ -1370,7 +1370,7 @@ body[data-office-page="certificate-centre"] .portal-hello{
   0%{background-position:150% 0;}
   100%{background-position:-90% 0;}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   body[data-office-page="certificate-centre"] .portal-hello{
     animation:none;background:none;-webkit-text-fill-color:var(--rgo-ink);color:var(--rgo-ink);}
 }
@@ -1423,7 +1423,7 @@ html[data-pc-motion="reduced"] body[data-office-page="certificate-centre"] .port
   55%{opacity:1;transform:translateY(-50%) rotate(45deg) scale(.82);}
   100%{opacity:1;transform:translateY(-50%) rotate(45deg) scale(1);}
 }
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   body[data-office-page="certificate-centre"] .portal-child-card,
   body[data-office-page="certificate-centre"] .portal-child-head::after{animation:none;}
 }

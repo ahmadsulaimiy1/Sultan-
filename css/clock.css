@@ -116,6 +116,6 @@ html[data-pc-theme="dark"] .rlx-zone{color:rgb(var(--lv-gb,233,206,138));
   header.nav .rlx{margin-inline-start:auto;}
 }
 html[data-pc-ornament="none"] .rlx{display:none;}
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion:reduce) and (scripting:none){
   .rlx-btn,.rlx-pop,.rlx-btn .rlx-dial{transition:none;}
 }

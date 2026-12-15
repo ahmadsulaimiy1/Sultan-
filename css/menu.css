@@ -777,7 +777,7 @@
 
   /* A reader who has asked for less motion is given none of it, and the
      sheet simply is there. */
-  @media (prefers-reduced-motion:reduce){
+  @media (prefers-reduced-motion:reduce) and (scripting:none){
     .navlinks{transition:opacity .2s linear,visibility 0s linear .2s;}
     .navlinks .nav-drop,.navlinks .nav-drawer-actions{opacity:1;transform:none;animation:none!important;}
     .navlinks .ndh-title,.navlinks .ndh-title::after,

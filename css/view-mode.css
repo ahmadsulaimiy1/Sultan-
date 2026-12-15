@@ -37,7 +37,7 @@ html[data-view="full"] .vm-in-strip button svg{width:20px;height:20px;}
 html[data-view="full"] .vm-float .vm-toggle{zoom:calc(var(--vz,1) * .72);}
 .vm-float{position:fixed;left:14px;bottom:14px;z-index:60;border-radius:999px;box-shadow:0 6px 18px rgba(42,32,22,.25);}
 [dir="rtl"] .vm-float{left:auto;right:14px;}
-@media (prefers-reduced-motion:reduce){.vm-thumb,.vm-toggle button{transition:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.vm-thumb,.vm-toggle button{transition:none;}}
 @media print{.vm-toggle,.vm-float,.view-sheet,.fs-view{display:none !important;}}
 
 /* The page ends clear of the floating WhatsApp, chat and back-to-top
@@ -72,7 +72,7 @@ html[data-view="full"] body > footer{padding-bottom:calc(140px * var(--vz,1) * .
 [dir="rtl"] .view-sheet .vs-card{font-family:'Cairo',system-ui,sans-serif;}
 [dir="rtl"] .vs-t{font-family:'Amiri','Cairo',serif;font-size:21px;}
 [dir="rtl"] .vs-a button{letter-spacing:0;font-family:'Cairo',system-ui,sans-serif;font-size:14px;}
-@media (prefers-reduced-motion:reduce){.view-sheet .vs-card{transition:opacity .3s ease;transform:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.view-sheet .vs-card{transition:opacity .3s ease;transform:none;}}
 .fs-view{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;border-radius:999px;border:1px solid rgba(201,162,74,.55);
   background:rgba(255,253,246,.9);color:#5A4316;font:600 12.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.05em;cursor:pointer;}
 .fs-view svg{width:16px;height:16px;}
@@ -119,7 +119,7 @@ html[data-view="full"] .fs-view{zoom:calc(var(--vz,1) * .8);}
 .cg-off{display:block;margin:10px 0 0 auto;padding:2px 0;border:0;background:none;cursor:pointer;font:500 11px/1.2 'Inter',sans-serif;color:rgba(43,33,23,.55);text-decoration:underline;text-underline-offset:2px;}
 [dir="rtl"] .cg-off{margin:10px auto 0 0;font-family:'Cairo',sans-serif;}
 html[data-view="full"] .cg-card{zoom:calc(var(--vz,1) * .8);width:300px;bottom:110px;}
-@media (prefers-reduced-motion:reduce){.cg-card,.cg-acts{transition:none;}.cg-card::before,.cg-dot{animation:none;}}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.cg-card,.cg-acts{transition:none;}.cg-card::before,.cg-dot{animation:none;}}
 @media print{.cg-card{display:none !important;}}
 
 /* ================================================================ THE GOLD CURTAIN

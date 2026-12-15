@@ -7,6 +7,26 @@
 <style>@media (prefers-color-scheme:dark){html{color-scheme:only light}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script id="shrs-view-boot">
+/* Motion follows the site's own setting, not the computer's. Many laptops
+   switch "animations" off system-wide for speed, which would silence every
+   reel, reveal and typed message here. Motion now stays on unless the
+   visitor chooses Reduced Motion in the Personalisation Centre. */
+(function(){
+  try{
+    var mm=window.matchMedia; if(!mm||mm.__shrs) return;
+    var red=false; try{ red=(JSON.parse(localStorage.getItem('shrsPersonalisation_v2')||'{}').motion==='reduced'); }catch(e){}
+    var fake=function(q,m){ return { matches:m, media:q, onchange:null, addListener:function(){}, removeListener:function(){}, addEventListener:function(){}, removeEventListener:function(){}, dispatchEvent:function(){return false;} }; };
+    var wrapped=function(q){
+      var s=String(q);
+      if(/prefers-reduced-motion/.test(s)){
+        if(/reduce/.test(s) && !/no-preference/.test(s)) return fake(s, red);
+        if(/no-preference/.test(s)) return fake(s, !red);
+      }
+      return mm.call(window,q);
+    };
+    wrapped.__shrs=1; window.matchMedia=wrapped;
+  }catch(e){}
+})();
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
@@ -56,7 +76,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=e992d09766" />
+<link rel="stylesheet" href="/css/view-mode.css?v=fee318032f" />
 <meta name="robots" content="noindex" />
 <title>The Institutional Masterplan — Sultan Hanafi Royal Schools</title>
 <link rel="stylesheet" href="/css/fonts.css?v=166689a247">
@@ -71,7 +91,7 @@
 <meta property="og:image" content="https://shroyalschools.com/assets/images/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="/js/measure.js?v=1c428831fe"></script>
-<meta name="shrs-build" content="shrs-pwa-1b41c45179">
+<meta name="shrs-build" content="shrs-pwa-89bcb23492">
 </head>
 <body class="pros-body">
 

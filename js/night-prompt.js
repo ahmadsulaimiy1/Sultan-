@@ -85,7 +85,7 @@
       '.np-x{position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:inherit;opacity:.6;font-size:20px;line-height:1;cursor:pointer;}' +
       '.np-x:hover{opacity:1;}' +
       '[dir="rtl"] .np,[dir="rtl"] .np-b{font-family:Cairo,Inter,system-ui,sans-serif;}[dir="rtl"] .np-t{font-family:Cairo,serif;font-weight:700;}' +
-      '@media (prefers-reduced-motion:reduce){.np{transition:opacity .3s;}}';
+      '@media (prefers-reduced-motion:reduce) and (scripting:none){.np{transition:opacity .3s;}}';
     document.head.appendChild(st);
   }
 

@@ -7,6 +7,26 @@
 <style>@media (prefers-color-scheme:dark){html{color-scheme:only light}}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script id="shrs-view-boot">
+/* Motion follows the site's own setting, not the computer's. Many laptops
+   switch "animations" off system-wide for speed, which would silence every
+   reel, reveal and typed message here. Motion now stays on unless the
+   visitor chooses Reduced Motion in the Personalisation Centre. */
+(function(){
+  try{
+    var mm=window.matchMedia; if(!mm||mm.__shrs) return;
+    var red=false; try{ red=(JSON.parse(localStorage.getItem('shrsPersonalisation_v2')||'{}').motion==='reduced'); }catch(e){}
+    var fake=function(q,m){ return { matches:m, media:q, onchange:null, addListener:function(){}, removeListener:function(){}, addEventListener:function(){}, removeEventListener:function(){}, dispatchEvent:function(){return false;} }; };
+    var wrapped=function(q){
+      var s=String(q);
+      if(/prefers-reduced-motion/.test(s)){
+        if(/reduce/.test(s) && !/no-preference/.test(s)) return fake(s, red);
+        if(/no-preference/.test(s)) return fake(s, !red);
+      }
+      return mm.call(window,q);
+    };
+    wrapped.__shrs=1; window.matchMedia=wrapped;
+  }catch(e){}
+})();
 /* Full design on phones. On a touch screen up to tablet size the page is
    laid out at a fixed desktop width (DESKTOP_W) and the browser fits it to
    the screen, as "Desktop site" does, unless the visitor has chosen the
@@ -56,7 +76,7 @@
   }catch(e){}
 })();
 </script>
-<link rel="stylesheet" href="/css/view-mode.css?v=e992d09766" />
+<link rel="stylesheet" href="/css/view-mode.css?v=fee318032f" />
 <title>Page Not Found — Sultan Hanafi Royal Schools</title>
 <meta name="description" content="The page you were looking for is not here. The search, the sitemap, and the school’s main desks are.">
 <link rel="icon" type="image/png" href="/assets/images/favicon.png?v=2">
@@ -75,12 +95,12 @@
 <meta name="twitter:image" content="https://shroyalschools.com/assets/images/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="/css/fonts.css?v=166689a247">
 <link rel="stylesheet" href="/css/liveries.css?v=ec61571dad">
-<link rel="stylesheet" href="/css/brand.css?v=60ee025eb9">
-<link rel="stylesheet" href="/css/personalisation.css?v=c7100c35f2">
-<link rel="stylesheet" href="/css/announcements.css?v=1d1adda574">
-<link rel="stylesheet" href="/css/atelier.css?v=449c6e6559">
-<link rel="stylesheet" href="/css/menu.css?v=fa0155aff6">
-<link rel="stylesheet" href="/css/regalia.css?v=17fec9ed91">
+<link rel="stylesheet" href="/css/brand.css?v=e913d4b263">
+<link rel="stylesheet" href="/css/personalisation.css?v=29c50d9b37">
+<link rel="stylesheet" href="/css/announcements.css?v=a940020b42">
+<link rel="stylesheet" href="/css/atelier.css?v=222ad54367">
+<link rel="stylesheet" href="/css/menu.css?v=cead00b5be">
+<link rel="stylesheet" href="/css/regalia.css?v=1ff9e3682b">
 <script>
 (function(){
   try{
@@ -134,17 +154,17 @@
   }catch(err){ /* localStorage unavailable (private mode etc.) — defaults apply */ }
 })();
 </script>
-<link rel="stylesheet" href="/css/i18n.css?v=1c2f09d573">
-<link rel="stylesheet" href="/css/prestige.css?v=8e8b87d44a">
-<link rel="stylesheet" href="/css/motion.css?v=51e00b75d3">
-<link rel="stylesheet" href="/css/masthead.css?v=d9750649a2">
-<link rel="stylesheet" href="/css/armorial.css?v=a0d750834a">
-<link rel="stylesheet" href="/css/kinetic.css?v=3d6be091a3">
-<link rel="stylesheet" href="/css/homefx.css?v=be4125eb52">
-<link rel="stylesheet" href="/css/story.css?v=e26496219e">
-<link rel="stylesheet" href="/css/listen.css?v=aae2dca2a7">
-<link rel="stylesheet" href="/css/clock.css?v=26aeb620a0">
-<link rel="stylesheet" href="/css/midnight.css?v=aa2d12ee66">
+<link rel="stylesheet" href="/css/i18n.css?v=b5c2ddbca0">
+<link rel="stylesheet" href="/css/prestige.css?v=e799f925d3">
+<link rel="stylesheet" href="/css/motion.css?v=fce8a3276c">
+<link rel="stylesheet" href="/css/masthead.css?v=d8659fb1ee">
+<link rel="stylesheet" href="/css/armorial.css?v=9c750abaab">
+<link rel="stylesheet" href="/css/kinetic.css?v=cc11fa6e81">
+<link rel="stylesheet" href="/css/homefx.css?v=f793ad9381">
+<link rel="stylesheet" href="/css/story.css?v=39aa5cb8ee">
+<link rel="stylesheet" href="/css/listen.css?v=9c54443680">
+<link rel="stylesheet" href="/css/clock.css?v=63652af3a2">
+<link rel="stylesheet" href="/css/midnight.css?v=e6bf27d4d2">
 <link rel="alternate" hreflang="en" href="https://shroyalschools.com/about/" />
 <link rel="alternate" hreflang="ar" href="https://shroyalschools.com/ar/about/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/about/" />
@@ -152,7 +172,7 @@
 <script type="application/ld+json" data-seo="website">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shroyalschools.com/#website","url":"https://shroyalschools.com/","name":"Sultan Hanafi Royal Schools","publisher":{"@id":"https://shroyalschools.com/#school"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shroyalschools.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script defer src="/js/measure.js?v=1c428831fe"></script>
 <meta name="robots" content="noindex">
-<meta name="shrs-build" content="shrs-pwa-1b41c45179">
+<meta name="shrs-build" content="shrs-pwa-89bcb23492">
 </head>
 <body>
 

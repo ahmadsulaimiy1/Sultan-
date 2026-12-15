@@ -202,7 +202,7 @@
   .lang-switch > summary { padding: 4px 8px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion:reduce) and (scripting:none) {
   .lang-switch > summary,
   .lang-switch-menu a { transition: none; }
 }
