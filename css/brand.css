@@ -3401,3 +3401,10 @@ html[data-pc-motion="reduced"] .whatsapp-float .whatsapp-menu,html[data-pc-motio
 .assistant-act.is-page{background:linear-gradient(180deg,#A01E33,#7A1222);color:#FFF3D6;border-color:#7A1222;}
 .assistant-act.is-wa{color:#136B33;border-color:rgba(37,150,63,.45);background:#F0FBF3;}
 .assistant-act.is-wa:hover{background:#25963f;color:#fff;}
+
+/* Balanced line endings everywhere: no paragraph, notice or card line may end
+   with a single word stranded on its own line. Centred and short texts are
+   balanced across their lines; running paragraphs avoid a lone last word. */
+p, li, dd, figcaption, blockquote, label, small, td, th { text-wrap: pretty; }
+h1, h2, h3, h4, h5, h6, [class*="lead"], [class*="intro"], [class*="sub"], [class*="note"], [class*="notice"], [class*="hint"], [class*="desc"], [class*="meta"], [class*="caption"],
+[style*="text-align:center"], [style*="text-align: center"] { text-wrap: balance; }

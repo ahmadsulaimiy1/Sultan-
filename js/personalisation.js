@@ -495,7 +495,7 @@
     }).sort(function(a, b){ return a.daysAway - b.daysAway; });
 
     var soonest = candidates[0];
-    if(soonest.daysAway <= 45){
+    if(soonest.daysAway <= 400){
       var phrase = STRIP_LANG === 'ar'
         ? soonest.label + ' خلال ' + soonest.daysAway + ' يوم'
         : soonest.label + ' in ' + soonest.daysAway + ' day' + (soonest.daysAway === 1 ? '' : 's');
@@ -691,6 +691,12 @@
     var monthLabel = (names[todayH.month - 1] || '') + ' ' + todayH.year + (STRIP_LANG === 'ar' ? ' هـ' : 'H');
     container.innerHTML = '<div class="pc-hcal-month">' + monthLabel + '</div>' + html;
   }
+
+  // Language rows open the same page in that language, using the page's own hreflang links.
+  root.querySelectorAll('[data-pc-alt]').forEach(function(a){
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + a.getAttribute('data-pc-alt') + '"]');
+    if(l){ try { var u = new URL(l.href); a.href = u.pathname + u.search; } catch(e){} }
+  });
 
   var todayHijri = renderHijriDate();
   if(todayHijri) renderIslamicEvent(todayHijri);

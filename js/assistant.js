@@ -252,12 +252,32 @@
      fails), Mursil still answers the common questions itself from the
      school's published facts, and offers the office directly: WhatsApp,
      a call, or email. Nothing technical is ever shown to a visitor. */
+
+  /* Islamic dates are worked out on the visitor's device from today's date,
+     never written by hand, so a countdown cannot go stale. */
+  function islamicLine(lang){
+    var H = window.SHRSHijri; if(!H) return null;
+    var jd = H.todayJD(), t = H.jdToHijri(jd);
+    var EV = [[9,1,{en:'Ramadan',ar:'رمضان',fr:'le Ramadan',yo:'Ramadan'}],[10,1,{en:'Eid al-Fitr',ar:'عيد الفطر',fr:'l’Aïd al-Fitr',yo:'Ìtúnu Àwẹ̀ (Eid al-Fitr)'}],[12,10,{en:'Eid al-Adha',ar:'عيد الأضحى',fr:'l’Aïd al-Adha',yo:'Ọdún Iléyá (Eid al-Adha)'}]];
+    var best = null;
+    EV.forEach(function(e){ var y = t.year, d = H.hijriToJD(y, e[0], e[1]); if(d < jd){ y++; d = H.hijriToJD(y, e[0], e[1]); } if(!best || d - jd < best.n) best = { n: d - jd, name: e[2][lang] || e[2].en }; });
+    var today = H.label(lang === 'ar' ? 'ar' : 'en', t);
+    if(lang === 'ar') return 'اليوم ' + today + '. ' + (best.n === 0 ? 'اليوم ' + best.name + '.' : 'يحلّ ' + best.name + ' بعد نحو ' + best.n + ' يومًا، بإذن الله، والموعد النهائي يتبع رؤية الهلال.');
+    if(lang === 'fr') return 'Nous sommes le ' + today + '. ' + (best.n === 0 ? 'C’est aujourd’hui ' + best.name + '.' : best.name.charAt(0).toUpperCase() + best.name.slice(1) + ' est dans environ ' + best.n + ' jours, in sha Allah ; la date exacte dépend de l’observation du croissant.');
+    if(lang === 'yo') return 'Òní jẹ́ ' + today + '. ' + (best.n === 0 ? 'Òní ni ' + best.name + '.' : best.name + ' ku nǹkan bí ọjọ́ ' + best.n + ', in sha Allah; ọjọ́ gangan dá lórí rírí oṣù.');
+    return 'Today is ' + today + '. ' + (best.n === 0 ? 'Today is ' + best.name + '.' : best.name + ' is about ' + best.n + ' days away, in sha Allah; the exact date follows the sighting of the moon.');
+  }
+
   var LOCAL = {
     en: {
       base: '/',
       rules: [
+        [/mursil|who (built|made|developed|created)|stromex|are you (a |an )?(bot|robot|human|ai)|your name|platform|my school/i, 'I am Mursil, the digital agent of Sultan Hanafi Royal Schools, developed by StromeX Technologies. I answer for the school at any hour, in English, Arabic, French and Yoruba, and on most browsers I can also listen. The same StromeX platform runs this school’s admissions, portals, results and parent communication; school leaders who would like it for their own school are welcome to contact the office, who will connect them with StromeX.', []],
+        [/ramad|eid|hijri|islamic (date|calendar)|rajab|sha.?ban|muharram/i, function(){ return islamicLine('en'); }, [['Islamic calendar','academic-calendar/']]],
+        [/bully|safe|safety|security|harass|protect/i, 'Your child’s safety comes first. Bullying is not permitted at Sultan Hanafi: our Anti-Bullying & Disciplinary Policy, close supervision and caring staff prevent it, and any attempt is dealt with firmly by the Disciplinary Committee. Boarders are supervised day and night by Hostel Guardians, and boys and girls live in separate sections.', [['Our policies','policies/']]],
+        [/curricul|subject|teach|learn|science|english|arabic|computer|\bai\b/i, 'We teach a blended national and international curriculum: the sciences, mathematics, the arts and humanities, technology, financial intelligence and artificial intelligence, among others, alongside the Qur’an, Arabic and the Islamic sciences in the same school day.', [['Academics','academics/']]],
         [/fee|cost|tuition|price|pay|how much|bill/i, 'Our fees for the 2026/2027 session are published in full for every class, day and boarding. As an example, a new entrant to Creche & Nursery pays ₦180,000 for the first term, and JSS 1 is ₦340,000. Fees are paid each term.', [['School fees','admission/fees/']]],
-        [/admi|apply|enrol|enroll|register|form|place|entrance/i, 'Admission for the 2026/2027 session is open now. You can apply online in about five minutes; the Registrar’s office then contacts you to arrange the entrance assessment.', [['Apply now','admission/apply/'],['School fees','admission/fees/']]],
+        [/admi|apply|enrol|enroll|register|\bform\b|\bplace\b|entrance/i, 'Admission for the 2026/2027 session is open now. You can apply online in about five minutes; the Registrar’s office then contacts you to arrange the entrance assessment.', [['Apply now','admission/apply/'],['School fees','admission/fees/']]],
         [/board|hostel|dorm|live in|stay/i, 'Boarding is available for the Royal College and the Qur’an College, for pupils from nine to sixteen, with resident Hostel Guardians and full or partial boarding.', [['Boarding','boarding/'],['Boarding fees','admission/fees/#boarding']]],
         [/where|address|locat|campus|direction|map|visit/i, 'Our two campuses are in Ikorodu, Lagos State. The Royal College is at 15 Imowonla Road, AP Bus Stop, off Gberigbe–Agura Road. You are welcome to arrange a visit.', [['Contact and directions','contact/']]],
         [/resum|term|calendar|holiday|vacation|when.*(start|begin)/i, 'The second term resumes on Monday, 11 January 2027, in line with the Lagos State school calendar.', [['Academic calendar','academic-calendar/']]],
@@ -269,6 +289,9 @@
     ar: {
       base: '/ar/',
       rules: [
+        [/مرسل|من (طوّر|صنع|برمج)|ستروم|StromeX|اسمك|منصة|مدرستي/i, 'أنا مُرسِل، الوكيل الرقمي لمدارس السلطان حنفي الملكية، من تطوير StromeX Technologies. أجيب باسم المدرسة في أي ساعة، بالعربية والإنجليزية والفرنسية واليوروبا، وفي معظم المتصفحات أستطيع أن أستمع أيضًا. والمنصة نفسها تدير القبول والبوابات والنتائج والتواصل مع أولياء الأمور في هذه المدرسة؛ ومن أراد مثلها لمدرسته فليتواصل مع المكتب ليصله بـ StromeX.', []],
+        [/رمضان|عيد|هجري|رجب|شعبان|محرم/i, function(){ return islamicLine('ar'); }, [['التقويم','academic-calendar/']]],
+        [/تنمّر|تنمر|أمان|سلامة|حماية|تحرش/i, 'سلامة طفلك أولًا. لا مكان للتنمّر في مدارس السلطان حنفي: فسياسة مكافحة التنمّر والانضباط، والإشراف الدقيق، والعاملون الحريصون يمنعونه، وأي محاولة تعالجها لجنة الانضباط بحزم. ويشرف مشرفو السكن على الطلاب الداخليين ليلًا ونهارًا، وللبنين والبنات أقسام منفصلة.', [['السياسات','policies/']]],
         [/رسوم|تكلف|سعر|مصاريف|كم/i, 'رسوم العام الدراسي 2026/2027 منشورة كاملةً لكل صف، للطلاب النهاريين والداخليين. فمثلًا يدفع الطالب الجديد في الحضانة 180,000 نيرة للفصل الأول، وفي الصف الأول المتوسط 340,000 نيرة. وتُدفع الرسوم كل فصل.', [['الرسوم الدراسية','admission/fees/']]],
         [/قبول|تسجيل|التحاق|استمارة|مقعد/i, 'القبول للعام الدراسي 2026/2027 مفتوح الآن. يمكنكم التقديم عبر الإنترنت في نحو خمس دقائق، ثم يتواصل معكم مكتب المسجّل لترتيب اختبار القبول.', [['قدّم الآن','/admission/apply/'],['الرسوم الدراسية','admission/fees/']]],
         [/داخلي|سكن|إقامة|مبيت/i, 'السكن الداخلي متاح في الكلية الملكية وكلية القرآن الكريم للطلاب من سن التاسعة إلى السادسة عشرة، بإشراف مشرفي سكن مقيمين، بنظام كامل أو جزئي.', [['السكن الداخلي','boarding/']]],
@@ -282,6 +305,9 @@
     fr: {
       base: '/fr/',
       rules: [
+        [/mursil|qui (a|vous a) (cr[ée]{1,2}|d[ée]velopp)|stromex|votre nom|plateforme|mon [ée]cole/i, 'Je suis Mursil, l’agent numérique des Écoles royales Sultan Hanafi, développé par StromeX Technologies. Je réponds pour l’école à toute heure, en anglais, arabe, français et yoruba, et sur la plupart des navigateurs je peux aussi écouter. La même plateforme StromeX gère les admissions, les portails, les résultats et la communication avec les parents de l’école ; les responsables d’établissement intéressés peuvent contacter le secrétariat, qui les mettra en relation avec StromeX.', []],
+        [/ramad|a[iï]d|eid|h[ée]gir|hijri|rajab/i, function(){ return islamicLine('fr'); }, [['Calendrier','academic-calendar/']]],
+        [/harc[eè]l|s[ée]curit|prot[ée]g/i, 'La sécurité de votre enfant passe avant tout. Le harcèlement n’a pas sa place à Sultan Hanafi : notre politique anti-harcèlement et disciplinaire, une surveillance attentive et un personnel bienveillant le préviennent, et toute tentative est traitée fermement par le comité de discipline. Les internes sont encadrés jour et nuit, garçons et filles dans des sections séparées.', [['Nos politiques','policies/']]],
         [/frais|co[uû]t|scolarit|prix|payer|combien|facture|fee/i, 'Les frais de l’année 2026/2027 sont publiés en détail pour chaque classe, externat et internat. Par exemple, un nouvel élève en crèche et maternelle paie 180 000 ₦ pour le premier trimestre, et la JSS 1 coûte 340 000 ₦. Les frais se paient chaque trimestre.', [['Frais de scolarité','admission/fees/']]],
         [/admis|inscri|candidat|postuler|place|entr[ée]e|test/i, 'Les admissions pour l’année 2026/2027 sont ouvertes. Vous pouvez postuler en ligne en cinq minutes environ ; le bureau du registraire vous contacte ensuite pour organiser le test d’entrée.', [['Postuler','admission/apply/'],['Frais de scolarité','admission/fees/']]],
         [/internat|pension|dortoir|loger|h[ée]berg/i, 'L’internat est proposé au Royal College et au Qur’an College, pour les élèves de neuf à seize ans, avec des surveillants d’internat résidents, en internat complet ou partiel.', [['L’internat','boarding/'],['Frais d’internat','admission/fees/#boarding']]],
@@ -295,6 +321,9 @@
     yo: {
       base: '/yo/',
       rules: [
+        [/mursil|ta ló ṣe|stromex|orúkọ rẹ|pèpéle|ilé-ẹ̀kọ́ mi/i, 'Èmi ni Mursil, aṣojú oní-nọ́ńbà Sultan Hanafi Royal Schools, tí StromeX Technologies ṣe. Mo ń dáhùn fún ilé-ẹ̀kọ́ nígbàkígbà, ní Gẹ̀ẹ́sì, Lárúbáwá, Faransé àti Yorùbá, lórí ọ̀pọ̀ ẹ̀rọ ìtàkùn mo sì lè gbọ́ ohùn. Pèpéle StromeX kan náà ló ń ṣàkóso ìgbaniwọlé, ẹnu-ọ̀nà ayélujára, èsì àti ìbánisọ̀rọ̀ pẹ̀lú òbí ní ilé-ẹ̀kọ́ yìí; olórí ilé-ẹ̀kọ́ tó bá fẹ́ irú rẹ̀ lè kàn sí ọ́fíìsì, wọn yóò sì so wọ́n pọ̀ mọ́ StromeX.', []],
+        [/ramad|ìtúnu|iléyá|eid|hijri|rajab/i, function(){ return islamicLine('yo'); }, [['Kàlẹ́ńdà','academic-calendar/']]],
+        [/ìfòòró|ifooro|bully|ààbò|aabo|safe/i, 'Ààbò ọmọ yín ló ṣáájú. Ìfòòró kò sí àyè ní Sultan Hanafi: ìlànà ìdènà ìfòòró àti ìbáwí wa, àbójútó tímọ́tímọ́ àti àwọn òṣìṣẹ́ olùtọ́jú ń dènà rẹ̀, Ìgbìmọ̀ Ìbáwí sì ń bójú tó ìgbìyànjú èyíkéyìí pẹ̀lú ìdúróṣinṣin. Àwọn Olùtọ́jú Ilé-ìgbé ń bójú tó akẹ́kọ̀ọ́ ilé-ìgbé lọ́sàn-án àti lóru, ọkùnrin àti obìnrin sì ní apá tiwọn lọ́tọ̀.', [['Àwọn ìlànà','policies/']]],
         [/owó|elo|iye|sanwó|ìsanwó|fee/i, 'Owó ilé-ẹ̀kọ́ fún sáà 2026/2027 wà ní kíkún fún gbogbo kíláàsì, fún akẹ́kọ̀ọ́ ọ̀sán àti ilé-ìgbé. Fún àpẹẹrẹ, akẹ́kọ̀ọ́ tuntun ní Creche & Nursery ń san ₦180,000 fún tẹ́ẹ̀mù àkọ́kọ́, JSS 1 sì jẹ́ ₦340,000. A máa ń san owó ní tẹ́ẹ̀mù kọ̀ọ̀kan.', [['Owó ilé-ẹ̀kọ́','admission/fees/']]],
         [/ìgbàwọlé|igbawole|forúkọ|bẹ̀wẹ̀|bewe|àyè|ìdánwò|admi/i, 'Ìgbàwọlé fún sáà 2026/2027 ti ṣí sílẹ̀ báyìí. O lè bẹ̀wẹ̀ lórí ayélujára láàrin ìṣẹ́jú márùn-ún; ọ́fíìsì Akọ̀wé Àkọsílẹ̀ yóò sì kàn sí ọ láti ṣètò ìdánwò àbáwọlé.', [['Bẹ̀wẹ̀ báyìí','admission/apply/'],['Owó ilé-ẹ̀kọ́','admission/fees/']]],
         [/ilé-ìgbé|ile-igbe|hostel|gbé|board/i, 'Ilé-ìgbé wà fún Royal College àti Qur’an College, fún akẹ́kọ̀ọ́ láti ọmọ ọdún mẹ́sàn-án sí mẹ́rìndínlógún, pẹ̀lú Olùtọ́jú Ilé-ìgbé tí ń gbé níbẹ̀, ní kíkún tàbí ní apá kan.', [['Ilé-ìgbé','boarding/'],['Owó ilé-ìgbé','admission/fees/#boarding']]],
@@ -309,7 +338,7 @@
   function localPack(){ return LOCAL[config.lang] || LOCAL.en; }
   function localAnswer(q){
     var pk = localPack(), r = pk.rules;
-    for(var i=0;i<r.length;i++){ if(r[i][0].test(q || '')) return { text: r[i][1], links: r[i][2] }; }
+    for(var i=0;i<r.length;i++){ if(r[i][0].test(q || '')){ var tx = typeof r[i][1] === 'function' ? r[i][1]() : r[i][1]; if(tx) return { text: tx, links: r[i][2] }; } }
     return { text: pk.fallback, links: [] };
   }
   function addOfficeActions(links){

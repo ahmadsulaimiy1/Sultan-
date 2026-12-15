@@ -50,7 +50,7 @@
 
   function hijriToJD(year, month, day) {
     return day + Math.ceil(29.5 * (month - 1)) + (year - 1) * 354
-      + Math.floor((3 + 11 * year) / 30) + 1948440 - 385;
+      + Math.floor((3 + 11 * year) / 30) + 1948440 - 1;
   }
 
   function todayJD() {
