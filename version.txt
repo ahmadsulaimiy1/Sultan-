@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      82bfb717d70dac365e1482114a679693fd45722e
-short       82bfb717d
+commit      142189f991fb3af8400c784673f1a822a1bfc583
+short       142189f99
 branch      ccr-7543b8da-c7japh
-subject     Correct Islamic dates; tidy the Personalisation Centre; balanced lines; Mursil more present
-built (UTC) 2026-12-15T18:11:19Z
-assets      shrs-pwa-2d8db9e512
+subject     Correct Islamic dates; tidy the Personalisation Centre; balanced lines; Mursil more present (#270)
+built (UTC) 2026-12-15T18:17:18Z
+assets      shrs-pwa-1b41c45179
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
