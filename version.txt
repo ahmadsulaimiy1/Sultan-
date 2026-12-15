@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      3042378ad35ecc2c1d12a8ba1b96b088ace16263
-short       3042378ad
+commit      8bc307a84533e57c56e36917be0c06565844941d
+short       8bc307a84
 branch      ccr-7543b8da-c7japh
-subject     Night bands on every page; footer live panel at night
-built (UTC) 2026-12-15T07:12:09Z
+subject     Richer homepage welcome: Knowledge, Faith, Character, Leadership
+built (UTC) 2026-12-15T10:53:35Z
 assets      shrs-pwa-de3e3ade86
 pages       176
 
