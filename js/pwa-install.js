@@ -15,7 +15,8 @@
   }
 
   var deferredPrompt = null;
-  var STORAGE_KEY = 'shrsPwaInstallDismissed';
+  var STORAGE_KEY = 'shrsPwaInstallDismissed', SEEN_KEY = 'shrsPwaInstallSeen';
+  var DELAY = 25000, STAY = 16000, REST = 14 * 864e5;
 
   function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -23,73 +24,72 @@
   function isIOS() {
     return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
   }
-  function isDismissed() {
-    try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
-  }
-  function setDismissed() {
-    try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* Offered quietly: never on arrival, never in the portal or on a form,
+     at most once a fortnight, and gone by itself if not wanted. */
+  function resting() { return get(STORAGE_KEY) === '1' || (Date.now() - (+get(SEEN_KEY) || 0)) < REST; }
+  function busy() {
+    var a = document.activeElement;
+    return /^\/(portal|admission\/apply|prospectus)\b/.test(location.pathname) || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName));
   }
 
-  function buildBanner(text, installLabel, dismissLabel, showButton) {
+  var SHARE = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var STRS = {
+    en: { title: 'The Sultan Hanafi app', ios: 'Keep the school one tap away: tap ' + SHARE + ' Share, then <b>Add to Home Screen</b>.', android: 'Keep the school one tap away, with notices and the parent portal to hand.', btn: 'Install', dismiss: 'Not now' },
+    ar: { title: 'تطبيق مدارس السلطان حنفي', ios: 'اجعل المدرسة على بُعد لمسة: اضغط ' + SHARE + ' مشاركة، ثم <b>إضافة إلى الشاشة الرئيسية</b>.', android: 'اجعل المدرسة على بُعد لمسة، مع الإعلانات وبوابة أولياء الأمور.', btn: 'تثبيت', dismiss: 'ليس الآن' },
+    fr: { title: 'L’application Sultan Hanafi', ios: 'Gardez l’école à portée de doigt : touchez ' + SHARE + ' Partager, puis <b>Sur l’écran d’accueil</b>.', android: 'Gardez l’école à portée de doigt, avec les avis et le portail des parents.', btn: 'Installer', dismiss: 'Plus tard' },
+    yo: { title: 'Àpù Sultan Hanafi', ios: 'Ẹ jẹ́ kí ilé-ẹ̀kọ́ wà lárọ̀ọ́wọ́tó: ẹ tẹ ' + SHARE + ' Share, lẹ́yìn náà <b>Add to Home Screen</b>.', android: 'Ẹ jẹ́ kí ilé-ẹ̀kọ́ wà lárọ̀ọ́wọ́tó, pẹ̀lú ìkéde àti ẹnu-ọ̀nà òbí.', btn: 'Fi sórí ẹ̀rọ', dismiss: 'Kì í ṣe báyìí' }
+  };
+
+  function buildBanner(S, text, showButton) {
     var banner = document.createElement('div');
     banner.className = 'pwa-install-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', S.title);
     banner.innerHTML =
-      '<span class="pwa-install-text">' + text + '</span>'
-      + (showButton ? '<button type="button" class="pwa-install-btn">' + installLabel + '</button>' : '')
-      + '<button type="button" class="pwa-install-close" aria-label="' + dismissLabel + '">&times;</button>';
+      '<span class="pwa-crest" aria-hidden="true"><img src="/assets/images/brand-mark-foil.webp" alt="" width="34" height="34"></span>'
+      + '<span class="pwa-install-copy"><strong>' + S.title + '</strong><span class="pwa-install-text">' + text + '</span></span>'
+      + (showButton ? '<button type="button" class="pwa-install-btn">' + S.btn + '</button>' : '')
+      + '<button type="button" class="pwa-install-close" aria-label="' + S.dismiss + '">&times;</button>';
     return banner;
+  }
+  function present(banner) {
+    document.body.appendChild(banner);
+    put(SEEN_KEY, String(Date.now()));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { banner.classList.add('is-in'); }); });
+    var t = setTimeout(function () { hide(banner); }, STAY);
+    banner.addEventListener('pointerenter', function () { clearTimeout(t); });
+    banner.querySelector('.pwa-install-close').addEventListener('click', function () { put(STORAGE_KEY, '1'); hide(banner); });
+  }
+  function hide(banner) { banner.classList.remove('is-in'); setTimeout(function () { banner.remove(); }, 500); }
+  function later(fn) {
+    setTimeout(function wait() { if (busy() || document.hidden) return setTimeout(wait, 8000); fn(); }, DELAY);
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (isStandalone() || isDismissed()) return;
-    var lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-    var STR = {
-      en: {
-        installBtn: 'Install App',
-        iosText: 'Install this app: tap Share, then "Add to Home Screen".',
-        androidText: 'Install Sultan Hanafi Royal Schools as an app on your device.',
-        dismiss: 'Dismiss',
-      },
-      ar: {
-        installBtn: 'تثبيت التطبيق',
-        iosText: 'لتثبيت التطبيق: اضغط على زر "مشاركة" ثم "إضافة إلى الشاشة الرئيسية".',
-        androidText: 'ثبّت مدارس السلطان حنفي الملكية كتطبيق على جهازك.',
-        dismiss: 'إغلاق',
-      },
-    }[lang];
+    if (isStandalone() || resting()) return;
+    var L = (document.documentElement.lang || 'en').slice(0, 2), S = STRS[L] || STRS.en;
 
-    if (isIOS()) {
-      var iosBanner = buildBanner(STR.iosText, STR.installBtn, STR.dismiss, false);
-      document.body.appendChild(iosBanner);
-      iosBanner.querySelector('.pwa-install-close').addEventListener('click', function () {
-        setDismissed();
-        iosBanner.remove();
-      });
-      return;
-    }
+    if (isIOS()) { later(function () { present(buildBanner(S, S.ios, false)); }); return; }
 
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      var banner = buildBanner(STR.androidText, STR.installBtn, STR.dismiss, true);
-      document.body.appendChild(banner);
-      banner.querySelector('.pwa-install-btn').addEventListener('click', function () {
-        banner.remove();
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          deferredPrompt = null;
-        }
-      });
-      banner.querySelector('.pwa-install-close').addEventListener('click', function () {
-        setDismissed();
-        banner.remove();
+      later(function () {
+        var banner = buildBanner(S, S.android, true);
+        present(banner);
+        banner.querySelector('.pwa-install-btn').addEventListener('click', function () {
+          hide(banner);
+          if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+        });
       });
     });
 
     window.addEventListener('appinstalled', function () {
-      setDismissed();
+      put(STORAGE_KEY, '1');
       var existing = document.querySelector('.pwa-install-banner');
-      if (existing) existing.remove();
+      if (existing) hide(existing);
     });
   });
 })();
