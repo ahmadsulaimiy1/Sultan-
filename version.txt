@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      2eb22874e6e6f6c2e61e4db7f30950b5456fbb04
-short       2eb22874e
+commit      8ecf6c40e5802cf0a2aa31b51c14292a061c1e3b
+short       8ecf6c40e
 branch      ccr-7543b8da-c7japh
-subject     Quicker photo reel; new working settings in the Personalisation Centre (#265)
-built (UTC) 2026-12-15T16:43:52Z
+subject     Phone layout: commitment bar and a refined install offer
+built (UTC) 2026-12-15T16:44:35Z
 assets      shrs-pwa-52c92430fc
 pages       176
 
