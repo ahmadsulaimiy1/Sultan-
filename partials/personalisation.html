@@ -123,6 +123,7 @@
             <button type="button" data-value="small" role="radio">Small</button>
             <button type="button" data-value="medium" role="radio" aria-checked="true" class="is-active">Medium</button>
             <button type="button" data-value="large" role="radio">Large</button>
+            <button type="button" data-value="xlarge" role="radio">Largest</button>
           </div>
         </div>
 
@@ -264,6 +265,71 @@
             <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
             <button type="button" data-value="off" role="radio">Off</button>
           </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Sound Level</span><p class="pc-option-desc">How loud the site's sounds are, from a whisper to full.</p></div>
+          <div class="pc-segmented" data-pc-set="soundLevel" role="radiogroup" aria-label="Sound Level">
+            <button type="button" data-value="soft" role="radio">Soft</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">Standard</button>
+            <button type="button" data-value="rich" role="radio">Rich</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Photo Sounds</span><p class="pc-option-desc">The camera shutter and swell as photographs change by themselves.</p></div>
+          <div class="pc-segmented" data-pc-set="photoSound" role="radiogroup" aria-label="Photo Sounds">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
+            <button type="button" data-value="off" role="radio">Off</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Photo Pace</span><p class="pc-option-desc">How quickly the photo reels and the card deck move.</p></div>
+          <div class="pc-segmented" data-pc-set="reelPace" role="radiogroup" aria-label="Photo Pace">
+            <button type="button" data-value="calm" role="radio">Calm</button>
+            <button type="button" data-value="standard" role="radio" aria-checked="true" class="is-active">Standard</button>
+            <button type="button" data-value="swift" role="radio">Swift</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Moving Photos</span><p class="pc-option-desc">Photo reels and the card deck play by themselves. Off, they wait for you.</p></div>
+          <div class="pc-segmented" data-pc-set="autoplay" role="radiogroup" aria-label="Moving Photos">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
+            <button type="button" data-value="off" role="radio">Off</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Mursil's Suggestions</span><p class="pc-option-desc">How often Mursil offers help while you read.</p></div>
+          <div class="pc-segmented" data-pc-set="guidePrompts" role="radiogroup" aria-label="Mursil's Suggestions">
+            <button type="button" data-value="regular" role="radio" aria-checked="true" class="is-active">Regular</button>
+            <button type="button" data-value="occasional" role="radio">Occasional</button>
+            <button type="button" data-value="off" role="radio">Off</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Reading Progress</span><p class="pc-option-desc">A fine gold line at the top of the window showing how far through the page you are.</p></div>
+          <div class="pc-segmented" data-pc-set="progressBar" role="radiogroup" aria-label="Reading Progress">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
+            <button type="button" data-value="off" role="radio">Off</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Remember My Place</span><p class="pc-option-desc">On long pages, offer to return to where you stopped on your last visit.</p></div>
+          <div class="pc-segmented" data-pc-set="resumePlace" role="radiogroup" aria-label="Remember My Place">
+            <button type="button" data-value="on" role="radio" aria-checked="true" class="is-active">On</button>
+            <button type="button" data-value="off" role="radio">Off</button>
+          </div>
+        </div>
+
+        <div class="pc-option">
+          <div class="pc-option-label"><span class="pc-option-title">Restore Defaults</span><p class="pc-option-desc">Return every setting to the school's original choices. Your settings are kept on this device only.</p></div>
+          <div class="pc-segmented"><button type="button" data-pc-reset>Restore</button></div>
+          <p class="pc-option-desc" data-pc-reset-note hidden>Restored.</p>
         </div>
 
                 <div class="pc-option">

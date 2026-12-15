@@ -335,20 +335,26 @@
     whoosh: function (c, t, v) { burst(c, t, .42, 500, .9, .045 * v, 'bandpass', 2600); tone(c, t + .3, 1318, .008 * v, .3); },
     chime: function (c, t, v) { tone(c, t, 1046, .03 * v, .7); tone(c, t + .004, 2093 * 1.004, .016 * v, .55);
       tone(c, t + .008, 3136 * 1.01, .007 * v, .4); tone(c, t, 523, .012 * v, .5); },
-    tap: function (c, t, v) { tone(c, t, 520, .03 * v, .09, 'triangle', 380); burst(c, t, .03, 2400, 2, .02 * v); }
+    tap: function (c, t, v) { tone(c, t, 520, .03 * v, .09, 'triangle', 380); burst(c, t, .03, 2400, 2, .02 * v); },
+    /* a quick double release, as a camera firing two frames */
+    burst2: function (c, t, v) { FX.shutter(c, t, v * .9); FX.shutter(c, t + .16, v * .7); }
   };
+  function level() {
+    var l = document.documentElement.getAttribute('data-pc-soundlvl');
+    return l === 'soft' ? .5 : l === 'rich' ? 1.6 : 1;
+  }
   function fx(name, vol) {
     if (!enabled || !FX[name]) return;
     var c = ensureCtx(); if (!c) return;
     if (c.state === 'suspended') c.resume();
-    FX[name](c, c.currentTime + .01, vol || 1);
+    FX[name](c, c.currentTime + .01, (vol || 1) * level());
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
     window.addEventListener(ev, function () { if (armed) return; armed = true; var c = ensureCtx(); if (c && c.state === 'suspended') c.resume(); }, { passive: true, capture: true });
   });
   window.SHRSSound = {
     play: function (n) { if (FX[n]) fx(n, 1); else play(n); },
-    auto: function (n) { if (armed && !document.hidden) fx(n, .55); }
+    auto: function (n) { if (armed && !document.hidden && document.documentElement.getAttribute('data-pc-photosound') !== 'off') fx(n, .85); }
   };
 
   var FIRM = '.pr-btn, .btn, .btn-gold, .ic-cta, .adm-enquiry-btn, .idc-flip';

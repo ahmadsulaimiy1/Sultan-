@@ -25,6 +25,11 @@
   if (+get(LS, 'shrsTipsOff') > Date.now()) return;
 
   var FIRST = 14e3, GAP = 80e3, DWELL = 100e3, MAX = 9, LINGER = 6000;
+  /* The visitor's own choice in the Personalisation Centre: Regular
+     (as designed), Occasional (fewer and further apart) or Off. */
+  var GUIDE = 'regular'; try { GUIDE = (JSON.parse(LS.getItem('shrsPersonalisation_v2') || '{}').guidePrompts) || 'regular'; } catch (e) {}
+  if (GUIDE === 'off') return;
+  if (GUIDE === 'occasional') { FIRST = 30e3; GAP = 200e3; DWELL = 240e3; MAX = 3; }
 
   var T = AR ? {
     who: 'المرسل · الوكيل الرقمي', close: 'إغلاق', off: 'إيقاف هذه التلميحات', ask: 'اسأل المرسل'

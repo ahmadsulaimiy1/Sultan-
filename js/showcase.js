@@ -18,19 +18,21 @@
         stage=reel.querySelector('.sx-reel-stage'),
         n=slides.length,i=0,timer=null,visible=false,hover=false,T=4200,first=true;
     if(!n)return;
-    /* Each slide keeps its own pace and its own entrance: most arrive as a
-       quick camera cut with a shutter, some as a measured dissolve, and now
-       and then one drifts in slow motion and lingers. */
-    var FXS=['shot','fade','shot','slow','shot','fade','shot','shot','slow'],
-        DUR={shot:[3000,3400,2700,3800],fade:[4300,4800],slow:[6200,6800]};
+    /* A camera's rhythm rather than a metronome: quick cuts of one second
+       and a second and a half, steadier frames of two and two and a half,
+       and now and then a three-second shot that drifts in slow motion. */
+    var SEQ=[1000,1500,3000,2500,1000,2000,1500,3000,1000,2500,1500,2000],
+        FXOF=function(t,k){return t>=3000?'slow':(t<=1500?'shot':(k%2?'fade':'shot'));};
     var flash=d.createElement('span');flash.className='sx-reel-flash';flash.setAttribute('aria-hidden','true');stage.appendChild(flash);
-    function pace(k){var f=FXS[k%FXS.length],a=DUR[f];return {fx:f,t:a[k%a.length]};}
+    d.addEventListener('sultan:personalisation-changed',function(){schedule();});
+    function pace(k){var t=SEQ[k%SEQ.length],h=d.documentElement.getAttribute('data-pc-pace'),m=h==='calm'?1.7:(h==='swift'?.75:1);return {fx:FXOF(t,k),t:Math.round(t*m),burst:t===1000};}
+    function auto(){return d.documentElement.getAttribute('data-pc-autoplay')!=='off';}
     function show(k,user){
       i=(k+n)%n;
       var pc=pace(i);T=pc.t;reel.style.setProperty('--reel-t',T+'ms');
       var f=user?'shot':pc.fx;reel.setAttribute('data-fx',first?'fade':f);
       if(!first&&f==='shot'){flash.classList.remove('is-go');void flash.offsetWidth;flash.classList.add('is-go');}
-      if(!first&&window.SHRSSound&&visible){var snd=f==='slow'?'cine':(f==='shot'?'shutter':'whoosh');if(user)window.SHRSSound.play(snd);else window.SHRSSound.auto(snd);}
+      if(!first&&window.SHRSSound&&visible){var snd=f==='slow'?'cine':(f==='shot'?(pc.burst&&!user?'burst2':'shutter'):'whoosh');if(user)window.SHRSSound.play(snd);else window.SHRSSound.auto(snd);}
       first=false;
       slides.forEach(function(s,j){s.classList.toggle('is-on',j===i);s.setAttribute('aria-hidden',j===i?'false':'true');});
       segs.forEach(function(s,j){s.classList.remove('is-on');s.classList.toggle('is-done',j<i);});
@@ -40,7 +42,7 @@
       var img=slides[i].querySelector('img');if(img){img.style.animation='none';void img.offsetWidth;img.style.animation='';}
       schedule();
     }
-    function playing(){return visible&&!hover&&!d.hidden;}
+    function playing(){return visible&&!hover&&!d.hidden&&auto();}
     function schedule(){
       clearTimeout(timer);
       reel.classList.toggle('is-playing',playing());
@@ -296,12 +298,12 @@
     });}
   function restartRing(){root.classList.remove('is-run');void root.offsetWidth;if(inView&&!hold)root.classList.add('is-run');}
   var dkFirst=true;
-  function go(i,auto){cur=((i%N)+N)%N;frac=0;MS=PACE[cur%PACE.length];root.style.setProperty('--dk-ms',MS+'ms');layout();
+  function go(i,auto){cur=((i%N)+N)%N;frac=0;MS=Math.round(PACE[cur%PACE.length]*(document.documentElement.getAttribute('data-pc-pace')==='calm'?1.5:(document.documentElement.getAttribute('data-pc-pace')==='swift'?.7:1)));root.style.setProperty('--dk-ms',MS+'ms');layout();
     if(!dkFirst&&window.SHRSSound){if(auto)inView&&window.SHRSSound.auto('whoosh');else window.SHRSSound.play('whoosh');}dkFirst=false;
     if(num)num.textContent=pad(cur+1);
     dots.forEach(function(d,k){d.classList.toggle('is-on',k===cur);});
     restartRing();arm();}
-  function arm(){clearTimeout(timer);if(!inView||hold||document.hidden)return;timer=setTimeout(function(){go(cur+1,1);},MS);}
+  function arm(){clearTimeout(timer);if(!inView||hold||document.hidden||document.documentElement.getAttribute('data-pc-autoplay')==='off')return;timer=setTimeout(function(){go(cur+1,1);},MS);}
   function pause(on){hold=on;root.classList.toggle('is-paused',on);if(on)clearTimeout(timer);else{restartRing();arm();}}
   root.querySelector('.is-prev').addEventListener('click',function(){go(cur-1);});
   root.querySelector('.is-next').addEventListener('click',function(){go(cur+1);});
