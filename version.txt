@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bcc1b75f2898d9f4f12aa89039685f5b07ae3c1a
-short       bcc1b75f2
+commit      dc1c4ba9b911130dd60d4b271e5d27d145355301
+short       dc1c4ba9b
 branch      ccr-7543b8da-c7japh
-subject     Boarding questions that answer parents' concerns
-built (UTC) 2026-12-15T12:58:08Z
+subject     Homepage: guidance and online-progress questions
+built (UTC) 2026-12-15T13:00:03Z
 assets      shrs-pwa-934898c1e0
 pages       176
 
