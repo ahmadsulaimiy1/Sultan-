@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      f44e12fc0040592f9ec94eedf8d8cd4be5a04ee6
-short       f44e12fc0
+commit      4fac0a9c45578ddc02cf16007c06d2adf273c7ec
+short       4fac0a9c4
 branch      ccr-7543b8da-c7japh
-subject     Prestige layer for tiles and questions; wider type in the promise story
-built (UTC) 2026-12-15T14:05:02Z
-assets      shrs-pwa-eaea93e536
+subject     Restore the information cards to their previous design
+built (UTC) 2026-12-15T14:07:45Z
+assets      shrs-pwa-fab3acc944
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
