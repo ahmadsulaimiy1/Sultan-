@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      e122bba986b51f2c23d568cd2e224c7d8477409a
-short       e122bba98
+commit      b43411f22bf7bf831759c5fe28170f8845535495
+short       b43411f22
 branch      ccr-7543b8da-c7japh
-subject     School jewels on fee tables; sapphire School tags in the record
-built (UTC) 2026-12-16T06:38:34Z
-assets      shrs-pwa-df7cb3351d
+subject     School jewels on fee tables; sapphire School tags in the record (#280)
+built (UTC) 2026-12-16T06:43:07Z
+assets      shrs-pwa-fc77ce8b98
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
