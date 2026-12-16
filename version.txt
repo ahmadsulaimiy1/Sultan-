@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      3aaaccf7655dd8e9e32a77ba306351c615839e74
-short       3aaaccf76
+commit      bfddd02a5fe1a16a4a2e7c17df55ae30bc6a4daf
+short       bfddd02a5
 branch      ccr-7543b8da-c7japh
-subject     Centre option groups: no oval frames (#285)
-built (UTC) 2026-12-16T07:24:22Z
+subject     Hijri calendar key names today's weekday
+built (UTC) 2026-12-16T07:25:04Z
 assets      shrs-pwa-ead36b6434
 pages       176
 
