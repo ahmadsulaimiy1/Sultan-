@@ -688,7 +688,7 @@
     'Fasting six days of Shawwal is recommended.':'يُستحب صيام ستة أيام من شوال.',
     'Second term resumes':'استئناف الفصل الدراسي الثاني',
     'Calculated by the Umm al-Qura calendar. Ramadan and the two Eids follow the moon-sighting announcement in Nigeria.':'محسوب وفق تقويم أم القرى. يتبع رمضان والعيدان إعلان رؤية الهلال في نيجيريا.',
-    'Months of the Hijri year':'أشهر السنة الهجرية','today':'اليوم','tomorrow':'غداً','in':'بعد','days':'يوماً','No special observance on this day.':'لا مناسبة خاصة في هذا اليوم.'
+    'Months of the Hijri year':'أشهر السنة الهجرية','Hijri calendar':'التقويم الهجري','today':'اليوم','tomorrow':'غداً','in':'بعد','days':'يوماً','No special observance on this day.':'لا مناسبة خاصة في هذا اليوم.'
   };
   function TT(s){ if(HL === 'ar') return AR_T[s] || s; try { return window.__uiT ? window.__uiT(s) : s; } catch(e){ return s; } }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -760,18 +760,29 @@
     var chevL = '<svg viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>', chevR = '<svg viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>';
     var html = '<div class="ihc' + (mo === 9 ? ' is-ramadan' : '') + '">';
 
-    // Frontispiece: the month as a title plate
+    // The month dial, in the language of the homepage countdown: one tick for
+    // every day of the month, gold up to the selected day, the moon at its heart.
+    var selH = jdToHijri(calState.sel), dDay = (selH.year === y && selH.month === mo) ? selH.day : 1;
+    var ticks = '', R1 = 56, cxy = 64;
+    for(var t = 1; t <= count; t++){
+      var ang = (t - 0.5) / count * 2 * Math.PI - Math.PI / 2, long = (t % 5 === 0) || t === 1;
+      var r2 = long ? R1 - 7 : R1 - 4, x1 = cxy + R1 * Math.cos(ang), y1 = cxy + R1 * Math.sin(ang), x2 = cxy + r2 * Math.cos(ang), y2 = cxy + r2 * Math.sin(ang);
+      ticks += '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + y2.toFixed(2) + '" class="' + (t < dDay ? 'k-on' : t === dDay ? 'k-sel' : 'k-off') + '"/>';
+    }
+    var na = (dDay - 0.5) / count * 2 * Math.PI - Math.PI / 2, nx = cxy + (R1 + 3) * Math.cos(na), ny = cxy + (R1 + 3) * Math.sin(na);
+    var dial = '<svg class="ihc-dial" viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="62" class="d-ring"/><circle cx="64" cy="64" r="44" class="d-inner"/>'
+      + '<rect x="40" y="40" width="48" height="48" class="d-sq"/><rect x="40" y="40" width="48" height="48" transform="rotate(45 64 64)" class="d-sq"/>' + ticks
+      + '<line x1="64" y1="64" x2="' + nx.toFixed(2) + '" y2="' + ny.toFixed(2) + '" class="d-needle"/><circle cx="' + nx.toFixed(2) + '" cy="' + ny.toFixed(2) + '" r="2.6" class="d-tip"/></svg>';
     html += '<div class="ihc-plate">'
-      + '<button type="button" class="ihc-nav is-prev" data-ihc-nav="-1"' + (calState.offset <= -MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Previous month')) + '">' + chevL + '</button>'
+      + '<div class="ihc-dialwrap">' + dial + '<div class="ihc-dial-c"><b>' + dDay + '</b><i>' + esc(names[mo - 1]) + '</i></div></div>'
       + '<div class="ihc-title">'
+      + (badge ? '<span class="ihc-badge' + (mo === 9 ? ' is-ramadan' : '') + '"><i></i>' + esc(badge) + '</span>' : '<span class="ihc-badge is-plain"><i></i>' + esc(TT('Hijri calendar')) + '</span>')
+      + '<span class="ihc-month">' + esc((HL === 'ar' ? names[mo - 1] + ' ' : names[mo - 1] + ' ') + y + yearSuffix()) + '</span>'
       + '<span class="ihc-ar" lang="ar">' + esc(HIJRI_MONTHS_AR[mo - 1]) + '</span>'
-      + '<span class="ihc-rule" aria-hidden="true"><i></i><b></b><i></i></span>'
-      + '<span class="ihc-month">' + esc((HL === 'ar' ? '' : names[mo - 1] + ' ') + y + yearSuffix()) + '</span>'
       + '<span class="ihc-greg">' + esc(gSpan) + '</span>'
-      + (badge ? '<span class="ihc-badge' + (mo === 9 ? ' is-ramadan' : '') + '"><i></i>' + esc(badge) + '<i></i></span>' : '')
-      + '</div>'
-      + '<button type="button" class="ihc-nav is-next" data-ihc-nav="1"' + (calState.offset >= MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Next month')) + '">' + chevR + '</button>'
-      + '</div>';
+      + '<div class="ihc-navs"><button type="button" class="ihc-nav is-prev" data-ihc-nav="-1"' + (calState.offset <= -MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Previous month')) + '">' + chevL + '</button>'
+      + '<button type="button" class="ihc-nav is-next" data-ihc-nav="1"' + (calState.offset >= MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Next month')) + '">' + chevR + '</button></div>'
+      + '</div></div>';
 
     // The twelve months of this Hijri year
     var th = jdToHijri(jdToday);
