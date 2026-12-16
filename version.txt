@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      bfddd02a5fe1a16a4a2e7c17df55ae30bc6a4daf
-short       bfddd02a5
+commit      9e416dfa1e55801095c524f15e4b3ad2b97f68dc
+short       9e416dfa1
 branch      ccr-7543b8da-c7japh
-subject     Hijri calendar key names today's weekday
-built (UTC) 2026-12-16T07:25:04Z
-assets      shrs-pwa-ead36b6434
+subject     Hijri calendar key names today's weekday (#286)
+built (UTC) 2026-12-16T08:15:21Z
+assets      shrs-pwa-afd2c7de19
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
