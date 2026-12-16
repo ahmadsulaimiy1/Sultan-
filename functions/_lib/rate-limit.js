@@ -2,7 +2,7 @@
 //
 // An audit of this codebase found no rate limiting of any spelling
 // anywhere in it. Both assistant endpoints are open to the internet and
-// every call bills the school's Anthropic account. The existing caps
+// every call bills the school's AI account (OpenAI or Anthropic). The existing caps
 // bound the cost of ONE conversation — 24 turns, 16,000 characters,
 // a reply ceiling — and say nothing at all about how many conversations
 // a stranger may start. Somebody who finds the WhatsApp number can run
@@ -34,7 +34,8 @@
 // anyone is not. That is a judgement, not an oversight, which is why it
 // is written down here rather than discovered later.
 //
-// The real backstop is the spend cap in the Anthropic console, which no
+// The real backstop is the spend limit in the provider's own console
+// (an OpenAI project budget, or the Anthropic spend cap), which no
 // amount of code can substitute for. This reduces exposure; it does not
 // remove it.
 
