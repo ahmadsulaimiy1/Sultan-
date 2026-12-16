@@ -11,6 +11,24 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
+      // Keep the whole site on this device so it opens without a connection:
+      // ask the worker to refresh its offline copy when the site has changed,
+      // or at most twice a day, once the page has settled.
+      setTimeout(function () {
+        navigator.serviceWorker.ready.then(function (reg) {
+          var meta = document.querySelector('meta[name="shrs-build"]');
+          var build = meta ? meta.getAttribute('content') : '';
+          var last = {}; try { last = JSON.parse(localStorage.getItem('shrsOffline') || '{}'); } catch (e) {}
+          if (last.b === build && Date.now() - (last.t || 0) < 12 * 3600e3) return;
+          var c = navigator.connection || {};
+          var level = (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) ? 'pages' : 'full';
+          var lang = (document.documentElement.lang || 'en').slice(0, 2);
+          var w = reg.active || navigator.serviceWorker.controller;
+          if (!w) return;
+          w.postMessage({ type: 'warm', lang: lang, level: level });
+          try { localStorage.setItem('shrsOffline', JSON.stringify({ b: build, t: Date.now() })); } catch (e) {}
+        });
+      }, 4000);
     });
   }
 

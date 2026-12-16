@@ -1,61 +1,84 @@
 // Sultan Hanafi Royal Schools — PWA service worker.
 //
-// Design intent (per the Founder's app-architecture directive): this
-// site is the single source of truth. Pages must NEVER be served stale
-// from cache when the network is available — a new policy, handbook,
-// calendar, announcement, or admissions update must appear the moment
-// it's published, with no reinstall and no app-store update. So this
-// worker is network-first for navigations (HTML pages) and API calls are
-// never intercepted at all; the cache exists only as an offline fallback
-// and as a speed boost for static assets (css/js/images), which are
-// safe to serve stale-while-revalidate since a page reload always
-// re-fetches its own HTML fresh.
-const CACHE_VERSION = 'shrs-pwa-766bbc4924';
+// What it does:
+//  1. After the first visit, the whole public site works without a
+//     connection: every public page in the visitor's language, the css, js
+//     and fonts, and the pictures are downloaded quietly in the background
+//     (list: /offline-manifest.json, written by the build).
+//  2. Pages open fast on a slow connection. A page asks the network first,
+//     but if the answer has not arrived within a short wait the saved copy
+//     is shown at once, and the fresh copy, when it arrives, replaces the
+//     saved one for next time. On a good connection visitors always get the
+//     newest page.
+//  3. Private live data (/api/, the portal) is never stored.
+const CACHE_VERSION = 'shrs-pwa-814c29b7e4';
+const PAGES = 'shrs-pages-v2';      // kept across releases: the offline copy of every page
+const IMAGES = 'shrs-images-v2';    // kept across releases: pictures do not change their names
+const ASSETS = CACHE_VERSION;       // css/js/fonts of this release (their URLs carry a version)
+const NETWORK_WAIT = 2500;          // ms before a saved page is shown instead of waiting longer
+
 const APP_SHELL = [
-  '/css/brand.css',
-  '/css/personalisation.css',
-  '/css/announcements.css',
-  '/js/site.js',
-  '/js/personalisation.js',
+  '/offline/',
   '/assets/images/favicon.png?v=2',
   '/assets/images/pwa-icon-192.png',
   '/assets/images/pwa-icon-512.png',
-  '/offline/',
 ];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL).catch(() => {}))
-  );
+  event.waitUntil(caches.open(ASSETS).then((c) => c.addAll(APP_SHELL).catch(() => {})));
 });
-
-// The main pages are kept for reading without a connection. They are only
-// ever served from here when the network cannot be reached: online, every
-// page still comes fresh from the network (see the fetch handler below).
-const OFFLINE_PAGES = [
-  '/', '/about/', '/about/governance/', '/academics/', '/academics/nursery-primary/',
-  '/academics/royal-college/', '/academics/quran-college/', '/academics/arabic-islamic-studies/',
-  '/admission/', '/admission/fees/', '/boarding/', '/student-life/', '/faculty/', '/gallery/',
-  '/news/', '/contact/', '/policies/', '/academic-calendar/', '/adhkar/', '/careers/',
-  '/ar/', '/ar/about/', '/ar/academics/', '/ar/admission/', '/ar/admission/fees/', '/ar/contact/',
-  '/ar/news/', '/ar/policies/', '/ar/adhkar/',
-];
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-      .then(() => caches.open(CACHE_VERSION))
-      .then((cache) => Promise.all(OFFLINE_PAGES.map((u) =>
-        fetch(u, { credentials: 'same-origin' })
-          .then((res) => (res && res.ok ? cache.put(u, res) : null))
-          .catch(() => null)
-      )))
-  );
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    // Saved pages and pictures stay: they are the offline copy. The previous
+    // release's css/js stay too until this release's pages are downloaded
+    // (see warm), so a saved page always has its styles.
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => /^shrs-(pages|images)-v1$/.test(k)).map((k) => caches.delete(k)));
+  })());
 });
 
+/* ---- Background download of the whole site --------------------------- */
+let warming = null;
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function putIfMissing(cacheName, url, opts) {
+  const cache = await caches.open(cacheName);
+  if (!(opts && opts.refresh) && await cache.match(url)) return;
+  try {
+    const res = await fetch(url, { credentials: 'same-origin', cache: 'no-cache' });
+    if (res && res.ok && res.type === 'basic') await cache.put(url, res);
+  } catch (e) { /* offline or failed: try again on a later visit */ }
+}
+async function pool(list, fn, width) {
+  let i = 0;
+  const run = async () => { while (i < list.length) { const u = list[i++]; await fn(u); } };
+  await Promise.all(Array.from({ length: width }, run));
+}
+async function warm(lang, level) {
+  let man;
+  try { man = await (await fetch('/offline-manifest.json', { cache: 'no-cache' })).json(); } catch (e) { return; }
+  const L = man.pages[lang] ? lang : 'en';
+  // 1. this release's css, js and fonts
+  await pool(man.assets.filter((u) => !u.endsWith('/')), (u) => putIfMissing(ASSETS, u), 4);
+  // 2. every page in the visitor's language, then the other languages' home pages
+  const pages = man.pages[L].concat(['/', '/ar/', '/fr/', '/yo/'].filter((u) => man.pages[L].indexOf(u) < 0));
+  await pool(pages, (u) => putIfMissing(PAGES, u, { refresh: true }), 3);
+  // 3. the pictures (skipped on a slow or data-saving connection)
+  if (level === 'full') await pool(man.images[L], (u) => putIfMissing(IMAGES, u), 3);
+  // 4. every saved page now uses this release: retire older css/js
+  const keys = await caches.keys();
+  await Promise.all(keys.filter((k) => /^shrs-pwa-/.test(k) && k !== ASSETS).map((k) => caches.delete(k)));
+}
+self.addEventListener('message', (event) => {
+  const d = event.data || {};
+  if (d.type !== 'warm' || warming) return;
+  warming = warm(d.lang || 'en', d.level || 'full').catch(() => {}).finally(() => { warming = null; });
+  if (event.waitUntil) event.waitUntil(warming);
+});
+
+/* ---- Notifications ------------------------------------------------------ */
 // Web Push (functions/_lib/web-push.js sends the encrypted payload;
 // this is the receiving half). event.data is the decrypted JSON body —
 // the browser has already done the aes128gcm decryption by the time
@@ -96,41 +119,83 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
+/* ---- Serving -------------------------------------------------------------- */
+function isPage(req, url) {
+  if (req.mode === 'navigate') return true;
+  const a = req.headers.get('accept') || '';
+  return a.includes('text/html') && (url.pathname.endsWith('/') || !/\.[a-z0-9]+$/i.test(url.pathname));
+}
+function pageKey(url) { return url.origin + url.pathname; }
+
+async function servePage(event, req, url) {
+  const cache = await caches.open(PAGES);
+  const key = pageKey(url);
+  const saved = await cache.match(key);
+  const network = fetch(req).then(async (res) => {
+    if (res && res.ok && res.type === 'basic' && !url.pathname.startsWith('/portal/')) await cache.put(key, res.clone());
+    return res;
+  });
+  network.catch(() => {});
+  if (!saved) {
+    try { return await network; } catch (e) { return (await caches.match('/offline/')) || Response.error(); }
+  }
+  event.waitUntil(network.catch(() => {}));
+  if (self.navigator && self.navigator.onLine === false) return saved;
+  const timeout = new Promise((resolve) => setTimeout(() => resolve(null), NETWORK_WAIT));
+  try {
+    const first = await Promise.race([network.catch(() => null), timeout]);
+    return first || saved;
+  } catch (e) { return saved; }
+}
+
+// A picture saved at one size stands in for the same picture at another
+// size when there is no connection (name-800.webp, name-lg.webp, name.webp).
+async function imageStandIn(url) {
+  const base = url.pathname.replace(/-(\d{3,4}|sm|md|lg|xl)(\.\w+)$/, '$2');
+  const stem = base.replace(/(\.\w+)$/, '');
+  const ext = (base.match(/(\.\w+)$/) || [''])[0];
+  const tries = [base, stem + '-800' + ext, stem + '-lg' + ext, stem + '-xl' + ext, stem + '-400' + ext, stem + '-1200' + ext];
+  for (const t of tries) { const m = await caches.match(url.origin + t, { ignoreSearch: true }); if (m) return m; }
+  return null;
+}
+
+async function serveFile(event, req, url) {
+  const isImg = req.destination === 'image' || /\.(png|jpe?g|webp|avif|gif|svg)$/i.test(url.pathname);
+  const cacheName = isImg ? IMAGES : (url.search ? ASSETS : IMAGES);
+  const hit = await caches.match(req) || (!url.search && await caches.match(req, { ignoreSearch: true }));
+  if (hit) {
+    // files without a version in their name are refreshed in the background
+    if (!url.search && !isImg) event.waitUntil(fetch(req).then((res) => res && res.ok ? caches.open(cacheName).then((c) => c.put(req, res)) : null).catch(() => {}));
+    return hit;
+  }
+  try {
+    const res = await fetch(req);
+    if (res && res.ok && res.type === 'basic') { const copy = res.clone(); event.waitUntil(caches.open(cacheName).then((c) => c.put(req, copy))); }
+    return res;
+  } catch (e) {
+    if (isImg) { const s = await imageStandIn(url); if (s) return s; }
+    const loose = await caches.match(req, { ignoreSearch: true });
+    if (loose) return loose;
+    throw e;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Live data (portal sessions, staff APIs, admissions, finance, etc.)
-  // is never cached — it must always come straight from the network.
-  if (url.pathname.startsWith('/api/')) return;
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
-          return res;
-        })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('/offline/')))
-    );
+  // Live data (portal sessions, staff APIs, admissions, finance) is never cached.
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/cdn-cgi/')) return;
+  if (url.pathname === '/sw.js' || url.pathname === '/offline-manifest.json' || url.pathname === '/version.txt') return;
+  if (/\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname) || req.headers.has('range')) return;
+  if (isPage(req, url)) {
+    if (url.pathname.startsWith('/portal/')) {
+      event.respondWith(fetch(req).catch(() => caches.match('/offline/')));
+      return;
+    }
+    event.respondWith(servePage(event, req, url));
     return;
   }
-
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
+  event.respondWith(serveFile(event, req, url));
 });

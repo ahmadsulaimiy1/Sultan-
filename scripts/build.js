@@ -308,6 +308,74 @@ function updateServiceWorkerVersion() {
   }
   return version;
 }
+/* --- Offline reading -------------------------------------------------------
+   Lists what a visitor's device should keep so the whole public site opens
+   and works without a connection after the first visit: every public page
+   (by language), the css, js and fonts those pages load, and one size of every
+   picture on them. The service worker downloads this quietly in the
+   background (sw.js), the visitor's own language first. Private areas (the
+   portal, verification tools) are never listed: they need the live server. */
+function writeOfflineManifest(assetVersion) {
+  const SKIP = new Set(['portal', 'node_modules', '.git', 'dist', 'docs', 'brand', 'functions', 'scripts', 'pages', 'partials',
+    'i18n', 'sql', 'lib', 'strategic-plan', 'mobile-app', 'archive', 'alumni-portal', 'verify', 'verify-certificate',
+    'verify-graduation-document', 'verify-identity', 'verify-receipt', 'assets', 'css', 'js', 'data', 'videos']);
+  const pages = { en: [], ar: [], fr: [], yo: [] };
+  const images = { en: new Set(), ar: new Set(), fr: new Set(), yo: new Set() };
+  const assets = new Set(['/offline/', '/data/events.json']);
+  const cssFiles = new Set();
+  const local = (u) => u && u.startsWith('/') && !u.startsWith('//') && !u.startsWith('/api/') && !u.startsWith('/portal/');
+  function pickSrcset(v) {
+    const c = v.split(',').map((x) => x.trim().split(/\s+/)).filter((x) => x[0]);
+    let best = null, bd = Infinity;
+    c.forEach(([u, d]) => { const w = d && /w$/.test(d) ? parseInt(d, 10) : 800; const dd = Math.abs(w - 800); if (dd < bd) { bd = dd; best = u; } });
+    return best;
+  }
+  function walk(dir, rel) {
+    let ents = [];
+    try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
+    ents.forEach((e) => {
+      if (e.isDirectory()) {
+        if (rel === '' && SKIP.has(e.name)) return;
+        if (e.name.startsWith('.')) return;
+        walk(path.join(dir, e.name), rel + '/' + e.name);
+      } else if (e.name === 'index.html') {
+        const url = (rel || '') + '/';
+        const lang = /^\/(ar|fr|yo)\//.test(url) ? url.split('/')[1] : 'en';
+        if (/^\/(ar|fr|yo)\/(portal|verify)/.test(url)) return;
+        const html = fs.readFileSync(path.join(dir, e.name), 'utf8');
+        if (/<meta name="robots" content="[^"]*noindex/i.test(html) && url !== '/offline/') return;
+        pages[lang].push(url);
+        let m;
+        const reHref = /<(?:link|script)\b[^>]*?(?:href|src)="([^"]+)"/g;
+        while ((m = reHref.exec(html))) { const u = m[1]; if (local(u) && /\.(css|js)(\?|$)/.test(u)) { assets.add(u); if (/\.css(\?|$)/.test(u)) cssFiles.add(u.split('?')[0]); } }
+        const reSrc = /\s(?:src|poster|data-src)="(\/assets\/[^"]+)"/g;
+        while ((m = reSrc.exec(html))) images[lang].add(m[1]);
+        const reSet = /\ssrcset="([^"]+)"/g;
+        while ((m = reSet.exec(html))) { const u = pickSrcset(m[1]); if (u && local(u)) images[lang].add(u); }
+        const reUrl = /url\((['"]?)(\/assets\/[^)'"]+)\1\)/g;
+        while ((m = reUrl.exec(html))) images[lang].add(m[2]);
+      }
+    });
+  }
+  walk(ROOT, '');
+  cssFiles.forEach((f) => {
+    let css = '';
+    try { css = fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return; }
+    const re = /url\((['"]?)(\/assets\/[^)'"]+)\1\)/g; let m;
+    while ((m = re.exec(css))) assets.add(m[2]);
+  });
+  const exists = (u) => { try { return fs.statSync(path.join(ROOT, decodeURIComponent(u.split('?')[0]))).isFile(); } catch (e) { return false; } };
+  const out = { version: assetVersion, assets: Array.from(assets).filter((u) => u.endsWith('/') || exists(u)).sort(), pages: {}, images: {} };
+  let bytes = 0;
+  Object.keys(pages).forEach((l) => {
+    out.pages[l] = pages[l].sort();
+    out.images[l] = Array.from(images[l]).filter((u) => !/\.(mp4|webm|mov|pdf)(\?|$)/i.test(u) && exists(u)).sort();
+  });
+  const all = new Set([].concat(out.assets, ...Object.values(out.images)));
+  all.forEach((u) => { try { bytes += fs.statSync(path.join(ROOT, decodeURIComponent(u.split('?')[0]))).size; } catch (e) {} });
+  fs.writeFileSync(path.join(ROOT, 'offline-manifest.json'), JSON.stringify(out));
+  console.log(`offline manifest: ${Object.values(out.pages).reduce((a, b) => a + b.length, 0)} pages, ${all.size} files (${(bytes / 1048576).toFixed(1)} MB of assets and pictures)`);
+}
 // -------------------------------------------------------------------------
 
 // Real, server-rendered content for the Adhkar Centre's Morning and
@@ -1211,6 +1279,7 @@ function main() {
   const assetVersion = updateServiceWorkerVersion();
   versionAllHtml(assetVersion);
   writeBuildStamp(manifest.length, assetVersion);
+  writeOfflineManifest(assetVersion);
   reportPartialFallbacks();
   if (missingKeys.size) {
     console.error('\nTemplate keys with no translation (left as literal tokens):');
