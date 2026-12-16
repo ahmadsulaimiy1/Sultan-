@@ -778,14 +778,15 @@
     html += '<div role="navigation" class="ihc-rail" aria-label="' + esc(TT('Months of the Hijri year')) + '">';
     for(var r = 1; r <= 12; r++){
       var off = (y - th.year) * 12 + (r - th.month), out = Math.abs(off) > MAX_OFF;
-      html += '<button type="button" class="ihc-rm' + (r === mo ? ' is-on' : '') + ([1,7,11,12].indexOf(r) > -1 ? ' is-sacred' : '') + (r === 9 ? ' is-ram' : '') + (off === 0 ? ' is-now' : '') + '"'
+      html += '<button type="button" class="ihc-rm r-' + ['ameth','sapph','emer','topaz','aqua','ruby','ameth','emer','emer','topaz','sapph','ruby'][r - 1] + (r === mo ? ' is-on' : '') + ([1,7,11,12].indexOf(r) > -1 ? ' is-sacred' : '') + (r === 9 ? ' is-ram' : '') + (off === 0 ? ' is-now' : '') + '"'
         + (out ? ' disabled' : ' data-ihc-off="' + off + '"') + (r === mo ? ' aria-current="true"' : '') + '>' + esc(names[r - 1]) + '</button>';
     }
     html += '</div>';
 
     // The month
     html += '<div class="ihc-sheet"><div class="ihc-dow">' + dows.map(function(d){ return '<span>' + esc(d) + '</span>'; }).join('') + '</div><div class="ihc-grid">';
-    for(var i = 0; i < lead; i++) html += '<span class="ihc-cell is-empty" aria-hidden="true"></span>';
+    var cells = [];
+    for(var i = 0; i < lead; i++) cells.push('<span class="ihc-cell is-empty" aria-hidden="true"></span>');
     for(var day = 1; day <= count; day++){
       var jd = first + day - 1, inf = dayInfo(jd), cats = {};
       inf.ev.forEach(function(e){ cats[e.c] = 1; });
@@ -794,9 +795,12 @@
       var g = jdDate(jd).getUTCDate();
       var marks = ['eid','fast','qadr','school'].filter(function(c){ return cats[c]; }).map(lozenge).join('');
       var label = fmtG(jd, { weekday:'long', day:'numeric', month:'long' }) + ', ' + day + ' ' + names[mo - 1];
-      html += '<button type="button" class="' + cls + '" data-ihc-day="' + jd + '" aria-label="' + esc(label) + '"' + (jd === calState.sel ? ' aria-pressed="true"' : '') + '>'
-        + '<b>' + day + '</b><small>' + (g === 1 ? esc(fmtG(jd, { day:'numeric', month:'short' })) : g) + '</small><span class="ihc-marks">' + marks + '</span></button>';
+      cells.push('<button type="button" class="' + cls + '" data-ihc-day="' + jd + '" aria-label="' + esc(label) + '"' + (jd === calState.sel ? ' aria-pressed="true"' : '') + '>'
+        + '<b>' + day + '</b><small>' + (g === 1 ? esc(fmtG(jd, { day:'numeric', month:'short' })) : g) + '</small><span class="ihc-marks">' + marks + '</span></button>');
     }
+    while(cells.length % 7) cells.push('<span class="ihc-cell is-empty" aria-hidden="true"></span>');
+    var JW = ['sapph','emer','ameth','topaz','ruby','aqua'];
+    for(var w = 0; w < cells.length / 7; w++) html += '<div class="ihc-week w-' + JW[w % JW.length] + '">' + cells.slice(w * 7, w * 7 + 7).join('') + '</div>';
     html += '</div></div>';
     if(calState.offset !== 0) html += '<button type="button" class="ihc-back" data-ihc-today>' + esc(TT('Back to today')) + '</button>';
 
