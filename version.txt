@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      6bef66806ad045cd228722a87bf5bb570d993090
-short       6bef66806
+commit      f8bca93e9a2f924b3546d9cddd7decb81cd80931
+short       f8bca93e9
 branch      ccr-7543b8da-c7japh
-subject     Islamic calendar in the countdown card style (#290)
-built (UTC) 2026-12-16T08:48:18Z
+subject     Whole site works offline and on slow connections
+built (UTC) 2026-12-16T08:49:56Z
 assets      shrs-pwa-814c29b7e4
 pages       176
 
