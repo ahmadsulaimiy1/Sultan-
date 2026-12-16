@@ -60,3 +60,5 @@ D += [
 ("days","jours","ọjọ́"),
 ("No special observance on this day.","Aucune observance particulière ce jour-là.","Kò sí àkíyèsí pàtàkì kan ní ọjọ́ yìí."),
 ]
+
+D += [('Months of the Hijri year','Les mois de l’année hégirienne','Àwọn oṣù ọdún Hijri')]
