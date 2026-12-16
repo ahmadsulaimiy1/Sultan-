@@ -692,6 +692,24 @@
     container.innerHTML = '<div class="pc-hcal-month">' + monthLabel + '</div>' + html;
   }
 
+  // An option group that wraps onto a second line keeps a softly rounded frame
+  // instead of the pill, which would turn into an oval and cut in at the sides.
+  (function(){
+    var groups = root.querySelectorAll('.pc-segmented');
+    function check(){
+      groups.forEach(function(g){
+        var b = g.querySelectorAll('button'); if(!b.length) return;
+        var top = b[0].offsetTop, multi = false;
+        for(var i = 1; i < b.length; i++){ if(b[i].offsetTop > top + 4){ multi = true; break; } }
+        g.classList.toggle('is-multiline', multi);
+      });
+    }
+    if(window.ResizeObserver){ var ro = new ResizeObserver(check); groups.forEach(function(g){ ro.observe(g); }); }
+    window.addEventListener('resize', check);
+    root.addEventListener('click', function(){ setTimeout(check, 60); });
+    check();
+  })();
+
   // Language rows open the same page in that language, using the page's own hreflang links.
   root.querySelectorAll('[data-pc-alt]').forEach(function(a){
     var l = document.querySelector('link[rel="alternate"][hreflang="' + a.getAttribute('data-pc-alt') + '"]');

@@ -2356,3 +2356,7 @@ html[data-view="full"] .assistant-root .assistant-panel{width:calc(100vw / var(-
   html[data-night][lang]:not([data-ch-off]) .pc-drawer .pc-toggle-row{border-color:rgba(216,178,92,.22) !important;}
   html[lang]:not([data-ch-off]) .pc-segmented.pc-segmented-wrap{border-radius:22px !important;}
 }
+
+/* Option groups that wrap onto several lines: a softly rounded frame, never an oval */
+html[lang]:not(#_a):not(#_b):not(#_c) .pc-drawer .pc-segmented.is-multiline{border-radius:20px !important;}
+html[lang]:not(#_a):not(#_b):not(#_c) .pc-drawer .pc-segmented.pc-segmented-wrap{border-radius:20px !important;}

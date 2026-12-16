@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      262079c9b125875847536363e8102c12573df322
-short       262079c9b
+commit      4c4bec20e063f01f7e17338bed045c8b514618f2
+short       4c4bec20e
 branch      ccr-7543b8da-c7japh
-subject     Personalisation Centre fits on phones
-built (UTC) 2026-12-16T07:04:44Z
-assets      shrs-pwa-bd55d9c9cd
+subject     Centre option groups: no oval frames
+built (UTC) 2026-12-16T07:18:23Z
+assets      shrs-pwa-55e5a3c07f
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
