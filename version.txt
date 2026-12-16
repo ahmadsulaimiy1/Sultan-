@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      77d4ad9632ce60bb7f7a2892982ad41a351b780a
-short       77d4ad963
+commit      ccd95aed6495888f1cd4141e5dfcbbb78c95c482
+short       ccd95aed6
 branch      ccr-7543b8da-c7japh
-subject     Advanced Islamic calendar (#287)
-built (UTC) 2026-12-16T08:23:27Z
+subject     Bespoke Islamic almanac; staff names
+built (UTC) 2026-12-16T08:23:48Z
 assets      shrs-pwa-fe7f6fcc07
 pages       176
 
