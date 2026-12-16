@@ -62,3 +62,4 @@ D += [
 ]
 
 D += [('Months of the Hijri year','Les mois de l’année hégirienne','Àwọn oṣù ọdún Hijri')]
+D += [('Hijri calendar','Calendrier hégirien','Kàlẹ́ńdà Hijri')]
