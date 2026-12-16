@@ -3354,3 +3354,9 @@ html[data-night] .sx .sx-dir-off b{color:var(--a);}
 .sx .sx-std-vals li{font-size:14px;padding:9px 16px 8px;}
 .sx .sx-lod-title{margin:44px 0 18px;font:500 30px/1.2 var(--sx-serif);color:var(--sx-ink);}
 html[data-night] .sx .sx-lod-title{color:#F3ECDD;}
+
+/* Fee tables: each school's own jewel beside its name, matching the Academics page */
+.sx .sx-fees .sx-fee-grp[data-jewel] th::before{content:"";display:inline-block;width:9px;height:9px;margin-inline-end:12px;vertical-align:1px;transform:rotate(45deg);border-radius:2px;background:linear-gradient(135deg,var(--a),var(--b) 55%,var(--c));box-shadow:0 0 0 1.5px #EBD38A,0 0 0 3px rgba(60,6,14,.55),inset 0 1px 1px rgba(255,255,255,.6);}
+/* History record: the school's own entries in sapphire, beside gold (Press) and crimson (Registry) */
+.sx .hx-kind.is-school{color:#fff;border:0;background:linear-gradient(135deg,#3A6BD0,#1D4FAE 55%,#13398A);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px -2px rgba(13,42,102,.5);}
+html[data-night] .sx .hx-kind.is-school{color:#fff;background:linear-gradient(135deg,#3A6BD0,#1D4FAE 55%,#13398A);}
