@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      791df4b5d572fb5a107390c4dfe9c6c10950ee9a
-short       791df4b5d
+commit      0f5761a4d0f4b603741c99aae339622b08588a10
+short       0f5761a4d
 branch      ccr-7543b8da-c7japh
-subject     Offline admission form, offline Mursil, offline audio and video
-built (UTC) 2026-12-16T09:03:00Z
-assets      shrs-pwa-be83334969
+subject     Merge main
+built (UTC) 2026-12-16T12:21:01Z
+assets      shrs-pwa-5d5c775f44
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
