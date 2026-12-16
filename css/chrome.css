@@ -2365,3 +2365,96 @@ html[lang]:not(#_a):not(#_b):not(#_c) .pc-drawer .pc-segmented.pc-segmented-wrap
 html[lang]:not(#_a):not(#_b):not(#_c) .pc-panel[data-pc-panel="islamic"] .pc-hcal-legend{display:flex !important; flex-wrap:wrap; justify-content:center; gap:8px 22px !important;}
 html[lang]:not(#_a):not(#_b):not(#_c) .pc-panel[data-pc-panel="islamic"] .pc-hcal-key{display:inline-flex; align-items:center; gap:7px; white-space:nowrap;}
 html[dir="rtl"] .pc-panel[data-pc-panel="islamic"] .pc-hcal-dow span{font-size:10.5px !important; letter-spacing:0 !important; white-space:nowrap;}
+
+/* ================= The Islamic calendar (Personalisation Centre) ================= */
+.pc-drawer .ihc{--ih-gold:#B8923A;--ih-ruby:#9B1B2E;--ih-ameth:#7B4FC9;--ih-emer:#1E8A5A;--ih-sapph:#1D4FAE;--ih-topaz:#C98A12;
+  position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(180deg,#FFFFFF,#FBF8F1);
+  border:1.5px solid transparent;background:linear-gradient(180deg,#FFFFFF,#FBF8F1) padding-box,linear-gradient(135deg,#E9D49A,#B8923A 45%,#F3E2AE 70%,#A57F2A) border-box;
+  box-shadow:0 18px 36px -24px rgba(90,60,10,.45),inset 0 1px 0 rgba(255,255,255,.9);font-family:Inter,system-ui,sans-serif;color:#2A2520;}
+.pc-drawer .ihc button{font:inherit;color:inherit;cursor:pointer;}
+.pc-drawer .ihc-head{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;}
+.pc-drawer .ihc-nav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:0;padding:0;
+  background:radial-gradient(circle at 35% 30%,#FFF6DA,#E7CC86 55%,#B8923A);box-shadow:0 0 0 1px rgba(150,110,30,.45),0 6px 12px -6px rgba(90,60,10,.6),inset 0 1px 1px #fff;transition:transform .2s;}
+.pc-drawer .ihc-nav:hover{transform:translateY(-1px) scale(1.05);}
+.pc-drawer .ihc-nav svg{width:18px;height:18px;fill:none;stroke:#5A3E0C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+[dir="rtl"] .pc-drawer .ihc-nav svg{transform:scaleX(-1);}
+.pc-drawer .ihc-title{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;}
+.pc-drawer .ihc-month{font:700 17px/1.2 'Cinzel',serif;letter-spacing:.08em;color:#141414;text-transform:uppercase;}
+[dir="rtl"] .pc-drawer .ihc-month{font-family:'Amiri','Cairo',serif;letter-spacing:0;font-size:21px;text-transform:none;}
+.pc-drawer .ihc-greg{font-size:11.5px;color:#7A7266;letter-spacing:.02em;}
+.pc-drawer .ihc-badge{margin-top:3px;font:700 9.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:5px 10px 4px;border-radius:99px;
+  background:linear-gradient(135deg,#9A72E0,#6A3FB8 60%,#4A2788);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px -4px rgba(74,39,136,.6);}
+.pc-drawer .ihc-badge.is-ramadan{background:linear-gradient(135deg,#3FB57E,#1E8A5A 60%,#0F5A39);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 8px -4px rgba(15,90,57,.6);}
+[dir="rtl"] .pc-drawer .ihc-badge{letter-spacing:0;font-size:11px;}
+.pc-drawer .ihc-back{display:block;margin:10px auto 0;border:1px solid rgba(184,146,58,.5);background:#FFF9EA;border-radius:99px;padding:5px 14px;font-size:11.5px;font-weight:600;color:#8C6B22;}
+.pc-drawer .ihc-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0 6px;text-align:center;}
+.pc-drawer .ihc-dow span{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9A8A62;white-space:nowrap;overflow:hidden;}
+.pc-drawer .ihc-dow span.is-fri{color:var(--ih-ruby);}
+[dir="rtl"] .pc-drawer .ihc-dow span{letter-spacing:0;font-size:10px;}
+.pc-drawer .ihc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.pc-drawer .ihc-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:4px 0 6px;border-radius:13px;
+  background:#FBF9F4;border:1px solid #EFE7D4;transition:transform .18s,box-shadow .18s;}
+.pc-drawer .ihc-cell.is-empty{background:none;border:0;}
+.pc-drawer button.ihc-cell:hover{transform:translateY(-2px);box-shadow:0 8px 14px -10px rgba(90,60,10,.5);}
+.pc-drawer .ihc-cell b{font:600 16px/1 'Cormorant Garamond','Cormorant',Georgia,serif;color:#1E1A16;}
+.pc-drawer .ihc-cell small{font-size:8.5px;line-height:1;color:#A0978A;white-space:nowrap;}
+.pc-drawer .ihc-dots{display:flex;gap:2px;height:5px;margin-top:2px;}
+.pc-drawer .ihc-dots i{width:5px;height:5px;border-radius:50%;}
+.pc-drawer .d-eid{background:var(--ih-ameth);} .pc-drawer .d-fast{background:var(--ih-emer);} .pc-drawer .d-qadr{background:var(--ih-sapph);} .pc-drawer .d-school{background:var(--ih-topaz);}
+.pc-drawer .ihc-cell.is-fri b{color:var(--ih-ruby);}
+.pc-drawer .ihc-cell.is-fri{background:linear-gradient(180deg,#FFFBEF,#FBF3DC);border-color:#EAD9A6;}
+.pc-drawer .ihc-cell.is-ramadan{background:linear-gradient(180deg,#F1FAF5,#E3F3EA);border-color:#BFE0CD;}
+.pc-drawer .ihc-cell.is-eid{background:linear-gradient(180deg,#F7F2FD,#ECE2FA);border-color:#D6C4F2;}
+.pc-drawer .ihc-cell.is-past{opacity:.55;}
+.pc-drawer .ihc-cell.is-sel{box-shadow:0 0 0 2px #C9A24A,0 8px 14px -10px rgba(90,60,10,.6);opacity:1;}
+.pc-drawer .ihc-cell.is-today{background:radial-gradient(circle at 35% 25%,#D2455A,#9B1B2E 60%,#6E0F1C);border-color:transparent;opacity:1;
+  box-shadow:0 0 0 2px #E7CC86,0 10px 18px -10px rgba(110,15,28,.8);}
+.pc-drawer .ihc-cell.is-today b,.pc-drawer .ihc-cell.is-today small{color:#fff;}
+.pc-drawer .ihc-cell.is-today .ihc-dots i{box-shadow:0 0 0 1px #fff;}
+.pc-drawer .ihc-detail{margin-top:14px;padding:14px 14px 12px;border-radius:16px;background:#fff;border:1px solid #EFE7D4;border-inline-start:4px solid #C9A24A;}
+.pc-drawer .ihc-detail-date b{display:block;font:600 18px/1.25 'Cormorant Garamond',Georgia,serif;color:#141414;}
+.pc-drawer .ihc-detail-date span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#8C6B22;letter-spacing:.02em;}
+.pc-drawer .ihc-chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.pc-drawer .ihc-chips li{font-size:12px;font-weight:600;line-height:1.3;padding:5px 10px;border-radius:10px;border:1px solid;}
+.pc-drawer .c-jumuah{color:#7A5A12;background:#FFF6DC;border-color:#EBD28E;}
+.pc-drawer .c-eid{color:#4A2788;background:#F3EDFC;border-color:#D6C4F2;}
+.pc-drawer .c-fast{color:#0F5A39;background:#ECF7F1;border-color:#BFE0CD;}
+.pc-drawer .c-qadr{color:#13398A;background:#EDF2FC;border-color:#C3D3F2;}
+.pc-drawer .c-school{color:#7A4F06;background:#FFF3DF;border-color:#F0D29A;}
+.pc-drawer .c-none{color:#7A7266;background:#F7F5F0;border-color:#ECE6D8;font-weight:500;}
+.pc-drawer .ihc-note{margin:10px 0 0;font-size:12px;line-height:1.45;color:#0F5A39;}
+.pc-drawer .ihc-note.is-warn{color:#9B1B2E;font-weight:600;}
+.pc-drawer .ihc-up{margin-top:14px;}
+.pc-drawer .ihc-up h4{margin:0 0 8px;font:700 10.5px/1 'Cinzel',serif;letter-spacing:.16em;text-transform:uppercase;color:#8C6B22;}
+[dir="rtl"] .pc-drawer .ihc-up h4{font-family:'Cairo',sans-serif;letter-spacing:0;font-size:13px;}
+.pc-drawer .ihc-up ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+.pc-drawer .ihc-up li{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t n" "d n";gap:2px 10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid;border-inline-start-width:4px;cursor:pointer;transition:transform .18s;}
+.pc-drawer .ihc-up li:hover{transform:translateX(2px);}
+.pc-drawer .ihc-up-t{grid-area:t;font-size:12.5px;font-weight:700;}
+.pc-drawer .ihc-up-d{grid-area:d;font-size:11px;opacity:.8;}
+.pc-drawer .ihc-up-n{grid-area:n;font:700 11px/1 Inter,sans-serif;padding:6px 9px;border-radius:99px;background:rgba(255,255,255,.75);white-space:nowrap;}
+.pc-drawer .ihc-key{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;}
+.pc-drawer .ihc-key li{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;background:none !important;border:0 !important;padding:0;}
+.pc-drawer .ihc-key li::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;}
+.pc-drawer .ihc-key li.c-jumuah{color:#A57F2A;} .pc-drawer .ihc-key li.c-today{color:#9B1B2E;}
+.pc-drawer .ihc-foot{margin:12px 0 0;font-size:10.5px;line-height:1.45;color:#8A8276;text-align:center;font-style:italic;}
+/* Night */
+html[data-night] .pc-drawer .ihc{background:linear-gradient(180deg,#121826,#0B0F1A) padding-box,linear-gradient(135deg,#8C6B22,#D8B25C 45%,#6E5418) border-box;color:#E4DED0;}
+html[data-night] .pc-drawer .ihc-month,html[data-night] .pc-drawer .ihc-detail-date b,html[data-night] .pc-drawer .ihc-cell b{color:#F2ECDD;}
+html[data-night] .pc-drawer .ihc-cell{background:#151C2C;border-color:#232D44;}
+html[data-night] .pc-drawer .ihc-cell.is-fri{background:#1E1C17;border-color:#4A3D1C;}
+html[data-night] .pc-drawer .ihc-cell.is-fri b{color:#F08A98;}
+html[data-night] .pc-drawer .ihc-cell.is-ramadan{background:#10231B;border-color:#1F4A35;}
+html[data-night] .pc-drawer .ihc-cell.is-eid{background:#1C1630;border-color:#3D2E66;}
+html[data-night] .pc-drawer .ihc-detail{background:#121826;border-color:#232D44;}
+html[data-night] .pc-drawer .ihc-back{background:#1E1C17;color:#E2C377;}
+html[data-night] .pc-drawer .c-jumuah{color:#E2C377;background:#2A2416;border-color:#5A4A1E;}
+html[data-night] .pc-drawer .c-eid{color:#CDB6F5;background:#211A38;border-color:#3D2E66;}
+html[data-night] .pc-drawer .c-fast{color:#8FD9B2;background:#10231B;border-color:#1F4A35;}
+html[data-night] .pc-drawer .c-qadr{color:#A8C1F2;background:#121D36;border-color:#24396A;}
+html[data-night] .pc-drawer .c-school{color:#F0C77A;background:#2A2010;border-color:#5A4318;}
+html[data-night] .pc-drawer .c-none{color:#B8B1A3;background:#151C2C;border-color:#232D44;}
+html[data-night] .pc-drawer .ihc-up-n{background:rgba(0,0,0,.25);}
+@media (max-width:380px){.pc-drawer .ihc{padding:14px 10px 12px;}.pc-drawer .ihc-grid,.pc-drawer .ihc-dow{gap:3px;}.pc-drawer .ihc-cell{min-height:44px;border-radius:10px;}.pc-drawer .ihc-cell b{font-size:14.5px;}.pc-drawer .ihc-cell small{font-size:7.5px;}}
+.pc-drawer .ihc-cell b,.pc-drawer .ihc-detail-date b,.pc-drawer .ihc-month{font-variant-numeric:lining-nums tabular-nums;}
+.pc-drawer .ihc .ihc-back{font-size:11.5px;font-weight:600;line-height:1.2;}
