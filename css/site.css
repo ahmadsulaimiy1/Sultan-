@@ -3288,3 +3288,19 @@ html[data-pc-progress="off"] .pc-progress{display:none;}
 .mw-form button{height:38px;padding:0 14px;border:0;border-radius:10px;background:linear-gradient(180deg,#F7E6B0,#C6A15B);color:#5A0C18;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;}
 @media (max-width:520px){.mw{left:10px;bottom:10px;width:calc(100vw - 86px);}[dir="rtl"] .mw{right:10px;}.mw-card{padding:16px 16px 14px;}}
 .mw-form[hidden],.mw-link[hidden]{display:none !important;}
+/* Sapphire enamel: the house's second jewel. Crimson leads, gold frames, sapphire marks office and distinction. */
+.sx{--sx-sapph-enamel:linear-gradient(160deg,#2F5FC4 0%,#1D4FAE 38%,#13398A 70%,#0D2A66 100%);}
+.sx .sx-founder-offices li{position:relative;overflow:hidden;padding:10px 20px 9px;color:#F7F1E1;font:600 13.5px/1.3 var(--sx-sans);letter-spacing:.02em;
+  border:1.5px solid transparent;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%) padding-box,var(--sx-sapph-enamel) padding-box,var(--sx-metal) border-box;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -2px 4px rgba(4,16,48,.45) inset,0 10px 22px -10px rgba(13,42,102,.55),0 2px 4px rgba(13,42,102,.18);text-shadow:0 1px 1px rgba(4,16,48,.45);}
+.sx .sx-founder-offices li::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-50%;width:28%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:sxSapphSheen 7s ease-in-out infinite;pointer-events:none;}
+.sx .sx-founder-offices li:nth-child(2)::after{animation-delay:3.5s;}
+@keyframes sxSapphSheen{0%,70%{left:-50%}100%{left:130%}}
+.sx .sx-founder-cr{color:#1D4FAE;}
+/* People cards: one rhythm. Office tags and credentials in sapphire; the Chairman alone in crimson. School cards that link elsewhere keep their own colours. */
+.sx div.sx-tile.sx-person:not([data-jewel="ruby"]){--a:var(--sapph-a);--b:var(--sapph-b);--c:var(--sapph-c);}
+/* Depth: tiles rise on a soft sapphire-tinted shadow */
+.sx .sx-tile.sx-person{box-shadow:var(--sx-glass),0 18px 36px -24px rgba(13,42,102,.35);}
+html[data-night] .sx .sx-founder-cr{color:#8FB2F5;}
+@media (prefers-reduced-motion:reduce) and (scripting:none){.sx .sx-founder-offices li::after{animation:none}}
+html[data-pc-motion="reduced"] .sx .sx-founder-offices li::after{animation:none}
