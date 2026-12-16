@@ -688,7 +688,7 @@
     'Fasting six days of Shawwal is recommended.':'يُستحب صيام ستة أيام من شوال.',
     'Second term resumes':'استئناف الفصل الدراسي الثاني',
     'Calculated by the Umm al-Qura calendar. Ramadan and the two Eids follow the moon-sighting announcement in Nigeria.':'محسوب وفق تقويم أم القرى. يتبع رمضان والعيدان إعلان رؤية الهلال في نيجيريا.',
-    'today':'اليوم','tomorrow':'غداً','in':'بعد','days':'يوماً','No special observance on this day.':'لا مناسبة خاصة في هذا اليوم.'
+    'Months of the Hijri year':'أشهر السنة الهجرية','today':'اليوم','tomorrow':'غداً','in':'بعد','days':'يوماً','No special observance on this day.':'لا مناسبة خاصة في هذا اليوم.'
   };
   function TT(s){ if(HL === 'ar') return AR_T[s] || s; try { return window.__uiT ? window.__uiT(s) : s; } catch(e){ return s; } }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -712,13 +712,34 @@
     if(m === 1 && d === 10){ ev.push({ c:'eid', t:'Day of Ashura' }); ev.push({ c:'fast', t:'Day of Ashura' }); }
     if(m !== 9 && d >= 13 && d <= 15 && !forbidden) ev.push({ c:'fast', t:'The White Days (13th to 15th)' });
     SCHOOL_EVENTS.forEach(function(e){ if(isoToJD(e.iso) === jd) ev.push({ c:'school', t:(e.title[HL] || TT(e.title.en)), raw:true }); });
-    if(wd === 5) ev.unshift({ c:'jumuah', t:'Jumu\'ah' });
     var sunnah = (!forbidden && m !== 9 && (wd === 1 || wd === 4)) ? (wd === 1 ? 'Sunnah fast (Monday)' : 'Sunnah fast (Thursday)') : null;
     return { h:h, wd:wd, ev:ev, forbidden:forbidden, sunnah:sunnah };
   }
 
-  var CATS = [['jumuah','Jumu\'ah'],['eid','Eid & sacred days'],['fast','Recommended fasting'],['qadr','Laylat al-Qadr'],['school','School']];
+  var CATS = [['eid','Eid & sacred days'],['fast','Recommended fasting'],['qadr','Laylat al-Qadr'],['school','School']];
   var calState = { offset:0, sel:null };
+  var MAX_OFF = 12;
+  function yearSuffix(){ return HL === 'ar' ? ' هـ' : HL === 'en' ? ' AH' : ' H'; }
+
+  // The moon as it stands on a given day of the Hijri month: a real phase,
+  // drawn with the terminator arc, waxing on the right and waning on the left.
+  function moonSVG(hDay, size){
+    var R = 30, cx = 32, cy = 32, p = ((hDay - 0.4) / 29.53) % 1;
+    var rx = Math.abs(Math.cos(2 * Math.PI * p)) * R, wax = p < 0.5;
+    var s1 = wax ? 1 : 0, s2 = wax ? (p < 0.25 ? 0 : 1) : (p < 0.75 ? 0 : 1);
+    var lit = 'M' + cx + ' ' + (cy - R) + 'A' + R + ' ' + R + ' 0 0 ' + s1 + ' ' + cx + ' ' + (cy + R) + 'A' + rx.toFixed(2) + ' ' + R + ' 0 0 ' + s2 + ' ' + cx + ' ' + (cy - R) + 'Z';
+    return '<svg class="ihc-moon" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true">'
+      + '<defs><radialGradient id="ihcMD" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="var(--ih-moon-d1)"/><stop offset="1" stop-color="var(--ih-moon-d2)"/></radialGradient>'
+      + '<radialGradient id="ihcML" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".55" stop-color="#F4E6C0"/><stop offset="1" stop-color="#D9BD7A"/></radialGradient></defs>'
+      + '<circle cx="32" cy="32" r="31.4" fill="none" stroke="var(--ih-gold)" stroke-opacity=".55" stroke-width=".8"/>'
+      + '<circle cx="32" cy="32" r="' + R + '" fill="url(#ihcMD)"/><path d="' + lit + '" fill="url(#ihcML)"/>'
+      + '<circle cx="23" cy="27" r="3.2" fill="#000" fill-opacity=".05"/><circle cx="38" cy="40" r="4.4" fill="#000" fill-opacity=".045"/><circle cx="40" cy="22" r="2" fill="#000" fill-opacity=".05"/></svg>';
+  }
+  function lozenge(c){ return '<i class="ihc-lz l-' + c + '" aria-hidden="true"></i>'; }
+  function daysWord(n){
+    if(HL === 'ar') return n === 2 ? 'يومان' : (n <= 10 ? 'أيام' : 'يوماً');
+    return TT('days');
+  }
 
   function renderHijriCalendar(todayH){
     var container = root.querySelector('[data-pc-hijri-calendar]');
@@ -730,43 +751,72 @@
     while(mo > 12){ mo -= 12; y++; } while(mo < 1){ mo += 12; y--; }
     var first = hijriToJD(y, mo, 1), count = daysInHijriMonth(y, mo), lead = jdWeekday(first);
     var names = HL === 'ar' ? HIJRI_MONTHS_AR : HIJRI_MONTHS_EN;
-    var gSpan = fmtG(first, { month:'short', year:'numeric' }) + ' – ' + fmtG(first + count - 1, { month:'short', year:'numeric' });
-    if(fmtG(first, { month:'short', year:'numeric' }) === fmtG(first + count - 1, { month:'short', year:'numeric' })) gSpan = fmtG(first, { month:'long', year:'numeric' });
+    var gA = fmtG(first, { month:'long', year:'numeric' }), gB = fmtG(first + count - 1, { month:'long', year:'numeric' });
+    var gSpan = gA === gB ? gA : fmtG(first, { month:'long' }) + ' – ' + gB;
+    if(gA.slice(-4) !== gB.slice(-4)) gSpan = gA + ' – ' + gB;
     var sacred = [1,7,11,12].indexOf(mo) > -1, badge = mo === 9 ? TT('Month of fasting') : sacred ? TT('Sacred month') : '';
     var dows = [];
     for(var k = 0; k < 7; k++) dows.push(fmtG(2440588 + 3 + k, { weekday:'short' })); // 4 Jan 1970 was a Sunday
-    var html = '<div class="ihc">';
-    html += '<div class="ihc-head"><button type="button" class="ihc-nav" data-ihc-nav="-1" aria-label="' + esc(TT('Previous month')) + '"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>'
-      + '<div class="ihc-title"><span class="ihc-month">' + esc(names[mo - 1] + ' ' + y + (HL === 'ar' ? ' هـ' : 'H')) + '</span><span class="ihc-greg">' + esc(gSpan) + '</span>'
-      + (badge ? '<span class="ihc-badge' + (mo === 9 ? ' is-ramadan' : '') + '">' + esc(badge) + '</span>' : '') + '</div>'
-      + '<button type="button" class="ihc-nav" data-ihc-nav="1" aria-label="' + esc(TT('Next month')) + '"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>';
-    if(calState.offset !== 0) html += '<button type="button" class="ihc-back" data-ihc-today>' + esc(TT('Back to today')) + '</button>';
-    html += '<div class="ihc-dow">' + dows.map(function(d, i){ return '<span' + (i === 5 ? ' class="is-fri"' : '') + '>' + esc(d) + '</span>'; }).join('') + '</div><div class="ihc-grid">';
-    for(var i = 0; i < lead; i++) html += '<span class="ihc-cell is-empty"></span>';
+    var chevL = '<svg viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>', chevR = '<svg viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>';
+    var html = '<div class="ihc' + (mo === 9 ? ' is-ramadan' : '') + '">';
+
+    // Frontispiece: the month as a title plate
+    html += '<div class="ihc-plate">'
+      + '<button type="button" class="ihc-nav is-prev" data-ihc-nav="-1"' + (calState.offset <= -MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Previous month')) + '">' + chevL + '</button>'
+      + '<div class="ihc-title">'
+      + '<span class="ihc-ar" lang="ar">' + esc(HIJRI_MONTHS_AR[mo - 1]) + '</span>'
+      + '<span class="ihc-rule" aria-hidden="true"><i></i><b></b><i></i></span>'
+      + '<span class="ihc-month">' + esc((HL === 'ar' ? '' : names[mo - 1] + ' ') + y + yearSuffix()) + '</span>'
+      + '<span class="ihc-greg">' + esc(gSpan) + '</span>'
+      + (badge ? '<span class="ihc-badge' + (mo === 9 ? ' is-ramadan' : '') + '"><i></i>' + esc(badge) + '<i></i></span>' : '')
+      + '</div>'
+      + '<button type="button" class="ihc-nav is-next" data-ihc-nav="1"' + (calState.offset >= MAX_OFF ? ' disabled' : '') + ' aria-label="' + esc(TT('Next month')) + '">' + chevR + '</button>'
+      + '</div>';
+
+    // The twelve months of this Hijri year
+    var th = jdToHijri(jdToday);
+    html += '<div role="navigation" class="ihc-rail" aria-label="' + esc(TT('Months of the Hijri year')) + '">';
+    for(var r = 1; r <= 12; r++){
+      var off = (y - th.year) * 12 + (r - th.month), out = Math.abs(off) > MAX_OFF;
+      html += '<button type="button" class="ihc-rm' + (r === mo ? ' is-on' : '') + ([1,7,11,12].indexOf(r) > -1 ? ' is-sacred' : '') + (r === 9 ? ' is-ram' : '') + (off === 0 ? ' is-now' : '') + '"'
+        + (out ? ' disabled' : ' data-ihc-off="' + off + '"') + (r === mo ? ' aria-current="true"' : '') + '>' + esc(names[r - 1]) + '</button>';
+    }
+    html += '</div>';
+
+    // The month
+    html += '<div class="ihc-sheet"><div class="ihc-dow">' + dows.map(function(d){ return '<span>' + esc(d) + '</span>'; }).join('') + '</div><div class="ihc-grid">';
+    for(var i = 0; i < lead; i++) html += '<span class="ihc-cell is-empty" aria-hidden="true"></span>';
     for(var day = 1; day <= count; day++){
       var jd = first + day - 1, inf = dayInfo(jd), cats = {};
       inf.ev.forEach(function(e){ cats[e.c] = 1; });
-      var cls = 'ihc-cell' + (jd === jdToday ? ' is-today' : '') + (jd < jdToday ? ' is-past' : '') + (jd === calState.sel ? ' is-sel' : '')
-        + (cats.eid ? ' is-eid' : '') + (mo === 9 ? ' is-ramadan' : '') + (inf.wd === 5 ? ' is-fri' : '');
+      if(mo === 9) delete cats.fast;
+      var cls = 'ihc-cell' + (jd === jdToday ? ' is-today' : '') + (jd < jdToday ? ' is-past' : '') + (jd === calState.sel ? ' is-sel' : '') + (cats.eid ? ' is-eid' : '');
       var g = jdDate(jd).getUTCDate();
-      var dots = ['eid','fast','qadr','school'].filter(function(c){ return cats[c]; }).map(function(c){ return '<i class="d-' + c + '"></i>'; }).join('');
-      html += '<button type="button" class="' + cls + '" data-ihc-day="' + jd + '"><b>' + day + '</b><small>' + (g === 1 ? fmtG(jd, { day:'numeric', month:'short' }) : g) + '</small><span class="ihc-dots">' + dots + '</span></button>';
+      var marks = ['eid','fast','qadr','school'].filter(function(c){ return cats[c]; }).map(lozenge).join('');
+      var label = fmtG(jd, { weekday:'long', day:'numeric', month:'long' }) + ', ' + day + ' ' + names[mo - 1];
+      html += '<button type="button" class="' + cls + '" data-ihc-day="' + jd + '" aria-label="' + esc(label) + '"' + (jd === calState.sel ? ' aria-pressed="true"' : '') + '>'
+        + '<b>' + day + '</b><small>' + (g === 1 ? esc(fmtG(jd, { day:'numeric', month:'short' })) : g) + '</small><span class="ihc-marks">' + marks + '</span></button>';
     }
-    html += '</div>';
-    // the selected day
+    html += '</div></div>';
+    if(calState.offset !== 0) html += '<button type="button" class="ihc-back" data-ihc-today>' + esc(TT('Back to today')) + '</button>';
+
+    // The selected day, as a folio
     var sj = calState.sel, si = dayInfo(sj);
-    html += '<div class="ihc-detail"><div class="ihc-detail-date"><b>' + esc(fmtG(sj, { weekday:'long', day:'numeric', month:'long', year:'numeric' })) + '</b><span>' + esc(si.h.day + ' ' + names[si.h.month - 1] + ' ' + si.h.year + (HL === 'ar' ? ' هـ' : 'H')) + '</span></div><ul class="ihc-chips">';
-    var seen = {};
-    si.ev.forEach(function(e){ var key = e.c + e.t; if(seen[key]) return; seen[key] = 1; html += '<li class="c-' + e.c + '">' + esc(e.raw ? e.t : TT(e.t)) + '</li>'; });
-    if(si.sunnah) html += '<li class="c-fast">' + esc(TT(si.sunnah)) + '</li>';
-    if(!si.ev.length && !si.sunnah) html += '<li class="c-none">' + esc(TT('No special observance on this day.')) + '</li>';
-    html += '</ul>';
+    html += '<div class="ihc-folio">' + moonSVG(si.h.day, 64)
+      + '<div class="ihc-folio-body"><span class="ihc-folio-g">' + esc(fmtG(sj, { weekday:'long', day:'numeric', month:'long', year:'numeric' })) + '</span>'
+      + '<span class="ihc-folio-h"><b lang="ar">' + esc(si.h.day + ' ' + HIJRI_MONTHS_AR[si.h.month - 1] + ' ' + si.h.year + ' هـ') + '</b>'
+      + (HL === 'ar' ? '' : '<em>' + esc(si.h.day + ' ' + names[si.h.month - 1] + ' ' + si.h.year + yearSuffix()) + '</em>') + '</span>';
+    var seen = {}, items = [];
+    si.ev.forEach(function(e){ var key = e.c + e.t; if(seen[key]) return; seen[key] = 1; items.push('<li>' + lozenge(e.c) + '<span>' + esc(e.raw ? e.t : TT(e.t)) + '</span></li>'); });
+    if(si.sunnah) items.push('<li>' + lozenge('fast') + '<span>' + esc(TT(si.sunnah)) + '</span></li>');
+    html += items.length ? '<ul class="ihc-obs">' + items.join('') + '</ul>' : '<p class="ihc-quiet">' + esc(TT('No special observance on this day.')) + '</p>';
     if(si.forbidden) html += '<p class="ihc-note is-warn">' + esc(TT('Fasting is not permitted on this day.')) + '</p>';
     if(si.h.month === 10 && !si.forbidden) html += '<p class="ihc-note">' + esc(TT('Fasting six days of Shawwal is recommended.')) + '</p>';
-    html += '</div>';
-    // coming up
+    html += '</div></div>';
+
+    // Coming up, as a timeline
     var up = [], have = {};
-    for(var j = jdToday + 1; j < jdToday + 400 && up.length < 5; j++){
+    for(var j = jdToday + 1; j < jdToday + 400 && up.length < 6; j++){
       var hh = jdToHijri(j), lab = null, c = null;
       if(hh.month === 9 && hh.day === 1){ lab = 'Ramadan begins'; c = 'fast'; }
       else if(hh.month === 9 && hh.day === 21){ lab = 'Last ten nights of Ramadan begin'; c = 'qadr'; }
@@ -779,26 +829,36 @@
       if(lab && !have[lab]){ have[lab] = 1; up.push({ jd:j, t:lab, c:c }); }
     }
     up.sort(function(a, b){ return a.jd - b.jd; });
-    html += '<div class="ihc-up"><h4>' + esc(TT('Coming up')) + '</h4><ol>' + up.slice(0, 5).map(function(u){
-      var n = u.jd - jdToday, when = n === 1 ? TT('tomorrow') : (HL === 'ar' ? 'بعد ' + n + ' يوماً' : HL === 'yo' ? 'ní ọjọ́ ' + n : TT('in') + ' ' + n + ' ' + TT('days'));
-      return '<li class="c-' + u.c + '" data-ihc-go="' + u.jd + '"><span class="ihc-up-t">' + esc(u.raw ? u.t : TT(u.t)) + '</span><span class="ihc-up-d">' + esc(fmtG(u.jd, { weekday:'short', day:'numeric', month:'short' })) + '</span><span class="ihc-up-n">' + esc(when) + '</span></li>';
+    html += '<div class="ihc-up"><h4><span>' + esc(TT('Coming up')) + '</span></h4><ol>' + up.slice(0, 5).map(function(u){
+      var n = u.jd - jdToday, uh = jdToHijri(u.jd);
+      var count = n === 1 ? '<span class="ihc-up-n is-word">' + esc(TT('tomorrow')) + '</span>' : '<span class="ihc-up-n"><b>' + n + '</b><small>' + esc(daysWord(n)) + '</small></span>';
+      return '<li class="l-' + u.c + '"><button type="button" data-ihc-go="' + u.jd + '">' + lozenge(u.c)
+        + '<span class="ihc-up-t"><b>' + esc(u.raw ? u.t : TT(u.t)) + '</b><small>' + esc(fmtG(u.jd, { weekday:'short', day:'numeric', month:'long' }) + ' · ' + uh.day + ' ' + names[uh.month - 1]) + '</small></span>'
+        + count + '</button></li>';
     }).join('') + '</ol></div>';
-    html += '<ul class="ihc-key">' + CATS.map(function(c){ return '<li class="c-' + c[0] + '">' + esc(TT(c[1])) + '</li>'; }).join('') + '<li class="c-today">' + esc(TT('Today')) + '</li></ul>';
-    html += '<p class="ihc-foot">' + esc(TT('Calculated by the Umm al-Qura calendar. Ramadan and the two Eids follow the moon-sighting announcement in Nigeria.')) + '</p></div>';
+
+    html += '<div class="ihc-foot"><ul class="ihc-key">' + CATS.map(function(c){ return '<li>' + lozenge(c[0]) + esc(TT(c[1])) + '</li>'; }).join('') + '<li><i class="ihc-lz l-today" aria-hidden="true"></i>' + esc(TT('Today')) + '</li></ul>'
+      + '<p>' + esc(TT('Calculated by the Umm al-Qura calendar. Ramadan and the two Eids follow the moon-sighting announcement in Nigeria.')) + '</p></div></div>';
+    var railScroll = container.querySelector('.ihc-rail');
     container.innerHTML = html;
+    var rail = container.querySelector('.ihc-rail'), on = rail && rail.querySelector('.is-on');
+    if(rail && on){
+      var target = on.offsetLeft - (rail.clientWidth - on.offsetWidth) / 2;
+      if(railScroll) rail.scrollLeft = railScroll.scrollLeft;
+      try { rail.scrollTo({ left:target, behavior:railScroll ? 'smooth' : 'auto' }); } catch(e){ rail.scrollLeft = target; }
+    }
   }
 
   (function(){
     var container = root.querySelector('[data-pc-hijri-calendar]');
     if(!container) return;
+    function firstOf(off){ var th = jdToHijri(todayJD()), ny = th.year, nm = th.month + off; while(nm > 12){ nm -= 12; ny++; } while(nm < 1){ nm += 12; ny--; } return hijriToJD(ny, nm, 1); }
+    function go(off){ calState.offset = Math.max(-MAX_OFF, Math.min(MAX_OFF, off)); calState.sel = calState.offset === 0 ? todayJD() : firstOf(calState.offset); }
     container.addEventListener('click', function(e){
-      var t = e.target.closest('[data-ihc-nav],[data-ihc-day],[data-ihc-today],[data-ihc-go]'); if(!t) return;
+      var t = e.target.closest('[data-ihc-nav],[data-ihc-off],[data-ihc-day],[data-ihc-today],[data-ihc-go]'); if(!t || t.disabled) return;
       var th = jdToHijri(todayJD());
-      if(t.hasAttribute('data-ihc-nav')){
-        calState.offset = Math.max(-12, Math.min(12, calState.offset + (+t.getAttribute('data-ihc-nav'))));
-        if(calState.offset === 0){ calState.sel = todayJD(); }
-        else { var ny = th.year, nm = th.month + calState.offset; while(nm > 12){ nm -= 12; ny++; } while(nm < 1){ nm += 12; ny--; } calState.sel = hijriToJD(ny, nm, 1); }
-      }
+      if(t.hasAttribute('data-ihc-nav')) go(calState.offset + (+t.getAttribute('data-ihc-nav')));
+      else if(t.hasAttribute('data-ihc-off')) go(+t.getAttribute('data-ihc-off'));
       else if(t.hasAttribute('data-ihc-today')){ calState.offset = 0; calState.sel = todayJD(); }
       else if(t.hasAttribute('data-ihc-day')){ calState.sel = +t.getAttribute('data-ihc-day'); }
       else if(t.hasAttribute('data-ihc-go')){
@@ -806,6 +866,8 @@
         calState.offset = (gh.year - th.year) * 12 + (gh.month - th.month); calState.sel = gj;
       }
       renderHijriCalendar(th);
+      var f = container.querySelector(t.hasAttribute('data-ihc-day') ? '.ihc-cell.is-sel' : t.hasAttribute('data-ihc-off') ? '.ihc-rm.is-on' : '.ihc-nav' + (t.classList.contains('is-prev') ? '.is-prev' : '.is-next'));
+      if(f && e.detail === 0 && !t.hasAttribute('data-ihc-go') && !t.hasAttribute('data-ihc-today')) try { f.focus({ preventScroll:true }); } catch(err){}
     });
     try {
       fetch('/data/events.json', { headers:{ accept:'application/json' } }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){

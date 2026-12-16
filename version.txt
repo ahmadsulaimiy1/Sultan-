@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8a784110083cc8f299abf36f04583f86521a866d
-short       8a7841100
+commit      77d4ad9632ce60bb7f7a2892982ad41a351b780a
+short       77d4ad963
 branch      ccr-7543b8da-c7japh
-subject     Advanced Islamic calendar
-built (UTC) 2026-12-16T08:16:56Z
-assets      shrs-pwa-afd2c7de19
+subject     Advanced Islamic calendar (#287)
+built (UTC) 2026-12-16T08:23:27Z
+assets      shrs-pwa-fe7f6fcc07
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
