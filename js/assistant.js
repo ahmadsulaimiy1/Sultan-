@@ -335,6 +335,56 @@
       wa: 'Kọ sí ọ́fíìsì lórí WhatsApp', call: 'Pe ọ́fíìsì', mail: 'Fi ímeèlì ránṣẹ́ sí wa'
     }
   };
+  // More of what families ask, answered from the school's own published
+  // information, so Mursil can still help when there is no connection.
+  (function(){
+    var X = {
+      en: [
+        [/phone|call|whatsapp|contact|email|reach|number/i, 'You can reach the school office on +234 807 374 7650 (calls and WhatsApp) or at info@shroyalschools.com. WhatsApp is the quickest, and the office usually replies the same working day.', [['Contact','contact/']]],
+        [/which school|four schools|schools do you|campus(es)?\b|nursery|primary|creche|kindergarten/i, 'Sultan Hanafi has four schools on two campuses in Ikorodu: the Nursery & Primary School and the School of Islamic & Arabic Studies on the Imowonla campus, and the Royal College and the Qur’an College at the AP Bus Stop campus. The Nursery & Primary School takes children from the creche to Primary 5.', [['The four schools','academics/']]],
+        [/royal college|secondary|jss|sss|waec|neco/i, 'Sultan Hanafi Royal College is the secondary school, JSS 1 to SSS 3, for day students and boarders. Its Principal is Dr. Adegoke Musa Olatunji.', [['Royal College','academics/royal-college/']]],
+        [/islamic studies|arabic studies|islamiyy|madrasa|weekend/i, 'The School of Islamic & Arabic Studies teaches the Qur’an, Arabic and the Islamic sciences, on the Imowonla campus.', [['Islamic & Arabic Studies','academics/arabic-islamic-studies/']]],
+        [/approv|licen|registered|accredit|government|ministry/i, 'On Thursday, 15 October 2026 the Lagos State Ministry of Basic and Secondary Education presented Sultan Hanafi Royal Schools with its provisional approval letter.', [['The approval','news/provisional-approval/']]],
+        [/job|career|vacanc|cv|employ|teach here|work (here|with)/i, 'The school recruits educators for the Royal College, the Nursery & Primary School and the Qur’an and Islamic studies, as well as support staff. You can apply on the Careers page with your CV attached.', [['Careers','careers/']]],
+        [/founder|chairman|proprietor|owner|head of school|principal|head teacher/i, 'The school was founded by Mr. Zakariya Olanrewaju Anofi, Chairman of the Board of Governors and Head of Schools. The Principal of the Royal College is Dr. Adegoke Musa Olatunji, and the Head Teacher of the Nursery & Primary School is Mrs. Mariam Tope AbdulKareem.', [['Governance and leadership','about/governance/']]],
+        [/result|portal|login|report card|password/i, 'Parents and students sign in to the school portal for results, notices and fees. The portal needs an internet connection, because it shows each family’s private records.', [['Parent portal','/portal/login/']]]
+      ],
+      ar: [
+        [/هاتف|اتصال|واتساب|تواصل|بريد|رقم/i, 'يمكنكم التواصل مع مكتب المدرسة على الرقم ‎+234 807 374 7650‎ (اتصال وواتساب) أو عبر info@shroyalschools.com. واتساب هو الأسرع، ويرد المكتب عادة في يوم العمل نفسه.', [['اتصل بنا','contact/']]],
+        [/أي مدرسة|المدارس|الحرم|الروضة|الحضانة|الابتدائي/i, 'لمدارس السلطان حنفي أربع مدارس في حرمين في إيكورودو: مدرسة الحضانة والابتدائية ومدرسة الدراسات الإسلامية والعربية في حرم إيموونلا، والكلية الملكية وكلية القرآن في حرم موقف AP. وتقبل مدرسة الحضانة والابتدائية الأطفال من الحضانة حتى الصف الخامس الابتدائي.', [['المدارس الأربع','academics/']]],
+        [/الكلية الملكية|الثانوي|المتوسط/i, 'كلية السلطان حنفي الملكية هي المدرسة الثانوية من JSS 1 إلى SSS 3، للطلاب النهاريين والداخليين، ومديرها الدكتور أديغوكي موسى أولاتونجي.', [['الكلية الملكية','academics/royal-college/']]],
+        [/ترخيص|موافقة|اعتماد|الحكومة|الوزارة/i, 'في يوم الخميس 15 أكتوبر 2026 سلّمت وزارة التعليم الأساسي والثانوي بولاية لاغوس مدارسَ السلطان حنفي الملكية خطابَ الموافقة المؤقتة.', [['الموافقة','news/provisional-approval/']]],
+        [/وظيف|توظيف|عمل|سيرة/i, 'توظف المدرسة معلمين للكلية الملكية ومدرسة الحضانة والابتدائية والدراسات القرآنية والإسلامية، إضافة إلى موظفي الدعم. يمكنكم التقديم في صفحة الوظائف مع إرفاق السيرة الذاتية.', [['الوظائف','careers/']]],
+        [/المؤسس|رئيس مجلس|المالك|المدير/i, 'أسّس المدارسَ السيد زكريا أولانريواجو أنوفي، رئيس مجلس الأمناء ومدير المدارس. ومدير الكلية الملكية الدكتور أديغوكي موسى أولاتونجي.', [['الحوكمة والقيادة','about/governance/']]],
+        [/نتيج|البوابة|دخول|كلمة المرور/i, 'يدخل أولياء الأمور والطلاب إلى بوابة المدرسة لمتابعة النتائج والإعلانات والرسوم. وتحتاج البوابة إلى اتصال بالإنترنت لأنها تعرض السجلات الخاصة بكل أسرة.', [['بوابة أولياء الأمور','/portal/login/']]]
+      ],
+      fr: [
+        [/téléphone|telephone|appeler|whatsapp|contact|e-?mail|numéro/i, 'Vous pouvez joindre le secrétariat au +234 807 374 7650 (appels et WhatsApp) ou à info@shroyalschools.com. WhatsApp est le plus rapide ; le bureau répond en général le jour ouvrable même.', [['Contact','contact/']]],
+        [/quelle école|quatre écoles|campus|maternelle|crèche|primaire/i, 'Sultan Hanafi compte quatre écoles sur deux campus à Ikorodu : l’école maternelle et primaire et l’école d’études islamiques et arabes sur le campus d’Imowonla, le Royal College et le Qur’an College sur le campus d’AP Bus Stop. L’école maternelle et primaire accueille les enfants de la crèche au Primary 5.', [['Les quatre écoles','academics/']]],
+        [/royal college|secondaire|collège|lycée/i, 'Le Sultan Hanafi Royal College est l’établissement secondaire, de JSS 1 à SSS 3, pour externes et internes. Son principal est le Dr Adegoke Musa Olatunji.', [['Royal College','academics/royal-college/']]],
+        [/agrément|agrement|autorisation|approuv|ministère|gouvernement/i, 'Le jeudi 15 octobre 2026, le ministère de l’Éducation de base et secondaire de l’État de Lagos a remis à Sultan Hanafi Royal Schools sa lettre d’agrément provisoire.', [['L’agrément','news/provisional-approval/']]],
+        [/emploi|recrut|carrière|cv|travailler/i, 'L’école recrute des enseignants pour le Royal College, l’école maternelle et primaire et les études coraniques et islamiques, ainsi que du personnel d’appui. Postulez sur la page Carrières en joignant votre CV.', [['Carrières','careers/']]],
+        [/fondateur|président|propriétaire|directeur|principal/i, 'L’école a été fondée par M. Zakariya Olanrewaju Anofi, président du conseil d’administration et chef des écoles. Le principal du Royal College est le Dr Adegoke Musa Olatunji.', [['Gouvernance','about/governance/']]],
+        [/résultat|resultat|portail|connexion|mot de passe/i, 'Parents et élèves se connectent au portail de l’école pour les résultats, les annonces et les frais. Le portail nécessite une connexion internet, car il affiche les dossiers privés de chaque famille.', [['Portail des parents','/portal/login/']]]
+      ],
+      yo: [
+        [/fóònù|foonu|pè|whatsapp|ìkànsí|ikansi|ímeèlì|imeeli|nọ́mbà/i, 'Ẹ lè kàn sí ọ́fíìsì ilé-ẹ̀kọ́ lórí +234 807 374 7650 (ìpè àti WhatsApp) tàbí ní info@shroyalschools.com. WhatsApp ló yára jù; ọ́fíìsì sábà máa ń fèsì ní ọjọ́ iṣẹ́ kan náà.', [['Ìkànsí','contact/']]],
+        [/ilé-ẹ̀kọ́ mẹ́rin|ile-eko merin|ogba|nọ́sírì|nosiri|alakọbẹrẹ|alákọ̀ọ́bẹ̀rẹ̀/i, 'Sultan Hanafi ní ilé-ẹ̀kọ́ mẹ́rin ní ogba méjì ní Ìkọrọdú: Nursery & Primary àti School of Islamic & Arabic Studies wà ní ogba Imowonla; Royal College àti Qur’an College wà ní ogba AP Bus Stop. Nursery & Primary ń gba ọmọ láti creche títí dé Primary 5.', [['Ilé-ẹ̀kọ́ mẹ́rin','academics/']]],
+        [/royal college|girama|sẹ́kọ́ńdírì|sekondiri/i, 'Sultan Hanafi Royal College ni ilé-ẹ̀kọ́ girama, láti JSS 1 dé SSS 3, fún akẹ́kọ̀ọ́ ọ̀sán àti ti ilé-ìgbé. Ọ̀gá àgbà rẹ̀ ni Dr. Adegoke Musa Olatunji.', [['Royal College','academics/royal-college/']]],
+        [/ìfọwọ́sí|ifowosi|ìjọba|ijoba|ilé-iṣẹ́ ètò ẹ̀kọ́/i, 'Ní Ọjọ́bọ̀, 15 Oṣù Kẹwàá 2026, Ilé-iṣẹ́ Ètò Ẹ̀kọ́ Alákọ̀ọ́bẹ̀rẹ̀ àti Girama ti Ìpínlẹ̀ Èkó fún Sultan Hanafi Royal Schools ní lẹ́tà ìfọwọ́sí onígbà díẹ̀.', [['Ìfọwọ́sí','news/provisional-approval/']]],
+        [/iṣẹ́|ise|cv|gbaniṣiṣẹ́/i, 'Ilé-ẹ̀kọ́ ń gba olùkọ́ fún Royal College, Nursery & Primary àti ẹ̀kọ́ Kùránì àti Islam, pẹ̀lú àwọn òṣìṣẹ́ ìrànlọ́wọ́. Ẹ lè béèrè lójú ewé Careers pẹ̀lú CV yín.', [['Careers','careers/']]],
+        [/olùdásílẹ̀|oludasile|alága|alaga|ọ̀gá|oga/i, 'Ọ̀gbẹ́ni Zakariya Olanrewaju Anofi ló dá ilé-ẹ̀kọ́ sílẹ̀; òun ni Alága Ìgbìmọ̀ Alákòóso àti Olórí àwọn Ilé-ẹ̀kọ́. Ọ̀gá àgbà Royal College ni Dr. Adegoke Musa Olatunji.', [['Ìṣàkóso','about/governance/']]],
+        [/èsì|esi|portal|wọlé|wole|ọ̀rọ̀ aṣínà/i, 'Òbí àti akẹ́kọ̀ọ́ ń wọlé sí portal ilé-ẹ̀kọ́ fún èsì, ìkéde àti owó ilé-ẹ̀kọ́. Portal nílò ìntánẹ́ẹ̀tì, nítorí ó ń fi àkọsílẹ̀ àṣírí ìdílé kọ̀ọ̀kan hàn.', [['Portal òbí','/portal/login/']]]
+      ]
+    };
+    Object.keys(X).forEach(function(l){ if(LOCAL[l]) LOCAL[l].rules = LOCAL[l].rules.concat(X[l]); });
+  })();
+  var OFFLINE_NOTE = {
+    en: 'There is no internet connection on this device at the moment, so I am answering from what is saved here.',
+    ar: 'لا يوجد اتصال بالإنترنت على هذا الجهاز الآن، لذلك أجيب مما هو محفوظ عليه.',
+    fr: 'Cet appareil n’a pas de connexion internet pour le moment ; je réponds donc à partir de ce qui y est enregistré.',
+    yo: 'Kò sí ìntánẹ́ẹ̀tì lórí ẹ̀rọ yìí báyìí, nítorí náà mo ń dáhùn láti inú ohun tí a ti fi pamọ́ síbí.'
+  };
   function localPack(){ return LOCAL[config.lang] || LOCAL.en; }
   function localAnswer(q){
     var pk = localPack(), r = pk.rules;
@@ -457,6 +507,7 @@
     var botTyper = null;
 
     try{
+      if(navigator.onLine === false){ var off = new Error('offline'); off.offline = true; throw off; }
       var res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -509,7 +560,9 @@
         botEl.classList.remove('assistant-msg-error');
         var local = localAnswer(lastUserText());
         botEl.textContent = '';
-        var t = typist(botEl); t.to(local.text);
+        var noNet = navigator.onLine === false || (err && (err.offline || err.name === 'TypeError'));
+        var said = noNet ? (OFFLINE_NOTE[config.lang] || OFFLINE_NOTE.en) + '\n\n' + local.text : local.text;
+        var t = typist(botEl); t.to(said);
         history.push({ role: 'assistant', content: local.text });
         addOfficeActions(local.links);
       }
@@ -780,7 +833,18 @@
           form.remove();
           addMessage(strings.sentConfirmation, 'bot');
         })
-        .catch(function(){
+        .catch(function(err){
+          if((navigator.onLine === false || (err && err.name === 'TypeError')) && window.SHRSOutbox){
+            var ref = 'MSG-' + Date.now().toString(36).toUpperCase();
+            window.SHRSOutbox.keep(ref, endpoint, fd).then(function(){
+              form.remove();
+              addMessage(({ en:'There is no connection at the moment. Your message is saved on this device and will be sent to the office automatically as soon as you are back online.',
+                ar:'لا يوجد اتصال الآن. رسالتكم محفوظة على هذا الجهاز وستُرسل إلى المكتب تلقائياً فور عودة الاتصال.',
+                fr:'Pas de connexion pour le moment. Votre message est enregistré sur cet appareil et sera envoyé automatiquement au bureau dès le retour de la connexion.',
+                yo:'Kò sí ìntánẹ́ẹ̀tì báyìí. A ti fi ìfiránṣẹ́ yín pamọ́ sórí ẹ̀rọ yìí, yóò sì lọ sí ọ́fíìsì fúnra rẹ̀ ní kété tí ìntánẹ́ẹ̀tì bá padà.' })[config.lang] || '', 'bot');
+            }).catch(function(){ btn.disabled = false; btn.textContent = originalLabel; addMessage(strings.sendError, 'bot'); });
+            return;
+          }
           btn.disabled = false;
           btn.textContent = originalLabel;
           addMessage(strings.sendError, 'bot');

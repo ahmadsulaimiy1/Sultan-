@@ -322,6 +322,8 @@ function writeOfflineManifest(assetVersion) {
   const pages = { en: [], ar: [], fr: [], yo: [] };
   const images = { en: new Set(), ar: new Set(), fr: new Set(), yo: new Set() };
   const assets = new Set(['/offline/', '/data/events.json']);
+  // the spoken welcome (js/intro.js) and any video on a public page
+  const media = new Set(['/assets/audio/sultan-intro.m4a', '/assets/audio/sultan-intro.mp3']);
   const cssFiles = new Set();
   const local = (u) => u && u.startsWith('/') && !u.startsWith('//') && !u.startsWith('/api/') && !u.startsWith('/portal/');
   function pickSrcset(v) {
@@ -343,11 +345,13 @@ function writeOfflineManifest(assetVersion) {
         const lang = /^\/(ar|fr|yo)\//.test(url) ? url.split('/')[1] : 'en';
         if (/^\/(ar|fr|yo)\/(portal|verify)/.test(url)) return;
         const html = fs.readFileSync(path.join(dir, e.name), 'utf8');
-        if (/<meta name="robots" content="[^"]*noindex/i.test(html) && url !== '/offline/') return;
+        if (/<meta name="robots" content="[^"]*noindex/i.test(html) && url !== '/offline/' && url !== '/admission/apply/') return;
         pages[lang].push(url);
         let m;
         const reHref = /<(?:link|script)\b[^>]*?(?:href|src)="([^"]+)"/g;
         while ((m = reHref.exec(html))) { const u = m[1]; if (local(u) && /\.(css|js)(\?|$)/.test(u)) { assets.add(u); if (/\.css(\?|$)/.test(u)) cssFiles.add(u.split('?')[0]); } }
+        const reMedia = /<(?:source|video|audio)\b[^>]*\ssrc="(\/assets\/[^"]+\.(?:mp4|webm|m4a|mp3))"/g;
+        while ((m = reMedia.exec(html))) media.add(m[1].split('?')[0]);
         const reSrc = /\s(?:src|poster|data-src)="(\/assets\/[^"]+)"/g;
         while ((m = reSrc.exec(html))) images[lang].add(m[1]);
         const reSet = /\ssrcset="([^"]+)"/g;
@@ -365,13 +369,13 @@ function writeOfflineManifest(assetVersion) {
     while ((m = re.exec(css))) assets.add(m[2]);
   });
   const exists = (u) => { try { return fs.statSync(path.join(ROOT, decodeURIComponent(u.split('?')[0]))).isFile(); } catch (e) { return false; } };
-  const out = { version: assetVersion, assets: Array.from(assets).filter((u) => u.endsWith('/') || exists(u)).sort(), pages: {}, images: {} };
+  const out = { version: assetVersion, assets: Array.from(assets).filter((u) => u.endsWith('/') || exists(u)).sort(), media: Array.from(media).filter(exists).sort(), pages: {}, images: {} };
   let bytes = 0;
   Object.keys(pages).forEach((l) => {
     out.pages[l] = pages[l].sort();
     out.images[l] = Array.from(images[l]).filter((u) => !/\.(mp4|webm|mov|pdf)(\?|$)/i.test(u) && exists(u)).sort();
   });
-  const all = new Set([].concat(out.assets, ...Object.values(out.images)));
+  const all = new Set([].concat(out.assets, out.media, ...Object.values(out.images)));
   all.forEach((u) => { try { bytes += fs.statSync(path.join(ROOT, decodeURIComponent(u.split('?')[0]))).size; } catch (e) {} });
   fs.writeFileSync(path.join(ROOT, 'offline-manifest.json'), JSON.stringify(out));
   console.log(`offline manifest: ${Object.values(out.pages).reduce((a, b) => a + b.length, 0)} pages, ${all.size} files (${(bytes / 1048576).toFixed(1)} MB of assets and pictures)`);

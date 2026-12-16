@@ -8,6 +8,12 @@
 (function () {
   'use strict';
 
+  // The outbox sends anything (an admission application) that was made
+  // while this device had no connection.
+  if ('indexedDB' in window && !window.SHRSOutbox) {
+    var ob = document.createElement('script'); ob.src = '/js/outbox.js'; ob.defer = true; document.head.appendChild(ob);
+  }
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
