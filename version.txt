@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      d44e4d4a8bd3b1e742c541a6961fa0c043a171d5
-short       d44e4d4a8
+commit      c01cf92c14bc9676caae27f894eb402e09d723e8
+short       c01cf92c1
 branch      ccr-7543b8da-c7japh
-subject     CLEVER values exactly as on shroyalschools.ng (#276)
-built (UTC) 2026-12-16T06:09:33Z
+subject     Remove editorial notes; sapphire enamel for offices and people cards
+built (UTC) 2026-12-16T06:09:59Z
 assets      shrs-pwa-304952af04
 pages       176
 
