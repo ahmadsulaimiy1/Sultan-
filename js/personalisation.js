@@ -677,7 +677,7 @@
     var firstDayJd = hijriToJD(todayH.year, todayH.month, 1);
     var firstDayWeekday = ((new Date().getDay() - (jdToday - firstDayJd)) % 7 + 7) % 7;
 
-    var dowLabels = STRIP_LANG === 'ar' ? ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمعة', 'سبت'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    var dowLabels = STRIP_LANG === 'ar' ? ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
     var html = '<div class="pc-hcal-dow">' + dowLabels.map(function(d){ return '<span>' + d + '</span>'; }).join('') + '</div>';
     html += '<div class="pc-hcal-grid">';
     for (var i = 0; i < firstDayWeekday; i++) html += '<span class="pc-hcal-cell is-empty"></span>';
@@ -691,6 +691,16 @@
     var monthLabel = (names[todayH.month - 1] || '') + ' ' + todayH.year + (STRIP_LANG === 'ar' ? ' هـ' : 'H');
     container.innerHTML = '<div class="pc-hcal-month">' + monthLabel + '</div>' + html;
   }
+
+  // The calendar key names today's weekday in full, so "Today" can never be
+  // read together with the Friday marker beside it.
+  root.querySelectorAll('[data-pc-today-weekday]').forEach(function(el){
+    try {
+      var loc = el.getAttribute('data-locale') || 'en-GB';
+      var txt = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
+      el.textContent = (loc === 'ar' ? '، ' : ', ') + txt;
+    } catch(e){}
+  });
 
   // An option group that wraps onto a second line keeps a softly rounded frame
   // instead of the pill, which would turn into an oval and cut in at the sides.

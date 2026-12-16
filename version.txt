@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      4c4bec20e063f01f7e17338bed045c8b514618f2
-short       4c4bec20e
+commit      3aaaccf7655dd8e9e32a77ba306351c615839e74
+short       3aaaccf76
 branch      ccr-7543b8da-c7japh
-subject     Centre option groups: no oval frames
-built (UTC) 2026-12-16T07:18:23Z
-assets      shrs-pwa-55e5a3c07f
+subject     Centre option groups: no oval frames (#285)
+built (UTC) 2026-12-16T07:24:22Z
+assets      shrs-pwa-ead36b6434
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

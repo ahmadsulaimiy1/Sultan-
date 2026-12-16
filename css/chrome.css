@@ -2360,3 +2360,8 @@ html[data-view="full"] .assistant-root .assistant-panel{width:calc(100vw / var(-
 /* Option groups that wrap onto several lines: a softly rounded frame, never an oval */
 html[lang]:not(#_a):not(#_b):not(#_c) .pc-drawer .pc-segmented.is-multiline{border-radius:20px !important;}
 html[lang]:not(#_a):not(#_b):not(#_c) .pc-drawer .pc-segmented.pc-segmented-wrap{border-radius:20px !important;}
+
+/* Calendar key: two clearly separate entries */
+html[lang]:not(#_a):not(#_b):not(#_c) .pc-panel[data-pc-panel="islamic"] .pc-hcal-legend{display:flex !important; flex-wrap:wrap; justify-content:center; gap:8px 22px !important;}
+html[lang]:not(#_a):not(#_b):not(#_c) .pc-panel[data-pc-panel="islamic"] .pc-hcal-key{display:inline-flex; align-items:center; gap:7px; white-space:nowrap;}
+html[dir="rtl"] .pc-panel[data-pc-panel="islamic"] .pc-hcal-dow span{font-size:10.5px !important; letter-spacing:0 !important; white-space:nowrap;}
