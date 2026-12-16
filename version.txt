@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      07ea86e7d4fdcd17ca5a1c501ab49ad7202be9f3
-short       07ea86e7d
+commit      ccb2e4ee1502a9b0c2f6f69e142ac428d3ae383e
+short       ccb2e4ee1
 branch      ccr-7543b8da-c7japh
-subject     Remove editorial notes; sapphire enamel for offices and people cards (#277)
-built (UTC) 2026-12-16T06:22:18Z
+subject     Governance page from the Governance Charter; multicolour cards restored
+built (UTC) 2026-12-16T06:24:55Z
 assets      shrs-pwa-93fb38f236
 pages       176
 
