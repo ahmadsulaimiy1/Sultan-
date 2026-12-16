@@ -1,8 +1,8 @@
 /* ===================================================================
    THE HIJRI CALENDAR
    -------------------------------------------------------------------
-   The tabular ("Kuwaiti algorithm") civil Hijri calendar: a documented
-   arithmetic approximation, not a moon-sighting. Every place on the
+   The Umm al-Qura Hijri calendar (built into the browser), with the
+   tabular arithmetic as a fallback; a calculation, not a moon-sighting. Every place on the
    site that prints a Hijri date says so where it prints it.
 
    This lived inside js/personalisation.js, which is 1,072 lines and
@@ -27,14 +27,15 @@
   var MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى',
     'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
 
+  // Julian Day Number of a Gregorian date (counted in whole days, UTC).
   function gregorianToJD(y, m, d) {
-    return Math.floor((1461 * (y + 4800 + Math.floor((m - 14) / 12))) / 4)
-      + Math.floor((367 * (m - 2 - 12 * Math.floor((m - 14) / 12))) / 12)
-      - Math.floor((3 * Math.floor((y + 4900 + Math.floor((m - 14) / 12)) / 100)) / 4)
-      + d - 32075;
+    return Math.round(Date.UTC(y, m - 1, d) / 86400000) + 2440588;
   }
 
-  function jdToHijri(jdIn) {
+  /* Tabular ("Kuwaiti algorithm") arithmetic: kept only as the fallback
+     for a browser without the Umm al-Qura calendar. It can run a day
+     ahead of the Umm al-Qura date (it did in Rajab 1448). */
+  function tabJdToHijri(jdIn) {
     var jd = jdIn - 1948440 + 10632;
     var n = Math.floor((jd - 1) / 10631);
     jd = jd - 10631 * n + 354;
@@ -48,9 +49,42 @@
     return { year: year, month: month, day: day };
   }
 
-  function hijriToJD(year, month, day) {
+  function tabHijriToJD(year, month, day) {
     return day + Math.ceil(29.5 * (month - 1)) + (year - 1) * 354
       + Math.floor((3 + 11 * year) / 30) + 1948440 - 1;
+  }
+
+  /* The Umm al-Qura calendar, as published by Saudi Arabia and built into
+     every modern browser. This is the date the site shows. */
+  var UQ = null;
+  try {
+    var f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'UTC', day: 'numeric', month: 'numeric', year: 'numeric' });
+    var probe = f.formatToParts(new Date(Date.UTC(2026, 11, 16)));
+    var pv = {}; probe.forEach(function (x) { pv[x.type] = x.value; });
+    if (parseInt(pv.day, 10) === 7 && parseInt(pv.month, 10) === 7) UQ = f;
+  } catch (e) { UQ = null; }
+
+  function jdToHijri(jdIn) {
+    if (UQ) {
+      var ms = (jdIn - 2440588) * 86400000;
+      var parts = UQ.formatToParts(new Date(ms + 43200000)), v = {};
+      parts.forEach(function (x) { v[x.type] = x.value; });
+      var y = parseInt(String(v.year || v.relatedYear || '').replace(/\D/g, ''), 10);
+      var m = parseInt(v.month, 10), d = parseInt(v.day, 10);
+      if (y && m && d) return { year: y, month: m, day: d };
+    }
+    return tabJdToHijri(jdIn);
+  }
+
+  function hijriToJD(year, month, day) {
+    var est = tabHijriToJD(year, month, 1);
+    if (UQ) {
+      for (var k = -4; k <= 4; k++) {
+        var h = jdToHijri(est + k);
+        if (h.year === year && h.month === month && h.day === 1) return est + k + day - 1;
+      }
+    }
+    return est + day - 1;
   }
 
   function todayJD() {
