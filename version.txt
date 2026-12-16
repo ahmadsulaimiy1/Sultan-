@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      b43411f22bf7bf831759c5fe28170f8845535495
-short       b43411f22
+commit      539bd435a9cbad522a2854a00fcc31b669e856c3
+short       539bd435a
 branch      ccr-7543b8da-c7japh
-subject     School jewels on fee tables; sapphire School tags in the record (#280)
-built (UTC) 2026-12-16T06:43:07Z
+subject     Royal College progression band in sapphire
+built (UTC) 2026-12-16T06:43:25Z
 assets      shrs-pwa-fc77ce8b98
 pages       176
 
