@@ -27,8 +27,8 @@
     { key: 'portalsOpen', label: 'Portals open', yes: 'Someone can sign in.', no: 'Nobody can sign in yet — no account has a password set, or the core secrets are missing.' },
     { key: 'someoneCanAdminister', label: 'Someone can administer', yes: 'A Head of Schools or System Administrator account exists.', no: 'No EXE or SYSADMIN account exists, so the Admin Centre still needs the token.' },
     { key: 'emailWorks', label: 'Email delivers', yes: 'Verification, resets, login codes and escalations will send.', no: 'No email has ever been delivered. Needs RESEND_API_KEY and EMAIL_FROM_ADDRESS.' },
-    { key: 'assistantWorks', label: 'Assistant answers', yes: 'The assistant is live on the website.', no: 'The assistant returns "not configured" to everyone. Needs ANTHROPIC_API_KEY.' },
-    { key: 'whatsappWorks', label: 'WhatsApp answers', yes: 'The WhatsApp webhook will reply.', no: 'WhatsApp is not answering. Needs both ANTHROPIC_API_KEY and TWILIO_AUTH_TOKEN.' },
+    { key: 'assistantWorks', label: 'Assistant answers', yes: 'The assistant is live on the website.', no: 'The assistant returns "not configured" to everyone. Needs OPENAI_API_KEY (or ANTHROPIC_API_KEY).' },
+    { key: 'whatsappWorks', label: 'WhatsApp answers', yes: 'The WhatsApp webhook will reply.', no: 'WhatsApp is not answering. Needs TWILIO_AUTH_TOKEN and an assistant key (OPENAI_API_KEY or ANTHROPIC_API_KEY).' },
     { key: 'pushWorks', label: 'Push notifications', yes: 'Families with notifications on will be reached.', no: 'Web push is dark. Needs all three VAPID values.' },
   ];
 

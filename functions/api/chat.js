@@ -1,11 +1,10 @@
 // Cloudflare Pages Function — proxies the Digital Academic Assistant to
-// the Anthropic Messages API with streaming. Ported from the Vercel Edge
-// Function (api/chat.js); logic is identical, only the handler signature
-// and env-var access changed (Workers get env vars via context.env, not
-// process.env). Requires an ANTHROPIC_API_KEY environment variable set
-// in the Cloudflare Pages project (Settings -> Environment variables).
-// Without it, this function returns a clear 500 rather than silently
-// failing. See docs/digital-assistant.md for setup steps.
+// OpenAI (Responses API) or Anthropic (Messages API), with streaming.
+// Which one answers is decided by the secrets set in the Cloudflare
+// Pages project: see functions/_lib/assistant-provider.js. With neither
+// OPENAI_API_KEY nor ANTHROPIC_API_KEY set, this returns the plain
+// 'offline' code and the page answers common questions itself. The keys
+// never reach the browser. See docs/digital-assistant.md for setup.
 //
 // Wire format: POST { messages: [{role, content}], lang: 'en'|'ar' }
 // Response: a plain-text stream of the assistant's reply (UTF-8 chunks),
@@ -22,14 +21,21 @@ import {
   retrieveRelevantPages,
   sanitizeMessages,
 } from '../_lib/assistant.js';
+import {
+  callProvider,
+  chooseProvider,
+  engineDescription,
+  providerLabel,
+  readStreamEvent,
+} from '../_lib/assistant-provider.js';
 import { createEscalationFilter, recordEscalation, transcriptFrom } from '../_lib/escalation.js';
 import { checkRateLimit, identityFromRequest, rateLimitMessage } from '../_lib/rate-limit.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  const apiKey = env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
+  const provider = chooseProvider(env);
+  if (!provider) {
     return jsonError('offline', 503); // live answers not switched on: the page answers common questions itself
   }
 
@@ -78,21 +84,13 @@ export async function onRequestPost(context) {
 
   let upstream;
   try {
-    upstream = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: env.ANTHROPIC_MODEL || DEFAULT_MODEL,
-        max_tokens: MAX_TOKENS,
-        system: buildSystemPrompt(lang, office, style, groundingPages),
-        messages,
-        stream: true,
-      }),
+    upstream = await callProvider(provider, env, {
+      system: buildSystemPrompt(lang, office, style, groundingPages, undefined, engineDescription(provider)),
+      messages,
+      maxTokens: MAX_TOKENS,
+      stream: true,
       signal: request.signal,
+      anthropicModel: DEFAULT_MODEL,
     });
   } catch (err) {
     if (err && err.name === 'AbortError') return new Response(null, { status: 499 });
@@ -102,7 +100,7 @@ export async function onRequestPost(context) {
   if (!upstream.ok || !upstream.body) {
     let detail = '';
     try { detail = await upstream.text(); } catch {}
-    console.error('Anthropic API error', upstream.status, detail);
+    console.error(`${providerLabel(provider)} API error`, upstream.status, detail);
     return jsonError('offline', 502);
   }
 
@@ -131,11 +129,13 @@ export async function onRequestPost(context) {
             if (!data || data === '[DONE]') continue;
             let evt;
             try { evt = JSON.parse(data); } catch { continue; }
-            if (evt.type === 'content_block_delta' && evt.delta && evt.delta.type === 'text_delta') {
-              const safe = filter.push(evt.delta.text);
+            const piece = readStreamEvent(provider, evt);
+            if (!piece) continue;
+            if (piece.text) {
+              const safe = filter.push(piece.text);
               if (safe) controller.enqueue(encoder.encode(safe));
-            } else if (evt.type === 'error') {
-              controller.enqueue(encoder.encode(`\n[assistant error: ${evt.error && evt.error.message ? evt.error.message : 'stream error'}]`));
+            } else if (piece.error) {
+              controller.enqueue(encoder.encode(`\n[assistant error: ${piece.error}]`));
             }
           }
         }
