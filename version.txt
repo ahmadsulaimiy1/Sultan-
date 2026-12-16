@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      8d3bbd0c3bbaf673c2cf7bc1474b7c459ff19d10
-short       8d3bbd0c3
+commit      262079c9b125875847536363e8102c12573df322
+short       262079c9b
 branch      ccr-7543b8da-c7japh
-subject     Correct Hijri date: Umm al-Qura calendar
-built (UTC) 2026-12-16T06:55:59Z
-assets      shrs-pwa-6b2fc122e1
+subject     Personalisation Centre fits on phones
+built (UTC) 2026-12-16T07:04:44Z
+assets      shrs-pwa-bd55d9c9cd
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

@@ -2329,3 +2329,30 @@ html[data-view="full"] .assistant-launcher{zoom:.8;}
 /* The choice sheet, the display strip and the footer switch live in
    css/view-mode.css, which every page (portal and prospectus included) loads. */
 html[data-view="full"] .assistant-root .assistant-panel{width:calc(100vw / var(--vz,1) - 36px) !important;max-width:calc(100vw / var(--vz,1) - 36px) !important;}
+
+/* Personalisation Centre on phones: every tab visible (no row running off the edge),
+   a title that never meets the close button, and option groups that wrap cleanly. */
+@media (max-width:639.98px){
+  html[lang]:not([data-ch-off]) .pc-tabs{
+    display:grid !important; grid-template-columns:1fr 1fr !important; gap:6px !important;
+    overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important;
+    padding:12px 14px !important;
+  }
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-tabs .pc-tab{
+    width:100% !important; min-width:0 !important; justify-content:flex-start !important; gap:7px !important;
+    padding:8px 10px !important; min-height:38px; font-size:12.5px !important; line-height:1.15 !important;
+    white-space:normal !important; border-radius:12px !important;
+  }
+  html[lang]:not([data-ch-off]) .pc-tabs .pc-tab svg{flex:none; width:14px; height:14px;}
+  html[lang]:not([data-ch-off]) .pc-head{gap:8px;}
+  html[lang]:not([data-ch-off]) .pc-head-id{flex:1 1 auto; min-width:0;}
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-head .pc-head-icon{width:38px !important; height:30px !important; flex:none;}
+  html[lang]:not([data-ch-off]) .pc-head .pc-close{flex:none;}
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-head .pc-title.pc-title{font-size:clamp(10.5px,3.3vw,13px) !important; letter-spacing:.02em !important; white-space:nowrap;}
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-head .pc-sub.pc-sub{font-size:7.5px !important; letter-spacing:.14em !important;}
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-islamic-preview-value{white-space:nowrap;}
+  html[lang]:not(#_a):not(#_b):not(#_c):not([data-ch-off]) .pc-panel[data-pc-panel="islamic"] .pc-islamic-preview-row:first-child .pc-islamic-preview-value{font-size:clamp(22px,7vw,30px) !important;}
+  html[lang]:not([data-ch-off]) .pc-drawer .pc-toggle-row{padding:12px 14px !important; margin:0 0 8px !important; border:1px solid #EEE6D3 !important; border-radius:14px !important; box-shadow:0 8px 16px -14px rgba(60,40,10,.35) !important;}
+  html[data-night][lang]:not([data-ch-off]) .pc-drawer .pc-toggle-row{border-color:rgba(216,178,92,.22) !important;}
+  html[lang]:not([data-ch-off]) .pc-segmented.pc-segmented-wrap{border-radius:22px !important;}
+}
