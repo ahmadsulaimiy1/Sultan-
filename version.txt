@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      fe68c4f25d0182cb10fb387c5c335897e726c3bd
-short       fe68c4f25
+commit      e122bba986b51f2c23d568cd2e224c7d8477409a
+short       e122bba98
 branch      ccr-7543b8da-c7japh
-subject     Governance sections in the house multi-jewel style (#279)
-built (UTC) 2026-12-16T06:38:14Z
+subject     School jewels on fee tables; sapphire School tags in the record
+built (UTC) 2026-12-16T06:38:34Z
 assets      shrs-pwa-df7cb3351d
 pages       176
 
