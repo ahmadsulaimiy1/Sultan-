@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c01cf92c14bc9676caae27f894eb402e09d723e8
-short       c01cf92c1
+commit      ccb2e4ee1502a9b0c2f6f69e142ac428d3ae383e
+short       ccb2e4ee1
 branch      ccr-7543b8da-c7japh
-subject     Remove editorial notes; sapphire enamel for offices and people cards
-built (UTC) 2026-12-16T06:09:59Z
-assets      shrs-pwa-304952af04
+subject     Governance page from the Governance Charter; multicolour cards restored
+built (UTC) 2026-12-16T06:24:55Z
+assets      shrs-pwa-93fb38f236
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
