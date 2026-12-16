@@ -11,10 +11,11 @@
 //     saved one for next time. On a good connection visitors always get the
 //     newest page.
 //  3. Private live data (/api/, the portal) is never stored.
-const CACHE_VERSION = 'shrs-pwa-814c29b7e4';
+const CACHE_VERSION = 'shrs-pwa-be83334969';
 const PAGES = 'shrs-pages-v2';      // kept across releases: the offline copy of every page
 const IMAGES = 'shrs-images-v2';    // kept across releases: pictures do not change their names
-const ASSETS = CACHE_VERSION;       // css/js/fonts of this release (their URLs carry a version)
+const ASSETS = CACHE_VERSION;
+const MEDIA = 'shrs-media-v1';      // the spoken welcome and short videos, for offline play       // css/js/fonts of this release (their URLs carry a version)
 const NETWORK_WAIT = 2500;          // ms before a saved page is shown instead of waiting longer
 
 const APP_SHELL = [
@@ -66,7 +67,14 @@ async function warm(lang, level) {
   const pages = man.pages[L].concat(['/', '/ar/', '/fr/', '/yo/'].filter((u) => man.pages[L].indexOf(u) < 0));
   await pool(pages, (u) => putIfMissing(PAGES, u, { refresh: true }), 3);
   // 3. the pictures (skipped on a slow or data-saving connection)
-  if (level === 'full') await pool(man.images[L], (u) => putIfMissing(IMAGES, u), 3);
+  // 3. the spoken welcome always (it is small); videos and pictures only on
+  //    a connection that is not slow or saving data
+  const media = man.media || [];
+  await pool(media.filter((u) => /\/audio\//.test(u)), (u) => putIfMissing(MEDIA, u), 2);
+  if (level === 'full') {
+    await pool(man.images[L], (u) => putIfMissing(IMAGES, u), 3);
+    await pool(media.filter((u) => !/\/audio\//.test(u)), (u) => putIfMissing(MEDIA, u), 1);
+  }
   // 4. every saved page now uses this release: retire older css/js
   const keys = await caches.keys();
   await Promise.all(keys.filter((k) => /^shrs-pwa-/.test(k) && k !== ASSETS).map((k) => caches.delete(k)));
@@ -180,6 +188,28 @@ async function serveFile(event, req, url) {
   }
 }
 
+// Audio and video players ask for pieces of a file (Range requests). A saved
+// file is answered piece by piece from the device; anything not saved goes
+// straight to the network untouched.
+async function serveMedia(req, url) {
+  const cache = await caches.open(MEDIA);
+  const hit = await cache.match(url.origin + url.pathname);
+  if (!hit) return fetch(req);
+  const range = req.headers.get('range');
+  if (!range) return hit;
+  const buf = await hit.arrayBuffer();
+  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  const size = buf.byteLength;
+  let start = m[1] ? parseInt(m[1], 10) : 0;
+  let end = m[2] ? parseInt(m[2], 10) : size - 1;
+  if (!m[1] && m[2]) { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+  end = Math.min(end, size - 1);
+  if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: {
+    'Content-Type': hit.headers.get('Content-Type') || '', 'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+    'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' } });
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -188,7 +218,8 @@ self.addEventListener('fetch', (event) => {
   // Live data (portal sessions, staff APIs, admissions, finance) is never cached.
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/cdn-cgi/')) return;
   if (url.pathname === '/sw.js' || url.pathname === '/offline-manifest.json' || url.pathname === '/version.txt') return;
-  if (/\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname) || req.headers.has('range')) return;
+  if (/\.(mp4|webm|mov|m4a|mp3)$/i.test(url.pathname)) { event.respondWith(serveMedia(req, url)); return; }
+  if (req.headers.has('range')) return;
   if (isPage(req, url)) {
     if (url.pathname.startsWith('/portal/')) {
       event.respondWith(fetch(req).catch(() => caches.match('/offline/')));

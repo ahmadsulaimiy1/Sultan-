@@ -409,7 +409,24 @@
         try { localStorage.removeItem(STORE); } catch (e2) {}
         done(ref);
       })
-      .catch(function () {
+      .catch(function (err) {
+        // No connection: keep the application on this device and send it
+        // by itself when the connection returns.
+        function queue() {
+          window.SHRSOutbox.keep(ref, ENDPOINT, fd).then(function () {
+            try { localStorage.removeItem(STORE); } catch (e3) {}
+            done(ref, true);
+          }).catch(function () { failed(); });
+        }
+        if (!window.SHRSOutbox || !(err && err.name === 'TypeError' || navigator.onLine === false)) return failed();
+        if (navigator.onLine === false) return queue();
+        // A network error while the device says it is online: check whether
+        // the school's own site can be reached before deciding.
+        fetch('/version.txt?probe=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { if (r.ok) failed(); else queue(); })
+          .catch(queue);
+      });
+    function failed() {
         btnSubmit.disabled = false;
         btnSubmit.textContent = 'Submit application';
         var box = document.getElementById('ap-submit-error');
@@ -417,15 +434,27 @@
           box.hidden = false;
           box.scrollIntoView({ block: 'center', behavior: 'smooth' });
         }
-      });
+    }
   });
 
-  function done(ref) {
+  function done(ref, queued) {
     document.getElementById('ap-form').hidden = true;
     rail.hidden = true;
     var d = document.getElementById('ap-done');
     d.hidden = false;
     document.getElementById('ap-ref').textContent = ref;
+    var h = d.querySelector('h2'), p1 = d.querySelector('h2 + p');
+    if (queued && h && p1) {
+      d.classList.add('is-queued');
+      h.textContent = 'Your application is saved and will send itself';
+      p1.textContent = 'This device has no connection at the moment, so your child\'s application, documents included, is kept safely here. It will be sent to the Registrar\'s office automatically as soon as you are back online, and you will see a confirmation when it has gone. You do not need to fill it in again.';
+      document.addEventListener('shrs:outbox-sent', function (ev) {
+        if (!ev.detail || ev.detail.ref !== ref) return;
+        d.classList.remove('is-queued');
+        h.textContent = 'Your application has been received';
+        p1.textContent = 'Thank you. The Registrar\'s office has your child\'s application and will be in touch within two working days to arrange the entrance assessment.';
+      });
+    }
     d.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
