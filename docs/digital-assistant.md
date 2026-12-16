@@ -10,6 +10,43 @@ It now answers on two channels from one brain: the widget on the website,
 and the school's WhatsApp number through Twilio. Both are covered below —
 the website widget first, WhatsApp under *WhatsApp — how to turn it on*.
 
+## Turning it on with OpenAI (December 2026)
+
+The assistant can now answer through either company: OpenAI or
+Anthropic. Which one is decided by the secrets in Cloudflare, not by the
+code: `functions/_lib/assistant-provider.js` uses OpenAI when
+`OPENAI_API_KEY` is set, otherwise Anthropic when `ANTHROPIC_API_KEY` is
+set, otherwise nobody (the page then answers common questions itself, as
+it always has). `ASSISTANT_PROVIDER=anthropic` forces Anthropic when both
+keys are set.
+
+1. **Make a key for the website.** In the OpenAI account that StromeX
+   already uses, open the API keys page and create a new secret key named
+   something like `shroyalschools-website`. Use a new key rather than
+   copying StromeX's: the website's key can then be switched off on its
+   own if it ever leaks, and its spending shows separately. Set a monthly
+   budget on the project the key belongs to. That budget, not this code,
+   is the real ceiling on the bill.
+2. **Add it to Cloudflare Pages.** Project `shroyalschools-web` →
+   *Settings* → *Variables and Secrets* → *Production* → *Add*:
+   - `OPENAI_API_KEY` = the key, type **Secret** (encrypted)
+   - optional `OPENAI_MODEL` (default `gpt-6.1-terra`)
+   - optional `OPENAI_REASONING_EFFORT` (with the default model it is
+     `none`: quickest replies, no hidden thinking tokens to pay for)
+3. **Redeploy.** Secrets take effect on the next deployment.
+
+What it costs, roughly: every reply resends the school's fact sheet
+(about 5,000 tokens) plus the conversation. On `gpt-6.1-terra`
+($1.00 in, $0.05 cached in, $5.00 out per million tokens, OpenAI's price
+list, December 2026) a five-message conversation comes to about one to
+four US cents. OpenAI reuses the repeated fact sheet as cached input
+after the first message, which is what keeps later messages cheap.
+
+Requests go out with `store: false`, so OpenAI does not keep
+conversations as stored responses. The key is only ever read inside the
+Pages Function; the browser talks to `/api/chat` and never sees it.
+WhatsApp uses the same choice of company as the website.
+
 ## What you need to do before it works
 
 The widget is already built and deployed with the rest of the site, but it

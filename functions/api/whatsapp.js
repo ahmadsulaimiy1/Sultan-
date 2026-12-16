@@ -10,7 +10,9 @@
 //
 // Setup — three secrets, set by the school in the Cloudflare Pages project
 // (Settings -> Variables and Secrets), never in this repository:
-//   ANTHROPIC_API_KEY   required — same key the website assistant uses
+//   OPENAI_API_KEY or   one of the two is required — the same key the
+//   ANTHROPIC_API_KEY   website assistant uses (functions/_lib/
+//                       assistant-provider.js decides which answers)
 //   TWILIO_AUTH_TOKEN   required — from the Twilio console; used ONLY to
 //                       verify inbound signatures, never sent anywhere
 //   TWILIO_ACCOUNT_SID  optional — only needed to receive photos/documents
@@ -26,7 +28,7 @@
 //
 // Security posture: if TWILIO_AUTH_TOKEN is missing we refuse every request
 // rather than accepting unverified ones. An open webhook is a stranger's
-// remote control over the school's Anthropic bill.
+// remote control over the school's AI bill.
 //
 // See docs/digital-assistant.md for the operator-facing setup steps.
 
@@ -36,6 +38,13 @@ import {
   retrieveRelevantPages,
   sanitizeMessages,
 } from '../_lib/assistant.js';
+import {
+  callProvider,
+  chooseProvider,
+  engineDescription,
+  providerLabel,
+  readWholeAnswer,
+} from '../_lib/assistant-provider.js';
 import { recordEscalation, splitEscalation, transcriptFrom } from '../_lib/escalation.js';
 import { checkRateLimit, rateLimitMessage } from '../_lib/rate-limit.js';
 
@@ -271,8 +280,9 @@ export async function onRequestPost(context) {
     return reply(rateLimitMessage(lang));
   }
 
-  if (!env.ANTHROPIC_API_KEY) {
-    console.error('WhatsApp webhook reached but ANTHROPIC_API_KEY is not set');
+  const provider = chooseProvider(env);
+  if (!provider) {
+    console.error('WhatsApp webhook reached but no assistant key (OPENAI_API_KEY or ANTHROPIC_API_KEY) is set');
     return reply(unavailable(lang));
   }
 
@@ -314,35 +324,24 @@ export async function onRequestPost(context) {
 
   let answer = '';
   try {
-    const upstream = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: env.ANTHROPIC_MODEL || DEFAULT_MODEL,
-        max_tokens: WA_MAX_TOKENS,
-        system: buildSystemPrompt(lang, null, null, groundingPages, 'whatsapp'),
-        messages,
-      }),
+    const upstream = await callProvider(provider, env, {
+      system: buildSystemPrompt(lang, null, null, groundingPages, 'whatsapp', engineDescription(provider)),
+      messages,
+      maxTokens: WA_MAX_TOKENS,
+      stream: false,
       signal: controller.signal,
+      anthropicModel: DEFAULT_MODEL,
     });
 
     if (!upstream.ok) {
       let detail = '';
       try { detail = await upstream.text(); } catch {}
-      console.error('Anthropic API error (whatsapp)', upstream.status, detail);
+      console.error(`${providerLabel(provider)} API error (whatsapp)`, upstream.status, detail);
       return reply(unavailable(lang));
     }
 
     const data = await upstream.json();
-    answer = (Array.isArray(data.content) ? data.content : [])
-      .filter((b) => b && b.type === 'text')
-      .map((b) => b.text)
-      .join('')
-      .trim();
+    answer = readWholeAnswer(provider, data);
   } catch (err) {
     console.error('WhatsApp upstream failure', err && err.name === 'AbortError' ? 'timeout' : err);
     return reply(lang === 'ar'

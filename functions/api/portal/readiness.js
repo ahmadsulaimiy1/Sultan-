@@ -28,6 +28,7 @@
 import { getSql } from '../../_lib/db.js';
 import { readStaffSessionFromRequest, createStaffSessionCookie, timingSafeEqualString } from '../../_lib/session.js';
 import { json } from '../../_lib/http.js';
+import { chooseProvider } from '../../_lib/assistant-provider.js';
 
 // name -> what stops working without it. Written for whoever is trying
 // to open the school, not for whoever wrote the code.
@@ -37,7 +38,8 @@ const SECRETS = [
   { name: 'PORTAL_SYSADMIN_TOKEN', group: 'Core', blocks: 'The Admin Centre before any account exists, and the way back in if every privileged account is locked out.' },
   { name: 'RESEND_API_KEY', group: 'Email', blocks: 'Every email: account verification, password reset, login codes, activation links, and escalation alerts.' },
   { name: 'EMAIL_FROM_ADDRESS', group: 'Email', blocks: 'The same. Resend needs a verified sending address as well as a key.' },
-  { name: 'ANTHROPIC_API_KEY', group: 'Assistant', blocks: 'The Digital Academic Assistant, on the website and on WhatsApp. Nothing answers.' },
+  { name: 'OPENAI_API_KEY', group: 'Assistant', blocks: 'The Digital Academic Assistant, on the website and on WhatsApp, unless ANTHROPIC_API_KEY is set instead. With neither, nothing answers.', optional: true },
+  { name: 'ANTHROPIC_API_KEY', group: 'Assistant', blocks: 'The Digital Academic Assistant, on the website and on WhatsApp, unless OPENAI_API_KEY is set instead. With neither, nothing answers.', optional: true },
   { name: 'TWILIO_AUTH_TOKEN', group: 'WhatsApp', blocks: 'The WhatsApp webhook. It refuses every request rather than accepting unverified ones.' },
   { name: 'TWILIO_ACCOUNT_SID', group: 'WhatsApp', blocks: 'Reading photos people send on WhatsApp. Text still works without it.', optional: true },
   { name: 'VAPID_PUBLIC_KEY', group: 'Push', blocks: 'Web push notifications to families when an announcement is published.' },
@@ -48,6 +50,8 @@ const SECRETS = [
   { name: 'CAREERS_EMAIL', group: 'Email', blocks: 'Nothing — job applications from the Careers page go to info@shroyalschools.com unless this names somewhere else.', optional: true },
   { name: 'ESCALATION_EMAIL', group: 'Email', blocks: 'Nothing — escalations go to info@shroyalschools.com unless this names somewhere else.', optional: true },
   { name: 'ANTHROPIC_MODEL', group: 'Assistant', blocks: 'Nothing — the assistant uses its default model unless this overrides it.', optional: true },
+  { name: 'OPENAI_MODEL', group: 'Assistant', blocks: 'Nothing — on OpenAI the assistant uses gpt-6.1-terra unless this overrides it.', optional: true },
+  { name: 'ASSISTANT_PROVIDER', group: 'Assistant', blocks: 'Nothing — with both keys set, OpenAI answers unless this says anthropic.', optional: true },
 ];
 
 // Returns { kind: 'session', staffId } | { kind: 'token' } |
@@ -137,8 +141,9 @@ export async function onRequestGet({ request, env }) {
     portalsOpen: canAnyoneSignIn,
     someoneCanAdminister: Boolean(counts && counts.administrators > 0),
     emailWorks: Boolean(env.RESEND_API_KEY && env.EMAIL_FROM_ADDRESS),
-    assistantWorks: Boolean(env.ANTHROPIC_API_KEY),
-    whatsappWorks: Boolean(env.ANTHROPIC_API_KEY && env.TWILIO_AUTH_TOKEN),
+    assistantWorks: Boolean(chooseProvider(env)),
+    assistantProvider: chooseProvider(env),
+    whatsappWorks: Boolean(chooseProvider(env) && env.TWILIO_AUTH_TOKEN),
     pushWorks: Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY && env.VAPID_SUBJECT),
   };
 
