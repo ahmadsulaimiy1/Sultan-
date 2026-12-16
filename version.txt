@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ccd95aed6495888f1cd4141e5dfcbbb78c95c482
-short       ccd95aed6
+commit      e9aa06286fb108ecafcc2f8473d9018eefd67887
+short       e9aa06286
 branch      ccr-7543b8da-c7japh
-subject     Bespoke Islamic almanac; staff names
-built (UTC) 2026-12-16T08:23:48Z
-assets      shrs-pwa-fe7f6fcc07
+subject     Bespoke Islamic almanac; staff names (#288)
+built (UTC) 2026-12-16T08:29:07Z
+assets      shrs-pwa-af82eaf874
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
