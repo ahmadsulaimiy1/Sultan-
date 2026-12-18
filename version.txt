@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      551fb48faf3bdc667444586e00d39c8f225d7ef9
-short       551fb48fa
+commit      ab3aa82edcf52482ae487fb8c328da837a888ed3
+short       ab3aa82ed
 branch      ccr-7543b8da-c7japh
-subject     Home link always opens Home; landing page only on arrival (#294)
-built (UTC) 2026-12-18T14:45:15Z
+subject     Home link: never redirect a prerendered home page
+built (UTC) 2026-12-18T14:45:22Z
 assets      shrs-pwa-505fa2b019
 pages       176
 
