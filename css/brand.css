@@ -1461,7 +1461,7 @@
   .adk-quick-btn .aqb-label{display:block;font-size:0.68rem;letter-spacing:0.04em;text-transform:uppercase;}
 
   /* --- Daily Wird Programme: Essential / Standard / Advanced --- */
-  .adk-wird-panel{margin-top:30px;padding:24px 26px;background:var(--milk-bg);border:1px solid var(--gold);}
+  .adk-wird-panel{scroll-margin-top:100px;margin-top:30px;padding:24px 26px;background:var(--milk-bg);border:1px solid var(--gold);}
   .adk-wird-head{font-family:var(--font-label);font-size:1rem;color:var(--navy);margin:0 0 4px;}
   .adk-wird-sub{font-size:0.82rem;color:var(--ink-soft);margin:0 0 18px;}
   .adk-wird-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}

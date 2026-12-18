@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ab3aa82edcf52482ae487fb8c328da837a888ed3
-short       ab3aa82ed
+commit      45e3684e8e181bfc1f2066c65ef0db306ba02dbb
+short       45e3684e8
 branch      ccr-7543b8da-c7japh
-subject     Home link: never redirect a prerendered home page
-built (UTC) 2026-12-18T14:45:22Z
-assets      shrs-pwa-505fa2b019
+subject     Fix three section links that missed their target
+built (UTC) 2026-12-18T15:33:18Z
+assets      shrs-pwa-62fb4e4a63
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
