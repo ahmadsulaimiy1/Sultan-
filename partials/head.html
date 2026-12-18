@@ -147,7 +147,14 @@
     html.setAttribute('data-pc-focus', p.focusRing || 'standard');
     html.setAttribute('data-pc-imagery', p.imagery || 'full');
     html.setAttribute('data-pc-sound', p.interfaceSound || 'on');
-    if(p.landingPage && p.landingPage !== 'home'){
+    // The landing page applies only to the first page of a visit, opened from
+    // outside the site. Clicking Home inside the site always opens Home.
+    var firstPage = false;
+    try { firstPage = !sessionStorage.getItem('shrsVisit'); sessionStorage.setItem('shrsVisit', '1'); } catch(e) {}
+    var fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
+    window.__shrsLandingOK = firstPage && !fromSite;
+    if(p.landingPage && p.landingPage !== 'home' && window.__shrsLandingOK){
       var path = location.pathname;
       if(path === '/' || path === '/ar/'){
         var lang = html.lang === 'ar' ? 'ar' : 'en';

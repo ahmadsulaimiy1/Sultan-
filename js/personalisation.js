@@ -1355,6 +1355,7 @@
   // ================================================================
   (function landingPageFallback(){
     if(prefs.landingPage === 'home') return;
+    if(window.__shrsLandingOK !== true) return;
     var path = location.pathname;
     var isHome = path === '/' || path === '/ar/';
     if(!isHome) return;
