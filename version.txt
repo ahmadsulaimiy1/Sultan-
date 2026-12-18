@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0ce599f68d7ec54494ac75a5b46bd6d9dae08c05
-short       0ce599f68
+commit      f126d0b22adfe78501fc42a91d1bae125864d043
+short       f126d0b22
 branch      ccr-7543b8da-c7japh
-subject     Add CLAUDE.md: standing instructions for future sessions (#293)
-built (UTC) 2026-12-18T14:40:31Z
+subject     Home link always opens Home; landing page only on arrival
+built (UTC) 2026-12-18T14:41:13Z
 assets      shrs-pwa-505fa2b019
 pages       176
 
