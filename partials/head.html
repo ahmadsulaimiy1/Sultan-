@@ -153,7 +153,11 @@
     try { firstPage = !sessionStorage.getItem('shrsVisit'); sessionStorage.setItem('shrsVisit', '1'); } catch(e) {}
     var fromSite = false;
     try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
-    window.__shrsLandingOK = firstPage && !fromSite;
+    // A page Chrome opened in advance (prerendered) was always reached from a
+    // link inside the site.
+    var early = !!document.prerendering;
+    try { var nv = performance.getEntriesByType('navigation')[0]; if (nv && nv.activationStart > 0) early = true; } catch(e) {}
+    window.__shrsLandingOK = firstPage && !fromSite && !early;
     if(p.landingPage && p.landingPage !== 'home' && window.__shrsLandingOK){
       var path = location.pathname;
       if(path === '/' || path === '/ar/'){
