@@ -154,7 +154,14 @@
     html.setAttribute('data-pc-focus', p.focusRing || 'standard');
     html.setAttribute('data-pc-imagery', p.imagery || 'full');
     html.setAttribute('data-pc-sound', p.interfaceSound || 'on');
-    if(p.landingPage && p.landingPage !== 'home'){
+    // The landing page applies only to the first page of a visit, opened from
+    // outside the site. Clicking Home inside the site always opens Home.
+    var firstPage = false;
+    try { firstPage = !sessionStorage.getItem('shrsVisit'); sessionStorage.setItem('shrsVisit', '1'); } catch(e) {}
+    var fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
+    window.__shrsLandingOK = firstPage && !fromSite;
+    if(p.landingPage && p.landingPage !== 'home' && window.__shrsLandingOK){
       var path = location.pathname;
       if(path === '/' || path === '/ar/'){
         var lang = html.lang === 'ar' ? 'ar' : 'en';
@@ -185,7 +192,7 @@
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/strategic-plan/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/strategic-plan/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/strategic-plan/" />
-<meta name="shrs-build" content="shrs-pwa-5d5c775f44">
+<meta name="shrs-build" content="shrs-pwa-505fa2b019">
 <script defer src="/js/measure.js?v=1"></script>
 </head>
 <body>
@@ -1713,7 +1720,7 @@
 <script src="/js/portal-password-strength.js?v=b9de66017a" defer></script>
 <script src="/js/prayer-times.js?v=a0ca2f8953" defer></script>
 <script src="/js/hijri.js?v=1ef27ab961" defer></script>
-<script src="/js/personalisation.js?v=3b279fc8b0" defer></script>
+<script src="/js/personalisation.js?v=a99dd334a6" defer></script>
 <script src="/js/edition-toggle.js?v=56605b3e27" defer></script>
 <script src="/js/livery-prompt.js?v=073b848a14" defer></script>
 <script src="/js/atelier.js?v=a46389f1a0" defer></script>

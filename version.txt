@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0f5761a4d0f4b603741c99aae339622b08588a10
-short       0f5761a4d
+commit      0ce599f68d7ec54494ac75a5b46bd6d9dae08c05
+short       0ce599f68
 branch      ccr-7543b8da-c7japh
-subject     Merge main
-built (UTC) 2026-12-16T12:21:01Z
-assets      shrs-pwa-5d5c775f44
+subject     Add CLAUDE.md: standing instructions for future sessions (#293)
+built (UTC) 2026-12-18T14:40:31Z
+assets      shrs-pwa-505fa2b019
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
