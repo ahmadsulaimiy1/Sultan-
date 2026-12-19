@@ -2309,6 +2309,7 @@ html[data-pc-motion="reduced"] .sx .sx-frame .sx-img::after{animation:none !impo
 
 /* Fees schedule */
 .sx .sx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.sx-lg-n .sx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .sx .sx-fees th[scope="col"]:not(:first-child),.sx .sx-fees td{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .sx .sx-fees tbody th[scope="row"]{padding:16px 22px;border-top:1px solid #EFE7D2;text-align:start;font:600 19px/1.35 var(--sx-serif);color:var(--sx-ink);text-transform:none;letter-spacing:0;font-variant-numeric:lining-nums;background:#fff;}
 .sx .sx-fees td.is-none{color:var(--sx-ink-3);}

@@ -85,8 +85,9 @@
       }else html+='<span>'+ch+'</span>';
     }
     if(sfx)html+='<span class="sx-lg-sfx">'+sfx+'</span>';
-    b.innerHTML=html;b.setAttribute('aria-label',txt+sfx);
+    b.innerHTML=html;
     [].forEach.call(b.children,function(c){c.setAttribute('aria-hidden','true');});
+    var said=document.createElement('span');said.className='sx-vh';said.textContent=txt+sfx;b.appendChild(said);
   }
   function roll(b){
     b.querySelectorAll('.sx-od > span').forEach(function(s){s.style.transform='translateY(-'+(parseInt(s.dataset.v,10)*10)+'%)';});

@@ -141,6 +141,7 @@ html body.pg-body:not(#pg-x) .pg-plate form > .portal-back-link{display:table;ma
 html body.pg-body:not(#pg-x) .pg-plate .portal-notice{margin:26px 0 14px !important;padding:18px 0 0 !important;border-top:1px solid var(--pg-hair) !important;
   background:none !important;font-size:14px !important;line-height:1.65 !important;color:var(--pg-ink-3) !important;}
 html body.pg-body:not(#pg-x) .pg-plate .portal-notice a{color:var(--pg-crimson) !important;}
+html body.pg-body:not(#pg-x) .pg-plate .portal-notice a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
 html body.pg-body:not(#pg-x) .pg-plate .portal-card > br{display:none;}
 html body.pg-body:not(#pg-x) .pg-plate .portal-card > .portal-back-link{display:flex;width:max-content;margin-top:10px !important;}
 html body.pg-body:not(#pg-x) .pg-plate .portal-error:not(:empty){padding:12px 16px;margin-bottom:16px;border-radius:14px;
