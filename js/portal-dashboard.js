@@ -124,6 +124,7 @@
     try{
       var res = await fetch('/api/portal/admissions-applications');
       var data = await res.json().catch(function(){ return {}; });
+      if(res.ok){ try { localStorage.setItem('shrsPortalIn', '1'); } catch (e) {} }
       if(res.ok) renderApplications(data.applications);
     }catch(err){ /* leave empty state */ }
   }
@@ -324,7 +325,7 @@
     try{
       var res = await fetch('/api/portal/me', { headers: { 'accept': 'application/json' } });
       if(res.status === 401){
-        window.location.href = '/portal/login/';
+        try { localStorage.removeItem('shrsPortalIn'); } catch (e) {} window.location.href = '/portal/login/';
         return;
       }
       var data = await res.json().catch(function(){ return {}; });
@@ -401,7 +402,7 @@
 
   logoutBtn.addEventListener('click', async function(){
     try{ await fetch('/api/portal/logout', { method: 'POST' }); }catch(err){}
-    window.location.href = '/portal/login/';
+    try { localStorage.removeItem('shrsPortalIn'); } catch (e) {} window.location.href = '/portal/login/';
   });
 
   async function resendVerification(btn){

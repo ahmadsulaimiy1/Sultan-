@@ -44,7 +44,7 @@
         submitBtn.textContent = originalLabel;
         return;
       }
-      window.location.href = '/portal/dashboard/';
+      try { localStorage.setItem('shrsPortalIn', '1'); } catch (e) {} window.location.href = '/portal/dashboard/';
     }catch(err){
       errorEl.textContent = 'Could not reach the portal — please check your connection and try again.';
       errorEl.classList.add('is-visible');
@@ -75,7 +75,7 @@
           otpSubmitBtn.textContent = originalLabel;
           return;
         }
-        window.location.href = '/portal/dashboard/';
+        try { localStorage.setItem('shrsPortalIn', '1'); } catch (e) {} window.location.href = '/portal/dashboard/';
       }catch(err){
         errorEl.textContent = 'Could not reach the portal — please check your connection and try again.';
         errorEl.classList.add('is-visible');

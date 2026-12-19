@@ -93,6 +93,11 @@
   }
 
   async function loadLiveStatus() {
+    // Only the Admissions page shows the journey, and only a family that has
+    // signed in to the portal has a status to show. Anyone else would get a
+    // refused request for nothing.
+    if (!document.querySelector('[data-adm-flow]')) return;
+    try { if (!localStorage.getItem('shrsPortalIn')) return; } catch (e) { return; }
     try {
       var res = await fetch('/api/portal/admissions-applications', { headers: { accept: 'application/json' } });
       if (!res.ok) return; // not signed in, or nothing to show — journey stays static
