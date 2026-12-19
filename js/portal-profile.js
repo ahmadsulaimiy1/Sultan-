@@ -239,7 +239,7 @@
     try{
       var res = await fetch('/api/portal/profile', { headers: { 'accept': 'application/json' } });
       if(res.status === 401){
-        window.location.href = '/portal/login/';
+        try { localStorage.removeItem('shrsPortalIn'); } catch (e) {} window.location.href = '/portal/login/';
         return;
       }
       var profile = await res.json().catch(function(){ return {}; });
@@ -274,7 +274,7 @@
 
   logoutBtn.addEventListener('click', async function(){
     try{ await fetch('/api/portal/logout', { method: 'POST' }); }catch(err){}
-    window.location.href = '/portal/login/';
+    try { localStorage.removeItem('shrsPortalIn'); } catch (e) {} window.location.href = '/portal/login/';
   });
 
   load();
