@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      5b1dd3d1d3d268395f948e7cb972df4d94a212a2
-short       5b1dd3d1d
+commit      c23abd3997b2b038026595ca4200ac6a7e11e8d4
+short       c23abd399
 branch      ccr-7543b8da-c7japh
-subject     New addresses for styles and scripts so visitors get compressed copies (#300)
-built (UTC) 2026-12-19T11:01:56Z
+subject     Calligraphy fades in once its font arrives (no layout jump)
+built (UTC) 2026-12-19T11:02:16Z
 assets      shrs-pwa-f5ecb07245
 pages       176
 
