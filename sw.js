@@ -11,7 +11,7 @@
 //     saved one for next time. On a good connection visitors always get the
 //     newest page.
 //  3. Private live data (/api/, the portal) is never stored.
-const CACHE_VERSION = 'shrs-pwa-02de0c0a2f';
+const CACHE_VERSION = 'shrs-pwa-387cdbaeda';
 const PAGES = 'shrs-pages-v2';      // kept across releases: the offline copy of every page
 const IMAGES = 'shrs-images-v2';    // kept across releases: pictures do not change their names
 const ASSETS = CACHE_VERSION;

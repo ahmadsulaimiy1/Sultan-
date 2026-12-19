@@ -72,11 +72,10 @@
 /* ---- 1 Opening ------------------------------------------------------- */
 .sx .sx-opening{position:relative;padding:76px 0 0;}
 .sx .sx-callig{position:absolute;right:-2%;top:40px;white-space:nowrap;font:700 300px/1 var(--sx-arabic);color:transparent;-webkit-text-stroke:1.2px rgba(184,146,58,.32);pointer-events:none;user-select:none;}
-/* Shown only once its calligraphic face has arrived, then faded in: drawn in a
-   fallback face first it would jump when the font swaps (the largest layout
-   shift on the page) and hold back the first paint. js/sx.js adds .is-inked. */
-.sx .sx-callig{visibility:hidden;opacity:0;transition:opacity 1.2s ease;}
-.sx .sx-callig.is-inked{visibility:visible;opacity:1;}
+/* The calligraphy is drawn as a vector made from Amiri Bold, so it needs no font download,
+   cannot shift the header while a font arrives, and is never mistaken for the page's main content. */
+.sx .sx-callig svg{display:block;width:4.602em;height:1.758em;margin-top:-.379em;overflow:visible;}
+.sx .sx-callig path{fill:none;stroke:rgba(184,146,58,.32);stroke-width:1.2px;vector-effect:non-scaling-stroke;}
 .sx .sx-hero{position:relative;display:grid;grid-template-columns:11fr 10fr;gap:72px;align-items:center;}
 .sx .sx-hero-text{text-align:left;}
 .sx .sx-names{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
