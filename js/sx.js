@@ -183,6 +183,15 @@
 
   /* the calligraphy and the hero photograph drift at their own pace */
   var callig = root.querySelector('.sx-callig'), arch = root.querySelector('.sx-arch');
+  if (callig) {
+    var ink = function () { callig.classList.add('is-inked'); };
+    try {
+      var face = getComputedStyle(callig).fontFamily;
+      if (document.fonts && document.fonts.load) document.fonts.load('700 300px ' + face, callig.textContent).then(ink, ink);
+      else ink();
+    } catch (e) { ink(); }
+    setTimeout(ink, 6000);
+  }
   var ticking = false;
   window.addEventListener('scroll', function () {
     if (ticking) return; ticking = true;
