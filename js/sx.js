@@ -301,6 +301,9 @@
     var need = w;
     if (getComputedStyle(img).objectFit === 'cover') need = Math.max(w, h * ar);
     if (img.closest('.sx-hero-media')) need *= 1.08; /* the slow hero drift scales by 7% */
+    /* A phone showing the full design draws the page at about a third of its
+       layout width: ask for the file that its screen can really show. */
+    if (window.__shrsK) need *= window.__shrsK();
     need = Math.ceil(need);
     if (!img._sxSz || need > img._sxSz) { img._sxSz = need; img.sizes = need + 'px'; }
   }

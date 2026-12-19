@@ -74,6 +74,7 @@
     var m = document.querySelector('meta[name="viewport"]');
     if (m) m.setAttribute('content', v === 'phone' ? 'width=device-width, initial-scale=1.0' : 'width=' + DESKTOP_W);
     d.setAttribute('data-view', v);
+    if (window.__shrsSizes) window.__shrsSizes();
     setZoom();
     sync();
     // Drop a ?view= left in the address, so a reload keeps this choice.
