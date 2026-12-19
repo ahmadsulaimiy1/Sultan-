@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      c23abd3997b2b038026595ca4200ac6a7e11e8d4
-short       c23abd399
+commit      143bacdad0a067823f2e621f21d30ade24d011e2
+short       143bacdad
 branch      ccr-7543b8da-c7japh
-subject     Calligraphy fades in once its font arrives (no layout jump)
-built (UTC) 2026-12-19T11:02:16Z
-assets      shrs-pwa-f5ecb07245
+subject     Accessibility and search details from the full audit
+built (UTC) 2026-12-19T11:08:34Z
+assets      shrs-pwa-02de0c0a2f
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run

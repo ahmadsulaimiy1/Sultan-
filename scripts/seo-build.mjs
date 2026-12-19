@@ -299,7 +299,15 @@ function verifyEntityUrls() {
 
 const verified = verifyEntityUrls();
 const pages = walk(ROOT).sort((a, b) => a.full.localeCompare(b.full));
-const injected = injectEntity(pages);
+/* The language mirrors stay out of the sitemap walk (they are hreflang
+   alternates, not rows of their own), but each mirror's home page still
+   needs the school's entity: it is the page Google shows for an Arabic,
+   French or Yoruba search, and without it that result has no knowledge
+   panel to attach to. */
+const mirrorHomes = ['ar', 'fr', 'yo']
+  .map((l) => ({ full: join(ROOT, l, 'index.html') }))
+  .filter(({ full }) => existsSync(full));
+const injected = injectEntity(pages) + injectEntity(mirrorHomes);
 /* A page that asks not to be indexed has no place in the sitemap: listing it
    sends search engines a contradictory signal. */
 const indexable = pages.filter(({ full }) =>
