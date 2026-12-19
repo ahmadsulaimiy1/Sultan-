@@ -52,6 +52,28 @@
       d.style.setProperty('--vz', Math.max(1, DESKTOP_W/dev).toFixed(3));
     };
     vz(); window.addEventListener('orientationchange', function(){ setTimeout(vz, 300); });
+    /* Pictures at the size the screen really shows. Laid out 1100px wide and
+       fitted to a phone, a picture is shown at about a third of its layout
+       width, but the browser would still fetch it for the full layout width
+       (the 2400px file, several hundred KB each). Each picture's sizes is
+       scaled to the screen, with a margin for pinch-zoom, so a phone takes
+       the 1600px file: the same sharpness on its screen at half the data. */
+    var k=Math.min(1, 1.25*Math.min(screen.width, screen.height)/DESKTOP_W).toFixed(3);
+    window.__shrsK=function(){ return d.getAttribute('data-view')==='full' ? +k : 1; };
+    var fit=function(img){
+      if(img.__shrsFit || !img.getAttribute('srcset')) return;
+      var s=img.getAttribute('sizes'); if(!s) return;
+      img.__shrsFit=1; img.setAttribute('data-sz0', s);
+      if(d.getAttribute('data-view')!=='full') return;
+      img.setAttribute('sizes', s.replace(/(\d+(?:\.\d+)?)(vw|px)(?![^()]*\))/g, function(_, n, u){
+        return u==='px' ? Math.round(n*k)+'px' : 'calc('+n+'vw * '+k+')';
+      }));
+    };
+    /* js/view-mode.js calls this when the reader switches layout in place. */
+    window.__shrsSizes=function(){ var l=document.querySelectorAll('img[data-sz0]'); for(var i=0;i<l.length;i++){ l[i].__shrsFit=0; l[i]._sxSz=0; l[i].setAttribute('sizes', l[i].getAttribute('data-sz0')); l[i].removeAttribute('data-sz0'); fit(l[i]); } };
+    var scan=function(root){ if(root.tagName==='IMG') fit(root); if(root.querySelectorAll){ var l=root.querySelectorAll('img[srcset][sizes]'); for(var i=0;i<l.length;i++) fit(l[i]); } };
+    new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) if(a[j].nodeType===1) scan(a[j]); if(ms[i].type==='attributes') fit(ms[i].target); } })
+      .observe(d, {childList:true, subtree:true, attributes:true, attributeFilter:['srcset']});
   }catch(e){}
 })();
 /* The gold curtain, on arrival. A click on a link (js/view-mode.js) leaves a
@@ -196,7 +218,7 @@
 <link rel="alternate" hreflang="yo" href="https://shroyalschools.com/yo/gallery/" />
 <link rel="alternate" hreflang="fr" href="https://shroyalschools.com/fr/gallery/" />
 <link rel="alternate" hreflang="x-default" href="https://shroyalschools.com/gallery/" />
-<meta name="shrs-build" content="shrs-pwa-21ecc44b71">
+<meta name="shrs-build" content="shrs-pwa-a187b45eb2">
 <script type="application/ld+json" data-seo="entity">{"@context":"https://schema.org","@type":["School","EducationalOrganization"],"@id":"https://shroyalschools.com/#school","name":"Sultan Hanafi Royal Schools","alternateName":["SHRS","Sultan Hanafi Schools"],"url":"https://shroyalschools.com/","logo":"https://shroyalschools.com/assets/images/brand-mark.png","image":"https://shroyalschools.com/assets/images/og-share.jpg","description":"Sultan Hanafi Royal Schools is a leading premium school, blending national and international education with Islamic values, in Ikorodu, Lagos State, Nigeria, comprising a Nursery and Primary School, Royal College, School of Islamic and Arabic Studies, Qur’an College, and an Online & Distance Learning School.","foundingDate":"2016-07","slogan":"Learning Today, Leading Tomorrow.","email":"info@shroyalschools.com","telephone":["+2348073747650","+2348070586860"],"address":{"@type":"PostalAddress","streetAddress":"15 Imowonla Road, AP Bus Stop, Off Gberigbe–Agura Road","addressLocality":"Ikorodu","addressRegion":"Lagos State","addressCountry":"NG"},"areaServed":[{"@type":"AdministrativeArea","name":"Ikorodu"},{"@type":"AdministrativeArea","name":"Lagos State"},{"@type":"Country","name":"Nigeria"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Thursday","https://schema.org/Friday"],"opens":"07:30","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"15:00"}],"founder":{"@type":"Person","name":"Zakariya Olanrewaju Anofi","honorificSuffix":"MSc, FCA, FCCA","jobTitle":"Founder and Proprietor"},"availableLanguage":["en","ar","fr","yo"],"knowsLanguage":["en","ar","fr","yo"],"department":[{"@type":"EducationalOrganization","name":"Sultan Hanafi Nursery and Primary School","url":"https://shroyalschools.com/academics/nursery-primary/"},{"@type":"EducationalOrganization","name":"Royal College","url":"https://shroyalschools.com/academics/royal-college/"},{"@type":"EducationalOrganization","name":"School of Islamic and Arabic Studies","url":"https://shroyalschools.com/academics/arabic-islamic-studies/"},{"@type":"EducationalOrganization","name":"Qur'an College","url":"https://shroyalschools.com/academics/quran-college/"},{"@type":"EducationalOrganization","name":"Online & Distance Learning School","url":"https://shroyalschools.com/academics/online-distance-learning/"}],"sameAs":["https://www.facebook.com/share/1EnMRT3Lrq/","https://www.instagram.com/shroyal_schools","https://youtube.com/@shroyalschools"],"subjectOf":[{"@type":"NewsArticle","headline":"Sultan Hanafi Royal Schools: Illuminating Minds and Nurturing Communities","url":"https://punchng.com/sultan-hanafi-royal-schools-illuminating-minds-and-nurturing-communities-olawoyin-edris/","datePublished":"2023-08-29","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Education projects, seeds for future generations – Makinde","url":"https://punchng.com/education-projects-seeds-for-future-generations-makinde/","datePublished":"2024-11-14","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Winners emerge in N1.5m Quran competition","url":"https://punchng.com/winners-emerge-in-n1-5m-quran-competition/","datePublished":"2025-03-21","publisher":{"@type":"Organization","name":"The Punch"}},{"@type":"NewsArticle","headline":"Lagos school charges graduates to be problem-solvers","url":"https://punchng.com/lagos-school-charges-graduates-to-be-problem-solvers/","datePublished":"2026-08-15","publisher":{"@type":"Organization","name":"The Punch"}}]}</script>
 <script type="application/ld+json" data-seo="website">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shroyalschools.com/#website","url":"https://shroyalschools.com/","name":"Sultan Hanafi Royal Schools","publisher":{"@id":"https://shroyalschools.com/#school"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shroyalschools.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 <script defer src="/js/measure.js?v=1"></script>
@@ -1802,7 +1824,7 @@
 <script src="/js/prestige.js?v=58432f532a" defer></script>
 <script src="/js/motion.js?v=b4e11d7c8d" defer></script>
 <script src="/js/chrome.js?v=b868a6fe87" defer></script>
-<script src="/js/view-mode.js?v=7a5216c235" defer></script>
+<script src="/js/view-mode.js?v=fe735678e6" defer></script>
 <script src="/js/instant.js?v=0d53e28a82" defer></script>
 <script src="/js/clever.js?v=fd0806e7ed" defer></script>
 <script src="/js/concierge.js?v=461a122f75" defer></script>
@@ -1811,7 +1833,7 @@
 <script src="/js/showcase.js?v=a82aa8a193" defer></script>
 <script src="/js/kinetic.js?v=3a0574ce67" defer></script>
 <script src="/js/thrift.js?v=630a23c507" defer></script>
-<script src="/js/sx.js?v=26608ea00e" defer></script>
+<script src="/js/sx.js?v=9e185e9ca1" defer></script>
 <script src="/js/sx-lightbox.js?v=d4b195b172" defer></script>
 
 </body>

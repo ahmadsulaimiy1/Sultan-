@@ -1,11 +1,11 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      ad97c88c6816b375f6384c9f6ba2855ecc510bcb
-short       ad97c88c6
+commit      0ca9b7c1f9599f07ea5bf9c11dab68fa553f2b0c
+short       0ca9b7c1f
 branch      ccr-7543b8da-c7japh
-subject     Copy review: facts, wording and policy corrections in four languages
-built (UTC) 2026-12-19T08:56:11Z
-assets      shrs-pwa-21ecc44b71
+subject     Speed: compress styles and scripts; right-sized photos on phones; microphone and framing headers
+built (UTC) 2026-12-19T10:54:04Z
+assets      shrs-pwa-a187b45eb2
 pages       176
 
 If the commit above is not the one you expect, the deploy has not run
