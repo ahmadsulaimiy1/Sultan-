@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      535e1c48dba3e93c4c8ec2082ce44224728a77eb
-short       535e1c48d
+commit      ea4bbda2c5648c3226b1891c1fa44cd7a0f69b79
+short       ea4bbda2c
 branch      ccr-7543b8da-c7japh
-subject     Remove a needless refused request on every page; 'commit to' wording
-built (UTC) 2026-12-19T08:24:15Z
+subject     Remove a needless refused request on every page; 'commit to' wording (#297)
+built (UTC) 2026-12-19T08:55:32Z
 assets      shrs-pwa-21ecc44b71
 pages       176
 

@@ -56,7 +56,7 @@ Key Staff (Royal College): Mr. Oladele Abdulwasiu Adebayo — Head, Research & D
 
 FOUNDER: Mr. Zakariya Olanrewaju Anofi — Chairman, Board of Governors and Head of Schools / Administrator. B.Sc. Applied Accounting (Oxford Brookes University), M.Sc. Financial Management (Edinburgh Business School, Heriot-Watt University), FCCA (UK), FCA (ICAN); doctoral candidate, Edgewood University, Madison, Wisconsin (not a doctorate holder: never call him Dr.). Over two decades of experience in banking, insurance, oil & gas, and consulting. Schools are open to Muslims and non-Muslims, males and females.
 
-BOARDING: home-like boarding for College & Qur'an-memorisation students ages 9-16. Full Boarding (Mon-Sun) and Half Boarding (Mon-Fri); other arrangements by family schedule/budget. Includes after-class Islamic lectures and post-Salah admonitions.
+BOARDING: home-like boarding for College & Qur'an-memorisation students ages 9-16. Full Boarding (Mon-Sun) and Partial Boarding (Mon-Fri); other arrangements by family schedule/budget. Includes after-class Islamic lectures and post-Salah admonitions.
 
 ADMISSION — ONE PROCESS, COUNTED TWICE. Both counts are published, and you must not mix them up:
   (a) What a FAMILY does — SEVEN steps, each tracked in the parent's own portal: Register → Verify email → Complete profile → Apply → Assessment → Decision → Enrolment. These seven are what a parent walks and what the portal shows them. Narratively these seven group into FIVE stages: Enquire, Apply, Assess, Offer, Enrol.
