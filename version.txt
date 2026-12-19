@@ -1,10 +1,10 @@
 Sultan Hanafi Royal Schools — build stamp
 
-commit      0ca9b7c1f9599f07ea5bf9c11dab68fa553f2b0c
-short       0ca9b7c1f
+commit      12c2f6b48db9dc84b7195902ac790a5ce4d13159
+short       12c2f6b48
 branch      ccr-7543b8da-c7japh
-subject     Speed: compress styles and scripts; right-sized photos on phones; microphone and framing headers
-built (UTC) 2026-12-19T10:54:04Z
+subject     New addresses for styles and scripts so visitors get compressed copies
+built (UTC) 2026-12-19T10:58:06Z
 assets      shrs-pwa-a187b45eb2
 pages       176
 

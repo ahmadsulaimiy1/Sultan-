@@ -125,7 +125,12 @@ function assetVersion(rootRelUrl) {
   let v = '';
   try {
     const abs = path.join(ROOT, rootRelUrl.replace(/^\//, ''));
-    v = crypto.createHash('md5').update(fs.readFileSync(abs)).digest('hex').slice(0, 10);
+    // CSS and JS carry a delivery salt. Bump it to give every stylesheet and
+    // script a new address when the way they are served changes (2026-12:
+    // compression switched on; the edge still held uncompressed copies of
+    // the old addresses, cached for a year).
+    const salt = /\.(css|js)$/.test(rootRelUrl) ? 'br1' : '';
+    v = crypto.createHash('md5').update(fs.readFileSync(abs)).update(salt).digest('hex').slice(0, 10);
   } catch (e) {
     // Referenced file not present (optional/locale-specific script) — leave
     // the URL untouched rather than fail the build.
